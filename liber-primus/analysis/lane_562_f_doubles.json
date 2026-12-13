@@ -1,0 +1,376 @@
+{
+  "base_adjF_share": 0.0705,
+  "blocks_less": 18,
+  "blocks_more": 4,
+  "double_adjF_share": 0.04878,
+  "expected_at_F": 5.78,
+  "ff_expected": 5.75,
+  "ff_pairs": 4,
+  "fisher_p": 0.662218,
+  "per_block": {
+    "10": {
+      "at_F": 0,
+      "base_adjF_share": 0.0534,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 14
+    },
+    "11": {
+      "at_F": 0,
+      "base_adjF_share": 0.1029,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 28
+    },
+    "12": {
+      "at_F": 0,
+      "base_adjF_share": 0.0923,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 24
+    },
+    "13": {
+      "at_F": 0,
+      "base_adjF_share": 0.0886,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 24
+    },
+    "15": {
+      "at_F": 0,
+      "base_adjF_share": 0.0823,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 13
+    },
+    "16": {
+      "at_F": 0,
+      "base_adjF_share": 0.0752,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 20
+    },
+    "17": {
+      "at_F": 0,
+      "base_adjF_share": 0.0846,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 23
+    },
+    "18": {
+      "at_F": 0,
+      "base_adjF_share": 0.0772,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 20
+    },
+    "19": {
+      "at_F": 0,
+      "base_adjF_share": 0.0889,
+      "double_adjF_share": 0.0,
+      "doubles": 5,
+      "pairs_adjF": 24
+    },
+    "2": {
+      "at_F": 0,
+      "base_adjF_share": 0.07,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 14
+    },
+    "20": {
+      "at_F": 0,
+      "base_adjF_share": 0.0522,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 14
+    },
+    "21": {
+      "at_F": 0,
+      "base_adjF_share": 0.0588,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 16
+    },
+    "22": {
+      "at_F": 0,
+      "base_adjF_share": 0.0923,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 12
+    },
+    "23": {
+      "at_F": 0,
+      "base_adjF_share": 0.066,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 14
+    },
+    "24": {
+      "at_F": 0,
+      "base_adjF_share": 0.0892,
+      "double_adjF_share": 0.0,
+      "doubles": 5,
+      "pairs_adjF": 24
+    },
+    "25": {
+      "at_F": 0,
+      "base_adjF_share": 0.0662,
+      "double_adjF_share": 0.0,
+      "doubles": 3,
+      "pairs_adjF": 18
+    },
+    "26": {
+      "at_F": 0,
+      "base_adjF_share": 0.0682,
+      "double_adjF_share": 0.0,
+      "doubles": 2,
+      "pairs_adjF": 18
+    },
+    "27": {
+      "at_F": 0,
+      "base_adjF_share": 0.0901,
+      "double_adjF_share": 0.0,
+      "doubles": 5,
+      "pairs_adjF": 21
+    },
+    "28": {
+      "at_F": 0,
+      "base_adjF_share": 0.0896,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 24
+    },
+    "29": {
+      "at_F": 1,
+      "base_adjF_share": 0.0543,
+      "double_adjF_share": 0.25,
+      "doubles": 4,
+      "pairs_adjF": 14
+    },
+    "30": {
+      "at_F": 0,
+      "base_adjF_share": 0.0611,
+      "double_adjF_share": 0.0,
+      "doubles": 2,
+      "pairs_adjF": 16
+    },
+    "31": {
+      "at_F": 0,
+      "base_adjF_share": 0.0672,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 18
+    },
+    "32": {
+      "at_F": 1,
+      "base_adjF_share": 0.0583,
+      "double_adjF_share": 0.5,
+      "doubles": 2,
+      "pairs_adjF": 6
+    },
+    "33": {
+      "at_F": 0,
+      "base_adjF_share": 0.0845,
+      "double_adjF_share": 0.0,
+      "doubles": 2,
+      "pairs_adjF": 18
+    },
+    "34": {
+      "at_F": 0,
+      "base_adjF_share": 0.0462,
+      "double_adjF_share": 0.0,
+      "doubles": 3,
+      "pairs_adjF": 12
+    },
+    "35": {
+      "at_F": 0,
+      "base_adjF_share": 0.0296,
+      "double_adjF_share": 0.0,
+      "doubles": 3,
+      "pairs_adjF": 8
+    },
+    "36": {
+      "at_F": 1,
+      "base_adjF_share": 0.0633,
+      "double_adjF_share": 0.3333,
+      "doubles": 3,
+      "pairs_adjF": 14
+    },
+    "37": {
+      "at_F": 0,
+      "base_adjF_share": 0.0529,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 12
+    },
+    "38": {
+      "at_F": 0,
+      "base_adjF_share": 0.0264,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 6
+    },
+    "39": {
+      "at_F": 0,
+      "base_adjF_share": 0.0335,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 8
+    },
+    "4": {
+      "at_F": 0,
+      "base_adjF_share": 0.0538,
+      "double_adjF_share": 0.0,
+      "doubles": 2,
+      "pairs_adjF": 14
+    },
+    "40": {
+      "at_F": 0,
+      "base_adjF_share": 0.0826,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 19
+    },
+    "41": {
+      "at_F": 0,
+      "base_adjF_share": 0.0809,
+      "double_adjF_share": 0.0,
+      "doubles": 2,
+      "pairs_adjF": 22
+    },
+    "42": {
+      "at_F": 0,
+      "base_adjF_share": 0.1033,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 28
+    },
+    "43": {
+      "at_F": 0,
+      "base_adjF_share": 0.1245,
+      "double_adjF_share": 0.0,
+      "doubles": 3,
+      "pairs_adjF": 34
+    },
+    "44": {
+      "at_F": 0,
+      "base_adjF_share": 0.0882,
+      "double_adjF_share": 0.0,
+      "doubles": 4,
+      "pairs_adjF": 24
+    },
+    "45": {
+      "at_F": 0,
+      "base_adjF_share": 0.0595,
+      "double_adjF_share": 0.0,
+      "doubles": 2,
+      "pairs_adjF": 16
+    },
+    "46": {
+      "at_F": 0,
+      "base_adjF_share": 0.0669,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 18
+    },
+    "47": {
+      "at_F": 0,
+      "base_adjF_share": 0.0659,
+      "double_adjF_share": 0.0,
+      "doubles": 2,
+      "pairs_adjF": 18
+    },
+    "48": {
+      "at_F": 0,
+      "base_adjF_share": 0.1,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 27
+    },
+    "49": {
+      "at_F": 0,
+      "base_adjF_share": 0.0615,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 4
+    },
+    "50": {
+      "at_F": 0,
+      "base_adjF_share": 0.0769,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 7
+    },
+    "51": {
+      "at_F": 0,
+      "base_adjF_share": 0.0763,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 20
+    },
+    "52": {
+      "at_F": 0,
+      "base_adjF_share": 0.0562,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 10
+    },
+    "53": {
+      "at_F": 0,
+      "base_adjF_share": 0.026,
+      "double_adjF_share": 0.0,
+      "doubles": 2,
+      "pairs_adjF": 6
+    },
+    "54": {
+      "at_F": 0,
+      "base_adjF_share": 0.08,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 6
+    },
+    "55": {
+      "at_F": 0,
+      "base_adjF_share": 0.119,
+      "double_adjF_share": 0.0,
+      "doubles": 2,
+      "pairs_adjF": 10
+    },
+    "56": {
+      "at_F": 0,
+      "base_adjF_share": 0.0638,
+      "double_adjF_share": 0.0,
+      "doubles": 1,
+      "pairs_adjF": 6
+    },
+    "7": {
+      "at_F": 0,
+      "base_adjF_share": 0.0097,
+      "double_adjF_share": null,
+      "doubles": 0,
+      "pairs_adjF": 2
+    },
+    "8": {
+      "at_F": 0,
+      "base_adjF_share": 0.063,
+      "double_adjF_share": 0.0,
+      "doubles": 3,
+      "pairs_adjF": 16
+    },
+    "9": {
+      "at_F": 1,
+      "base_adjF_share": 0.0787,
+      "double_adjF_share": 0.3333,
+      "doubles": 3,
+      "pairs_adjF": 20
+    }
+  },
+  "totals": {
+    "dF": 4,
+    "dO": 78,
+    "nF": 824,
+    "nO": 10838
+  },
+  "verdict": "a coin, not a marker: the doubles are not concentrated at the interrupter"
+}

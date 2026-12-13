@@ -107,6 +107,18 @@
       "sign": 1,
       "stage1": -12.8931,
       "text": "kjb_ezekiel.txt"
+    },
+    "25": {
+      "decode_per_window": -13.5534,
+      "gap": 2.1098,
+      "hit": false,
+      "n": 257,
+      "offset": 67057,
+      "repairs": 1,
+      "seconds": 189.9,
+      "sign": 1,
+      "stage1": -13.0294,
+      "text": "lovecraft_mountains_madness.txt"
     }
   },
   "convention": "F consumes no keystream",

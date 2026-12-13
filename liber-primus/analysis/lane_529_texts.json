@@ -6856,6 +6856,135 @@
           "text": "blavatsky_secret_doctrine_v2.txt"
         }
       ]
+    },
+    "72": {
+      "len": 85,
+      "page": 72,
+      "seconds": 133.8,
+      "stage1_max": -12.2687,
+      "stage1_median": -12.8853,
+      "top": [
+        {
+          "decode_per_window": -13.3425,
+          "offset": 59229,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.2687,
+          "text": "gibbon_decline_fall_v1.txt"
+        },
+        {
+          "decode_per_window": -13.3385,
+          "offset": 775786,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.2903,
+          "text": "thucydides_peloponnesian_war.txt"
+        },
+        {
+          "decode_per_window": -13.8743,
+          "offset": 331957,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.3343,
+          "text": "mabinogion.txt"
+        },
+        {
+          "decode_per_window": -13.9208,
+          "offset": 705415,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.3463,
+          "text": "leibniz_theodicy.txt"
+        },
+        {
+          "decode_per_window": -13.8748,
+          "offset": 779894,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.3489,
+          "text": "schopenhauer_world_will.txt"
+        },
+        {
+          "decode_per_window": -13.3171,
+          "offset": 118305,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.3519,
+          "text": "lovecraft_charles_dexter_ward.txt"
+        },
+        {
+          "decode_per_window": -13.9584,
+          "offset": 606604,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.363,
+          "text": "kant_critique_pure_reason.txt"
+        },
+        {
+          "decode_per_window": -13.9325,
+          "offset": 416817,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.3663,
+          "text": "ovid_metamorphoses_viii_xv.txt"
+        },
+        {
+          "decode_per_window": -13.4772,
+          "offset": 29434,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.3796,
+          "text": "schopenhauer_world_will.txt"
+        },
+        {
+          "decode_per_window": -13.4373,
+          "offset": 698668,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.3987,
+          "text": "cicero_tusculan_disputations.txt"
+        },
+        {
+          "decode_per_window": -13.2496,
+          "offset": 3121539,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.4015,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.4603,
+          "offset": 12881,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.4162,
+          "text": "homer_odyssey_butler.txt"
+        }
+      ]
     }
   }
 }
