@@ -1,0 +1,158 @@
+{
+  "c9_matched_min": 0.0567,
+  "c9_mismatched_max": 0.0486,
+  "cells": {
+    "c9/plant+1/foff/read+1": {
+      "f_consumes": false,
+      "instrument": "c9",
+      "key_used": 232,
+      "matched": true,
+      "plant_sign": 1,
+      "read_sign": 1,
+      "recovery": 0.0648,
+      "score": -6.9926
+    },
+    "c9/plant+1/foff/read-1": {
+      "f_consumes": false,
+      "instrument": "c9",
+      "key_used": 232,
+      "matched": false,
+      "plant_sign": 1,
+      "read_sign": -1,
+      "recovery": 0.0243,
+      "score": -7.2325
+    },
+    "c9/plant+1/fon/read+1": {
+      "f_consumes": true,
+      "instrument": "c9",
+      "key_used": 247,
+      "matched": true,
+      "plant_sign": 1,
+      "read_sign": 1,
+      "recovery": 1.0,
+      "score": -5.2177
+    },
+    "c9/plant+1/fon/read-1": {
+      "f_consumes": true,
+      "instrument": "c9",
+      "key_used": 247,
+      "matched": false,
+      "plant_sign": 1,
+      "read_sign": -1,
+      "recovery": 0.0486,
+      "score": -7.4863
+    },
+    "c9/plant-1/foff/read+1": {
+      "f_consumes": false,
+      "instrument": "c9",
+      "key_used": 232,
+      "matched": false,
+      "plant_sign": -1,
+      "read_sign": 1,
+      "recovery": 0.0335,
+      "score": -7.2565
+    },
+    "c9/plant-1/foff/read-1": {
+      "f_consumes": false,
+      "instrument": "c9",
+      "key_used": 232,
+      "matched": true,
+      "plant_sign": -1,
+      "read_sign": -1,
+      "recovery": 0.0567,
+      "score": -7.4523
+    },
+    "c9/plant-1/fon/read+1": {
+      "f_consumes": true,
+      "instrument": "c9",
+      "key_used": 247,
+      "matched": false,
+      "plant_sign": -1,
+      "read_sign": 1,
+      "recovery": 0.0486,
+      "score": -7.2978
+    },
+    "c9/plant-1/fon/read-1": {
+      "f_consumes": true,
+      "instrument": "c9",
+      "key_used": 247,
+      "matched": true,
+      "plant_sign": -1,
+      "read_sign": -1,
+      "recovery": 1.0,
+      "score": -5.2177
+    },
+    "c9Z/plant+1/foff/read+1": {
+      "f_consumes": false,
+      "instrument": "c9_zeroed",
+      "key_used": 232,
+      "matched": true,
+      "plant_sign": 1,
+      "read_sign": 1,
+      "recovery": 1.0,
+      "score": -5.2177
+    },
+    "c9Z/plant+1/foff/read-1": {
+      "f_consumes": false,
+      "instrument": "c9_zeroed",
+      "key_used": 232,
+      "matched": false,
+      "plant_sign": 1,
+      "read_sign": -1,
+      "recovery": 0.0324,
+      "score": -7.0983
+    },
+    "c9Z/plant-1/foff/read+1": {
+      "f_consumes": false,
+      "instrument": "c9_zeroed",
+      "key_used": 232,
+      "matched": false,
+      "plant_sign": -1,
+      "read_sign": 1,
+      "recovery": 0.0405,
+      "score": -7.5182
+    },
+    "c9Z/plant-1/foff/read-1": {
+      "f_consumes": false,
+      "instrument": "c9_zeroed",
+      "key_used": 232,
+      "matched": true,
+      "plant_sign": -1,
+      "read_sign": -1,
+      "recovery": 0.996,
+      "score": -5.2058
+    },
+    "stream/plant+1/any": {
+      "expressible": false,
+      "instrument": "stream",
+      "plant_sign": 1,
+      "read_sign": -1
+    },
+    "stream/plant-1/foff": {
+      "f_consumes": false,
+      "instrument": "stream",
+      "key_used": 232,
+      "plant_sign": -1,
+      "read_sign": -1,
+      "recovery": 1.0,
+      "repairs": 0,
+      "score": -2827.5
+    },
+    "stream/plant-1/fon": {
+      "f_consumes": true,
+      "instrument": "stream",
+      "key_used": 247,
+      "plant_sign": -1,
+      "read_sign": -1,
+      "recovery": 1.0,
+      "repairs": 0,
+      "score": -2827.5
+    }
+  },
+  "plant": {
+    "interrupters": 15,
+    "runes": 247
+  },
+  "stream_note": "decode_stream2 is rigid: it has no sign and no interrupter rule, so an F-skipping plant is expressible only by zeroing the stream there, and sign +1 is not expressible at all",
+  "verdict": "the reader is clean in sign and not in interrupter convention: with the key indexed rigidly it recovers 1.0000 at both signs when the interrupter consumes a step and only 0.0650 and 0.0567 when it does not, which is the convention the solved pages demonstrate; zeroing the key at the interrupter restores 1.0000 and 0.9960, so the convention is expressible and every C9 negative so far is bounded by having used the other one"
+}

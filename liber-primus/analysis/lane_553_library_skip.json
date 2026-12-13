@@ -323,6 +323,42 @@
       "sign": 1,
       "stage1": -13.1979,
       "text": "schopenhauer_world_will.txt"
+    },
+    "43": {
+      "decode_per_window": -13.5965,
+      "gap": 2.1529,
+      "hit": false,
+      "n": 223,
+      "offset": 13280,
+      "repairs": 1,
+      "seconds": 155.5,
+      "sign": 1,
+      "stage1": -13.1624,
+      "text": "homer_odyssey_butler.txt"
+    },
+    "44": {
+      "decode_per_window": -13.592,
+      "gap": 2.1484,
+      "hit": false,
+      "n": 257,
+      "offset": 1534,
+      "repairs": 1,
+      "seconds": 171.6,
+      "sign": 1,
+      "stage1": -13.1258,
+      "text": "self_reliance.txt"
+    },
+    "45": {
+      "decode_per_window": -13.6033,
+      "gap": 2.1597,
+      "hit": false,
+      "n": 269,
+      "offset": 11694,
+      "repairs": 0,
+      "seconds": 173.2,
+      "sign": 1,
+      "stage1": -13.1973,
+      "text": "cervantes_don_quixote_ormsby.txt"
     }
   },
   "convention": "F consumes no keystream",
