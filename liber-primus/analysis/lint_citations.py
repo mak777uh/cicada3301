@@ -36,6 +36,7 @@ ALLOW = {
     "K-GEN-10": "historical id cited inside the correction note that removed its row from LP2-KNOWN-MAP.md",
     "EXP-538-R28L3-VERDICT": "an external addendum's own identifier, quoted in AUDIT-PLAN; this tree filed the same read as "
                              "EXP-544-R28L3-VERDICT",
+    "EXP-538-R28L3": "the same external identifier abbreviated to fit a table column, in COMMIT-MSG-200",
 }
 
 

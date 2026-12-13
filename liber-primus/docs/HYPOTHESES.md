@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 287 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 97 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 98 |
 | ОПРОВЕРГНУТО | 53 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 353 |
-| **всего записей** | **818** |
+| экспериментов всего | 354 |
+| **всего записей** | **820** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -431,6 +431,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-219` | The click family is not the key: an additive keystream advancing by a fixed step modulo 29, over all 841 streams, both signs and both interrupter conventions, gives 54 blocks with zero hits and a clo… | The value here is the agreement between a prior and a read rather than either alone: K-INST-203 says a keystream's adjacent-difference distribution decides the corpus doublet rate, and for a progression that distribution is a single value, so the whole family's predicted rates can be tabulated before any decode. They… | `lane_556_click.json` |
 | `K-INST-221` | The corpus doublet rate is one equation in two unknowns and does not identify the keystream class: observed rate = raw rate x retention. K-STAT-23's retention 0.196 is that product factorised on the… | Filed because the tempting version of this calculation - 'the repair model predicts 79 doubles and the body has 82, so the model is confirmed' - is circular, and the map should carry the non-circular form. What is not circular is the floor of K-INST-220, which involves no retention at all, and the plaintext check: the… | `lane_560_floor_scale.json` |
 | `K-INST-223` | The mechanism's surviving doubles carry no marker. Of the 82, four are adjacent to the interrupter F where 5.8 would be expected if a coin decided (4.9 % against a 7.1 % base share, Fisher p = 0.6622… | The value is that it removes the most attractive explanation of an uncomfortable number. A firing probability of 0.82 with one retry is a strange thing to build on purpose and a strange thing to do by hand, so the natural next guess is a conditional rule - suppress inside words but not across separators, or everywhere… | `lane_562_f_doubles.json` |
+| `K-INST-226` | The library running key is null across all 56 unsolved blocks under the convention where the interrupter consumes keystream: no block produced a single 12-rune window above the screen threshold, and… | Bounded, and the record should be read with the gap in view rather than the verdict: the best corpus cell is 0.83 nats from a genuinely decrypted plant, which is nearer than a comfortable null. Two things keep that from being a finding and both are stated here rather than buried. First, the sweep's artifact carries on… | `lane_529_texts.json` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
@@ -868,6 +869,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-564-RESIDUE-MARKER` | K-INST-222 leaves the mechanism as a retry firing near 0.82, which is odd for a hand cipher. A conditional deterministic rule would look exactly like… | negative | `` |
 | `EXP-565-LAG-PROFILE` | K-INST-222 fixes the mechanism from a single number, the lag-1 doublet rate. That number is the whole story only if the mechanism looks at the immedi… | pass | `` |
 | `EXP-566-CITATION-LINT` | Row 8 of the audit plan: the phantom citation of K-INST-183 and the stray K-GEN-10 are one defect class, so does every claim and experiment id named… | pass | `` |
+| `EXP-567-LIBRARY-ASIS` | The library door: does any of the 87 texts this map collected as running keys read any of the 56 unsolved blocks under the convention every earlier l… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

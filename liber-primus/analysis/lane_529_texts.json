@@ -6341,6 +6341,135 @@
         }
       ]
     },
+    "65": {
+      "len": 66,
+      "page": 65,
+      "seconds": 146.5,
+      "stage1_max": -11.5828,
+      "stage1_median": -12.4808,
+      "top": [
+        {
+          "decode_per_window": -13.9874,
+          "offset": 94194,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.5828,
+          "text": "agrippa_occult_philosophy_book3_1651jf.txt"
+        },
+        {
+          "decode_per_window": -13.9695,
+          "offset": 363909,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.7193,
+          "text": "hesiod_theogony_works.txt"
+        },
+        {
+          "decode_per_window": -13.9719,
+          "offset": 292640,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.7463,
+          "text": "shelley_frankenstein.txt"
+        },
+        {
+          "decode_per_window": -13.8983,
+          "offset": 227593,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.7558,
+          "text": "emerson_essays_first_series.txt"
+        },
+        {
+          "decode_per_window": -13.9466,
+          "offset": 119199,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.7572,
+          "text": "plato_symposium.txt"
+        },
+        {
+          "decode_per_window": -14.0013,
+          "offset": 63391,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.7859,
+          "text": "shakespeare_tempest.txt"
+        },
+        {
+          "decode_per_window": -13.7235,
+          "offset": 65325,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.8497,
+          "text": "plato_timaeus.txt"
+        },
+        {
+          "decode_per_window": -13.206,
+          "offset": 311138,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": 1,
+          "stage1": -11.8619,
+          "text": "homer_iliad.txt"
+        },
+        {
+          "decode_per_window": -13.9808,
+          "offset": 2561114,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.8915,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.2777,
+          "offset": 1525836,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": 1,
+          "stage1": -11.9,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.99,
+          "offset": 1552895,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.9157,
+          "text": "poe_complete_works.txt"
+        },
+        {
+          "decode_per_window": -13.9403,
+          "offset": 639286,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 2,
+          "sign": -1,
+          "stage1": -11.9182,
+          "text": "levi_history_of_magic.txt"
+        }
+      ]
+    },
     "67": {
       "len": 92,
       "page": 67,

@@ -54,3 +54,6 @@
   page 67  stage1 max -12.3556  best screen 0.000 (blavatsky_secret_doctrine_v2/-1@182529) decode -13.8800  126s
   page 72  stage1 max -12.2687  best screen 0.000 (gibbon_decline_fall_v1.txt/+1@59229) decode -13.3425  134s
   page 71  stage1 max -12.3165  best screen 0.000 (plato_timaeus.txt/-1@60469) decode -13.9519  452s
+  page 65  stage1 max -11.5828  best screen 0.000 (agrippa_occult_philosophy_bo/-1@94194) decode -13.9874  146s
+
+56 pages: best screen rate 0.000 on page 45 (blavatsky_secret_doctrine_v2.txt), its decode -13.6701 per window

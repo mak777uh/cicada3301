@@ -131,6 +131,18 @@
       "sign": 1,
       "stage1": -13.1254,
       "text": "bible_douay_rheims.txt"
+    },
+    "27": {
+      "decode_per_window": -13.6439,
+      "gap": 2.2003,
+      "hit": false,
+      "n": 259,
+      "offset": 6011,
+      "repairs": 1,
+      "seconds": 250.9,
+      "sign": 1,
+      "stage1": -13.1582,
+      "text": "plato_symposium.txt"
     }
   },
   "convention": "F consumes no keystream",
