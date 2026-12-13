@@ -2,3 +2,7 @@ library: 87 texts, 21414239 runes total (F-stripped)
 todo this run: [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 67, 68, 69, 70, 72]
 page 17 n=253 best -13.6001 gap +2.1565 (plato_timaeus.txt sign +1 off 78942, 190 s)
 page 18 n=194 best -13.5782 gap +2.1346 (cervantes_don_quixote_ormsby.txt sign +1 off 14736, 171 s)
+page 19 n=210 best -13.5164 gap +2.0728 (plato_symposium.txt sign +1 off 131171, 167 s)
+page 20 n=254 best -13.5892 gap +2.1456 (grimm_fairy_tales.txt sign +1 off 210018, 202 s)
+page 21 n=255 best -13.5898 gap +2.1462 (lovecraft_dunwich_horror.txt sign +1 off 62625, 203 s)
+page 22 n=193 best -13.5158 gap +2.0722 (nietzsche_twilight_idols.txt sign +1 off 71087, 167 s)

@@ -1,0 +1,43 @@
+{
+  "body_over_floor": 0.4409,
+  "body_rate": 0.00698,
+  "controls": {
+    "14": {
+      "expected": 8.95,
+      "key": "FIRFUMFERENFE",
+      "observed": 6,
+      "p_at_most_observed": 0.2115,
+      "pairs": 311,
+      "predicted_rate": 0.02877,
+      "q_min": 0.00322
+    },
+    "3": {
+      "expected": 13.48,
+      "key": "DIVINITY",
+      "observed": 17,
+      "p_at_most_observed": 0.862,
+      "pairs": 382,
+      "predicted_rate": 0.03529,
+      "q_min": 0.00524
+    }
+  },
+  "controls_joint_p": 0.1823,
+  "floor": 0.01584,
+  "per_page_minima": {
+    "1": 0.0,
+    "14": 0.0032,
+    "3": 0.0052,
+    "5": 0.0064,
+    "6": 0.0055
+  },
+  "pool": {
+    "argmin": 18,
+    "pairs": 1768,
+    "q_max": 0.06222,
+    "q_min": 0.01584,
+    "q_zero": 0.02771,
+    "runes": 1769
+  },
+  "reading": "no additive keystream over text with the pooled difference distribution can go below the floor",
+  "verdict": "the pooled floor excludes every additive keystream, and the two controls are jointly unlikely under the same model, so the model - not the cipher - is what is under tension"
+}

@@ -1,0 +1,20 @@
+{
+  "argmin": 18,
+  "body_over_floor": 0.4673,
+  "body_rate": 0.006982,
+  "bootstrap": [
+    0.014889,
+    0.014942,
+    0.014992
+  ],
+  "bootstrap_share_below_body": 0.0,
+  "n_pairs": 21414152,
+  "n_runes": 21414239,
+  "n_texts": 87,
+  "prng_argmin_mass": 0.0345,
+  "q_min": 0.014942,
+  "q_second": 0.017424,
+  "q_zero": 0.03148,
+  "required_argmin_mass": 4.2063,
+  "verdict": "no additive keystream over English-like text can reach the body's doublet rate: it would need 421% of its mass on one difference value, against 3.4% for any PRNG or text keystream"
+}

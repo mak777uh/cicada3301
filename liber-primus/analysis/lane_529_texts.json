@@ -1826,6 +1826,264 @@
         }
       ]
     },
+    "30": {
+      "len": 137,
+      "page": 30,
+      "seconds": 228.1,
+      "stage1_max": -12.6878,
+      "stage1_median": -13.2005,
+      "top": [
+        {
+          "decode_per_window": -13.8966,
+          "offset": 680132,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.6878,
+          "text": "melville_moby_dick.txt"
+        },
+        {
+          "decode_per_window": -13.8868,
+          "offset": 118449,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.7393,
+          "text": "aesop_fables.txt"
+        },
+        {
+          "decode_per_window": -13.9385,
+          "offset": 36908,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8133,
+          "text": "stoker_dracula.txt"
+        },
+        {
+          "decode_per_window": -13.4997,
+          "offset": 1381378,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": 1,
+          "stage1": -12.841,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.935,
+          "offset": 749218,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8578,
+          "text": "arabian_nights_lane.txt"
+        },
+        {
+          "decode_per_window": -13.8593,
+          "offset": 614123,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8735,
+          "text": "plato_republic_jowett.txt"
+        },
+        {
+          "decode_per_window": -13.9736,
+          "offset": 84120,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8843,
+          "text": "stoker_dracula.txt"
+        },
+        {
+          "decode_per_window": -13.6095,
+          "offset": 84860,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": 1,
+          "stage1": -12.8896,
+          "text": "mahabharata_v1_ganguli.txt"
+        },
+        {
+          "decode_per_window": -13.6261,
+          "offset": 497398,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": 1,
+          "stage1": -12.8996,
+          "text": "arabian_nights_burton_v1.txt"
+        },
+        {
+          "decode_per_window": -13.5282,
+          "offset": 78579,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": 1,
+          "stage1": -12.9042,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.5282,
+          "offset": 77772,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": 1,
+          "stage1": -12.9042,
+          "text": "kjb_genesis.txt"
+        },
+        {
+          "decode_per_window": -13.8507,
+          "offset": 140673,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.9082,
+          "text": "leibniz_theodicy.txt"
+        }
+      ]
+    },
+    "31": {
+      "len": 159,
+      "page": 31,
+      "seconds": 234.7,
+      "stage1_max": -12.7153,
+      "stage1_median": -13.1949,
+      "top": [
+        {
+          "decode_per_window": -13.872,
+          "offset": 796385,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.7153,
+          "text": "melville_moby_dick.txt"
+        },
+        {
+          "decode_per_window": -13.9058,
+          "offset": 702741,
+          "repairs": 5,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8069,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.9074,
+          "offset": 248308,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8078,
+          "text": "gospel_of_buddha_carus.txt"
+        },
+        {
+          "decode_per_window": -13.8021,
+          "offset": 238461,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8108,
+          "text": "lucretius_nature_things.txt"
+        },
+        {
+          "decode_per_window": -13.6671,
+          "offset": 454224,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": 1,
+          "stage1": -12.8113,
+          "text": "stoker_dracula.txt"
+        },
+        {
+          "decode_per_window": -13.8259,
+          "offset": 3146438,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8171,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.8906,
+          "offset": 4013,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8362,
+          "text": "tao_te_ching_legge.txt"
+        },
+        {
+          "decode_per_window": -13.5929,
+          "offset": 1723437,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": 1,
+          "stage1": -12.84,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.8575,
+          "offset": 625337,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8523,
+          "text": "leibniz_theodicy.txt"
+        },
+        {
+          "decode_per_window": -13.6778,
+          "offset": 574844,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": 1,
+          "stage1": -12.8547,
+          "text": "gibbon_decline_fall_v1.txt"
+        },
+        {
+          "decode_per_window": -13.9599,
+          "offset": 1892200,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8556,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.959,
+          "offset": 321790,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 5,
+          "sign": -1,
+          "stage1": -12.8562,
+          "text": "ovid_metamorphoses.txt"
+        }
+      ]
+    },
     "32": {
       "len": 267,
       "page": 32,
@@ -5951,6 +6209,135 @@
           "sign": 1,
           "stage1": -12.9797,
           "text": "blavatsky_secret_doctrine_v1.txt"
+        }
+      ]
+    },
+    "69": {
+      "len": 179,
+      "page": 69,
+      "seconds": 263.5,
+      "stage1_max": -12.9591,
+      "stage1_median": -13.2889,
+      "top": [
+        {
+          "decode_per_window": -13.5846,
+          "offset": 75430,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -12.9591,
+          "text": "dequincey_opium_eater.txt"
+        },
+        {
+          "decode_per_window": -13.8661,
+          "offset": 749075,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": -1,
+          "stage1": -13.0015,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.5552,
+          "offset": 135650,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0153,
+          "text": "voltaire_candide.txt"
+        },
+        {
+          "decode_per_window": -13.601,
+          "offset": 268130,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0223,
+          "text": "paine_age_of_reason.txt"
+        },
+        {
+          "decode_per_window": -13.6038,
+          "offset": 467490,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0236,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.647,
+          "offset": 286940,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0252,
+          "text": "levi_history_of_magic.txt"
+        },
+        {
+          "decode_per_window": -13.6292,
+          "offset": 277638,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0308,
+          "text": "blavatsky_secret_doctrine_v1.txt"
+        },
+        {
+          "decode_per_window": -13.6048,
+          "offset": 607200,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0325,
+          "text": "melville_moby_dick.txt"
+        },
+        {
+          "decode_per_window": -13.6318,
+          "offset": 3707249,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0365,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.6451,
+          "offset": 529963,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0372,
+          "text": "schopenhauer_world_will.txt"
+        },
+        {
+          "decode_per_window": -13.555,
+          "offset": 445089,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0442,
+          "text": "gibbon_decline_fall_v1.txt"
+        },
+        {
+          "decode_per_window": -13.687,
+          "offset": 2650715,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 6,
+          "sign": 1,
+          "stage1": -13.0465,
+          "text": "kjv.txt"
         }
       ]
     },

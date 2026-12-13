@@ -1,0 +1,61 @@
+{
+  "body": {
+    "doubles": 82,
+    "pairs": 11744,
+    "rate": 0.00698
+  },
+  "floor_by_length": {
+    "6-20k": {
+      "max": 0.02262,
+      "median": 0.02262,
+      "min": 0.02262,
+      "texts": 1
+    },
+    ">20k": {
+      "max": 0.01756,
+      "median": 0.01464,
+      "min": 0.01108,
+      "texts": 86
+    }
+  },
+  "pages": {
+    "14": {
+      "ciphertext_doubles": 0,
+      "ciphertext_pairs": 136,
+      "ciphertext_rate": 0.0,
+      "plaintext_doubles": 6,
+      "plaintext_min_q": 0.00322,
+      "plaintext_rate": 0.01929,
+      "tests_the_bound": false
+    },
+    "3": {
+      "ciphertext_doubles": 3,
+      "ciphertext_pairs": 216,
+      "ciphertext_rate": 0.01389,
+      "plaintext_doubles": 17,
+      "plaintext_min_q": 0.00524,
+      "plaintext_rate": 0.0445,
+      "tests_the_bound": false
+    }
+  },
+  "predictions": {
+    "repair_full_support": {
+      "expected": 79.4,
+      "rate": 0.00676,
+      "z": 0.29
+    },
+    "repair_periodic": {
+      "expected": 19.6,
+      "rate": 0.00167,
+      "z": 14.08
+    }
+  },
+  "verdict": "at the body's scale every bin of an English difference distribution is populated, so an additive cipher cannot reach 0.698 %; the repair model predicts 0.676 % for a full-support keystream and 0.167 % for a periodic one, and only the first matches",
+  "window_floor": {
+    "median": 0.01439,
+    "min": 0.00937,
+    "n": 11744,
+    "p2_5": 0.01081,
+    "share_at_or_below_body": 0.0
+  }
+}

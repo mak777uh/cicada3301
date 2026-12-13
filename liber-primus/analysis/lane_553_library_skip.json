@@ -35,6 +35,54 @@
       "sign": 1,
       "stage1": -13.3265,
       "text": "cervantes_don_quixote_ormsby.txt"
+    },
+    "19": {
+      "decode_per_window": -13.5164,
+      "gap": 2.0728,
+      "hit": false,
+      "n": 210,
+      "offset": 131171,
+      "repairs": 2,
+      "seconds": 167.3,
+      "sign": 1,
+      "stage1": -12.975,
+      "text": "plato_symposium.txt"
+    },
+    "20": {
+      "decode_per_window": -13.5892,
+      "gap": 2.1456,
+      "hit": false,
+      "n": 254,
+      "offset": 210018,
+      "repairs": 1,
+      "seconds": 202.5,
+      "sign": 1,
+      "stage1": -13.0935,
+      "text": "grimm_fairy_tales.txt"
+    },
+    "21": {
+      "decode_per_window": -13.5898,
+      "gap": 2.1462,
+      "hit": false,
+      "n": 255,
+      "offset": 62625,
+      "repairs": 0,
+      "seconds": 202.8,
+      "sign": 1,
+      "stage1": -13.2941,
+      "text": "lovecraft_dunwich_horror.txt"
+    },
+    "22": {
+      "decode_per_window": -13.5158,
+      "gap": 2.0722,
+      "hit": false,
+      "n": 193,
+      "offset": 71087,
+      "repairs": 0,
+      "seconds": 167.3,
+      "sign": 1,
+      "stage1": -13.2933,
+      "text": "nietzsche_twilight_idols.txt"
     }
   },
   "convention": "F consumes no keystream",

@@ -1,0 +1,280 @@
+{
+  "additive_prediction": {
+    "min_doubles": 175,
+    "min_rate": 0.014942
+  },
+  "body": {
+    "blocks": 51,
+    "doubles": 82,
+    "pairs": 11744,
+    "rate": 0.006982
+  },
+  "floor": 0.014942,
+  "per_block": {
+    "10": {
+      "doubles": 1,
+      "pairs": 262,
+      "rate": 0.00382
+    },
+    "11": {
+      "doubles": 1,
+      "pairs": 272,
+      "rate": 0.00368
+    },
+    "12": {
+      "doubles": 1,
+      "pairs": 260,
+      "rate": 0.00385
+    },
+    "13": {
+      "doubles": 0,
+      "pairs": 271,
+      "rate": 0.0
+    },
+    "15": {
+      "doubles": 0,
+      "pairs": 158,
+      "rate": 0.0
+    },
+    "16": {
+      "doubles": 1,
+      "pairs": 266,
+      "rate": 0.00376
+    },
+    "17": {
+      "doubles": 0,
+      "pairs": 272,
+      "rate": 0.0
+    },
+    "18": {
+      "doubles": 1,
+      "pairs": 259,
+      "rate": 0.00386
+    },
+    "19": {
+      "doubles": 5,
+      "pairs": 270,
+      "rate": 0.01852
+    },
+    "2": {
+      "doubles": 1,
+      "pairs": 200,
+      "rate": 0.005
+    },
+    "20": {
+      "doubles": 1,
+      "pairs": 268,
+      "rate": 0.00373
+    },
+    "21": {
+      "doubles": 1,
+      "pairs": 272,
+      "rate": 0.00368
+    },
+    "22": {
+      "doubles": 1,
+      "pairs": 130,
+      "rate": 0.00769
+    },
+    "23": {
+      "doubles": 1,
+      "pairs": 212,
+      "rate": 0.00472
+    },
+    "24": {
+      "doubles": 5,
+      "pairs": 269,
+      "rate": 0.01859
+    },
+    "25": {
+      "doubles": 3,
+      "pairs": 272,
+      "rate": 0.01103
+    },
+    "26": {
+      "doubles": 2,
+      "pairs": 264,
+      "rate": 0.00758
+    },
+    "27": {
+      "doubles": 5,
+      "pairs": 233,
+      "rate": 0.02146
+    },
+    "28": {
+      "doubles": 0,
+      "pairs": 268,
+      "rate": 0.0
+    },
+    "29": {
+      "doubles": 4,
+      "pairs": 276,
+      "rate": 0.01449
+    },
+    "30": {
+      "doubles": 2,
+      "pairs": 262,
+      "rate": 0.00763
+    },
+    "31": {
+      "doubles": 0,
+      "pairs": 268,
+      "rate": 0.0
+    },
+    "32": {
+      "doubles": 2,
+      "pairs": 120,
+      "rate": 0.01667
+    },
+    "33": {
+      "doubles": 2,
+      "pairs": 213,
+      "rate": 0.00939
+    },
+    "34": {
+      "doubles": 3,
+      "pairs": 260,
+      "rate": 0.01154
+    },
+    "35": {
+      "doubles": 3,
+      "pairs": 270,
+      "rate": 0.01111
+    },
+    "36": {
+      "doubles": 3,
+      "pairs": 237,
+      "rate": 0.01266
+    },
+    "37": {
+      "doubles": 0,
+      "pairs": 227,
+      "rate": 0.0
+    },
+    "38": {
+      "doubles": 0,
+      "pairs": 227,
+      "rate": 0.0
+    },
+    "39": {
+      "doubles": 1,
+      "pairs": 239,
+      "rate": 0.00418
+    },
+    "4": {
+      "doubles": 2,
+      "pairs": 260,
+      "rate": 0.00769
+    },
+    "40": {
+      "doubles": 0,
+      "pairs": 230,
+      "rate": 0.0
+    },
+    "41": {
+      "doubles": 2,
+      "pairs": 272,
+      "rate": 0.00735
+    },
+    "42": {
+      "doubles": 1,
+      "pairs": 271,
+      "rate": 0.00369
+    },
+    "43": {
+      "doubles": 3,
+      "pairs": 273,
+      "rate": 0.01099
+    },
+    "44": {
+      "doubles": 4,
+      "pairs": 272,
+      "rate": 0.01471
+    },
+    "45": {
+      "doubles": 2,
+      "pairs": 269,
+      "rate": 0.00743
+    },
+    "46": {
+      "doubles": 1,
+      "pairs": 269,
+      "rate": 0.00372
+    },
+    "47": {
+      "doubles": 2,
+      "pairs": 273,
+      "rate": 0.00733
+    },
+    "48": {
+      "doubles": 1,
+      "pairs": 270,
+      "rate": 0.0037
+    },
+    "49": {
+      "doubles": 0,
+      "pairs": 65,
+      "rate": 0.0
+    },
+    "50": {
+      "doubles": 1,
+      "pairs": 91,
+      "rate": 0.01099
+    },
+    "51": {
+      "doubles": 1,
+      "pairs": 262,
+      "rate": 0.00382
+    },
+    "52": {
+      "doubles": 0,
+      "pairs": 178,
+      "rate": 0.0
+    },
+    "53": {
+      "doubles": 2,
+      "pairs": 231,
+      "rate": 0.00866
+    },
+    "54": {
+      "doubles": 1,
+      "pairs": 75,
+      "rate": 0.01333
+    },
+    "55": {
+      "doubles": 2,
+      "pairs": 84,
+      "rate": 0.02381
+    },
+    "56": {
+      "doubles": 1,
+      "pairs": 94,
+      "rate": 0.01064
+    },
+    "7": {
+      "doubles": 0,
+      "pairs": 207,
+      "rate": 0.0
+    },
+    "8": {
+      "doubles": 3,
+      "pairs": 254,
+      "rate": 0.01181
+    },
+    "9": {
+      "doubles": 3,
+      "pairs": 267,
+      "rate": 0.01124
+    }
+  },
+  "repair_prediction": {
+    "expected_doubles": 79.4,
+    "rate": 0.006759,
+    "rho": 0.196,
+    "sd": 8.91,
+    "z": 0.29
+  },
+  "solved": {},
+  "unfiltered_additive": 0.034483,
+  "verdict": "the body sits at 0.467 x the additive floor, which no keystream can reach, and 1.033 x the repair model's prediction, which was made from rho alone before this count"
+}
