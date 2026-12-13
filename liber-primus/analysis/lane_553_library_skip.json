@@ -11,6 +11,18 @@
       "sign": 1,
       "stage1": -13.2344,
       "text": "hesiod_theogony_works.txt"
+    },
+    "17": {
+      "decode_per_window": -13.6001,
+      "gap": 2.1565,
+      "hit": false,
+      "n": 253,
+      "offset": 78942,
+      "repairs": 0,
+      "seconds": 190.5,
+      "sign": 1,
+      "stage1": -13.3026,
+      "text": "plato_timaeus.txt"
     }
   },
   "convention": "F consumes no keystream",

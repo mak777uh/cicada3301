@@ -1,0 +1,1545 @@
+{
+  "convention": "F consumes no keystream; stripped from ciphertext and from every key",
+  "families": {
+    "deck": {
+      "blocks": 54,
+      "ceiling": -11.3241,
+      "cells": {
+        "16": {
+          "conversion": "reject",
+          "gap": 2.3876,
+          "hit": false,
+          "n": 248,
+          "offset": 16,
+          "passphrase": "PILGRIM",
+          "score": -13.7116,
+          "sign": 1
+        },
+        "17": {
+          "conversion": "mod",
+          "gap": 2.4014,
+          "hit": false,
+          "n": 253,
+          "offset": 9,
+          "passphrase": "CIRCUMFERENCE",
+          "score": -13.7255,
+          "sign": -1
+        },
+        "18": {
+          "conversion": "mod",
+          "gap": 2.3441,
+          "hit": false,
+          "n": 194,
+          "offset": 14,
+          "passphrase": "BOOKOFTHETRUTH",
+          "score": -13.6681,
+          "sign": -1
+        },
+        "19": {
+          "conversion": "mod",
+          "gap": 2.38,
+          "hit": false,
+          "n": 210,
+          "offset": 23,
+          "passphrase": "KNOWLEDGEFINDYOURTRUTH",
+          "score": -13.7041,
+          "sign": -1
+        },
+        "20": {
+          "conversion": "mod",
+          "gap": 2.3788,
+          "hit": false,
+          "n": 254,
+          "offset": 14,
+          "passphrase": "PONTIFEX",
+          "score": -13.7029,
+          "sign": 1
+        },
+        "21": {
+          "conversion": "reject",
+          "gap": 2.3806,
+          "hit": false,
+          "n": 255,
+          "offset": 20,
+          "passphrase": "THEPRIMES",
+          "score": -13.7047,
+          "sign": -1
+        },
+        "22": {
+          "conversion": "mod",
+          "gap": 2.2913,
+          "hit": false,
+          "n": 193,
+          "offset": 22,
+          "passphrase": "THELOSS OFDIVINITY",
+          "score": -13.6153,
+          "sign": 1
+        },
+        "23": {
+          "conversion": "mod",
+          "gap": 2.36,
+          "hit": false,
+          "n": 207,
+          "offset": 18,
+          "passphrase": "EXPERIENCEYOURDEATH",
+          "score": -13.6841,
+          "sign": 1
+        },
+        "24": {
+          "conversion": "reject",
+          "gap": 2.3539,
+          "hit": false,
+          "n": 247,
+          "offset": 5,
+          "passphrase": "SOLITAIRE",
+          "score": -13.678,
+          "sign": 1
+        },
+        "25": {
+          "conversion": "reject",
+          "gap": 2.3656,
+          "hit": false,
+          "n": 257,
+          "offset": 18,
+          "passphrase": "PARABLE",
+          "score": -13.6897,
+          "sign": 1
+        },
+        "26": {
+          "conversion": "reject",
+          "gap": 2.4078,
+          "hit": false,
+          "n": 256,
+          "offset": 9,
+          "passphrase": "BOOKOFTHETRUTH",
+          "score": -13.7319,
+          "sign": 1
+        },
+        "27": {
+          "conversion": "mod",
+          "gap": 2.404,
+          "hit": false,
+          "n": 259,
+          "offset": 13,
+          "passphrase": "DIVINITY",
+          "score": -13.7281,
+          "sign": 1
+        },
+        "28": {
+          "conversion": "mod",
+          "gap": 2.4031,
+          "hit": false,
+          "n": 249,
+          "offset": 9,
+          "passphrase": "CICADA",
+          "score": -13.7271,
+          "sign": -1
+        },
+        "29": {
+          "conversion": "reject",
+          "gap": 2.3681,
+          "hit": false,
+          "n": 260,
+          "offset": 4,
+          "passphrase": "THREETHOUSANDTHREEHUNDREDANDONE",
+          "score": -13.6922,
+          "sign": 1
+        },
+        "30": {
+          "conversion": "reject",
+          "gap": 2.2849,
+          "hit": false,
+          "n": 135,
+          "offset": 14,
+          "passphrase": "PONTIFEX",
+          "score": -13.609,
+          "sign": 1
+        },
+        "31": {
+          "conversion": "mod",
+          "gap": 2.3258,
+          "hit": false,
+          "n": 152,
+          "offset": 9,
+          "passphrase": "SOLITAIRE",
+          "score": -13.6499,
+          "sign": -1
+        },
+        "32": {
+          "conversion": "reject",
+          "gap": 2.3777,
+          "hit": false,
+          "n": 257,
+          "offset": 13,
+          "passphrase": "KNOWLEDGEFINDYOURTRUTH",
+          "score": -13.7017,
+          "sign": 1
+        },
+        "33": {
+          "conversion": "mod",
+          "gap": 2.3687,
+          "hit": false,
+          "n": 261,
+          "offset": 7,
+          "passphrase": "CICADA",
+          "score": -13.6928,
+          "sign": -1
+        },
+        "34": {
+          "conversion": "reject",
+          "gap": 2.3953,
+          "hit": false,
+          "n": 250,
+          "offset": 15,
+          "passphrase": "THEPRIMES",
+          "score": -13.7193,
+          "sign": 1
+        },
+        "35": {
+          "conversion": "mod",
+          "gap": 2.3638,
+          "hit": false,
+          "n": 259,
+          "offset": 5,
+          "passphrase": "EXPERIENCEYOURDEATH",
+          "score": -13.6879,
+          "sign": -1
+        },
+        "36": {
+          "conversion": "reject",
+          "gap": 2.3771,
+          "hit": false,
+          "n": 262,
+          "offset": 13,
+          "passphrase": "LIBERPRIMUS",
+          "score": -13.7012,
+          "sign": 1
+        },
+        "37": {
+          "conversion": "reject",
+          "gap": 2.3858,
+          "hit": false,
+          "n": 265,
+          "offset": 2,
+          "passphrase": "THEPRIMES",
+          "score": -13.7098,
+          "sign": 1
+        },
+        "38": {
+          "conversion": "reject",
+          "gap": 2.2822,
+          "hit": false,
+          "n": 125,
+          "offset": 25,
+          "passphrase": "EMERGENCE",
+          "score": -13.6063,
+          "sign": 1
+        },
+        "39": {
+          "conversion": "mod",
+          "gap": 2.3342,
+          "hit": false,
+          "n": 206,
+          "offset": 7,
+          "passphrase": "THEPRIMES",
+          "score": -13.6582,
+          "sign": -1
+        },
+        "40": {
+          "conversion": "reject",
+          "gap": 2.3742,
+          "hit": false,
+          "n": 258,
+          "offset": 8,
+          "passphrase": "EMERGENCE",
+          "score": -13.6982,
+          "sign": 1
+        },
+        "41": {
+          "conversion": "reject",
+          "gap": 2.3816,
+          "hit": false,
+          "n": 264,
+          "offset": 27,
+          "passphrase": "THEPRIMES",
+          "score": -13.7056,
+          "sign": 1
+        },
+        "42": {
+          "conversion": "mod",
+          "gap": 2.374,
+          "hit": false,
+          "n": 256,
+          "offset": 10,
+          "passphrase": "THREETHOUSANDTHREEHUNDREDANDONE",
+          "score": -13.6981,
+          "sign": 1
+        },
+        "43": {
+          "conversion": "reject",
+          "gap": 2.3841,
+          "hit": false,
+          "n": 223,
+          "offset": 2,
+          "passphrase": "EXPERIENCEYOURDEATH",
+          "score": -13.7082,
+          "sign": 1
+        },
+        "44": {
+          "conversion": "mod",
+          "gap": 2.3871,
+          "hit": false,
+          "n": 257,
+          "offset": 0,
+          "passphrase": "PONTIFEX",
+          "score": -13.7111,
+          "sign": 1
+        },
+        "45": {
+          "conversion": "mod",
+          "gap": 2.3727,
+          "hit": false,
+          "n": 269,
+          "offset": 24,
+          "passphrase": "SELFRELIANCE",
+          "score": -13.6968,
+          "sign": -1
+        },
+        "46": {
+          "conversion": "mod",
+          "gap": 2.3871,
+          "hit": false,
+          "n": 255,
+          "offset": 20,
+          "passphrase": "CICADA",
+          "score": -13.7111,
+          "sign": 1
+        },
+        "47": {
+          "conversion": "reject",
+          "gap": 2.4003,
+          "hit": false,
+          "n": 260,
+          "offset": 17,
+          "passphrase": "KNOWLEDGEFINDYOURTRUTH",
+          "score": -13.7243,
+          "sign": -1
+        },
+        "48": {
+          "conversion": "reject",
+          "gap": 2.2393,
+          "hit": false,
+          "n": 117,
+          "offset": 13,
+          "passphrase": "THREETHOUSANDTHREEHUNDREDANDONE",
+          "score": -13.5633,
+          "sign": 1
+        },
+        "49": {
+          "conversion": "reject",
+          "gap": 2.3153,
+          "hit": false,
+          "n": 205,
+          "offset": 14,
+          "passphrase": "WISDOM",
+          "score": -13.6394,
+          "sign": 1
+        },
+        "50": {
+          "conversion": "reject",
+          "gap": 2.3849,
+          "hit": false,
+          "n": 255,
+          "offset": 10,
+          "passphrase": "SACRED",
+          "score": -13.709,
+          "sign": 1
+        },
+        "51": {
+          "conversion": "mod",
+          "gap": 2.3815,
+          "hit": false,
+          "n": 267,
+          "offset": 12,
+          "passphrase": "INSTAR",
+          "score": -13.7056,
+          "sign": 1
+        },
+        "52": {
+          "conversion": "reject",
+          "gap": 2.3751,
+          "hit": false,
+          "n": 230,
+          "offset": 19,
+          "passphrase": "DIVINITY",
+          "score": -13.6992,
+          "sign": -1
+        },
+        "53": {
+          "conversion": "mod",
+          "gap": 2.3508,
+          "hit": false,
+          "n": 222,
+          "offset": 19,
+          "passphrase": "CICADA",
+          "score": -13.6748,
+          "sign": 1
+        },
+        "54": {
+          "conversion": "mod",
+          "gap": 2.3335,
+          "hit": false,
+          "n": 225,
+          "offset": 4,
+          "passphrase": "EXPERIENCEYOURDEATH",
+          "score": -13.6576,
+          "sign": 1
+        },
+        "55": {
+          "conversion": "mod",
+          "gap": 2.3849,
+          "hit": false,
+          "n": 236,
+          "offset": 21,
+          "passphrase": "EMERGENCE",
+          "score": -13.709,
+          "sign": 1
+        },
+        "56": {
+          "conversion": "mod",
+          "gap": 2.3776,
+          "hit": false,
+          "n": 221,
+          "offset": 28,
+          "passphrase": "PONTIFEX",
+          "score": -13.7016,
+          "sign": 1
+        },
+        "57": {
+          "conversion": "mod",
+          "gap": 2.3843,
+          "hit": false,
+          "n": 262,
+          "offset": 1,
+          "passphrase": "SELFRELIANCE",
+          "score": -13.7083,
+          "sign": 1
+        },
+        "58": {
+          "conversion": "reject",
+          "gap": 2.4068,
+          "hit": false,
+          "n": 258,
+          "offset": 3,
+          "passphrase": "EXPERIENCEYOURDEATH",
+          "score": -13.7309,
+          "sign": 1
+        },
+        "59": {
+          "conversion": "reject",
+          "gap": 2.379,
+          "hit": false,
+          "n": 257,
+          "offset": 16,
+          "passphrase": "CICADA",
+          "score": -13.7031,
+          "sign": 1
+        },
+        "60": {
+          "conversion": "mod",
+          "gap": 2.4006,
+          "hit": false,
+          "n": 261,
+          "offset": 23,
+          "passphrase": "THREETHOUSANDTHREEHUNDREDANDONE",
+          "score": -13.7247,
+          "sign": 1
+        },
+        "61": {
+          "conversion": "reject",
+          "gap": 2.4081,
+          "hit": false,
+          "n": 262,
+          "offset": 1,
+          "passphrase": "SELFRELIANCE",
+          "score": -13.7322,
+          "sign": 1
+        },
+        "62": {
+          "conversion": "mod",
+          "gap": 2.4071,
+          "hit": false,
+          "n": 261,
+          "offset": 0,
+          "passphrase": "SELFRELIANCE",
+          "score": -13.7312,
+          "sign": 1
+        },
+        "63": {
+          "conversion": "mod",
+          "gap": 2.3401,
+          "hit": false,
+          "n": 265,
+          "offset": 3,
+          "passphrase": "PILGRIM",
+          "score": -13.6641,
+          "sign": 1
+        },
+        "64": {
+          "conversion": "reject",
+          "gap": 2.4001,
+          "hit": false,
+          "n": 257,
+          "offset": 2,
+          "passphrase": "SELFRELIANCE",
+          "score": -13.7242,
+          "sign": 1
+        },
+        "67": {
+          "conversion": "mod",
+          "gap": 2.2521,
+          "hit": false,
+          "n": 88,
+          "offset": 11,
+          "passphrase": "THEPRIMES",
+          "score": -13.5761,
+          "sign": 1
+        },
+        "68": {
+          "conversion": "mod",
+          "gap": 2.4018,
+          "hit": false,
+          "n": 253,
+          "offset": 1,
+          "passphrase": "CICADA",
+          "score": -13.7258,
+          "sign": 1
+        },
+        "69": {
+          "conversion": "mod",
+          "gap": 2.2901,
+          "hit": false,
+          "n": 174,
+          "offset": 25,
+          "passphrase": "WELCOME",
+          "score": -13.6142,
+          "sign": 1
+        },
+        "70": {
+          "conversion": "reject",
+          "gap": 2.3617,
+          "hit": false,
+          "n": 229,
+          "offset": 9,
+          "passphrase": "SELFRELIANCE",
+          "score": -13.6858,
+          "sign": -1
+        },
+        "72": {
+          "conversion": "mod",
+          "gap": 2.0824,
+          "hit": false,
+          "n": 80,
+          "offset": 26,
+          "passphrase": "SACRED",
+          "score": -13.4065,
+          "sign": 1
+        }
+      },
+      "closest_gap": 2.0824,
+      "gate": {
+        "mod": {
+          "rank": 1,
+          "top": -11.3241
+        },
+        "reject": {
+          "rank": 1,
+          "top": -11.3241
+        }
+      },
+      "gate_passed": true,
+      "hits": 0
+    },
+    "prose_pool": {
+      "blocks": 54,
+      "ceiling": -12.1295,
+      "cells": {
+        "16": {
+          "gap": 1.556,
+          "hit": false,
+          "n": 248,
+          "offset": 1032,
+          "score": -13.6855,
+          "sign": -1
+        },
+        "17": {
+          "gap": 1.5908,
+          "hit": false,
+          "n": 253,
+          "offset": 646,
+          "score": -13.7203,
+          "sign": 1
+        },
+        "18": {
+          "gap": 1.5544,
+          "hit": false,
+          "n": 194,
+          "offset": 1371,
+          "score": -13.6839,
+          "sign": -1
+        },
+        "19": {
+          "gap": 1.5663,
+          "hit": false,
+          "n": 210,
+          "offset": 1112,
+          "score": -13.6958,
+          "sign": 1
+        },
+        "20": {
+          "gap": 1.5037,
+          "hit": false,
+          "n": 254,
+          "offset": 909,
+          "score": -13.6332,
+          "sign": 1
+        },
+        "21": {
+          "gap": 1.5331,
+          "hit": false,
+          "n": 255,
+          "offset": 1042,
+          "score": -13.6626,
+          "sign": 1
+        },
+        "22": {
+          "gap": 1.5161,
+          "hit": false,
+          "n": 193,
+          "offset": 524,
+          "score": -13.6456,
+          "sign": -1
+        },
+        "23": {
+          "gap": 1.5371,
+          "hit": false,
+          "n": 207,
+          "offset": 223,
+          "score": -13.6666,
+          "sign": -1
+        },
+        "24": {
+          "gap": 1.5918,
+          "hit": false,
+          "n": 247,
+          "offset": 692,
+          "score": -13.7213,
+          "sign": 1
+        },
+        "25": {
+          "gap": 1.5947,
+          "hit": false,
+          "n": 257,
+          "offset": 456,
+          "score": -13.7242,
+          "sign": 1
+        },
+        "26": {
+          "gap": 1.5857,
+          "hit": false,
+          "n": 256,
+          "offset": 143,
+          "score": -13.7152,
+          "sign": 1
+        },
+        "27": {
+          "gap": 1.6107,
+          "hit": false,
+          "n": 259,
+          "offset": 817,
+          "score": -13.7402,
+          "sign": -1
+        },
+        "28": {
+          "gap": 1.5529,
+          "hit": false,
+          "n": 249,
+          "offset": 886,
+          "score": -13.6824,
+          "sign": 1
+        },
+        "29": {
+          "gap": 1.5969,
+          "hit": false,
+          "n": 260,
+          "offset": 830,
+          "score": -13.7264,
+          "sign": 1
+        },
+        "30": {
+          "gap": 1.4867,
+          "hit": false,
+          "n": 135,
+          "offset": 1311,
+          "score": -13.6162,
+          "sign": 1
+        },
+        "31": {
+          "gap": 1.522,
+          "hit": false,
+          "n": 152,
+          "offset": 570,
+          "score": -13.6515,
+          "sign": -1
+        },
+        "32": {
+          "gap": 1.5839,
+          "hit": false,
+          "n": 257,
+          "offset": 1414,
+          "score": -13.7134,
+          "sign": 1
+        },
+        "33": {
+          "gap": 1.6146,
+          "hit": false,
+          "n": 261,
+          "offset": 879,
+          "score": -13.7441,
+          "sign": 1
+        },
+        "34": {
+          "gap": 1.5494,
+          "hit": false,
+          "n": 250,
+          "offset": 971,
+          "score": -13.6789,
+          "sign": 1
+        },
+        "35": {
+          "gap": 1.545,
+          "hit": false,
+          "n": 259,
+          "offset": 942,
+          "score": -13.6745,
+          "sign": 1
+        },
+        "36": {
+          "gap": 1.5684,
+          "hit": false,
+          "n": 262,
+          "offset": 570,
+          "score": -13.6979,
+          "sign": 1
+        },
+        "37": {
+          "gap": 1.5871,
+          "hit": false,
+          "n": 265,
+          "offset": 1196,
+          "score": -13.7166,
+          "sign": 1
+        },
+        "38": {
+          "gap": 1.418,
+          "hit": false,
+          "n": 125,
+          "offset": 146,
+          "score": -13.5475,
+          "sign": 1
+        },
+        "39": {
+          "gap": 1.5409,
+          "hit": false,
+          "n": 206,
+          "offset": 561,
+          "score": -13.6704,
+          "sign": 1
+        },
+        "40": {
+          "gap": 1.5764,
+          "hit": false,
+          "n": 258,
+          "offset": 1165,
+          "score": -13.7059,
+          "sign": -1
+        },
+        "41": {
+          "gap": 1.6079,
+          "hit": false,
+          "n": 264,
+          "offset": 362,
+          "score": -13.7374,
+          "sign": -1
+        },
+        "42": {
+          "gap": 1.5716,
+          "hit": false,
+          "n": 256,
+          "offset": 228,
+          "score": -13.7011,
+          "sign": 1
+        },
+        "43": {
+          "gap": 1.5261,
+          "hit": false,
+          "n": 223,
+          "offset": 1060,
+          "score": -13.6556,
+          "sign": 1
+        },
+        "44": {
+          "gap": 1.5585,
+          "hit": false,
+          "n": 257,
+          "offset": 764,
+          "score": -13.688,
+          "sign": 1
+        },
+        "45": {
+          "gap": 1.5909,
+          "hit": false,
+          "n": 269,
+          "offset": 1430,
+          "score": -13.7204,
+          "sign": 1
+        },
+        "46": {
+          "gap": 1.532,
+          "hit": false,
+          "n": 255,
+          "offset": 1114,
+          "score": -13.6615,
+          "sign": 1
+        },
+        "47": {
+          "gap": 1.5813,
+          "hit": false,
+          "n": 260,
+          "offset": 685,
+          "score": -13.7108,
+          "sign": 1
+        },
+        "48": {
+          "gap": 1.4718,
+          "hit": false,
+          "n": 117,
+          "offset": 1542,
+          "score": -13.6013,
+          "sign": -1
+        },
+        "49": {
+          "gap": 1.565,
+          "hit": false,
+          "n": 205,
+          "offset": 210,
+          "score": -13.6945,
+          "sign": 1
+        },
+        "50": {
+          "gap": 1.5804,
+          "hit": false,
+          "n": 255,
+          "offset": 154,
+          "score": -13.7099,
+          "sign": 1
+        },
+        "51": {
+          "gap": 1.5522,
+          "hit": false,
+          "n": 267,
+          "offset": 480,
+          "score": -13.6817,
+          "sign": 1
+        },
+        "52": {
+          "gap": 1.5869,
+          "hit": false,
+          "n": 230,
+          "offset": 6,
+          "score": -13.7164,
+          "sign": 1
+        },
+        "53": {
+          "gap": 1.5687,
+          "hit": false,
+          "n": 222,
+          "offset": 1155,
+          "score": -13.6982,
+          "sign": 1
+        },
+        "54": {
+          "gap": 1.5349,
+          "hit": false,
+          "n": 225,
+          "offset": 229,
+          "score": -13.6644,
+          "sign": -1
+        },
+        "55": {
+          "gap": 1.5622,
+          "hit": false,
+          "n": 236,
+          "offset": 744,
+          "score": -13.6917,
+          "sign": 1
+        },
+        "56": {
+          "gap": 1.542,
+          "hit": false,
+          "n": 221,
+          "offset": 501,
+          "score": -13.6715,
+          "sign": 1
+        },
+        "57": {
+          "gap": 1.5933,
+          "hit": false,
+          "n": 262,
+          "offset": 1462,
+          "score": -13.7228,
+          "sign": 1
+        },
+        "58": {
+          "gap": 1.5732,
+          "hit": false,
+          "n": 258,
+          "offset": 417,
+          "score": -13.7027,
+          "sign": -1
+        },
+        "59": {
+          "gap": 1.563,
+          "hit": false,
+          "n": 257,
+          "offset": 1129,
+          "score": -13.6925,
+          "sign": 1
+        },
+        "60": {
+          "gap": 1.5877,
+          "hit": false,
+          "n": 261,
+          "offset": 1249,
+          "score": -13.7172,
+          "sign": -1
+        },
+        "61": {
+          "gap": 1.5842,
+          "hit": false,
+          "n": 262,
+          "offset": 493,
+          "score": -13.7137,
+          "sign": 1
+        },
+        "62": {
+          "gap": 1.5865,
+          "hit": false,
+          "n": 261,
+          "offset": 19,
+          "score": -13.716,
+          "sign": 1
+        },
+        "63": {
+          "gap": 1.6181,
+          "hit": false,
+          "n": 265,
+          "offset": 1071,
+          "score": -13.7476,
+          "sign": 1
+        },
+        "64": {
+          "gap": 1.5678,
+          "hit": false,
+          "n": 257,
+          "offset": 807,
+          "score": -13.6973,
+          "sign": 1
+        },
+        "67": {
+          "gap": 1.3569,
+          "hit": false,
+          "n": 88,
+          "offset": 799,
+          "score": -13.4864,
+          "sign": 1
+        },
+        "68": {
+          "gap": 1.561,
+          "hit": false,
+          "n": 253,
+          "offset": 673,
+          "score": -13.6905,
+          "sign": 1
+        },
+        "69": {
+          "gap": 1.5206,
+          "hit": false,
+          "n": 174,
+          "offset": 1353,
+          "score": -13.6501,
+          "sign": 1
+        },
+        "70": {
+          "gap": 1.5705,
+          "hit": false,
+          "n": 229,
+          "offset": 1314,
+          "score": -13.7,
+          "sign": 1
+        },
+        "72": {
+          "gap": 1.2566,
+          "hit": false,
+          "n": 80,
+          "offset": 1051,
+          "score": -13.3861,
+          "sign": 1
+        }
+      },
+      "closest_gap": 1.2566,
+      "gate": {
+        "key600/sign+1": {
+          "offset": 600,
+          "recovered": true,
+          "score": -12.1295,
+          "sign": 1,
+          "true": 600
+        },
+        "key900/sign+1": {
+          "offset": 900,
+          "recovered": true,
+          "score": -12.1295,
+          "sign": 1,
+          "true": 900
+        }
+      },
+      "gate_passed": true,
+      "hits": 0
+    },
+    "self_key": {
+      "blocks": 53,
+      "ceiling": -10.8207,
+      "cells": {
+        "16": {
+          "gap": 2.9068,
+          "hit": false,
+          "key_page": 63,
+          "n": 248,
+          "offset": 12,
+          "score": -13.7275,
+          "sign": 1
+        },
+        "17": {
+          "gap": 2.9168,
+          "hit": false,
+          "key_page": 59,
+          "n": 253,
+          "offset": 4,
+          "score": -13.7375,
+          "sign": 1
+        },
+        "18": {
+          "gap": 2.8489,
+          "hit": false,
+          "key_page": 61,
+          "n": 194,
+          "offset": 65,
+          "score": -13.6696,
+          "sign": -1
+        },
+        "19": {
+          "gap": 2.8609,
+          "hit": false,
+          "key_page": 57,
+          "n": 210,
+          "offset": 0,
+          "score": -13.6815,
+          "sign": 1
+        },
+        "20": {
+          "gap": 2.9329,
+          "hit": false,
+          "key_page": 26,
+          "n": 254,
+          "offset": 0,
+          "score": -13.7536,
+          "sign": -1
+        },
+        "21": {
+          "gap": 2.9614,
+          "hit": false,
+          "key_page": 63,
+          "n": 255,
+          "offset": 4,
+          "score": -13.7821,
+          "sign": -1
+        },
+        "22": {
+          "gap": 2.8121,
+          "hit": false,
+          "key_page": 60,
+          "n": 193,
+          "offset": 26,
+          "score": -13.6327,
+          "sign": -1
+        },
+        "23": {
+          "gap": 2.7861,
+          "hit": false,
+          "key_page": 45,
+          "n": 207,
+          "offset": 25,
+          "score": -13.6067,
+          "sign": 1
+        },
+        "24": {
+          "gap": 2.9041,
+          "hit": false,
+          "key_page": 51,
+          "n": 247,
+          "offset": 16,
+          "score": -13.7248,
+          "sign": -1
+        },
+        "25": {
+          "gap": 2.9539,
+          "hit": false,
+          "key_page": 47,
+          "n": 257,
+          "offset": 2,
+          "score": -13.7745,
+          "sign": 1
+        },
+        "26": {
+          "gap": 2.924,
+          "hit": false,
+          "key_page": 45,
+          "n": 256,
+          "offset": 13,
+          "score": -13.7446,
+          "sign": -1
+        },
+        "27": {
+          "gap": 2.9467,
+          "hit": false,
+          "key_page": 36,
+          "n": 259,
+          "offset": 2,
+          "score": -13.7673,
+          "sign": -1
+        },
+        "28": {
+          "gap": 2.9037,
+          "hit": false,
+          "key_page": 32,
+          "n": 249,
+          "offset": 0,
+          "score": -13.7243,
+          "sign": -1
+        },
+        "29": {
+          "gap": 2.9692,
+          "hit": false,
+          "key_page": 63,
+          "n": 260,
+          "offset": 5,
+          "score": -13.7898,
+          "sign": -1
+        },
+        "30": {
+          "gap": 2.7292,
+          "hit": false,
+          "key_page": 58,
+          "n": 135,
+          "offset": 35,
+          "score": -13.5499,
+          "sign": 1
+        },
+        "31": {
+          "gap": 2.7538,
+          "hit": false,
+          "key_page": 20,
+          "n": 152,
+          "offset": 41,
+          "score": -13.5744,
+          "sign": -1
+        },
+        "32": {
+          "gap": 2.959,
+          "hit": false,
+          "key_page": 29,
+          "n": 257,
+          "offset": 2,
+          "score": -13.7796,
+          "sign": -1
+        },
+        "33": {
+          "gap": 2.9405,
+          "hit": false,
+          "key_page": 45,
+          "n": 261,
+          "offset": 4,
+          "score": -13.7611,
+          "sign": 1
+        },
+        "34": {
+          "gap": 2.9071,
+          "hit": false,
+          "key_page": 63,
+          "n": 250,
+          "offset": 5,
+          "score": -13.7277,
+          "sign": 1
+        },
+        "35": {
+          "gap": 2.9696,
+          "hit": false,
+          "key_page": 41,
+          "n": 259,
+          "offset": 3,
+          "score": -13.7903,
+          "sign": 1
+        },
+        "36": {
+          "gap": 2.9487,
+          "hit": false,
+          "key_page": 41,
+          "n": 262,
+          "offset": 0,
+          "score": -13.7694,
+          "sign": -1
+        },
+        "37": {
+          "gap": 2.9691,
+          "hit": false,
+          "key_page": 45,
+          "n": 265,
+          "offset": 2,
+          "score": -13.7898,
+          "sign": 1
+        },
+        "38": {
+          "gap": 2.746,
+          "hit": false,
+          "key_page": 59,
+          "n": 125,
+          "offset": 117,
+          "score": -13.5667,
+          "sign": -1
+        },
+        "39": {
+          "gap": 2.8505,
+          "hit": false,
+          "key_page": 51,
+          "n": 206,
+          "offset": 37,
+          "score": -13.6712,
+          "sign": -1
+        },
+        "40": {
+          "gap": 2.9486,
+          "hit": false,
+          "key_page": 33,
+          "n": 258,
+          "offset": 1,
+          "score": -13.7693,
+          "sign": -1
+        },
+        "41": {
+          "gap": 3.0176,
+          "hit": false,
+          "key_page": 37,
+          "n": 264,
+          "offset": 0,
+          "score": -13.8383,
+          "sign": 1
+        },
+        "42": {
+          "gap": 2.9312,
+          "hit": false,
+          "key_page": 33,
+          "n": 256,
+          "offset": 0,
+          "score": -13.7518,
+          "sign": -1
+        },
+        "43": {
+          "gap": 2.8815,
+          "hit": false,
+          "key_page": 51,
+          "n": 223,
+          "offset": 15,
+          "score": -13.7021,
+          "sign": -1
+        },
+        "44": {
+          "gap": 2.9277,
+          "hit": false,
+          "key_page": 57,
+          "n": 257,
+          "offset": 0,
+          "score": -13.7483,
+          "sign": 1
+        },
+        "46": {
+          "gap": 2.9283,
+          "hit": false,
+          "key_page": 47,
+          "n": 255,
+          "offset": 5,
+          "score": -13.7489,
+          "sign": 1
+        },
+        "47": {
+          "gap": 2.9458,
+          "hit": false,
+          "key_page": 36,
+          "n": 260,
+          "offset": 0,
+          "score": -13.7665,
+          "sign": 1
+        },
+        "48": {
+          "gap": 2.7207,
+          "hit": false,
+          "key_page": 32,
+          "n": 117,
+          "offset": 38,
+          "score": -13.5413,
+          "sign": 1
+        },
+        "49": {
+          "gap": 2.8389,
+          "hit": false,
+          "key_page": 16,
+          "n": 205,
+          "offset": 17,
+          "score": -13.6596,
+          "sign": 1
+        },
+        "50": {
+          "gap": 2.9222,
+          "hit": false,
+          "key_page": 47,
+          "n": 255,
+          "offset": 4,
+          "score": -13.7428,
+          "sign": -1
+        },
+        "51": {
+          "gap": 2.9525,
+          "hit": false,
+          "key_page": 45,
+          "n": 267,
+          "offset": 1,
+          "score": -13.7731,
+          "sign": 1
+        },
+        "52": {
+          "gap": 2.917,
+          "hit": false,
+          "key_page": 32,
+          "n": 230,
+          "offset": 7,
+          "score": -13.7377,
+          "sign": 1
+        },
+        "53": {
+          "gap": 2.8621,
+          "hit": false,
+          "key_page": 47,
+          "n": 222,
+          "offset": 35,
+          "score": -13.6828,
+          "sign": 1
+        },
+        "54": {
+          "gap": 2.8594,
+          "hit": false,
+          "key_page": 46,
+          "n": 225,
+          "offset": 17,
+          "score": -13.68,
+          "sign": -1
+        },
+        "55": {
+          "gap": 2.8981,
+          "hit": false,
+          "key_page": 42,
+          "n": 236,
+          "offset": 18,
+          "score": -13.7188,
+          "sign": 1
+        },
+        "56": {
+          "gap": 2.8655,
+          "hit": false,
+          "key_page": 32,
+          "n": 221,
+          "offset": 15,
+          "score": -13.6861,
+          "sign": -1
+        },
+        "57": {
+          "gap": 3.0061,
+          "hit": false,
+          "key_page": 51,
+          "n": 262,
+          "offset": 0,
+          "score": -13.8267,
+          "sign": -1
+        },
+        "58": {
+          "gap": 2.96,
+          "hit": false,
+          "key_page": 51,
+          "n": 258,
+          "offset": 9,
+          "score": -13.7806,
+          "sign": 1
+        },
+        "59": {
+          "gap": 2.9304,
+          "hit": false,
+          "key_page": 61,
+          "n": 257,
+          "offset": 2,
+          "score": -13.751,
+          "sign": -1
+        },
+        "60": {
+          "gap": 2.9335,
+          "hit": false,
+          "key_page": 45,
+          "n": 261,
+          "offset": 0,
+          "score": -13.7542,
+          "sign": -1
+        },
+        "61": {
+          "gap": 2.9866,
+          "hit": false,
+          "key_page": 51,
+          "n": 262,
+          "offset": 3,
+          "score": -13.8073,
+          "sign": -1
+        },
+        "62": {
+          "gap": 2.9693,
+          "hit": false,
+          "key_page": 45,
+          "n": 261,
+          "offset": 3,
+          "score": -13.79,
+          "sign": -1
+        },
+        "63": {
+          "gap": 3.0233,
+          "hit": false,
+          "key_page": 51,
+          "n": 265,
+          "offset": 2,
+          "score": -13.8439,
+          "sign": 1
+        },
+        "64": {
+          "gap": 2.9052,
+          "hit": false,
+          "key_page": 51,
+          "n": 257,
+          "offset": 3,
+          "score": -13.7258,
+          "sign": -1
+        },
+        "67": {
+          "gap": 2.6407,
+          "hit": false,
+          "key_page": 61,
+          "n": 88,
+          "offset": 164,
+          "score": -13.4613,
+          "sign": -1
+        },
+        "68": {
+          "gap": 2.9292,
+          "hit": false,
+          "key_page": 44,
+          "n": 253,
+          "offset": 2,
+          "score": -13.7498,
+          "sign": 1
+        },
+        "69": {
+          "gap": 2.8346,
+          "hit": false,
+          "key_page": 35,
+          "n": 174,
+          "offset": 44,
+          "score": -13.6552,
+          "sign": 1
+        },
+        "70": {
+          "gap": 2.8861,
+          "hit": false,
+          "key_page": 57,
+          "n": 229,
+          "offset": 9,
+          "score": -13.7068,
+          "sign": 1
+        },
+        "72": {
+          "gap": 2.6776,
+          "hit": false,
+          "key_page": 23,
+          "n": 80,
+          "offset": 26,
+          "score": -13.4982,
+          "sign": -1
+        }
+      },
+      "closest_gap": 2.6407,
+      "gate": {
+        "0": {
+          "best_key": 3,
+          "recovered": true,
+          "score": -11.2231,
+          "true_key": 3
+        },
+        "1": {
+          "best_key": 4,
+          "recovered": true,
+          "score": -11.3649,
+          "true_key": 4
+        },
+        "2": {
+          "best_key": 5,
+          "recovered": true,
+          "score": -10.778,
+          "true_key": 5
+        },
+        "3": {
+          "best_key": 6,
+          "recovered": true,
+          "score": -10.7433,
+          "true_key": 6
+        },
+        "4": {
+          "best_key": 7,
+          "recovered": true,
+          "score": -10.8117,
+          "true_key": 7
+        },
+        "5": {
+          "best_key": 0,
+          "recovered": true,
+          "score": -10.8296,
+          "true_key": 0
+        }
+      },
+      "gate_passed": true,
+      "hits": 0
+    }
+  }
+}
