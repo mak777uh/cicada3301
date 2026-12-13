@@ -58,6 +58,7 @@ import json
 import os
 import re
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -102,14 +103,28 @@ def _today():
 
 
 def _sha256(relative):
+    """sha256 of a pinned source, with a retry.
+
+    The tree lives on a Windows drive under WSL, where a read can fail transiently with ENOMEM on a perfectly ordinary
+    small file - observed on analysis/lane_295_word_certificate.py, 4 081 bytes, which hashes fine on the next attempt.
+    Without a retry that fault aborts `check` with a traceback that never names the file, so a filesystem hiccup reads as
+    a broken ledger. Retry, then fail loudly with the path.
+    """
     absolute = os.path.join(ROOT, relative)
     if not os.path.isfile(absolute):
         return None
-    digest = hashlib.sha256()
-    with open(absolute, "rb") as handle:
-        for block in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
+    last = None
+    for attempt in range(4):
+        try:
+            digest = hashlib.sha256()
+            with open(absolute, "rb") as handle:
+                for block in iter(lambda: handle.read(1 << 20), b""):
+                    digest.update(block)
+            return digest.hexdigest()
+        except OSError as exc:
+            last = exc
+            time.sleep(0.2 * (attempt + 1))
+    raise OSError("cannot hash pinned source %s after 4 attempts: %s" % (relative, last))
 
 
 def _ids(records=None):

@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 281 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 85 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 86 |
 | ОПРОВЕРГНУТО | 52 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 336 |
-| **всего записей** | **784** |
+| экспериментов всего | 337 |
+| **всего записей** | **786** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -413,6 +413,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-203` | Without a filter, the ciphertext's own doublet count excludes every iid keystream family before any decode: uniform, mt19937, glibc, py27 and java all predict 3.44-3.49 % doubles against the body's 0… | This is a prior on shape, not a key search, and it is cheap: compute the candidate stream's adjacent difference distribution and check the product against 0.698 %. It ranks periodic, run-hold, counter and locally-smooth streams above every iid generator, which is the opposite of the order the last three days of grid w… | `lane_545_doublet_fingerprint.json` |
 | `K-INST-207` | The joint-cursor read is complete: six cells, five distinct keys, per window -13.8413 to -13.8495 with 102 to 157 repairs placed, every one 2.7786-2.7868 nats below a plant the same instrument recove… | Supersedes K-INST-205, which was filed at four of six cells while the last two were still queued; the range did not move by more than 0.002 nats. The glibc pair in it is one key counted twice (K-INST-206), so the honest cell count is five distinct, and the two cells that were identical are recorded as identical rather… | `lane_543_read6_snapshot.json` |
 | `K-INST-208` | The body is not autokeyed under an unknown primer of length one, two or three in the additive direction: 54 blocks read, zero hits, closest 2.1800 nats above a bar whose plant recovers its true prime… | This is the fourth reading of the autokey family and the first that searches the family rather than one instance of it: K-COR-51 and K-INST-123 both fix the key stream to be implied - zeros, or plaintext from a fixed earlier position - and the ledger had no record for the word primer before this lane. The other arms a… | `lane_547_autokey_read.json` |
+| `K-INST-209` | No unsolved block is keyed by another block as a rigid running key: 53 blocks, every ordered pair, every offset, both signs, zero hits and a closest gap of 2.6075 nats against a gate that recovers it… | This is the case between two families that are already closed - a key stream implied by the plaintext at a fixed lag (K-COR-51) and a short unknown primer (K-INST-208) - and it is the one where the primer is longer than the text, so the feedback never fires. Bounded by the library: another block's *ciphertext* is the… | `lane_548_selfkey.json` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
@@ -834,6 +835,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-547-S2-FLAG-ADJUDICATED` | HIT-CANDIDATE.json in round27/P1-engine/run records seed 35563892 as an S2 claim-bar crosser at pmax 7.6707232992600876 against S2's exact bar 7.6341… | pass | `` |
 | `EXP-548-GLIBC-SEED-COLLAPSE` | The joint-cursor read returned two glibc cells with identical per-window scores and identical repair counts (-13.8460, 119). Is that a rig bug, or is… | pass | `` |
 | `EXP-549-AUTOKEY-PRIMER` | Autokey was closed at every fixed lag 1-30 (K-COR-51) and at lags 1-2 in both signs (K-INST-123), but in every one of those reads the key stream is i… | negative | `` |
+| `EXP-550-SELFKEY-RUNNING` | The ledger has no record for a running key drawn from this book itself. The two neighbouring families are both narrower: K-COR-51 fixes the key strea… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

@@ -1029,6 +1029,56 @@
       "restarts": 1024,
       "score": -3491.81,
       "seconds": 76.1
+    },
+    "L18_63": {
+      "key": "CNCULAOEWABUYMIYHUH",
+      "len": 274,
+      "length": 18,
+      "page": 63,
+      "per_window": -13.1478,
+      "restarts": 1024,
+      "score": -3563.06,
+      "seconds": 72.3
+    },
+    "L18_64": {
+      "key": "HROPXLOALFYIASGASDL",
+      "len": 271,
+      "length": 18,
+      "page": 64,
+      "per_window": -13.0872,
+      "restarts": 1024,
+      "score": -3507.37,
+      "seconds": 70.0
+    },
+    "L18_65": {
+      "key": "FUJEJNEOBWTNXLPUTPAE",
+      "len": 66,
+      "length": 18,
+      "page": 65,
+      "per_window": -11.4333,
+      "restarts": 1024,
+      "score": -720.3,
+      "seconds": 34.4
+    },
+    "L18_67": {
+      "key": "AJTHUEALINFRDGUTSHOE",
+      "len": 92,
+      "length": 18,
+      "page": 67,
+      "per_window": -12.08,
+      "restarts": 1024,
+      "score": -1075.12,
+      "seconds": 43.1
+    },
+    "L18_68": {
+      "key": "IAHYAEOEXEAATHCJPESJLLE",
+      "len": 263,
+      "length": 18,
+      "page": 68,
+      "per_window": -13.058,
+      "restarts": 1024,
+      "score": -3395.08,
+      "seconds": 192.1
     }
   }
 }

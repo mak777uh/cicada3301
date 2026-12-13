@@ -1,0 +1,366 @@
+{
+  "bar": -10.9267,
+  "ceiling": -10.8766,
+  "cells": {
+    "16": {
+      "gap": 2.9362,
+      "hit": false,
+      "key_page": 5,
+      "n": 262,
+      "offset": 1,
+      "score": -13.8129,
+      "sign": -1
+    },
+    "17": {
+      "gap": 3.1184,
+      "hit": false,
+      "key_page": 1,
+      "n": 266,
+      "offset": 0,
+      "score": -13.9951,
+      "sign": 1
+    },
+    "18": {
+      "gap": 2.8926,
+      "hit": false,
+      "key_page": 5,
+      "n": 201,
+      "offset": 47,
+      "score": -13.7692,
+      "sign": -1
+    },
+    "19": {
+      "gap": 2.8674,
+      "hit": false,
+      "key_page": 5,
+      "n": 217,
+      "offset": 33,
+      "score": -13.744,
+      "sign": 1
+    },
+    "20": {
+      "gap": 2.9645,
+      "hit": false,
+      "key_page": 5,
+      "n": 261,
+      "offset": 0,
+      "score": -13.8411,
+      "sign": -1
+    },
+    "21": {
+      "gap": 2.9728,
+      "hit": false,
+      "key_page": 1,
+      "n": 263,
+      "offset": 2,
+      "score": -13.8494,
+      "sign": 1
+    },
+    "22": {
+      "gap": 2.8433,
+      "hit": false,
+      "key_page": 1,
+      "n": 196,
+      "offset": 55,
+      "score": -13.72,
+      "sign": 1
+    },
+    "23": {
+      "gap": 2.8379,
+      "hit": false,
+      "key_page": 1,
+      "n": 208,
+      "offset": 43,
+      "score": -13.7146,
+      "sign": -1
+    },
+    "24": {
+      "gap": 2.9312,
+      "hit": false,
+      "key_page": 1,
+      "n": 255,
+      "offset": 5,
+      "score": -13.8078,
+      "sign": -1
+    },
+    "26": {
+      "gap": 2.9644,
+      "hit": false,
+      "key_page": 5,
+      "n": 263,
+      "offset": 0,
+      "score": -13.8411,
+      "sign": -1
+    },
+    "28": {
+      "gap": 2.9281,
+      "hit": false,
+      "key_page": 1,
+      "n": 261,
+      "offset": 4,
+      "score": -13.8048,
+      "sign": -1
+    },
+    "30": {
+      "gap": 2.6758,
+      "hit": false,
+      "key_page": 5,
+      "n": 137,
+      "offset": 71,
+      "score": -13.5525,
+      "sign": -1
+    },
+    "31": {
+      "gap": 2.8595,
+      "hit": false,
+      "key_page": 1,
+      "n": 159,
+      "offset": 28,
+      "score": -13.7362,
+      "sign": 1
+    },
+    "34": {
+      "gap": 2.9093,
+      "hit": false,
+      "key_page": 1,
+      "n": 260,
+      "offset": 0,
+      "score": -13.786,
+      "sign": 1
+    },
+    "38": {
+      "gap": 2.7755,
+      "hit": false,
+      "key_page": 1,
+      "n": 131,
+      "offset": 110,
+      "score": -13.6522,
+      "sign": -1
+    },
+    "39": {
+      "gap": 2.8418,
+      "hit": false,
+      "key_page": 1,
+      "n": 213,
+      "offset": 28,
+      "score": -13.7184,
+      "sign": 1
+    },
+    "42": {
+      "gap": 2.9208,
+      "hit": false,
+      "key_page": 1,
+      "n": 265,
+      "offset": 1,
+      "score": -13.7975,
+      "sign": -1
+    },
+    "43": {
+      "gap": 2.8954,
+      "hit": false,
+      "key_page": 5,
+      "n": 234,
+      "offset": 27,
+      "score": -13.7721,
+      "sign": 1
+    },
+    "46": {
+      "gap": 2.989,
+      "hit": false,
+      "key_page": 1,
+      "n": 263,
+      "offset": 0,
+      "score": -13.8656,
+      "sign": 1
+    },
+    "48": {
+      "gap": 2.7103,
+      "hit": false,
+      "key_page": 5,
+      "n": 121,
+      "offset": 19,
+      "score": -13.5869,
+      "sign": 1
+    },
+    "49": {
+      "gap": 2.8796,
+      "hit": false,
+      "key_page": 5,
+      "n": 214,
+      "offset": 10,
+      "score": -13.7563,
+      "sign": -1
+    },
+    "50": {
+      "gap": 2.8941,
+      "hit": false,
+      "key_page": 1,
+      "n": 261,
+      "offset": 0,
+      "score": -13.7707,
+      "sign": 1
+    },
+    "52": {
+      "gap": 2.8986,
+      "hit": false,
+      "key_page": 1,
+      "n": 238,
+      "offset": 2,
+      "score": -13.7753,
+      "sign": 1
+    },
+    "53": {
+      "gap": 2.8742,
+      "hit": false,
+      "key_page": 1,
+      "n": 228,
+      "offset": 35,
+      "score": -13.7508,
+      "sign": -1
+    },
+    "54": {
+      "gap": 2.9079,
+      "hit": false,
+      "key_page": 5,
+      "n": 228,
+      "offset": 17,
+      "score": -13.7845,
+      "sign": 1
+    },
+    "55": {
+      "gap": 2.8265,
+      "hit": false,
+      "key_page": 5,
+      "n": 240,
+      "offset": 8,
+      "score": -13.7032,
+      "sign": -1
+    },
+    "56": {
+      "gap": 2.8998,
+      "hit": false,
+      "key_page": 1,
+      "n": 231,
+      "offset": 13,
+      "score": -13.7764,
+      "sign": -1
+    },
+    "67": {
+      "gap": 2.686,
+      "hit": false,
+      "key_page": 5,
+      "n": 92,
+      "offset": 52,
+      "score": -13.5627,
+      "sign": 1
+    },
+    "68": {
+      "gap": 2.991,
+      "hit": false,
+      "key_page": 5,
+      "n": 263,
+      "offset": 0,
+      "score": -13.8677,
+      "sign": 1
+    },
+    "69": {
+      "gap": 2.8196,
+      "hit": false,
+      "key_page": 3,
+      "n": 179,
+      "offset": 15,
+      "score": -13.6963,
+      "sign": -1
+    },
+    "70": {
+      "gap": 2.8837,
+      "hit": false,
+      "key_page": 1,
+      "n": 232,
+      "offset": 29,
+      "score": -13.7604,
+      "sign": 1
+    },
+    "72": {
+      "gap": 2.6921,
+      "hit": false,
+      "key_page": 3,
+      "n": 85,
+      "offset": 2,
+      "score": -13.5687,
+      "sign": 1
+    }
+  },
+  "gate": {
+    "0": {
+      "best_key": 3,
+      "recovered": true,
+      "score": -11.1703,
+      "sign": 1,
+      "true_key": 3
+    },
+    "1": {
+      "best_key": 4,
+      "recovered": true,
+      "score": -11.2586,
+      "sign": 1,
+      "true_key": 4
+    },
+    "2": {
+      "best_key": 5,
+      "recovered": true,
+      "score": -10.6863,
+      "sign": 1,
+      "true_key": 5
+    },
+    "3": {
+      "best_key": 6,
+      "recovered": true,
+      "score": -10.7667,
+      "sign": 1,
+      "true_key": 6
+    },
+    "4": {
+      "best_key": 7,
+      "recovered": true,
+      "score": -10.7343,
+      "sign": 1,
+      "true_key": 7
+    },
+    "5": {
+      "best_key": 0,
+      "recovered": true,
+      "score": -10.7611,
+      "sign": 1,
+      "true_key": 0
+    },
+    "6": {
+      "best_key": 1,
+      "recovered": true,
+      "score": -11.0802,
+      "sign": 1,
+      "true_key": 1
+    },
+    "7": {
+      "best_key": 2,
+      "recovered": true,
+      "score": -10.9866,
+      "sign": 1,
+      "true_key": 2
+    }
+  },
+  "gate_passed": true,
+  "library": {
+    "1": 266,
+    "14": 135,
+    "3": 210,
+    "5": 263,
+    "6": 196
+  },
+  "summary": {
+    "blocks": 32,
+    "ceiling": -10.8766,
+    "closest_gap": 2.6758,
+    "hits": 0
+  }
+}

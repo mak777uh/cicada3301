@@ -278,6 +278,135 @@
         }
       ]
     },
+    "19": {
+      "len": 217,
+      "page": 19,
+      "seconds": 230.5,
+      "stage1_max": -12.8837,
+      "stage1_median": -13.2505,
+      "top": [
+        {
+          "decode_per_window": -13.65,
+          "offset": 284723,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.8837,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.61,
+          "offset": 3293435,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9148,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.827,
+          "offset": 2307,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9252,
+          "text": "leibniz_theodicy.txt"
+        },
+        {
+          "decode_per_window": -13.6787,
+          "offset": 88475,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9623,
+          "text": "goethe_faust_taylor.txt"
+        },
+        {
+          "decode_per_window": -13.6116,
+          "offset": 16063,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9654,
+          "text": "mabinogion_vol1_guest_edwards_ed.txt"
+        },
+        {
+          "decode_per_window": -13.6116,
+          "offset": 26094,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9654,
+          "text": "mabinogion.txt"
+        },
+        {
+          "decode_per_window": -13.6399,
+          "offset": 630289,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9681,
+          "text": "cicero_tusculan_disputations.txt"
+        },
+        {
+          "decode_per_window": -13.6564,
+          "offset": 124943,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9816,
+          "text": "arabian_nights_burton_v1.txt"
+        },
+        {
+          "decode_per_window": -13.6674,
+          "offset": 3775038,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9835,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.6759,
+          "offset": 115322,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9906,
+          "text": "cervantes_don_quixote_ormsby.txt"
+        },
+        {
+          "decode_per_window": -13.6861,
+          "offset": 560131,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9987,
+          "text": "homer_iliad.txt"
+        },
+        {
+          "decode_per_window": -13.6801,
+          "offset": 616049,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0012,
+          "text": "arabian_nights_burton_v1.txt"
+        }
+      ]
+    },
     "20": {
       "len": 261,
       "page": 20,
