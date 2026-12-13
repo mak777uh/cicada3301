@@ -6,3 +6,5 @@ page 19 n=210 best -13.5164 gap +2.0728 (plato_symposium.txt sign +1 off 131171,
 page 20 n=254 best -13.5892 gap +2.1456 (grimm_fairy_tales.txt sign +1 off 210018, 202 s)
 page 21 n=255 best -13.5898 gap +2.1462 (lovecraft_dunwich_horror.txt sign +1 off 62625, 203 s)
 page 22 n=193 best -13.5158 gap +2.0722 (nietzsche_twilight_idols.txt sign +1 off 71087, 167 s)
+page 23 n=207 best -13.5530 gap +2.1094 (kjb_psalms.txt sign +1 off 130852, 169 s)
+page 24 n=247 best -13.5907 gap +2.1471 (kjb_ezekiel.txt sign +1 off 63230, 189 s)

@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 284 |
+| ПРОВЕРЕНО | 285 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 96 |
 | ОПРОВЕРГНУТО | 53 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 349 |
-| **всего записей** | **810** |
+| экспериментов всего | 350 |
+| **всего записей** | **812** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -234,6 +234,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-216` | The library running key can be re-read under the interrupter-skipped convention at the same cost as the original read: its rigid stage-1 screen keeps a planted true offset at rank 0 both with F as a… | Filed because it prices the largest open item on the queue. Without it, row B would have been read as 'the library instrument predates the convention and must be rebuilt', which is what happened to the mechanism branch when the doublet null turned out to be unsupported - and that rebuild cost three days. Bounded by on… | `lane_552_library_skip_gate.json` |
 | `K-INST-22` | The blind spot on number lists cannot be repaired by measuring the decode: entropy and alphabet size, applied after a decoder that optimises English, rank a true number-list key 34 to 240 of 299 wher… | EXP-347-REGISTER. The mechanism is measurable rather than argued: a wrong key decoded by the English-optimising dynamic program produces manufactured, degenerate text, so the true decode of a number list is less extreme than the fakes - entropy 3.237 against 3.103 for primes, 29 distinct runes against 25. One register… | `lane_347_register.py` |
 | `K-INST-220` | At the body's scale no additive cipher can produce its doublet deficit. The ciphertext doublet rate of c = p + k is sum_v q(v) r(-v) with sum_v r = 1, a weighted average of the plaintext's adjacent-d… | This supersedes the reading of K-INST-202 in one direction. K-INST-202 concluded the deficit was not a filter fingerprint because two unfiltered pages sat low; those pages have 216 and 136 pairs, and at that size the plaintext's own difference distribution has empty bins, so their floor is 0.0052 and 0.0032 and they a… | `lane_560_floor_scale.json` |
+| `K-INST-222` | The corpus's doublet rate fixes the mechanism's form: every deterministic model in the family predicts a rate outside it, and only a probabilistic retry survives. Advance-until-different predicts exa… | Three consequences worth carrying. First, a claim that states the mechanism deterministically - advance until the rune would not repeat - is literally false for this corpus, since it would leave no doubles at all; K-INST-132 is careful about this and reports the surviving 0.678 %, so the correction belongs to any rest… | `lane_561_mechanism_models.json` |
 | `K-INST-23` | Monogram skew against the enciphered body's own frequency is a calibrated short-period screen - 105-255 for a simple alphabet, 44-90 for a period of eight to twelve, 12.8-38.4 for the unsolved body -… | Calibration and bar: unsolved body (blocks 16-72, 13 041 runes) mean 24.5, sd 6.6, max 38.4; 03.jpg (period 8) 89.5; 14.jpg (period 12) 55.0 and 44.0; simple-alphabet pages 105-255. Sensitivity from 569 runes of known English under 40 random keys per period: probability of clearing 38.4 is 1.0 at periods 2-6 and 12, 0… | `lane_356_monogram_calibration.py` |
 | `K-INST-24` | The ladder's decoder recovers real solved pages at their true keys - 0.856 and 0.959 of the plaintext against 0.198 and 0.254 for a wrong key of the same length - so its negatives do not rest on the… | 03.jpg under DIVINITY: 0.856 overlap and score -3.0851, control -4.1235; 14.jpg under FIRFUMFERENFE: 0.959 and -2.8557, control -4.0752. The decode is exact up to the page's first interrupter and drifts after it, because dp_key models a repeat that suppresses a draw and not a rune that carries nothing, so the gap is t… | `lane_365_decoder_on_real.py` |
 | `K-INST-26` | A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key b… | The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviatio… | `qscreen.py` |
@@ -860,6 +861,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-560-AUTOKEY-SKIP` | Lane 547 closed autokey under an unknown primer of length 1-3 on the raw rune stream, in the only arm with power (length 3, additive, 2.4596 nats of… | negative | `` |
 | `EXP-561-CLICK` | A keystream that advances by a fixed step modulo 29 - k_i = (a*i + b) mod 29 - is a period-29 key whose period is the alphabet itself: not a keyword… | negative | `` |
 | `EXP-562-ADDITIVE-FLOOR` | Every sweep in this map assumes c = p + k. That assumption has a statistic attached to it that no sweep can bypass: a doublet in the ciphertext happe… | pass | `` |
+| `EXP-563-MODEL-SCREEN` | The audits ask for the experiment that separates advance-on-repeat, redraw-the-conflicting-symbol and unconditional skip. Before building a decoder f… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

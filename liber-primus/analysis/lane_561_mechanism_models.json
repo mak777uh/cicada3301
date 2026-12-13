@@ -1,0 +1,361 @@
+{
+  "A_vs_B": {
+    "block240": {
+      "chi": {
+        "A": 0.88094,
+        "B": 0.89442,
+        "effect_d": 0.052
+      },
+      "doublet": {
+        "A": 0.0,
+        "B": 0.0,
+        "effect_d": Infinity
+      },
+      "entropy": {
+        "A": 3.31295,
+        "B": 3.31179,
+        "effect_d": 0.073
+      },
+      "lag2": {
+        "A": 0.03859,
+        "B": 0.03326,
+        "effect_d": 0.431
+      },
+      "lag3": {
+        "A": 0.03411,
+        "B": 0.03298,
+        "effect_d": 0.093
+      },
+      "max_run": {
+        "A": 1.0,
+        "B": 1.0,
+        "effect_d": Infinity
+      },
+      "run_mean": {
+        "A": 1.0,
+        "B": 1.0,
+        "effect_d": Infinity
+      }
+    },
+    "body11744": {
+      "chi": {
+        "A": 0.86356,
+        "B": 0.89615,
+        "effect_d": 0.146
+      },
+      "doublet": {
+        "A": 0.0,
+        "B": 0.0,
+        "effect_d": Infinity
+      },
+      "entropy": {
+        "A": 3.36623,
+        "B": 3.36619,
+        "effect_d": 0.145
+      },
+      "lag2": {
+        "A": 0.03529,
+        "B": 0.03555,
+        "effect_d": 0.141
+      },
+      "lag3": {
+        "A": 0.03425,
+        "B": 0.03469,
+        "effect_d": 0.268
+      },
+      "max_run": {
+        "A": 1.0,
+        "B": 1.0,
+        "effect_d": Infinity
+      },
+      "run_mean": {
+        "A": 1.0,
+        "B": 1.0,
+        "effect_d": Infinity
+      }
+    }
+  },
+  "block240": {
+    "A": {
+      "chi": {
+        "mean": 0.88094,
+        "sd": 0.26357
+      },
+      "doublet": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "entropy": {
+        "mean": 3.31295,
+        "sd": 0.01604
+      },
+      "lag2": {
+        "mean": 0.03859,
+        "sd": 0.01292
+      },
+      "lag3": {
+        "mean": 0.03411,
+        "sd": 0.01221
+      },
+      "max_run": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "run_mean": {
+        "mean": 1.0,
+        "sd": 0.0
+      }
+    },
+    "B": {
+      "chi": {
+        "mean": 0.89442,
+        "sd": 0.25232
+      },
+      "doublet": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "entropy": {
+        "mean": 3.31179,
+        "sd": 0.01558
+      },
+      "lag2": {
+        "mean": 0.03326,
+        "sd": 0.01177
+      },
+      "lag3": {
+        "mean": 0.03298,
+        "sd": 0.012
+      },
+      "max_run": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "run_mean": {
+        "mean": 1.0,
+        "sd": 0.0
+      }
+    },
+    "C": {
+      "chi": {
+        "mean": 0.95386,
+        "sd": 0.24946
+      },
+      "doublet": {
+        "mean": 0.03556,
+        "sd": 0.01221
+      },
+      "entropy": {
+        "mean": 3.30828,
+        "sd": 0.01553
+      },
+      "lag2": {
+        "mean": 0.03144,
+        "sd": 0.01214
+      },
+      "lag3": {
+        "mean": 0.03193,
+        "sd": 0.0104
+      },
+      "max_run": {
+        "mean": 2.16667,
+        "sd": 0.37268
+      },
+      "run_mean": {
+        "mean": 1.03688,
+        "sd": 0.01309
+      }
+    }
+  },
+  "body11744": {
+    "A": {
+      "chi": {
+        "mean": 0.86356,
+        "sd": 0.24165
+      },
+      "doublet": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "entropy": {
+        "mean": 3.36623,
+        "sd": 0.0003
+      },
+      "lag2": {
+        "mean": 0.03529,
+        "sd": 0.00179
+      },
+      "lag3": {
+        "mean": 0.03425,
+        "sd": 0.00187
+      },
+      "max_run": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "run_mean": {
+        "mean": 1.0,
+        "sd": 0.0
+      }
+    },
+    "B": {
+      "chi": {
+        "mean": 0.89615,
+        "sd": 0.20434
+      },
+      "doublet": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "entropy": {
+        "mean": 3.36619,
+        "sd": 0.00025
+      },
+      "lag2": {
+        "mean": 0.03555,
+        "sd": 0.00177
+      },
+      "lag3": {
+        "mean": 0.03469,
+        "sd": 0.00142
+      },
+      "max_run": {
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "run_mean": {
+        "mean": 1.0,
+        "sd": 0.0
+      }
+    },
+    "C": {
+      "chi": {
+        "mean": 0.96497,
+        "sd": 0.26825
+      },
+      "doublet": {
+        "mean": 0.03474,
+        "sd": 0.00142
+      },
+      "entropy": {
+        "mean": 3.3661,
+        "sd": 0.00033
+      },
+      "lag2": {
+        "mean": 0.03444,
+        "sd": 0.00163
+      },
+      "lag3": {
+        "mean": 0.03476,
+        "sd": 0.00195
+      },
+      "max_run": {
+        "mean": 3.48333,
+        "sd": 0.53203
+      },
+      "run_mean": {
+        "mean": 1.03599,
+        "sd": 0.00152
+      }
+    }
+  },
+  "fixture": {
+    "reps_0.80": {
+      "doublet": 0.007915,
+      "fired": 0.0276,
+      "sd": 0.000775
+    },
+    "reps_0.85": {
+      "doublet": 0.006175,
+      "fired": 0.0293,
+      "sd": 0.000851
+    },
+    "reps_0.90": {
+      "doublet": 0.004469,
+      "fired": 0.0309,
+      "sd": 0.000602
+    },
+    "reps_1.00": {
+      "doublet": 0.001205,
+      "fired": 0.0347,
+      "sd": 0.000306
+    }
+  },
+  "necessary_condition": {
+    "A": {
+      "block240": [
+        0.0,
+        0.0
+      ],
+      "body11744": [
+        0.0,
+        0.0
+      ]
+    },
+    "B": {
+      "block240": [
+        0.0,
+        0.0
+      ],
+      "body11744": [
+        0.0,
+        0.0
+      ]
+    },
+    "C": {
+      "block240": [
+        0.01114,
+        0.05998
+      ],
+      "body11744": [
+        0.0319,
+        0.03758
+      ]
+    }
+  },
+  "retry_family": {
+    "retries_0": {
+      "mean": 0.034621,
+      "sd": 0.001915
+    },
+    "retries_1": {
+      "mean": 0.001045,
+      "sd": 0.000318
+    },
+    "retries_2": {
+      "mean": 3.6e-05,
+      "sd": 5.3e-05
+    },
+    "retries_29": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "retries_3": {
+      "mean": 2e-06,
+      "sd": 1.3e-05
+    }
+  },
+  "soft_family": {
+    "beta_0.70": {
+      "mean": 0.011147,
+      "sd": 0.000966
+    },
+    "beta_0.78": {
+      "mean": 0.008594,
+      "sd": 0.000777
+    },
+    "beta_0.80": {
+      "mean": 0.007973,
+      "sd": 0.000908
+    },
+    "beta_0.82": {
+      "mean": 0.00737,
+      "sd": 0.000689
+    },
+    "beta_0.90": {
+      "mean": 0.004722,
+      "sd": 0.000575
+    }
+  },
+  "verdict": "model C cannot produce the corpus rate at all; A and B can; the largest separation between A and B on any single-block statistic is 0.14 sd (lag2), so an isolated block cannot identify which"
+}

@@ -2858,6 +2858,135 @@
         }
       ]
     },
+    "38": {
+      "len": 131,
+      "page": 38,
+      "seconds": 174.5,
+      "stage1_max": -12.5979,
+      "stage1_median": -13.1327,
+      "top": [
+        {
+          "decode_per_window": -13.9554,
+          "offset": 1008978,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": -1,
+          "stage1": -12.5979,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.533,
+          "offset": 21763,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.6206,
+          "text": "self_reliance.txt"
+        },
+        {
+          "decode_per_window": -13.533,
+          "offset": 57197,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.6206,
+          "text": "emerson_essays_first_series.txt"
+        },
+        {
+          "decode_per_window": -13.5511,
+          "offset": 158185,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.6459,
+          "text": "ovid_metamorphoses_viii_xv.txt"
+        },
+        {
+          "decode_per_window": -13.6462,
+          "offset": 170439,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.6899,
+          "text": "dante_inferno_longfellow.txt"
+        },
+        {
+          "decode_per_window": -13.8965,
+          "offset": 464604,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": -1,
+          "stage1": -12.6972,
+          "text": "plato_republic_jowett.txt"
+        },
+        {
+          "decode_per_window": -13.5705,
+          "offset": 170425,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7021,
+          "text": "tyndale_new_testament.txt"
+        },
+        {
+          "decode_per_window": -13.6357,
+          "offset": 428157,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7167,
+          "text": "ovid_metamorphoses_viii_xv.txt"
+        },
+        {
+          "decode_per_window": -13.6168,
+          "offset": 34801,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7192,
+          "text": "lovecraft_shunned_house.txt"
+        },
+        {
+          "decode_per_window": -13.5583,
+          "offset": 265478,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7384,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.6012,
+          "offset": 172158,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7513,
+          "text": "mill_on_liberty.txt"
+        },
+        {
+          "decode_per_window": -13.5739,
+          "offset": 897263,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7544,
+          "text": "tyndale_new_testament.txt"
+        }
+      ]
+    },
     "39": {
       "len": 213,
       "page": 39,
@@ -4016,6 +4145,135 @@
           "sign": 1,
           "stage1": -13.0358,
           "text": "plato_republic_jowett.txt"
+        }
+      ]
+    },
+    "48": {
+      "len": 121,
+      "page": 48,
+      "seconds": 171.5,
+      "stage1_max": -12.6166,
+      "stage1_median": -13.1189,
+      "top": [
+        {
+          "decode_per_window": -13.5197,
+          "offset": 377527,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.6166,
+          "text": "stoker_dracula.txt"
+        },
+        {
+          "decode_per_window": -13.6224,
+          "offset": 171741,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.6901,
+          "text": "dante_inferno_longfellow.txt"
+        },
+        {
+          "decode_per_window": -13.5788,
+          "offset": 64491,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7364,
+          "text": "lovecraft_mountains_madness.txt"
+        },
+        {
+          "decode_per_window": -13.5917,
+          "offset": 104905,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.741,
+          "text": "bacon_novum_organum.txt"
+        },
+        {
+          "decode_per_window": -13.5068,
+          "offset": 404615,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7614,
+          "text": "levi_history_of_magic.txt"
+        },
+        {
+          "decode_per_window": -13.918,
+          "offset": 218483,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": -1,
+          "stage1": -12.7703,
+          "text": "plato_republic_jowett.txt"
+        },
+        {
+          "decode_per_window": -13.5548,
+          "offset": 1484836,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7707,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.5548,
+          "offset": 40219,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7707,
+          "text": "kjb_psalms.txt"
+        },
+        {
+          "decode_per_window": -13.6377,
+          "offset": 117909,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": 1,
+          "stage1": -12.7784,
+          "text": "virgil_aeneid_dryden.txt"
+        },
+        {
+          "decode_per_window": -13.7711,
+          "offset": 2286071,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": -1,
+          "stage1": -12.792,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.9494,
+          "offset": 129907,
+          "repairs": 4,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": -1,
+          "stage1": -12.7923,
+          "text": "schopenhauer_world_will.txt"
+        },
+        {
+          "decode_per_window": -13.9586,
+          "offset": 163665,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 4,
+          "sign": -1,
+          "stage1": -12.797,
+          "text": "virgil_aeneid_latin.txt"
         }
       ]
     },
@@ -6080,6 +6338,135 @@
           "sign": -1,
           "stage1": -13.0358,
           "text": "shelley_frankenstein.txt"
+        }
+      ]
+    },
+    "67": {
+      "len": 92,
+      "page": 67,
+      "seconds": 125.9,
+      "stage1_max": -12.3556,
+      "stage1_median": -12.9246,
+      "top": [
+        {
+          "decode_per_window": -13.88,
+          "offset": 182529,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.3556,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.4308,
+          "offset": 215400,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.3714,
+          "text": "virgil_aeneid_latin.txt"
+        },
+        {
+          "decode_per_window": -13.8996,
+          "offset": 1199526,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.4166,
+          "text": "cervantes_don_quixote_ormsby.txt"
+        },
+        {
+          "decode_per_window": -13.9153,
+          "offset": 201111,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.44,
+          "text": "homer_odyssey_butler.txt"
+        },
+        {
+          "decode_per_window": -13.874,
+          "offset": 205945,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.4724,
+          "text": "bacon_novum_organum.txt"
+        },
+        {
+          "decode_per_window": -13.3789,
+          "offset": 885449,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.4819,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.5254,
+          "offset": 93950,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.4867,
+          "text": "ovid_metamorphoses.txt"
+        },
+        {
+          "decode_per_window": -13.9816,
+          "offset": 289525,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.4935,
+          "text": "suetonius_twelve_caesars.txt"
+        },
+        {
+          "decode_per_window": -13.9636,
+          "offset": 340103,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.5053,
+          "text": "arabian_nights_lane.txt"
+        },
+        {
+          "decode_per_window": -13.8924,
+          "offset": 38768,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.5056,
+          "text": "plato_republic_jowett.txt"
+        },
+        {
+          "decode_per_window": -13.6763,
+          "offset": 21944,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.5124,
+          "text": "kant_critique_pure_reason.txt"
+        },
+        {
+          "decode_per_window": -13.4539,
+          "offset": 1579062,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.5253,
+          "text": "poe_complete_works.txt"
         }
       ]
     },

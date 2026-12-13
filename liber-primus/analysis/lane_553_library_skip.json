@@ -83,6 +83,30 @@
       "sign": 1,
       "stage1": -13.2933,
       "text": "nietzsche_twilight_idols.txt"
+    },
+    "23": {
+      "decode_per_window": -13.553,
+      "gap": 2.1094,
+      "hit": false,
+      "n": 207,
+      "offset": 130852,
+      "repairs": 1,
+      "seconds": 168.7,
+      "sign": 1,
+      "stage1": -12.9207,
+      "text": "kjb_psalms.txt"
+    },
+    "24": {
+      "decode_per_window": -13.5907,
+      "gap": 2.1471,
+      "hit": false,
+      "n": 247,
+      "offset": 63230,
+      "repairs": 1,
+      "seconds": 189.2,
+      "sign": 1,
+      "stage1": -12.8931,
+      "text": "kjb_ezekiel.txt"
     }
   },
   "convention": "F consumes no keystream",
