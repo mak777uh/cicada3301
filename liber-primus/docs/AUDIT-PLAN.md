@@ -502,3 +502,21 @@ grids, and a per-claim archaeology of the frontier. Both were checked against th
 Nothing in this intake moves the queue's top: rows A and B are premise-level and untouched by it. What it does is close
 two of row 26's twelve with artifacts that were underfoot, which is the argument for doing that row at all rather than
 declaring the twelve acceptable.
+
+### 2026-12-13 — the click family, and the first verdict this map reached by arithmetic before measuring
+
+`k_i = (a*i + b) mod 29` is a period-29 key whose period is the alphabet itself: not a keyword (periods 1-18 are closed), not
+a PRNG, not a text, and never recorded here - `progressive` and `period 29` both returned zero hits. All 841 streams over
+both signs and both interrupter conventions give 54 blocks, zero hits, closest gaps 2.3096 raw and 2.3409 F-stripped against
+a progression plant at -11.2178 (`K-INST-219`).
+
+What makes it worth its own paragraph is the order of events. For a progression the keystream's adjacent-difference
+distribution is one value, so the doublet identity of lanes 544/545 gives every step's predicted corpus rate in advance:
+the 29 steps run from 1.584 % to 5.4 % and the body sits at 0.698 %, below all of them. The family was excluded by
+arithmetic before a decode was run, and the decode agreed. That is the first time in this map a null has been predicted
+rather than discovered, and it is what `K-INST-203` was filed to enable.
+
+Filed with it: the first version of the lane used the maximum screen score *over the corpus* as its bar, which made page 72
+a hit at 0.0294 by construction. A cell cannot be close to a bar made of the cells. The plant replaced it, the hit vanished,
+and this is the third self-referential reference value this fortnight - after the doublet null of `K-INST-142` and the
+mechanism bar of row A. It is now the first thing to check when a lane reports success.
