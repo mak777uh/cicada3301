@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 288 |
+| ПРОВЕРЕНО | 289 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 98 |
 | ОПРОВЕРГНУТО | 53 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 355 |
-| **всего записей** | **822** |
+| экспериментов всего | 356 |
+| **всего записей** | **824** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -238,6 +238,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-224` | The repeat filter is pairwise. On the 51 unsolved blocks the coincidence rate is depressed at lag 1 only - 0.698 % against a shuffle band of 3.421 % +- 0.175 %, z = -15.54 - while lags 2 to 12 all si… | This is the premise under every decoder in the map, and it had been assumed from a single number rather than measured as a profile. It matters because the two readings imply different decoders: under a pairwise rule the admissibility of a repair depends only on the rune about to be written, which is what lanes 513/514… | `lane_563_lag_profile.json` |
 | `K-INST-225` | Every claim and experiment id named anywhere in the tree now exists in the ledger: 4 014 files scanned, 0 unknown citations, with three deliberate mentions allow-listed by reason. The scan found one… | Row 8 of the queue, closed. The check runs in milliseconds and should gate commits, because the class it catches is not cosmetic: a sentence that cites a real-looking id reads as sourced, so a reader has no reason to check it, and that is how a per-page search came to look derived from a measurement it had assumed (K-… | `lint_citations.py` |
 | `K-INST-227` | Per-position sign switching is inside the additive class and needs no enumeration: c = p + s.k with s a function of position is additive under the effective stream s.k, so the floor applies. Even all… | The lane also carries the two mistakes an earlier draft of this argument made, because both are easy to repeat and the first one nearly produced a false retraction of K-INST-220. First, the doublet condition is p_i - p_(i-1) = -(k_i - k_(i-1)), so the plaintext statistic must be the *signed* difference; using the abso… | `lane_566_sign_closure.json` |
+| `K-INST-228` | The C9 V-NULL negative covers 28 of the 54 blocks, not 54. On those 28 the corpus cell sits at least 1.6229 nats below a plant of its own length and family (median 1.9826, none within 1 nat, 16 withi… | Two things this changes. First, the coverage claim: a pooled plant bar makes every cell look judged, and here half of them were judged by a reader that cannot read its own plant with their family, so the honest statement is 28 blocks covered rather than 54. Those 26 pages are named in the artifact. Second, the diagnos… | `lane_567_perblock_plant.json` |
 | `K-INST-23` | Monogram skew against the enciphered body's own frequency is a calibrated short-period screen - 105-255 for a simple alphabet, 44-90 for a period of eight to twelve, 12.8-38.4 for the unsolved body -… | Calibration and bar: unsolved body (blocks 16-72, 13 041 runes) mean 24.5, sd 6.6, max 38.4; 03.jpg (period 8) 89.5; 14.jpg (period 12) 55.0 and 44.0; simple-alphabet pages 105-255. Sensitivity from 569 runes of known English under 40 random keys per period: probability of clearing 38.4 is 1.0 at periods 2-6 and 12, 0… | `lane_356_monogram_calibration.py` |
 | `K-INST-24` | The ladder's decoder recovers real solved pages at their true keys - 0.856 and 0.959 of the plaintext against 0.198 and 0.254 for a wrong key of the same length - so its negatives do not rest on the… | 03.jpg under DIVINITY: 0.856 overlap and score -3.0851, control -4.1235; 14.jpg under FIRFUMFERENFE: 0.959 and -2.8557, control -4.0752. The decode is exact up to the page's first interrupter and drifts after it, because dp_key models a repeat that suppresses a draw and not a rune that carries nothing, so the gap is t… | `lane_365_decoder_on_real.py` |
 | `K-INST-26` | A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key b… | The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviatio… | `qscreen.py` |
@@ -872,6 +873,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-566-CITATION-LINT` | Row 8 of the audit plan: the phantom citation of K-INST-183 and the stray K-GEN-10 are one defect class, so does every claim and experiment id named… | pass | `` |
 | `EXP-567-LIBRARY-ASIS` | The library door: does any of the 87 texts this map collected as running keys read any of the 56 unsolved blocks under the convention every earlier l… | negative | `` |
 | `EXP-568-SIGN-CLOSURE` | Row 4 of the queue: 14.jpg reads with c = p - v(key), so a sign that flips at an interrupter is a shape the book already uses, and no search in this… | pass | `` |
+| `EXP-569-C9-PERBLOCK` | Row 5 of the queue. K-INST-190 recorded the C9 V-NULL read over the corpus as bounded because its plant bar was pooled from 120- and 240-rune plants… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

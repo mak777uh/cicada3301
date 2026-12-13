@@ -203,6 +203,30 @@
       "sign": 1,
       "stage1": -13.296,
       "text": "levi_history_of_magic.txt"
+    },
+    "33": {
+      "decode_per_window": -13.5716,
+      "gap": 2.128,
+      "hit": false,
+      "n": 261,
+      "offset": 159101,
+      "repairs": 4,
+      "seconds": 174.5,
+      "sign": 1,
+      "stage1": -13.1616,
+      "text": "blavatsky_secret_doctrine_v1.txt"
+    },
+    "34": {
+      "decode_per_window": -13.5799,
+      "gap": 2.1363,
+      "hit": false,
+      "n": 250,
+      "offset": 276627,
+      "repairs": 0,
+      "seconds": 169.5,
+      "sign": 1,
+      "stage1": -12.9454,
+      "text": "melville_moby_dick.txt"
     }
   },
   "convention": "F consumes no keystream",
