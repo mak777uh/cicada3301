@@ -299,6 +299,30 @@
       "sign": 1,
       "stage1": -13.1264,
       "text": "virgil_aeneid_dryden.txt"
+    },
+    "41": {
+      "decode_per_window": -13.6111,
+      "gap": 2.1675,
+      "hit": false,
+      "n": 264,
+      "offset": 104793,
+      "repairs": 1,
+      "seconds": 172.3,
+      "sign": 1,
+      "stage1": -13.3249,
+      "text": "herodotus_histories.txt"
+    },
+    "42": {
+      "decode_per_window": -13.6245,
+      "gap": 2.1809,
+      "hit": false,
+      "n": 256,
+      "offset": 186998,
+      "repairs": 1,
+      "seconds": 170.0,
+      "sign": 1,
+      "stage1": -13.1979,
+      "text": "schopenhauer_world_will.txt"
     }
   },
   "convention": "F consumes no keystream",

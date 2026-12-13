@@ -24,3 +24,5 @@ page 37 n=265 best -13.6234 gap +2.1798 (homer_odyssey_butler.txt sign +1 off 15
 page 38 n=125 best -13.3890 gap +1.9454 (voltaire_candide.txt sign +1 off 141221, 89 s)
 page 39 n=206 best -13.5288 gap +2.0852 (plato_republic_jowett.txt sign +1 off 161183, 149 s)
 page 40 n=258 best -13.5484 gap +2.1048 (virgil_aeneid_dryden.txt sign +1 off 365462, 174 s)
+page 41 n=264 best -13.6111 gap +2.1675 (herodotus_histories.txt sign +1 off 104793, 172 s)
+page 42 n=256 best -13.6245 gap +2.1809 (schopenhauer_world_will.txt sign +1 off 186998, 170 s)

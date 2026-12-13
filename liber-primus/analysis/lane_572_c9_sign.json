@@ -1,0 +1,718 @@
+{
+  "cells": {
+    "16/glibc/+1": {
+      "family": "glibc",
+      "n": 262,
+      "page": 16,
+      "recovery_backwards": 0.0153,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8601,
+      "seed": 0
+    },
+    "16/java/+1": {
+      "family": "java",
+      "n": 262,
+      "page": 16,
+      "recovery_backwards": 0.0496,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8601,
+      "seed": 0
+    },
+    "16/mt19937/+1": {
+      "family": "mt19937",
+      "n": 262,
+      "page": 16,
+      "recovery_backwards": 0.0534,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8601,
+      "seed": 0
+    },
+    "18/glibc/+1": {
+      "family": "glibc",
+      "n": 201,
+      "page": 18,
+      "recovery_backwards": 0.005,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8896,
+      "seed": 0
+    },
+    "18/java/+1": {
+      "family": "java",
+      "n": 201,
+      "page": 18,
+      "recovery_backwards": 0.0547,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8896,
+      "seed": 0
+    },
+    "18/mt19937/+1": {
+      "family": "mt19937",
+      "n": 201,
+      "page": 18,
+      "recovery_backwards": 0.0647,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8896,
+      "seed": 0
+    },
+    "19/glibc/+1": {
+      "family": "glibc",
+      "n": 217,
+      "page": 19,
+      "recovery_backwards": 0.0092,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.9054,
+      "seed": 0
+    },
+    "19/java/+1": {
+      "family": "java",
+      "n": 217,
+      "page": 19,
+      "recovery_backwards": 0.0553,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.9054,
+      "seed": 0
+    },
+    "19/mt19937/+1": {
+      "family": "mt19937",
+      "n": 217,
+      "page": 19,
+      "recovery_backwards": 0.0599,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.9054,
+      "seed": 0
+    },
+    "21/glibc/+1": {
+      "family": "glibc",
+      "n": 263,
+      "page": 21,
+      "recovery_backwards": 0.0152,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8593,
+      "seed": 0
+    },
+    "21/java/+1": {
+      "family": "java",
+      "n": 263,
+      "page": 21,
+      "recovery_backwards": 0.0494,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8593,
+      "seed": 0
+    },
+    "21/mt19937/+1": {
+      "family": "mt19937",
+      "n": 263,
+      "page": 21,
+      "recovery_backwards": 0.0532,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8593,
+      "seed": 0
+    },
+    "23/glibc/+1": {
+      "family": "glibc",
+      "n": 208,
+      "page": 23,
+      "recovery_backwards": 0.0048,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.9328,
+      "seed": 0
+    },
+    "23/java/+1": {
+      "family": "java",
+      "n": 208,
+      "page": 23,
+      "recovery_backwards": 0.0577,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.9328,
+      "seed": 0
+    },
+    "23/mt19937/+1": {
+      "family": "mt19937",
+      "n": 208,
+      "page": 23,
+      "recovery_backwards": 0.0577,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.9328,
+      "seed": 0
+    },
+    "24/glibc/+1": {
+      "family": "glibc",
+      "n": 255,
+      "page": 24,
+      "recovery_backwards": 0.0196,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8738,
+      "seed": 0
+    },
+    "24/java/+1": {
+      "family": "java",
+      "n": 255,
+      "page": 24,
+      "recovery_backwards": 0.0549,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8738,
+      "seed": 1
+    },
+    "24/mt19937/+1": {
+      "family": "mt19937",
+      "n": 255,
+      "page": 24,
+      "recovery_backwards": 0.0549,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8738,
+      "seed": 1
+    },
+    "25/glibc/+1": {
+      "family": "glibc",
+      "n": 268,
+      "page": 25,
+      "recovery_backwards": 0.0075,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8397,
+      "seed": 0
+    },
+    "25/java/+1": {
+      "family": "java",
+      "n": 268,
+      "page": 25,
+      "recovery_backwards": 0.0448,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8397,
+      "seed": 0
+    },
+    "25/mt19937/+1": {
+      "family": "mt19937",
+      "n": 268,
+      "page": 25,
+      "recovery_backwards": 0.0485,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8397,
+      "seed": 1
+    },
+    "26/glibc/+1": {
+      "family": "glibc",
+      "n": 263,
+      "page": 26,
+      "recovery_backwards": 0.0152,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8593,
+      "seed": 0
+    },
+    "26/java/+1": {
+      "family": "java",
+      "n": 263,
+      "page": 26,
+      "recovery_backwards": 0.0494,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8593,
+      "seed": 0
+    },
+    "26/mt19937/+1": {
+      "family": "mt19937",
+      "n": 263,
+      "page": 26,
+      "recovery_backwards": 0.0532,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8593,
+      "seed": 0
+    },
+    "33/glibc/+1": {
+      "family": "glibc",
+      "n": 273,
+      "page": 33,
+      "recovery_backwards": 0.011,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 0
+    },
+    "33/java/+1": {
+      "family": "java",
+      "n": 273,
+      "page": 33,
+      "recovery_backwards": 0.0476,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 0
+    },
+    "33/mt19937/+1": {
+      "family": "mt19937",
+      "n": 273,
+      "page": 33,
+      "recovery_backwards": 0.0513,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 0
+    },
+    "34/glibc/+1": {
+      "family": "glibc",
+      "n": 260,
+      "page": 34,
+      "recovery_backwards": 0.0115,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.864,
+      "seed": 0
+    },
+    "34/java/+1": {
+      "family": "java",
+      "n": 260,
+      "page": 34,
+      "recovery_backwards": 0.05,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.864,
+      "seed": 0
+    },
+    "34/mt19937/+1": {
+      "family": "mt19937",
+      "n": 260,
+      "page": 34,
+      "recovery_backwards": 0.0538,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.864,
+      "seed": 0
+    },
+    "37/glibc/+1": {
+      "family": "glibc",
+      "n": 273,
+      "page": 37,
+      "recovery_backwards": 0.011,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 0
+    },
+    "37/java/+1": {
+      "family": "java",
+      "n": 273,
+      "page": 37,
+      "recovery_backwards": 0.0476,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 0
+    },
+    "37/mt19937/+1": {
+      "family": "mt19937",
+      "n": 273,
+      "page": 37,
+      "recovery_backwards": 0.0513,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 0
+    },
+    "40/glibc/+1": {
+      "family": "glibc",
+      "n": 270,
+      "page": 40,
+      "recovery_backwards": 0.0111,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8369,
+      "seed": 0
+    },
+    "40/java/+1": {
+      "family": "java",
+      "n": 270,
+      "page": 40,
+      "recovery_backwards": 0.0481,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8369,
+      "seed": 0
+    },
+    "40/mt19937/+1": {
+      "family": "mt19937",
+      "n": 270,
+      "page": 40,
+      "recovery_backwards": 0.0519,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8369,
+      "seed": 0
+    },
+    "42/glibc/+1": {
+      "family": "glibc",
+      "n": 265,
+      "page": 42,
+      "recovery_backwards": 0.0113,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8545,
+      "seed": 0
+    },
+    "42/java/+1": {
+      "family": "java",
+      "n": 265,
+      "page": 42,
+      "recovery_backwards": 0.0491,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8545,
+      "seed": 0
+    },
+    "42/mt19937/+1": {
+      "family": "mt19937",
+      "n": 265,
+      "page": 42,
+      "recovery_backwards": 0.0528,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8545,
+      "seed": 0
+    },
+    "43/glibc/+1": {
+      "family": "glibc",
+      "n": 234,
+      "page": 43,
+      "recovery_backwards": 0.0085,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8987,
+      "seed": 0
+    },
+    "43/java/+1": {
+      "family": "java",
+      "n": 234,
+      "page": 43,
+      "recovery_backwards": 0.0556,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8987,
+      "seed": 0
+    },
+    "43/mt19937/+1": {
+      "family": "mt19937",
+      "n": 234,
+      "page": 43,
+      "recovery_backwards": 0.0641,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8987,
+      "seed": 0
+    },
+    "44/glibc/+1": {
+      "family": "glibc",
+      "n": 269,
+      "page": 44,
+      "recovery_backwards": 0.0186,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 0
+    },
+    "44/java/+1": {
+      "family": "java",
+      "n": 269,
+      "page": 44,
+      "recovery_backwards": 0.052,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 1
+    },
+    "44/mt19937/+1": {
+      "family": "mt19937",
+      "n": 269,
+      "page": 44,
+      "recovery_backwards": 0.052,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 1
+    },
+    "45/glibc/+1": {
+      "family": "glibc",
+      "n": 277,
+      "page": 45,
+      "recovery_backwards": 0.0181,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8701,
+      "seed": 3
+    },
+    "45/java/+1": {
+      "family": "java",
+      "n": 277,
+      "page": 45,
+      "recovery_backwards": 0.0469,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8701,
+      "seed": 0
+    },
+    "45/mt19937/+1": {
+      "family": "mt19937",
+      "n": 277,
+      "page": 45,
+      "recovery_backwards": 0.0505,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8701,
+      "seed": 1
+    },
+    "49/glibc/+1": {
+      "family": "glibc",
+      "n": 214,
+      "page": 49,
+      "recovery_backwards": 0.014,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.9075,
+      "seed": 0
+    },
+    "49/java/+1": {
+      "family": "java",
+      "n": 214,
+      "page": 49,
+      "recovery_backwards": 0.0467,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.9075,
+      "seed": 1
+    },
+    "49/mt19937/+1": {
+      "family": "mt19937",
+      "n": 214,
+      "page": 49,
+      "recovery_backwards": 0.0467,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.9075,
+      "seed": 2
+    },
+    "54/glibc/+1": {
+      "family": "glibc",
+      "n": 228,
+      "page": 54,
+      "recovery_backwards": 0.0044,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8487,
+      "seed": 0
+    },
+    "54/java/+1": {
+      "family": "java",
+      "n": 228,
+      "page": 54,
+      "recovery_backwards": 0.0526,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8487,
+      "seed": 0
+    },
+    "54/mt19937/+1": {
+      "family": "mt19937",
+      "n": 228,
+      "page": 54,
+      "recovery_backwards": 0.057,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8487,
+      "seed": 0
+    },
+    "56/glibc/+1": {
+      "family": "glibc",
+      "n": 231,
+      "page": 56,
+      "recovery_backwards": 0.0216,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8806,
+      "seed": 0
+    },
+    "56/java/+1": {
+      "family": "java",
+      "n": 231,
+      "page": 56,
+      "recovery_backwards": 0.0519,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8806,
+      "seed": 1
+    },
+    "56/mt19937/+1": {
+      "family": "mt19937",
+      "n": 231,
+      "page": 56,
+      "recovery_backwards": 0.0476,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8806,
+      "seed": 1
+    },
+    "57/glibc/+1": {
+      "family": "glibc",
+      "n": 273,
+      "page": 57,
+      "recovery_backwards": 0.011,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 0
+    },
+    "57/java/+1": {
+      "family": "java",
+      "n": 273,
+      "page": 57,
+      "recovery_backwards": 0.0476,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 1
+    },
+    "57/mt19937/+1": {
+      "family": "mt19937",
+      "n": 273,
+      "page": 57,
+      "recovery_backwards": 0.0513,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8381,
+      "seed": 1
+    },
+    "59/glibc/+1": {
+      "family": "glibc",
+      "n": 274,
+      "page": 59,
+      "recovery_backwards": 0.0109,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8387,
+      "seed": 0
+    },
+    "59/java/+1": {
+      "family": "java",
+      "n": 274,
+      "page": 59,
+      "recovery_backwards": 0.0474,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8387,
+      "seed": 0
+    },
+    "59/mt19937/+1": {
+      "family": "mt19937",
+      "n": 274,
+      "page": 59,
+      "recovery_backwards": 0.0474,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8387,
+      "seed": 1
+    },
+    "61/glibc/+1": {
+      "family": "glibc",
+      "n": 270,
+      "page": 61,
+      "recovery_backwards": 0.0111,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8369,
+      "seed": 0
+    },
+    "61/java/+1": {
+      "family": "java",
+      "n": 270,
+      "page": 61,
+      "recovery_backwards": 0.0481,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8369,
+      "seed": 0
+    },
+    "61/mt19937/+1": {
+      "family": "mt19937",
+      "n": 270,
+      "page": 61,
+      "recovery_backwards": 0.0519,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8369,
+      "seed": 0
+    },
+    "62/glibc/+1": {
+      "family": "glibc",
+      "n": 270,
+      "page": 62,
+      "recovery_backwards": 0.0111,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8369,
+      "seed": 0
+    },
+    "62/java/+1": {
+      "family": "java",
+      "n": 270,
+      "page": 62,
+      "recovery_backwards": 0.0481,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8369,
+      "seed": 0
+    },
+    "62/mt19937/+1": {
+      "family": "mt19937",
+      "n": 270,
+      "page": 62,
+      "recovery_backwards": 0.0519,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8369,
+      "seed": 0
+    },
+    "64/glibc/+1": {
+      "family": "glibc",
+      "n": 271,
+      "page": 64,
+      "recovery_backwards": 0.0074,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8398,
+      "seed": 0
+    },
+    "64/java/+1": {
+      "family": "java",
+      "n": 271,
+      "page": 64,
+      "recovery_backwards": 0.0443,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8398,
+      "seed": 0
+    },
+    "64/mt19937/+1": {
+      "family": "mt19937",
+      "n": 271,
+      "page": 64,
+      "recovery_backwards": 0.048,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8398,
+      "seed": 1
+    },
+    "68/glibc/+1": {
+      "family": "glibc",
+      "n": 263,
+      "page": 68,
+      "recovery_backwards": 0.0152,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8593,
+      "seed": 0
+    },
+    "68/java/+1": {
+      "family": "java",
+      "n": 263,
+      "page": 68,
+      "recovery_backwards": 0.0494,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8593,
+      "seed": 0
+    },
+    "68/mt19937/+1": {
+      "family": "mt19937",
+      "n": 263,
+      "page": 68,
+      "recovery_backwards": 0.0532,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8593,
+      "seed": 0
+    },
+    "70/glibc/+1": {
+      "family": "glibc",
+      "n": 232,
+      "page": 70,
+      "recovery_backwards": 0.0129,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8968,
+      "seed": 0
+    },
+    "70/java/+1": {
+      "family": "java",
+      "n": 232,
+      "page": 70,
+      "recovery_backwards": 0.056,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8968,
+      "seed": 0
+    },
+    "70/mt19937/+1": {
+      "family": "mt19937",
+      "n": 232,
+      "page": 70,
+      "recovery_backwards": 0.056,
+      "recovery_corrected": 1.0,
+      "score_corrected": -4.8968,
+      "seed": 0
+    }
+  },
+  "new_bar": {},
+  "old_bar": {},
+  "summary": {
+    "backwards_ge090": 0,
+    "cells": 78,
+    "corrected_ge090": 78,
+    "median_backwards": 0.0481,
+    "median_corrected": 1.0,
+    "pages": 26,
+    "seconds": 20.3
+  },
+  "verdict": "the void bars were the plant, not the family: with the orientation corrected, 78 of 78 cells recover their plant at 0.90 or better, against 0 built backwards"
+}
