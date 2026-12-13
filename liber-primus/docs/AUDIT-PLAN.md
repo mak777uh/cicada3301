@@ -80,6 +80,7 @@ source of truth for *what is established*; this file holds *what to do next, and
 | 23 | Four mandatory fields on every record, so a negative states its own border: `generator_model`, `adjudicator_register` (what kind of text the check can see), `power_envelope`, and `reopens_if` (the field the 18 open lanes are still missing). `reopens_if` exists as a schema field and is simply unpopulated | I4 | hours | open | intake 5 §3.3, `validate_ledger.py` |
 | 24 | `HYPOTHESES-RU.md` is hand-kept while `HYPOTHESES.md` is generated from the ledger on every run (272 KB against 12 KB), so the Russian summary drifts silently and is the file a Russian reader opens first. Either generate it or stamp it with the ledger revision it describes | I4 | hours | open, verified | intake 5 §3.2 |
 | 25 | The round-27 engine accounting, one line and deliberately unapplied: `flagged_survivors` is a hard-coded empty list (`grind27.c:805`) and `n_claim_bar_hits` prints a counter that a resume zeroes (`:818`, `:919`), so a resumed lane writes a hits file with a hit beside a status file with zero - which an outside reader has now reported as two files that cannot both be right, twice. The fix belongs to the owner because the engine is pinned evidence; clearing or relabelling the hits file at lane start, and persisting the counter into STATUS, costs a line each | I4 | minutes, blocked on ownership | open, diagnosed | `K-EX-49`, `EXP-547-S2-FLAG-ADJUDICATED`, `grind27.c:805/:818/:919` |
+| 26 | Twelve non-open claims carry no evidence pin, so a reader cannot tell an exclusion decided on an artifact from one merely asserted: `K-COR-04`, `K-EX-03`, `K-EX-05`, `K-EX-06`, `K-EX-08`, `K-GEN-02`, `K-GEN-08`. The other 14 of the frontier's 26 are `K-OPEN-*` questions, where having no pin is correct. Each of the twelve should name the file it was decided on, or be demoted to unverified | I4 | an hour | open, verified | `map_ledger.py frontier`, intake 10 |
 
 ## Log
 
@@ -464,3 +465,21 @@ Worth writing down about the *instrument*: the first version of this lane search
 used the chunk size as the total, and it returned the wrong primer on its own plant. The pre-registered gate caught it
 before a single corpus cell was written — which is the entire argument for gating a lane on its own plant rather than
 trusting a null from it.
+
+### 2026-12-13 — intake 10 (the same review plus addendum V: java and ANSI)
+
+Body and addenda I-IV repeat intakes 4-9 and are triaged there. Addendum V's finding is a **coverage hole that this tree
+had already closed before the intake arrived**, and its recommendation is the part worth taking.
+
+| item | disposition |
+|---|---|
+| "`lane_520_families.py` declares six families and its 515-cell grid contains five: ANSI is zero cells and java is missing from run B" | **stale for this tree**: ANSI was added at `K-INST-182` (108 cells, closest 2.1384) and the grid closed at 648 = 6 families x 2 variants x 54 pages, after `K-INST-187` filled drand48's 25 missing cells. Its own protocol is a *different axis*, not a duplicate: 448 cells over 56 blocks x 2 families x 2 variants x 2 modes x 37 seeds, which is wider in seeds and narrower in families than ours. Not adopted - a family-level null here already rests on 108 cells with page-derived seeds, and the seed axis was itself spent at 6 408 cells in `K-INST-193/196/199` - but recorded as available if java or ANSI ever need a wider seed sweep |
+| Its two family checks (java against the documented `Random(0).nextInt(100) = 60`, ANSI against seed 1 -> 1103527590 mod 29) | **already the map's own rule, and already satisfied**: `analysis/lane_520b_familycheck.json` lists all six families as verified against external authorities, java and ANSI among them. Two intakes have now proposed that check; it exists |
+| "six closures scattered across six records is how a family gets re-swept - put them in one table" | **accepted and built**: `docs/GENERATOR-COVERAGE.md`, generated from the live grid by `analysis/lane_549_coverage_table.py`, 648 cells over 12 family-variant pairs with per-row cell counts, distinct seeds, gap min/median, weakest plant, owning claim and the bound each row does not cover (`K-INST-211`). Generated rather than written because the hand-kept version of this information is exactly what went stale twice this fortnight |
+| "free work left: the coverage table, then `map_ledger frontier`'s 26 claims without evidence" | **the count reproduces exactly: 26.** Nothing added as a claim, but the list is worth naming precisely: 14 of the 26 are `K-OPEN-*` questions, where having no evidence pin is correct, and the remaining twelve (`K-COR-04`, `K-EX-03`, `K-EX-05`, `K-EX-06`, `K-EX-08`, `K-GEN-02`, `K-GEN-08`) are exclusions and generator rows that should carry the artifact they were decided on. Queue row 26 |
+
+And the table immediately earned its keep by correcting one of this map's own claims: the grid's seeds are page-derived,
+101 distinct over 108 glibc cells with seed 1 never appearing, so `K-INST-206`'s "the grid is 594 distinct cells" was
+wrong about the grid - the glibc collapse is real but reaches only lanes that enumerate small integers explicitly
+(`K-INST-212`, superseding it). A generated table catching a hand-written claim in the same turn is the argument for
+generating it.

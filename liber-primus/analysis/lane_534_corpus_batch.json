@@ -1079,6 +1079,26 @@
       "restarts": 1024,
       "score": -3395.08,
       "seconds": 192.1
+    },
+    "L18_69": {
+      "key": "EADEOOEANOECEOIWLNGPNBTX",
+      "len": 179,
+      "length": 18,
+      "page": 69,
+      "per_window": -12.7741,
+      "restarts": 1024,
+      "score": -2248.24,
+      "seconds": 162.0
+    },
+    "L18_70": {
+      "key": "FEUAEOTHIACBTMINGOEEOL",
+      "len": 232,
+      "length": 18,
+      "page": 70,
+      "per_window": -12.95,
+      "restarts": 1024,
+      "score": -2965.54,
+      "seconds": 79.0
     }
   }
 }
