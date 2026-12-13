@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **466** — bounded 98, established 287, open 23, superseded 53, unverified 5
+claims: **467** — bounded 98, established 288, open 23, superseded 53, unverified 5
 
-experiments: **354**
+experiments: **355**
 
 ## Frontier
 
@@ -1287,6 +1287,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-224** [established]: The repeat filter is pairwise. On the 51 unsolved blocks the coincidence rate is depressed at lag 1 only - 0.698 % against a shuffle band of 3.421 % +- 0.175 %, z = -15.54 - while lags 2 to 12 all sit inside their shuffle bands (largest |z| = 2.21 at lag 11). No run-length rule, no third-repetition rule and no lag-2 avoidance is present.
   * This is the premise under every decoder in the map, and it had been assumed from a single number rather than measured as a profile. It matters because the two readings imply different decoders: under a pairwise rule the admissibility of a repair depends only on the rune about to be written, which is what lanes 513/514/519b implement, while a run-length rule would make it depend on the two preceding runes and make the repair window wider. Measured now, at twelve lags with a matched null, the pairwise reading holds and the decoders' shape is right. Note what this does not say: it does not say t…
   * evidence: `analysis/lane_563_lag_profile.json`*, `analysis/lane_563_lag_profile.py`*
+* **K-INST-227** [established]: Per-position sign switching is inside the additive class and needs no enumeration: c = p + s.k with s a function of position is additive under the effective stream s.k, so the floor applies. Even allowing every interrupter-adjacent pair to contribute nothing, the bound is 1.496 % against the corpus's 0.698 %, a factor of 2.1. Verified on the way: a constant-step keystream produces exactly q at the negated step, to six decimals on five steps, and a uniform keystream produces 1/29.
+  * The lane also carries the two mistakes an earlier draft of this argument made, because both are easy to repeat and the first one nearly produced a false retraction of K-INST-220. First, the doublet condition is p_i - p_(i-1) = -(k_i - k_(i-1)), so the plaintext statistic must be the *signed* difference; using the absolute difference folds v and -v together, puts the floor at the wrong index, and made the bound appear 100 times smaller than it is. Second, the floor's *value* depends on the plaintext's word structure - within-word English bottoming at 0.0002 against running English at 0.0016 - …
+  * evidence: `analysis/lane_566_sign_closure.json`*, `analysis/lane_566_sign_closure.py`*
 
 ### 4. Refuted
 
@@ -3260,6 +3263,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Each block against each text: a rigid quadgram screen over 12-rune windows at a 30-rune step, six windows per block, keeping the twelve best offsets per sign; then the exact repair-aware stream decoder of lane 519b on the best candidate. A plant on the longest block fixes what the instrument can see: a 277-rune English text enciphered at offset 400 of agrippa_occult_philosophy_book1_1651jf.txt with five repairs, run through the same screen and the same decoder. Per-page checkpointing, so the artifact is always a consistent prefix and the run is resumable; it ran to 56 of 56.
   * result: Complete: 56 of 56 blocks. Zero of the 56 produced a single 12-rune window above the screen threshold - the best screen rate is 0.000 on every block - so stage 1 kept nothing anywhere. The best decode in the whole sweep is -13.3425 per window (page 72, gibbon_decline_fall_v1.txt at +1 offset 59229); the next two are page 48 at -13.5197 and page 23 at -13.5350. The plant keeps its true offset at rank 0 and its true score is -12.5161 against a null median of -13.8989, so the best corpus cell sits 0.83 nats below a genuine plant and 0.56 above the plant's null median.
   * artifacts: `analysis/lane_529_texts.json`
+* **EXP-568-SIGN-CLOSURE** [pass] Row 4 of the queue: 14.jpg reads with c = p - v(key), so a sign that flips at an interrupter is a shape the book already uses, and no search in this tree has enumerated it. Does the family need enumerating, or does the additive bound already cover it?
+  * method: If the sign is a function of position - an interrupter, a word parity, a line parity - then c_i = p_i + s_i k_i is an additive cipher with effective stream k'_i = s_i k_i, so the doublet identity and the floor of K-INST-220 apply to k' exactly as to k. The lane therefore does two things instead of a search. It verifies the identity itself by enciphering real prose with five constant-step keystreams and checking that the measured doublet rate equals q at the negated step to six decimals, plus a uniform keystream against 1/29. And it states the bound honestly in the way the identity allows: the…
+  * result: Identity verified exactly: step 1 predicts 0.03628 and simulates 0.03628, step 4 0.01967, step 7 0.02734, step 18 0.02989, step 25 0.01805, all with error 0.000000; a uniform keystream simulates 0.03432 against 1/29 = 0.03448. Unspaced q on a 11 744-rune KJV slice: minimum 0.01609 at v = 18, maximum 0.08686, q(0) 0.02614. The generous bound is (1 - 0.0705) x 0.01609 = 0.01496, and the corpus's 0.00698 is 0.467 of it. So every positional sign rule is excluded without enumerating a single key.
+  * artifacts: `analysis/lane_566_sign_closure.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

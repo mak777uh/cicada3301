@@ -1,0 +1,48 @@
+{
+  "argmin": 18,
+  "body_over_bound": 0.4667,
+  "body_rate": 0.00698,
+  "closed": true,
+  "generous_bound": 0.01496,
+  "identity_checks": [
+    {
+      "abs_error": 0.0,
+      "predicted": 0.03628,
+      "simulated": 0.03628,
+      "step": 1
+    },
+    {
+      "abs_error": 0.0,
+      "predicted": 0.01967,
+      "simulated": 0.01967,
+      "step": 4
+    },
+    {
+      "abs_error": 0.0,
+      "predicted": 0.02734,
+      "simulated": 0.02734,
+      "step": 7
+    },
+    {
+      "abs_error": 0.0,
+      "predicted": 0.02989,
+      "simulated": 0.02989,
+      "step": 18
+    },
+    {
+      "abs_error": 0.0,
+      "predicted": 0.01805,
+      "simulated": 0.01805,
+      "step": 25
+    }
+  ],
+  "marker_adjacent_pairs": 828,
+  "marker_adjacent_share": 0.0705,
+  "pairs": 11744,
+  "q_max": 0.08686,
+  "q_min": 0.016095,
+  "q_zero": 0.02614,
+  "runes": 11744,
+  "uniform_simulated": 0.03432,
+  "verdict": "every positional sign rule is inside the additive class and excluded by the floor: even with interrupter-adjacent pairs contributing nothing, the bound is 0.0150 against the corpus's 0.0070"
+}

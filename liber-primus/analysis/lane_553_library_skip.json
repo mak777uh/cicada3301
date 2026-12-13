@@ -143,6 +143,66 @@
       "sign": 1,
       "stage1": -13.1582,
       "text": "plato_symposium.txt"
+    },
+    "28": {
+      "decode_per_window": -13.6128,
+      "gap": 2.1692,
+      "hit": false,
+      "n": 249,
+      "offset": 42532,
+      "repairs": 1,
+      "seconds": 168.3,
+      "sign": 1,
+      "stage1": -13.3151,
+      "text": "herodotus_histories.txt"
+    },
+    "29": {
+      "decode_per_window": -13.6118,
+      "gap": 2.1682,
+      "hit": false,
+      "n": 260,
+      "offset": 54877,
+      "repairs": 1,
+      "seconds": 195.8,
+      "sign": 1,
+      "stage1": -13.0984,
+      "text": "thucydides_peloponnesian_war.txt"
+    },
+    "30": {
+      "decode_per_window": -13.3422,
+      "gap": 1.8986,
+      "hit": false,
+      "n": 135,
+      "offset": 84977,
+      "repairs": 0,
+      "seconds": 151.0,
+      "sign": 1,
+      "stage1": -13.0669,
+      "text": "plato_republic_jowett.txt"
+    },
+    "31": {
+      "decode_per_window": -13.5253,
+      "gap": 2.0817,
+      "hit": false,
+      "n": 152,
+      "offset": 248660,
+      "repairs": 0,
+      "seconds": 109.3,
+      "sign": 1,
+      "stage1": -13.0326,
+      "text": "blavatsky_secret_doctrine_v2.txt"
+    },
+    "32": {
+      "decode_per_window": -13.6517,
+      "gap": 2.2081,
+      "hit": false,
+      "n": 257,
+      "offset": 21869,
+      "repairs": 0,
+      "seconds": 172.1,
+      "sign": 1,
+      "stage1": -13.296,
+      "text": "levi_history_of_magic.txt"
     }
   },
   "convention": "F consumes no keystream",
