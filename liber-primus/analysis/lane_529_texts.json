@@ -3632,6 +3632,135 @@
         }
       ]
     },
+    "54": {
+      "len": 228,
+      "page": 54,
+      "seconds": 224.0,
+      "stage1_max": -12.7833,
+      "stage1_median": -13.3145,
+      "top": [
+        {
+          "decode_per_window": -13.9036,
+          "offset": 939891,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": -1,
+          "stage1": -12.7833,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.7289,
+          "offset": 289444,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -12.9297,
+          "text": "kant_critique_pure_reason.txt"
+        },
+        {
+          "decode_per_window": -13.7559,
+          "offset": 440196,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -12.9332,
+          "text": "homer_iliad.txt"
+        },
+        {
+          "decode_per_window": -13.6674,
+          "offset": 868721,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -12.951,
+          "text": "suetonius_twelve_caesars.txt"
+        },
+        {
+          "decode_per_window": -13.699,
+          "offset": 454637,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -12.994,
+          "text": "stoker_dracula.txt"
+        },
+        {
+          "decode_per_window": -13.7194,
+          "offset": 93415,
+          "repairs": 4,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.0052,
+          "text": "plato_republic_jowett.txt"
+        },
+        {
+          "decode_per_window": -13.7024,
+          "offset": 127178,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.0069,
+          "text": "levi_history_of_magic.txt"
+        },
+        {
+          "decode_per_window": -13.7371,
+          "offset": 133067,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.0249,
+          "text": "dante_inferno_cary.txt"
+        },
+        {
+          "decode_per_window": -13.7291,
+          "offset": 234207,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.0277,
+          "text": "blavatsky_secret_doctrine_v1.txt"
+        },
+        {
+          "decode_per_window": -13.6082,
+          "offset": 439425,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.031,
+          "text": "gibbon_decline_fall_v1.txt"
+        },
+        {
+          "decode_per_window": -13.7028,
+          "offset": 1195668,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.032,
+          "text": "tyndale_new_testament.txt"
+        },
+        {
+          "decode_per_window": -13.7007,
+          "offset": 799850,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.0444,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        }
+      ]
+    },
     "55": {
       "len": 240,
       "page": 55,

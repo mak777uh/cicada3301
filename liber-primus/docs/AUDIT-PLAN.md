@@ -435,3 +435,32 @@ calls "the only explicitly named unclosed task with a ready answer".
 
 No queue row is added for the flag itself because it is now closed. The engine fix joins the queue as row 25, since it is
 the one item an outside reader can trip over repeatedly and it costs a line.
+
+### 2026-12-13 — the primer dimension of autokey, closed with measured power
+
+Autokey looked closed and was not: `K-COR-51` rules it out at every fixed lag 1-30 and `K-INST-123` at lags 1-2 in both
+signs, but in all of those reads the key stream is *implied* — zeros, or plaintext from a fixed earlier position — and a
+classic autokey is keyed by an unknown short primer. The ledger had no record for the word `primer` at all, and this is
+the one family whose structure `K-INST-203` predicts rather than merely permits: an autokey's adjacent differences are the
+plaintext's differences, so its doublet rate is `sum_v q(v) q(-v)` and not 1/29 — the same arithmetic that put pages 03
+and 14 at 1.44 % and 0.75 % with no filter anywhere.
+
+| arm | plant vs random separation | verdict |
+|---|---|---|
+| primer length 1, additive | +0.0185 | no power, not a null |
+| primer length 2, additive | +0.0420 | no power, not a null |
+| **primer length 3, additive** | **+2.4596** | **powered: 54 blocks, 0 hits, closest gap 2.1800** |
+| subtractive, lengths 1-3 | +0.0426…+0.1006 | no power, not a null |
+
+The flat arms are not an accident of the search but a property of the family: with an unknown primer, a wrong guess only
+corrupts the positions congruent to the error modulo the primer length, so `(L-1)/L` of the text survives and the score
+landscape is flat by construction. Only at L = 3 does enough of the text break for the maximisation to see anything.
+
+Median corpus score in the powered arm: **−13.6549** against the random arm's **−13.6786** — the book sits on the noise
+level, 2.18 nats under a bar that a real autokey plant clears with its true primer recovered. `K-INST-208` records it,
+bounded by: primers above three unread, subtractive unread, window = first 240 runes of each block.
+
+Worth writing down about the *instrument*: the first version of this lane searched 4 096 of the 24 389 primers because it
+used the chunk size as the total, and it returned the wrong primer on its own plant. The pre-registered gate caught it
+before a single corpus cell was written — which is the entire argument for gating a lane on its own plant rather than
+trusting a null from it.
