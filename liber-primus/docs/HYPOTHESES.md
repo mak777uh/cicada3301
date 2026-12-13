@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 292 |
+| ПРОВЕРЕНО | 293 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 99 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 362 |
-| **всего записей** | **835** |
+| экспериментов всего | 363 |
+| **всего записей** | **837** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -243,6 +243,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-231` | The C9 V-NULL negative is per-block unconditional over all 54 blocks, and K-INST-228 is withdrawn. The reader computes p = C + sign*K, so a sign +1 cell must be planted as C = p - K; every lane here… | Three diagnoses were filed and all three were the same bug. Lane 567 blamed the pooled bar and reported 28 of 54 covered; K-INST-228 then blamed the family (ansi 8 of 15 void, drand48 9 of 12) and blamed the length hypothesis while correctly rejecting it; lane 571 tried to repair the gap by changing families and recov… | `lane_573_perblock_final.json` |
 | `K-INST-232` | The C9 reader is convention-clean in sign and not in the interrupter. With a rigid key it recovers 1.0000 at both signs when the interrupter consumes a keystream step, and 0.0567 / 0.0648 when it doe… | This is the mechanical version of the check that three turns of this work needed and did not have: a plant and a decoder must agree on orientation, and a bare recovery number cannot tell you that they do. The matrix exists so the next lane can cite a cell instead of rediscovering the mismatch. It also produces somethi… | `lane_574_conventions.json` |
 | `K-INST-233` | The C9 V-NULL class is null under the book's own convention, with every cell measured: 648 cells over 54 blocks, six families, six seeds and both signs, bar recovery minimum 0.972, zero hits, closest… | The value is not the null, which was already known under the other convention, but that this read has a bar demonstrated at each block's own length *and* in the same convention - the two things K-INST-190 was bounded by and K-INST-228 got wrong. The mechanism by which it was possible is K-INST-232's zeroing recipe, wh… | `lane_575_c9_fskip.json` |
+| `K-INST-234` | The periodic ladder is blind to the interrupter convention: it recovers a plant built the book's way at 0.0730, 0.0687 and 0.0687 for lengths 6, 8 and 12, against 1.0000, 1.0000 and 0.9958 when the i… | This is the third instrument found with the same blindness and it is the largest: the generator grid, the library and the prose pool were re-read under the correct convention after K-INST-215, and the ladder - hundreds of lanes across lengths 6 to 18, the map's central body of evidence about key length - was not. The… | `lane_576_ladder_convention.json` |
 | `K-INST-24` | The ladder's decoder recovers real solved pages at their true keys - 0.856 and 0.959 of the plaintext against 0.198 and 0.254 for a wrong key of the same length - so its negatives do not rest on the… | 03.jpg under DIVINITY: 0.856 overlap and score -3.0851, control -4.1235; 14.jpg under FIRFUMFERENFE: 0.959 and -2.8557, control -4.0752. The decode is exact up to the page's first interrupter and drifts after it, because dp_key models a repeat that suppresses a draw and not a rune that carries nothing, so the gap is t… | `lane_365_decoder_on_real.py` |
 | `K-INST-26` | A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key b… | The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviatio… | `qscreen.py` |
 | `K-INST-27` | Seven completed pages of the six-rune sweep are not evidence: they were screened with a pool of 300 chosen by bigrams alone, which is marginal at exactly the level a true key occupies, so they were b… | The checkpoints held one page per shard (blocks 2, 3, 13, 14, 16, 17, 18) with a best score around -3.5 to -3.9 and zero dictionary pairs. Those values are what the screen was expected to produce; they are not a negative on those pages, because the pool could have excluded the key before decoding. The backups are lane… | `rebased_340.py` |
@@ -885,6 +886,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-573-C9-PERBLOCK-FINAL` | Row 5 wanted a per-block, length-matched plant column so the V-NULL negative stops depending on a pooled bar. Lanes 567 and 571 both tried it and bot… | negative | `` |
 | `EXP-574-CONVENTION-MATRIX` | Three turns in a row went wrong the same way: a plant enciphered in one orientation while the decoder inverted another. K-INST-215 found the same cla… | pass | `` |
 | `EXP-575-C9-FSKIP` | Every C9 V-NULL negative in this tree was read with the interrupter consuming keystream, where the reader recovers 1.0000 - but the book's solved pag… | negative | `` |
+| `EXP-576-LADDER-CONVENTION` | K-INST-215 measured that the instrument every lane uses reads a plant built the book's way - F written literally, consuming no keystream - at 0.178,… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

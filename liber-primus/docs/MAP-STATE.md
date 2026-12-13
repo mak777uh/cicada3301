@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **473** — bounded 99, established 292, open 23, superseded 54, unverified 5
+claims: **474** — bounded 99, established 293, open 23, superseded 54, unverified 5
 
-experiments: **362**
+experiments: **363**
 
 ## Frontier
 
@@ -1312,6 +1312,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-233** [established]: The C9 V-NULL class is null under the book's own convention, with every cell measured: 648 cells over 54 blocks, six families, six seeds and both signs, bar recovery minimum 0.972, zero hits, closest gap 1.4491 nats and median 1.9734. Together with K-INST-231, which covers the same class with the interrupter consuming keystream, the class is now closed in both conventions the book could use.
   * The value is not the null, which was already known under the other convention, but that this read has a bar demonstrated at each block's own length *and* in the same convention - the two things K-INST-190 was bounded by and K-INST-228 got wrong. The mechanism by which it was possible is K-INST-232's zeroing recipe, which needs no change to the vendored reader: at a frozen interrupter the ciphertext is F and the plaintext is F, so the reader needs K = 0 there and its rigid indexing then reproduces the skip. Two limits worth stating: the six families are the same six the tree already sweeps, so…
   * evidence: `analysis/lane_575_c9_fskip.json`*, `analysis/lane_575_c9_fskip.py`*
+* **K-INST-234** [established]: The periodic ladder is blind to the interrupter convention: it recovers a plant built the book's way at 0.0730, 0.0687 and 0.0687 for lengths 6, 8 and 12, against 1.0000, 1.0000 and 0.9958 when the interrupter consumes a key step. Its nulls over lengths 6 to 18 therefore hold under the consuming convention only, while K-COR-73 and K-INST-215 show the solved pages use the other one, so the ladder's negatives are conditional rather than established.
+  * This is the third instrument found with the same blindness and it is the largest: the generator grid, the library and the prose pool were re-read under the correct convention after K-INST-215, and the ladder - hundreds of lanes across lengths 6 to 18, the map's central body of evidence about key length - was not. The same failure appeared in the C9 reader last turn, where the fix was a key-zeroing recipe (K-INST-232); here the fix is cheaper still: strip the interrupters from the ciphertext, decode the 96.4 % core with the periodic instrument, and re-insert them, which is exactly the shape la…
+  * evidence: `analysis/lane_576_ladder_convention.json`*, `analysis/lane_576_ladder_convention.py`*
 
 ### 4. Refuted
 
@@ -3317,6 +3320,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: The whole read was repeated under the F-skipped convention using lane 574's recipe: the key stream is zeroed at each interrupter position and uncompressed elsewhere, so the rigid reader reproduces the skipping exactly. All 54 blocks, six families, six seeds, both signs. Every cell is judged against a plant built at the same block's length in the same convention and family, with a sign-aware and convention-aware encoder, and a plant that fails to recover marks the cell unmeasured rather than null.
   * result: 648 cells, 648 measured, bar recovery minimum 0.972, zero hits. Closest gap 1.4491 nats, median 1.9734. So the C9 class is null under the book's own convention as well, and for the first time every cell of that read has a bar that was demonstrated to work at its own length in its own convention.
   * artifacts: `analysis/lane_575_c9_fskip.json`
+* **EXP-576-LADDER-CONVENTION** [pass] K-INST-215 measured that the instrument every lane uses reads a plant built the book's way - F written literally, consuming no keystream - at 0.178, and the generator families, the library, the prose pool, the block-as-key pairing, the deck and the autokey primer were all re-read because of it. The periodic ladder, lengths six to eighteen, was not, and it is the largest single body of nulls in the map. Can the ladder's own instrument read a plant built the way the book's solved pages are built?
+  * method: A 240-rune English plant with seven interrupters (2.9 %, the book's order of magnitude) was enciphered under a periodic key at lengths 6, 8 and 12, in both conventions - the key cursor frozen at each interrupter, and the key advanced on it - and decoded by lane 503's own instrument at the true key, so the test isolates the convention from the search. Recovery is counted over the enciphered positions only.
+  * result: Book's convention: recovery 0.0730 at L=6, 0.0687 at L=8, 0.0687 at L=12. Consuming convention: 1.0000, 1.0000, 0.9958. So the ladder is blind to the convention the book's own solved pages demonstrate (K-COR-73: 03.jpg is a Vigenere under DIVINITY with seven interrupters), and every length-6-to-18 null it has produced is a statement about the consuming convention.
+  * artifacts: `analysis/lane_576_ladder_convention.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

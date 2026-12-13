@@ -1,0 +1,34 @@
+{
+  "cells": {
+    "L12": {
+      "length": 12,
+      "recovery_consume_convention": 0.9958,
+      "recovery_skip_convention": 0.0687,
+      "score_consume": -2711.6622,
+      "score_skip": -2783.4666
+    },
+    "L6": {
+      "length": 6,
+      "recovery_consume_convention": 1.0,
+      "recovery_skip_convention": 0.073,
+      "score_consume": -2713.8613,
+      "score_skip": -2793.5152
+    },
+    "L8": {
+      "length": 8,
+      "recovery_consume_convention": 1.0,
+      "recovery_skip_convention": 0.0687,
+      "score_consume": -2713.8613,
+      "score_skip": -2773.1744
+    }
+  },
+  "ladder_blind": true,
+  "plant": {
+    "core": 233,
+    "interrupters": 7,
+    "runes": 240
+  },
+  "recovery_consume_max": 1.0,
+  "recovery_skip_min": 0.0687,
+  "verdict": "the ladder is blind to the interrupter convention, so its nulls are conditional on the consuming convention"
+}

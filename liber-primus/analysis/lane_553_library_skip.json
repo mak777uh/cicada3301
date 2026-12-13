@@ -359,6 +359,18 @@
       "sign": 1,
       "stage1": -13.1973,
       "text": "cervantes_don_quixote_ormsby.txt"
+    },
+    "46": {
+      "decode_per_window": -13.6117,
+      "gap": 2.1681,
+      "hit": false,
+      "n": 255,
+      "offset": 94184,
+      "repairs": 0,
+      "seconds": 178.9,
+      "sign": 1,
+      "stage1": -13.1021,
+      "text": "arabian_nights_burton_v1.txt"
     }
   },
   "convention": "F consumes no keystream",
