@@ -42,3 +42,5 @@
   page 54  stage1 max -12.7833  best screen 0.000 (bible_douay_rheims.txt/-1@939891) decode -13.9036  224s
   page 19  stage1 max -12.8837  best screen 0.000 (kjv.txt/+1@284723) decode -13.6500  230s
   page 49  stage1 max -12.6667  best screen 0.000 (arabian_nights_lane.txt/+1@160191) decode -13.5662  573s
+  page 39  stage1 max -12.9202  best screen 0.000 (kjv.txt/+1@1708095) decode -13.6557  343s
+  page 23  stage1 max -12.5988  best screen 0.000 (bible_douay_rheims.txt/+1@2288167) decode -13.5350  228s

@@ -1,0 +1,22 @@
+{
+  "arms": {
+    "as_is": {
+      "kept": true,
+      "rank_of_true": 0,
+      "span": 284922,
+      "true_score": -11.4764
+    },
+    "skip_aware": {
+      "kept": true,
+      "rank_of_true": 0,
+      "span": 277122,
+      "true_score": -11.5015
+    }
+  },
+  "key_text": "kjv.txt",
+  "n_core": 269,
+  "n_full": 277,
+  "page": 45,
+  "true_offset": 400,
+  "verdict": "the screen survives the convention and the leg is a re-run"
+}

@@ -1,0 +1,20 @@
+arm1 mt19937 : current instrument recovers 0.1784 (per window -13.5162) | skip-aware 1.0000 (per window -11.2095)
+arm1 glibc   : current instrument recovers 0.1859 (per window -13.4341) | skip-aware 1.0000 (per window -11.2095)
+
+arm1 minimum recovery 0.1784 -> arm 2 runs
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:132: RuntimeWarning: overflow encountered in scalar multiply
+  mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:136: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:146: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+plant ceiling under the skip convention: -11.2095
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_551_interrupter_skip.py", line 165, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_551_interrupter_skip.py", line 142, in main
+    for (name, variant), _ in ((k, None) for k in plant):
+        ^^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)

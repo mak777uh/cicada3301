@@ -1,0 +1,23 @@
+{
+  "cells": {
+    "16": {
+      "decode_per_window": -13.6425,
+      "gap": 2.1989,
+      "hit": false,
+      "n": 248,
+      "offset": 279427,
+      "repairs": 1,
+      "seconds": 180.4,
+      "sign": 1,
+      "stage1": -13.2344,
+      "text": "hesiod_theogony_works.txt"
+    }
+  },
+  "convention": "F consumes no keystream",
+  "plant": {
+    "n": 200,
+    "score": -11.4436,
+    "text": "mabinogion.txt"
+  },
+  "texts": 87
+}

@@ -665,6 +665,135 @@
         }
       ]
     },
+    "23": {
+      "len": 208,
+      "page": 23,
+      "seconds": 228.4,
+      "stage1_max": -12.5988,
+      "stage1_median": -13.2781,
+      "top": [
+        {
+          "decode_per_window": -13.535,
+          "offset": 2288167,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.5988,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.6179,
+          "offset": 879032,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.8286,
+          "text": "plato_republic_jowett.txt"
+        },
+        {
+          "decode_per_window": -13.8814,
+          "offset": 1245250,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.8781,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.598,
+          "offset": 68889,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.8811,
+          "text": "cicero_tusculan_disputations.txt"
+        },
+        {
+          "decode_per_window": -13.6663,
+          "offset": 227716,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.8906,
+          "text": "levi_history_of_magic.txt"
+        },
+        {
+          "decode_per_window": -13.6345,
+          "offset": 783893,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.8911,
+          "text": "melville_moby_dick.txt"
+        },
+        {
+          "decode_per_window": -13.6442,
+          "offset": 62218,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9308,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.6442,
+          "offset": 61413,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9308,
+          "text": "kjb_genesis.txt"
+        },
+        {
+          "decode_per_window": -13.6442,
+          "offset": 1595080,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9504,
+          "text": "cervantes_don_quixote_ormsby.txt"
+        },
+        {
+          "decode_per_window": -13.933,
+          "offset": 1817290,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9552,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.6134,
+          "offset": 299425,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.957,
+          "text": "gospel_of_buddha_carus.txt"
+        },
+        {
+          "decode_per_window": -13.7198,
+          "offset": 320753,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9655,
+          "text": "cicero_tusculan_disputations.txt"
+        }
+      ]
+    },
     "24": {
       "len": 255,
       "page": 24,
@@ -2210,6 +2339,135 @@
           "sign": 1,
           "stage1": -13.0319,
           "text": "kjv.txt"
+        }
+      ]
+    },
+    "39": {
+      "len": 213,
+      "page": 39,
+      "seconds": 342.9,
+      "stage1_max": -12.9202,
+      "stage1_median": -13.3105,
+      "top": [
+        {
+          "decode_per_window": -13.6557,
+          "offset": 1708095,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9202,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.6557,
+          "offset": 13495,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9202,
+          "text": "kjb_isaiah.txt"
+        },
+        {
+          "decode_per_window": -13.9715,
+          "offset": 3631987,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9524,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.9605,
+          "offset": 43460,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9722,
+          "text": "lovecraft_colour_out_of_space.txt"
+        },
+        {
+          "decode_per_window": -13.8685,
+          "offset": 692068,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9803,
+          "text": "blavatsky_secret_doctrine_v1.txt"
+        },
+        {
+          "decode_per_window": -13.7115,
+          "offset": 62753,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9819,
+          "text": "ovid_metamorphoses.txt"
+        },
+        {
+          "decode_per_window": -13.6732,
+          "offset": 61838,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.9984,
+          "text": "agrippa_occult_philosophy_book2_1651jf.txt"
+        },
+        {
+          "decode_per_window": -13.8299,
+          "offset": 768143,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0021,
+          "text": "thucydides_peloponnesian_war.txt"
+        },
+        {
+          "decode_per_window": -13.717,
+          "offset": 19774,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0462,
+          "text": "lovecraft_shunned_house.txt"
+        },
+        {
+          "decode_per_window": -13.7364,
+          "offset": 1578761,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0479,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.6591,
+          "offset": 107587,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0513,
+          "text": "homer_odyssey_butler.txt"
+        },
+        {
+          "decode_per_window": -13.692,
+          "offset": 152879,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0538,
+          "text": "virgil_aeneid_latin.txt"
         }
       ]
     },
