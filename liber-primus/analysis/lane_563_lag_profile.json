@@ -1,0 +1,94 @@
+{
+  "anomalous": [
+    1
+  ],
+  "blocks": 51,
+  "pairs": 11744,
+  "table": {
+    "1": {
+      "corpus": 0.00698,
+      "null_mean": 0.03421,
+      "null_sd": 0.001752,
+      "verdict": "deficit",
+      "z": -15.54
+    },
+    "2": {
+      "corpus": 0.03447,
+      "null_mean": 0.03432,
+      "null_sd": 0.001761,
+      "verdict": "null",
+      "z": 0.08
+    },
+    "3": {
+      "corpus": 0.03341,
+      "null_mean": 0.03433,
+      "null_sd": 0.001684,
+      "verdict": "null",
+      "z": -0.54
+    },
+    "4": {
+      "corpus": 0.03554,
+      "null_mean": 0.03429,
+      "null_sd": 0.001822,
+      "verdict": "null",
+      "z": 0.69
+    },
+    "5": {
+      "corpus": 0.03752,
+      "null_mean": 0.03422,
+      "null_sd": 0.00164,
+      "verdict": "null",
+      "z": 2.01
+    },
+    "6": {
+      "corpus": 0.03586,
+      "null_mean": 0.03423,
+      "null_sd": 0.001567,
+      "verdict": "null",
+      "z": 1.04
+    },
+    "7": {
+      "corpus": 0.03418,
+      "null_mean": 0.03437,
+      "null_sd": 0.001744,
+      "verdict": "null",
+      "z": -0.11
+    },
+    "8": {
+      "corpus": 0.03372,
+      "null_mean": 0.03402,
+      "null_sd": 0.001552,
+      "verdict": "null",
+      "z": -0.19
+    },
+    "9": {
+      "corpus": 0.03546,
+      "null_mean": 0.03434,
+      "null_sd": 0.001601,
+      "verdict": "null",
+      "z": 0.7
+    },
+    "10": {
+      "corpus": 0.03447,
+      "null_mean": 0.03425,
+      "null_sd": 0.001781,
+      "verdict": "null",
+      "z": 0.13
+    },
+    "11": {
+      "corpus": 0.03044,
+      "null_mean": 0.03426,
+      "null_sd": 0.001726,
+      "verdict": "null",
+      "z": -2.21
+    },
+    "12": {
+      "corpus": 0.03326,
+      "null_mean": 0.03428,
+      "null_sd": 0.00166,
+      "verdict": "null",
+      "z": -0.61
+    }
+  },
+  "verdict": "pairwise: the deficit lives at lag 1 alone"
+}

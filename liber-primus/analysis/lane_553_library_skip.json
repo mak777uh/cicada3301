@@ -119,6 +119,18 @@
       "sign": 1,
       "stage1": -13.0294,
       "text": "lovecraft_mountains_madness.txt"
+    },
+    "26": {
+      "decode_per_window": -13.6033,
+      "gap": 2.1597,
+      "hit": false,
+      "n": 256,
+      "offset": 256487,
+      "repairs": 1,
+      "seconds": 475.1,
+      "sign": 1,
+      "stage1": -13.1254,
+      "text": "bible_douay_rheims.txt"
     }
   },
   "convention": "F consumes no keystream",

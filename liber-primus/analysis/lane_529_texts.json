@@ -6857,6 +6857,135 @@
         }
       ]
     },
+    "71": {
+      "len": 76,
+      "page": 71,
+      "seconds": 452.4,
+      "stage1_max": -12.3165,
+      "stage1_median": -12.8739,
+      "top": [
+        {
+          "decode_per_window": -13.9519,
+          "offset": 60469,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.3165,
+          "text": "plato_timaeus.txt"
+        },
+        {
+          "decode_per_window": -13.2935,
+          "offset": 81701,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.3301,
+          "text": "melville_moby_dick.txt"
+        },
+        {
+          "decode_per_window": -13.3652,
+          "offset": 29785,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.3323,
+          "text": "bacon_novum_organum.txt"
+        },
+        {
+          "decode_per_window": -13.3371,
+          "offset": 34056,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.3344,
+          "text": "shakespeare_hamlet.txt"
+        },
+        {
+          "decode_per_window": -13.3953,
+          "offset": 146832,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.339,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.9007,
+          "offset": 1175897,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.3686,
+          "text": "cervantes_don_quixote_ormsby.txt"
+        },
+        {
+          "decode_per_window": -13.8523,
+          "offset": 751015,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.3704,
+          "text": "cicero_tusculan_disputations.txt"
+        },
+        {
+          "decode_per_window": -13.3962,
+          "offset": 54726,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.3753,
+          "text": "virgil_aeneid_latin.txt"
+        },
+        {
+          "decode_per_window": -13.3429,
+          "offset": 746805,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.4227,
+          "text": "blavatsky_secret_doctrine_v1.txt"
+        },
+        {
+          "decode_per_window": -13.8567,
+          "offset": 408550,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.4416,
+          "text": "cicero_tusculan_disputations.txt"
+        },
+        {
+          "decode_per_window": -13.3998,
+          "offset": 146481,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": 1,
+          "stage1": -12.4563,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.8503,
+          "offset": 1845434,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 3,
+          "sign": -1,
+          "stage1": -12.457,
+          "text": "bible_douay_rheims.txt"
+        }
+      ]
+    },
     "72": {
       "len": 85,
       "page": 72,
