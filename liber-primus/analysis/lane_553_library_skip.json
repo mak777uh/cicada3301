@@ -227,6 +227,78 @@
       "sign": 1,
       "stage1": -12.9454,
       "text": "melville_moby_dick.txt"
+    },
+    "35": {
+      "decode_per_window": -13.6187,
+      "gap": 2.1751,
+      "hit": false,
+      "n": 259,
+      "offset": 223601,
+      "repairs": 0,
+      "seconds": 173.9,
+      "sign": 1,
+      "stage1": -13.1332,
+      "text": "homer_odyssey_butler.txt"
+    },
+    "36": {
+      "decode_per_window": -13.6088,
+      "gap": 2.1652,
+      "hit": false,
+      "n": 262,
+      "offset": 88662,
+      "repairs": 2,
+      "seconds": 171.1,
+      "sign": 1,
+      "stage1": -13.108,
+      "text": "agrippa_occult_philosophy_book2_1651jf.txt"
+    },
+    "37": {
+      "decode_per_window": -13.6234,
+      "gap": 2.1798,
+      "hit": false,
+      "n": 265,
+      "offset": 158817,
+      "repairs": 3,
+      "seconds": 176.2,
+      "sign": 1,
+      "stage1": -13.1477,
+      "text": "homer_odyssey_butler.txt"
+    },
+    "38": {
+      "decode_per_window": -13.389,
+      "gap": 1.9454,
+      "hit": false,
+      "n": 125,
+      "offset": 141221,
+      "repairs": 2,
+      "seconds": 89.4,
+      "sign": 1,
+      "stage1": -13.089,
+      "text": "voltaire_candide.txt"
+    },
+    "39": {
+      "decode_per_window": -13.5288,
+      "gap": 2.0852,
+      "hit": false,
+      "n": 206,
+      "offset": 161183,
+      "repairs": 0,
+      "seconds": 149.3,
+      "sign": 1,
+      "stage1": -13.019,
+      "text": "plato_republic_jowett.txt"
+    },
+    "40": {
+      "decode_per_window": -13.5484,
+      "gap": 2.1048,
+      "hit": false,
+      "n": 258,
+      "offset": 365462,
+      "repairs": 2,
+      "seconds": 174.1,
+      "sign": 1,
+      "stage1": -13.1264,
+      "text": "virgil_aeneid_dryden.txt"
     }
   },
   "convention": "F consumes no keystream",

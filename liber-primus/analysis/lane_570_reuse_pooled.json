@@ -1,0 +1,45 @@
+{
+  "null_pooled": [
+    28.6,
+    7.9
+  ],
+  "null_summed": [
+    35710.9,
+    255.5
+  ],
+  "observed_pooled": 27.1,
+  "observed_summed": 35720.5,
+  "pages": 51,
+  "pairs": 1275,
+  "shared_stream_control": {
+    "pooled": 17311.8,
+    "summed": 55156.4,
+    "z_pooled": 2188.9,
+    "z_summed": 76.1
+  },
+  "top_bins": [
+    [
+      25,
+      8977
+    ],
+    [
+      12,
+      8972
+    ],
+    [
+      22,
+      8969
+    ],
+    [
+      21,
+      8959
+    ],
+    [
+      19,
+      8958
+    ]
+  ],
+  "verdict": "no page-wide stream reuse: the pooled test has power 76 sigma against a shared stream and reads +0.04 sigma on the corpus",
+  "z_pooled": -0.19,
+  "z_summed": 0.04
+}

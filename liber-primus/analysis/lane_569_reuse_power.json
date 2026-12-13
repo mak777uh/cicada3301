@@ -1,0 +1,29 @@
+{
+  "comparisons": 21675,
+  "expected_false_count": 0.104,
+  "needed_overlap": {
+    "3sigma": 493,
+    "4sigma": 657,
+    "5sigma": 821
+  },
+  "null_max_max": 85.15,
+  "null_max_median": 68.44,
+  "null_max_p99": 81.43,
+  "observed_best": {
+    "chi2": 74.15,
+    "offset": 0,
+    "overlap": 269,
+    "page_a": 28,
+    "page_b": 42
+  },
+  "power_by_overlap": {
+    "240": 0.0,
+    "400": 0.0,
+    "490": 0.0,
+    "600": 0.0,
+    "800": 0.002
+  },
+  "separation_at_240": 10.94,
+  "survival_at_best": 4.799432139266104e-06,
+  "verdict": "the reuse door is below power rather than closed: the best corpus pair is an ordinary draw from a 21 675-comparison null, and a shared stream would need roughly 493 runes of overlap to reach three sigma, against the book's ~240-rune pages"
+}

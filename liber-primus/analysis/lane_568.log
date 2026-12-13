@@ -1,0 +1,137 @@
+shared-stream chi2: median 38.4, 5th pct 23.1
+independent    chi2: median 27.4, 99.99th pct 50.9, max 51.0
+power at the null's 99.99th percentile (50.9): 0.133
+
+1275 page pairs, 17 offsets each, 21675 comparisons
+closest five (chi2, page_i, page_j, offset, overlap):
+  74.1  pages 28/42  offset +0  overlap 269
+  71.5  pages 4 /45  offset -1  overlap 260
+  67.9  pages 35/38  offset +1  overlap 228
+  66.0  pages 4 /12  offset +8  overlap 253
+  65.4  pages 35/40  offset +4  overlap 231
+candidates above the null maximum 51.0: 122
+  HIT 58.6 pages 2/16 offset +6 overlap 195
+  HIT 56.3 pages 2/29 offset +3 overlap 198
+  HIT 63.0 pages 2/51 offset +3 overlap 198
+  HIT 59.9 pages 4/10 offset -3 overlap 258
+  HIT 66.0 pages 4/12 offset +8 overlap 253
+  HIT 54.2 pages 4/15 offset +8 overlap 159
+  HIT 51.6 pages 4/21 offset -1 overlap 260
+  HIT 60.5 pages 4/27 offset +2 overlap 234
+  HIT 64.6 pages 4/30 offset +1 overlap 260
+  HIT 59.4 pages 4/36 offset -7 overlap 231
+  HIT 71.5 pages 4/45 offset -1 overlap 260
+  HIT 59.8 pages 4/54 offset +1 overlap 76
+  HIT 55.1 pages 7/34 offset -5 overlap 203
+  HIT 51.6 pages 7/37 offset +2 overlap 206
+  HIT 63.8 pages 8/9 offset +3 overlap 252
+  HIT 54.4 pages 8/17 offset -8 overlap 247
+  HIT 61.7 pages 8/27 offset -6 overlap 228
+  HIT 52.9 pages 8/29 offset +1 overlap 254
+  HIT 55.9 pages 8/38 offset -5 overlap 223
+  HIT 55.1 pages 8/52 offset -8 overlap 171
+  HIT 52.5 pages 9/33 offset -8 overlap 206
+  HIT 56.4 pages 9/41 offset +0 overlap 268
+  HIT 53.2 pages 9/55 offset +5 overlap 85
+  HIT 53.0 pages 10/19 offset +7 overlap 256
+  HIT 56.8 pages 10/30 offset +1 overlap 262
+  HIT 51.8 pages 10/40 offset -3 overlap 228
+  HIT 52.2 pages 11/18 offset -7 overlap 253
+  HIT 52.9 pages 11/23 offset +3 overlap 213
+  HIT 53.3 pages 11/47 offset -6 overlap 267
+  HIT 55.7 pages 12/34 offset +2 overlap 259
+  HIT 54.6 pages 12/40 offset -8 overlap 223
+  HIT 61.0 pages 12/53 offset +4 overlap 232
+  HIT 54.6 pages 13/33 offset +4 overlap 214
+  HIT 51.8 pages 13/37 offset +5 overlap 228
+  HIT 52.8 pages 13/40 offset +3 overlap 231
+  HIT 54.9 pages 13/56 offset +7 overlap 95
+  HIT 51.9 pages 15/36 offset +2 overlap 157
+  HIT 52.7 pages 16/21 offset +6 overlap 261
+  HIT 51.5 pages 16/28 offset -3 overlap 264
+  HIT 51.8 pages 17/19 offset +6 overlap 267
+  HIT 51.6 pages 17/25 offset +8 overlap 265
+  HIT 51.8 pages 17/26 offset +7 overlap 265
+  HIT 56.7 pages 17/34 offset -5 overlap 256
+  HIT 52.5 pages 17/37 offset -2 overlap 226
+  HIT 51.3 pages 17/44 offset +4 overlap 269
+  HIT 52.6 pages 18/31 offset -1 overlap 259
+  HIT 56.8 pages 18/33 offset +6 overlap 214
+  HIT 56.9 pages 18/38 offset +5 overlap 228
+  HIT 55.9 pages 18/54 offset -6 overlap 70
+  HIT 51.5 pages 19/23 offset +0 overlap 213
+  HIT 55.2 pages 20/22 offset +0 overlap 131
+  HIT 58.6 pages 20/29 offset -4 overlap 265
+  HIT 55.7 pages 20/39 offset -4 overlap 236
+  HIT 57.4 pages 20/41 offset +5 overlap 264
+  HIT 52.2 pages 20/44 offset +2 overlap 267
+  HIT 64.8 pages 21/23 offset -3 overlap 210
+  HIT 54.8 pages 21/31 offset -2 overlap 267
+  HIT 51.9 pages 21/32 offset -7 overlap 114
+  HIT 51.3 pages 22/34 offset -4 overlap 127
+  HIT 54.1 pages 22/35 offset -4 overlap 127
+  HIT 53.8 pages 23/33 offset +2 overlap 211
+  HIT 54.4 pages 23/43 offset +5 overlap 208
+  HIT 54.0 pages 23/50 offset -5 overlap 87
+  HIT 56.1 pages 24/32 offset +1 overlap 121
+  HIT 51.4 pages 24/40 offset -1 overlap 230
+  HIT 62.7 pages 25/47 offset +5 overlap 268
+  HIT 51.1 pages 26/29 offset -7 overlap 258
+  HIT 53.5 pages 26/36 offset +1 overlap 238
+  HIT 52.1 pages 26/46 offset +8 overlap 257
+  HIT 60.5 pages 26/48 offset +3 overlap 262
+  HIT 61.6 pages 26/50 offset -1 overlap 91
+  HIT 51.6 pages 27/33 offset -6 overlap 208
+  HIT 56.9 pages 27/38 offset +0 overlap 228
+  HIT 51.8 pages 28/37 offset +7 overlap 228
+  HIT 74.1 pages 28/42 offset +0 overlap 269
+  HIT 57.9 pages 28/52 offset -1 overlap 178
+  HIT 53.9 pages 29/36 offset +7 overlap 238
+  HIT 60.1 pages 30/48 offset -7 overlap 256
+  HIT 55.0 pages 31/35 offset -3 overlap 266
+  HIT 51.1 pages 31/41 offset +0 overlap 269
+  HIT 52.2 pages 31/46 offset +8 overlap 261
+  HIT 52.5 pages 31/55 offset +2 overlap 85
+  HIT 51.1 pages 32/35 offset +3 overlap 118
+  HIT 52.5 pages 32/37 offset +1 overlap 120
+  HIT 51.8 pages 32/44 offset +4 overlap 117
+  HIT 52.6 pages 32/49 offset +4 overlap 66
+  HIT 53.0 pages 33/36 offset -6 overlap 208
+  HIT 57.5 pages 33/39 offset +1 overlap 213
+  HIT 57.4 pages 33/42 offset -3 overlap 211
+  HIT 54.3 pages 33/45 offset +7 overlap 207
+  HIT 55.9 pages 33/55 offset +5 overlap 85
+  HIT 52.5 pages 34/44 offset -8 overlap 253
+  HIT 53.1 pages 34/51 offset -7 overlap 254
+  HIT 52.1 pages 34/54 offset -4 overlap 72
+  HIT 67.9 pages 35/38 offset +1 overlap 228
+  HIT 65.4 pages 35/40 offset +4 overlap 231
+  HIT 56.8 pages 35/52 offset -2 overlap 177
+  HIT 51.8 pages 36/39 offset -6 overlap 232
+  HIT 52.2 pages 36/52 offset +1 overlap 179
+  HIT 51.1 pages 37/42 offset +1 overlap 227
+  HIT 53.7 pages 37/54 offset +6 overlap 76
+  HIT 63.4 pages 37/56 offset +2 overlap 95
+  HIT 51.3 pages 38/39 offset -8 overlap 220
+  HIT 56.0 pages 38/47 offset -7 overlap 221
+  HIT 55.2 pages 38/55 offset +4 overlap 85
+  HIT 64.1 pages 39/49 offset +8 overlap 66
+  HIT 51.2 pages 40/41 offset -1 overlap 230
+  HIT 53.1 pages 41/42 offset +6 overlap 267
+  HIT 57.9 pages 41/44 offset -6 overlap 267
+  HIT 53.9 pages 42/43 offset +2 overlap 270
+  HIT 53.4 pages 42/55 offset -1 overlap 84
+  HIT 52.4 pages 44/56 offset +3 overlap 95
+  HIT 54.4 pages 45/48 offset +5 overlap 265
+  HIT 52.2 pages 46/48 offset +3 overlap 267
+  HIT 58.0 pages 46/50 offset +4 overlap 92
+  HIT 56.7 pages 47/51 offset +5 overlap 263
+  HIT 56.0 pages 47/52 offset -5 overlap 174
+  HIT 51.4 pages 48/53 offset -5 overlap 227
+  HIT 52.1 pages 49/51 offset -6 overlap 60
+  HIT 60.0 pages 52/55 offset +6 overlap 85
+  HIT 56.2 pages 52/56 offset -3 overlap 92
+  HIT 59.3 pages 54/55 offset +6 overlap 70
+
+reuse candidates found - 122 pairs
+wrote /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_568_reuse.json
