@@ -3503,6 +3503,135 @@
         }
       ]
     },
+    "53": {
+      "len": 228,
+      "page": 53,
+      "seconds": 362.1,
+      "stage1_max": -12.9165,
+      "stage1_median": -13.2865,
+      "top": [
+        {
+          "decode_per_window": -13.6522,
+          "offset": 65607,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -12.9165,
+          "text": "leibniz_theodicy.txt"
+        },
+        {
+          "decode_per_window": -13.6829,
+          "offset": 506833,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -12.97,
+          "text": "ovid_metamorphoses_viii_xv.txt"
+        },
+        {
+          "decode_per_window": -13.6123,
+          "offset": 295317,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -12.9818,
+          "text": "virgil_aeneid_latin.txt"
+        },
+        {
+          "decode_per_window": -13.6982,
+          "offset": 1343829,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.004,
+          "text": "blavatsky_secret_doctrine_v1.txt"
+        },
+        {
+          "decode_per_window": -13.8462,
+          "offset": 48541,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": -1,
+          "stage1": -13.0061,
+          "text": "plato_republic_jowett.txt"
+        },
+        {
+          "decode_per_window": -13.8876,
+          "offset": 140450,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": -1,
+          "stage1": -13.0193,
+          "text": "dante_inferno_longfellow.txt"
+        },
+        {
+          "decode_per_window": -13.6975,
+          "offset": 122750,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.0194,
+          "text": "levi_history_of_magic.txt"
+        },
+        {
+          "decode_per_window": -13.8912,
+          "offset": 26805,
+          "repairs": 4,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": -1,
+          "stage1": -13.0357,
+          "text": "poe_tales_vol2.txt"
+        },
+        {
+          "decode_per_window": -13.8912,
+          "offset": 418432,
+          "repairs": 4,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": -1,
+          "stage1": -13.0357,
+          "text": "poe_complete_works.txt"
+        },
+        {
+          "decode_per_window": -13.8443,
+          "offset": 1936430,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": -1,
+          "stage1": -13.0386,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.735,
+          "offset": 1623126,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.0423,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.6587,
+          "offset": 177847,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 8,
+          "sign": 1,
+          "stage1": -13.0432,
+          "text": "levi_history_of_magic.txt"
+        }
+      ]
+    },
     "55": {
       "len": 240,
       "page": 55,

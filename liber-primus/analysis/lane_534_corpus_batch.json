@@ -969,6 +969,36 @@
       "restarts": 1024,
       "score": -2957.15,
       "seconds": 83.9
+    },
+    "L18_57": {
+      "key": "AEACAENGHMAESHCIAEIHOENX",
+      "len": 273,
+      "length": 18,
+      "page": 57,
+      "per_window": -13.1486,
+      "restarts": 1024,
+      "score": -3550.13,
+      "seconds": 162.1
+    },
+    "L18_58": {
+      "key": "IAUGEOEOTHNTHDEPPXOECTHOET",
+      "len": 272,
+      "length": 18,
+      "page": 58,
+      "per_window": -13.1043,
+      "restarts": 1024,
+      "score": -3525.05,
+      "seconds": 73.9
+    },
+    "L18_59": {
+      "key": "MUEAYAEGOOEWXGNYROEFON",
+      "len": 274,
+      "length": 18,
+      "page": 59,
+      "per_window": -13.0802,
+      "restarts": 1024,
+      "score": -3544.75,
+      "seconds": 70.7
     }
   }
 }

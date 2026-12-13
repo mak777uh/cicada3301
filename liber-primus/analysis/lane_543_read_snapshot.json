@@ -1,0 +1,55 @@
+{
+  "body_runes": 12899,
+  "cells": {
+    "glibc/0": {
+      "family": "glibc",
+      "gap": 2.7833,
+      "per_window": -13.846,
+      "plant": -11.0627,
+      "repairs": 119,
+      "seconds": 149.1,
+      "seed": 0
+    },
+    "mt19937/0": {
+      "family": "mt19937",
+      "gap": 2.7786,
+      "per_window": -13.8413,
+      "plant": -11.0627,
+      "repairs": 118,
+      "seconds": 163.3,
+      "seed": 0
+    },
+    "mt19937/1": {
+      "family": "mt19937",
+      "gap": 2.7868,
+      "per_window": -13.8495,
+      "plant": -11.0627,
+      "repairs": 144,
+      "seconds": 153.1,
+      "seed": 1
+    },
+    "mt19937/2": {
+      "family": "mt19937",
+      "gap": 2.7843,
+      "per_window": -13.847,
+      "plant": -11.0627,
+      "repairs": 157,
+      "seconds": 151.8,
+      "seed": 2
+    }
+  },
+  "gate": {
+    "L12899/reps0.85": {
+      "body": 12899,
+      "family": "mt19937",
+      "found": 371,
+      "per_window": -11.0627,
+      "planted_repairs": 371,
+      "recovery": 1.0,
+      "reps": 0.85,
+      "seconds": 126.0,
+      "seed": 3301
+    }
+  },
+  "note": "frozen at the moment K-INST-205 was filed: the gate plus the four cells the claim quotes, before the lane wrote a fifth"
+}

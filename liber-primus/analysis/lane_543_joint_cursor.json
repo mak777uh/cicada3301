@@ -10,6 +10,24 @@
       "seconds": 149.1,
       "seed": 0
     },
+    "glibc/1": {
+      "family": "glibc",
+      "gap": 2.7833,
+      "per_window": -13.846,
+      "plant": -11.0627,
+      "repairs": 119,
+      "seconds": 192.5,
+      "seed": 1
+    },
+    "glibc/2": {
+      "family": "glibc",
+      "gap": 2.7847,
+      "per_window": -13.8474,
+      "plant": -11.0627,
+      "repairs": 102,
+      "seconds": 214.7,
+      "seed": 2
+    },
     "mt19937/0": {
       "family": "mt19937",
       "gap": 2.7786,

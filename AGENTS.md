@@ -222,7 +222,7 @@ Four things worth more than a fresh sweep, roughly cheapest first:
    `RESULTS.md` and no ledger row, so the result does not exist as far as `LEDGER.json` is
    concerned. The compute is already paid for. State the control's measured recovery, the
    null, the threshold, coverage and `not_covered`, then file the row.
-2. **Resolve the one unadjudicated flag.** `analysis/round27/P1-engine/run/HIT-CANDIDATE.json`
+2. **[ADJUDICATED — see `liber-primus/analysis/round27/K-EX-49`]** Resolve the one unadjudicated flag. `analysis/round27/P1-engine/run/HIT-CANDIDATE.json`
    records an S2 claim-bar crosser on seed 35563892 while the same run's `STATUS.json` says
    zero hits — and it is the same seed, at the same pmax to the last digit, that S1 already
    adjudicated NOISE-CROSSER. Both files cannot be right, and this project did not determine
