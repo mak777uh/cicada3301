@@ -23,6 +23,18 @@
       "sign": 1,
       "stage1": -13.3026,
       "text": "plato_timaeus.txt"
+    },
+    "18": {
+      "decode_per_window": -13.5782,
+      "gap": 2.1346,
+      "hit": false,
+      "n": 194,
+      "offset": 14736,
+      "repairs": 3,
+      "seconds": 170.6,
+      "sign": 1,
+      "stage1": -13.3265,
+      "text": "cervantes_don_quixote_ormsby.txt"
     }
   },
   "convention": "F consumes no keystream",

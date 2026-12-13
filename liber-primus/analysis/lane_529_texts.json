@@ -794,6 +794,135 @@
         }
       ]
     },
+    "22": {
+      "len": 196,
+      "page": 22,
+      "seconds": 267.8,
+      "stage1_max": -12.9972,
+      "stage1_median": -13.2997,
+      "top": [
+        {
+          "decode_per_window": -13.8873,
+          "offset": 24466,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9972,
+          "text": "agrippa_occult_philosophy_book3_1651jf.txt"
+        },
+        {
+          "decode_per_window": -13.8773,
+          "offset": 1503272,
+          "repairs": 4,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0052,
+          "text": "poe_complete_works.txt"
+        },
+        {
+          "decode_per_window": -13.6451,
+          "offset": 1171839,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.017,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.7841,
+          "offset": 50514,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0197,
+          "text": "mabinogion_vol2_guest_edwards_ed.txt"
+        },
+        {
+          "decode_per_window": -13.7841,
+          "offset": 167248,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0197,
+          "text": "mabinogion.txt"
+        },
+        {
+          "decode_per_window": -13.8583,
+          "offset": 204700,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0371,
+          "text": "schopenhauer_world_will.txt"
+        },
+        {
+          "decode_per_window": -13.8117,
+          "offset": 69435,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0377,
+          "text": "plato_timaeus.txt"
+        },
+        {
+          "decode_per_window": -13.8539,
+          "offset": 356982,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0384,
+          "text": "arabian_nights_lane.txt"
+        },
+        {
+          "decode_per_window": -13.8415,
+          "offset": 793838,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.039,
+          "text": "melville_moby_dick.txt"
+        },
+        {
+          "decode_per_window": -13.6982,
+          "offset": 10061,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0443,
+          "text": "crowley_liber777_clean.txt"
+        },
+        {
+          "decode_per_window": -13.6618,
+          "offset": 804478,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0451,
+          "text": "arabian_nights_lane.txt"
+        },
+        {
+          "decode_per_window": -13.8888,
+          "offset": 68220,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0507,
+          "text": "leibniz_theodicy.txt"
+        }
+      ]
+    },
     "23": {
       "len": 208,
       "page": 23,

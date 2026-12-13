@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 283 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 94 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 95 |
 | ОПРОВЕРГНУТО | 53 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 347 |
-| **всего записей** | **805** |
+| экспериментов всего | 348 |
+| **всего записей** | **807** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -424,6 +424,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-215` | The interrupter convention had never been varied on the body, and it decides everything: a plant built the way the solved pages say - F consumes no keystream - is read at 0.178-0.186 of its enciphere… | This is the largest single assumption in the record and it was never a decision - pages_ct() advances on every rune because that is how the array was written, and the ledger's interrupter work (EXP-216, K-EX-14, EXP-218) applies the mechanism to the arithmetic streams only. The reassuring half is that the generator ve… | `lane_551_interrupter_skip.json` |
 | `K-INST-217` | Four families now survive the interrupter convention in both directions: with F as an ordinary rune and with F skipped, the six generator families, the book's own prose pool, the block-as-key pairs a… | This is the cheapest kind of strengthening available to the record and the one that was missing: K-INST-215 converted 'all our nulls assume a convention' into 'and the generators hold under the other one', which left every other family a single-convention statement. The families still read only one way are named so th… | `lane_554_skip_other_families.json` |
 | `K-INST-218` | Autokey under an unknown primer of length three is null under the interrupter-skipped convention as well as under the raw one: 54 blocks, zero hits, closest gap 2.0092 nats, median at the noise level… | The two conventions give the same verdict by different arithmetic, which is the useful part: under the raw convention the primer search has to fight a flat landscape because a wrong primer only corrupts every third position, and under the stripped convention it fights the same landscape over a shorter stream. Both lan… | `lane_555_autokey_skip.json` |
+| `K-INST-219` | The click family is not the key: an additive keystream advancing by a fixed step modulo 29, over all 841 streams, both signs and both interrupter conventions, gives 54 blocks with zero hits and a clo… | The value here is the agreement between a prior and a read rather than either alone: K-INST-203 says a keystream's adjacent-difference distribution decides the corpus doublet rate, and for a progression that distribution is a single value, so the whole family's predicted rates can be tabulated before any decode. They… | `lane_556_click.json` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
@@ -855,6 +856,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-558-INTAKE11-VERIFY` | The eleventh intake says two of the frontier's 26 claims are only unverified because their artifacts were believed absent: K-EXT-03 (the payload as m… | pass | `` |
 | `EXP-559-SKIP-THREE-FAMILIES` | K-INST-215 showed the interrupter convention decides the object and that the six generator families survive it. Do the prose pool, the self-key pairs… | negative | `` |
 | `EXP-560-AUTOKEY-SKIP` | Lane 547 closed autokey under an unknown primer of length 1-3 on the raw rune stream, in the only arm with power (length 3, additive, 2.4596 nats of… | negative | `` |
+| `EXP-561-CLICK` | A keystream that advances by a fixed step modulo 29 - k_i = (a*i + b) mod 29 - is a period-29 key whose period is the alphabet itself: not a keyword… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
