@@ -1,0 +1,617 @@
+{
+  "bar": -11.2691,
+  "ceiling": -11.2191,
+  "cells": {
+    "16": {
+      "conversion": "mod",
+      "gap": 2.484,
+      "hit": false,
+      "n": 262,
+      "offset": 24,
+      "passphrase": "THEPRIMES",
+      "score": -13.7031,
+      "sign": 1
+    },
+    "17": {
+      "conversion": "mod",
+      "gap": 2.5086,
+      "hit": false,
+      "n": 266,
+      "offset": 0,
+      "passphrase": "CIRCUMFERENCE",
+      "score": -13.7277,
+      "sign": -1
+    },
+    "18": {
+      "conversion": "mod",
+      "gap": 2.4417,
+      "hit": false,
+      "n": 201,
+      "offset": 17,
+      "passphrase": "CICADA",
+      "score": -13.6608,
+      "sign": -1
+    },
+    "19": {
+      "conversion": "mod",
+      "gap": 2.4866,
+      "hit": false,
+      "n": 217,
+      "offset": 9,
+      "passphrase": "KNOWLEDGEFINDYOURTRUTH",
+      "score": -13.7057,
+      "sign": 1
+    },
+    "20": {
+      "conversion": "mod",
+      "gap": 2.4899,
+      "hit": false,
+      "n": 261,
+      "offset": 7,
+      "passphrase": "DIVINITY",
+      "score": -13.709,
+      "sign": -1
+    },
+    "21": {
+      "conversion": "reject",
+      "gap": 2.4559,
+      "hit": false,
+      "n": 263,
+      "offset": 28,
+      "passphrase": "CIRCUMFERENCE",
+      "score": -13.675,
+      "sign": -1
+    },
+    "22": {
+      "conversion": "mod",
+      "gap": 2.4706,
+      "hit": false,
+      "n": 196,
+      "offset": 12,
+      "passphrase": "SELFRELIANCE",
+      "score": -13.6897,
+      "sign": 1
+    },
+    "23": {
+      "conversion": "mod",
+      "gap": 2.4621,
+      "hit": false,
+      "n": 208,
+      "offset": 27,
+      "passphrase": "PARABLE",
+      "score": -13.6812,
+      "sign": 1
+    },
+    "24": {
+      "conversion": "mod",
+      "gap": 2.4887,
+      "hit": false,
+      "n": 255,
+      "offset": 9,
+      "passphrase": "DIVINITY",
+      "score": -13.7078,
+      "sign": 1
+    },
+    "25": {
+      "conversion": "mod",
+      "gap": 2.5153,
+      "hit": false,
+      "n": 268,
+      "offset": 22,
+      "passphrase": "EMERGENCE",
+      "score": -13.7344,
+      "sign": -1
+    },
+    "26": {
+      "conversion": "mod",
+      "gap": 2.4751,
+      "hit": false,
+      "n": 263,
+      "offset": 17,
+      "passphrase": "PARABLE",
+      "score": -13.6942,
+      "sign": -1
+    },
+    "27": {
+      "conversion": "reject",
+      "gap": 2.5195,
+      "hit": false,
+      "n": 273,
+      "offset": 25,
+      "passphrase": "WELCOME",
+      "score": -13.7386,
+      "sign": 1
+    },
+    "28": {
+      "conversion": "mod",
+      "gap": 2.4792,
+      "hit": false,
+      "n": 261,
+      "offset": 13,
+      "passphrase": "LIBERPRIMUS",
+      "score": -13.6983,
+      "sign": 1
+    },
+    "29": {
+      "conversion": "reject",
+      "gap": 2.4667,
+      "hit": false,
+      "n": 272,
+      "offset": 8,
+      "passphrase": "PILGRIM",
+      "score": -13.6858,
+      "sign": -1
+    },
+    "30": {
+      "conversion": "reject",
+      "gap": 2.4352,
+      "hit": false,
+      "n": 137,
+      "offset": 13,
+      "passphrase": "PONTIFEX",
+      "score": -13.6543,
+      "sign": 1
+    },
+    "31": {
+      "conversion": "reject",
+      "gap": 2.3836,
+      "hit": false,
+      "n": 159,
+      "offset": 28,
+      "passphrase": "SOLITAIRE",
+      "score": -13.6027,
+      "sign": -1
+    },
+    "32": {
+      "conversion": "mod",
+      "gap": 2.5147,
+      "hit": false,
+      "n": 267,
+      "offset": 19,
+      "passphrase": "THELOSS OFDIVINITY",
+      "score": -13.7338,
+      "sign": 1
+    },
+    "33": {
+      "conversion": "reject",
+      "gap": 2.4351,
+      "hit": false,
+      "n": 273,
+      "offset": 11,
+      "passphrase": "CICADA",
+      "score": -13.6542,
+      "sign": 1
+    },
+    "34": {
+      "conversion": "reject",
+      "gap": 2.4863,
+      "hit": false,
+      "n": 260,
+      "offset": 2,
+      "passphrase": "SOLITAIRE",
+      "score": -13.7054,
+      "sign": 1
+    },
+    "35": {
+      "conversion": "reject",
+      "gap": 2.493,
+      "hit": false,
+      "n": 271,
+      "offset": 13,
+      "passphrase": "SACRED",
+      "score": -13.7121,
+      "sign": -1
+    },
+    "36": {
+      "conversion": "mod",
+      "gap": 2.5138,
+      "hit": false,
+      "n": 269,
+      "offset": 17,
+      "passphrase": "WISDOM",
+      "score": -13.7329,
+      "sign": 1
+    },
+    "37": {
+      "conversion": "reject",
+      "gap": 2.4925,
+      "hit": false,
+      "n": 273,
+      "offset": 5,
+      "passphrase": "CICADA",
+      "score": -13.7116,
+      "sign": 1
+    },
+    "38": {
+      "conversion": "reject",
+      "gap": 2.4123,
+      "hit": false,
+      "n": 131,
+      "offset": 12,
+      "passphrase": "THELOSS OFDIVINITY",
+      "score": -13.6314,
+      "sign": -1
+    },
+    "39": {
+      "conversion": "reject",
+      "gap": 2.4696,
+      "hit": false,
+      "n": 213,
+      "offset": 22,
+      "passphrase": "KNOWLEDGEFINDYOURTRUTH",
+      "score": -13.6887,
+      "sign": -1
+    },
+    "40": {
+      "conversion": "mod",
+      "gap": 2.5041,
+      "hit": false,
+      "n": 270,
+      "offset": 5,
+      "passphrase": "WISDOM",
+      "score": -13.7232,
+      "sign": 1
+    },
+    "41": {
+      "conversion": "mod",
+      "gap": 2.4921,
+      "hit": false,
+      "n": 273,
+      "offset": 21,
+      "passphrase": "PONTIFEX",
+      "score": -13.7112,
+      "sign": 1
+    },
+    "42": {
+      "conversion": "reject",
+      "gap": 2.5215,
+      "hit": false,
+      "n": 265,
+      "offset": 19,
+      "passphrase": "CIRCUMFERENCE",
+      "score": -13.7406,
+      "sign": 1
+    },
+    "43": {
+      "conversion": "mod",
+      "gap": 2.4792,
+      "hit": false,
+      "n": 234,
+      "offset": 23,
+      "passphrase": "WELCOME",
+      "score": -13.6983,
+      "sign": 1
+    },
+    "44": {
+      "conversion": "reject",
+      "gap": 2.4809,
+      "hit": false,
+      "n": 269,
+      "offset": 23,
+      "passphrase": "CIRCUMFERENCE",
+      "score": -13.7,
+      "sign": -1
+    },
+    "45": {
+      "conversion": "reject",
+      "gap": 2.4948,
+      "hit": false,
+      "n": 277,
+      "offset": 3,
+      "passphrase": "BOOKOFTHETRUTH",
+      "score": -13.7139,
+      "sign": 1
+    },
+    "46": {
+      "conversion": "reject",
+      "gap": 2.4859,
+      "hit": false,
+      "n": 263,
+      "offset": 8,
+      "passphrase": "THEPRIMES",
+      "score": -13.705,
+      "sign": -1
+    },
+    "47": {
+      "conversion": "reject",
+      "gap": 2.4824,
+      "hit": false,
+      "n": 269,
+      "offset": 17,
+      "passphrase": "SOLITAIRE",
+      "score": -13.7015,
+      "sign": 1
+    },
+    "48": {
+      "conversion": "mod",
+      "gap": 2.4186,
+      "hit": false,
+      "n": 121,
+      "offset": 18,
+      "passphrase": "SACRED",
+      "score": -13.6377,
+      "sign": 1
+    },
+    "49": {
+      "conversion": "mod",
+      "gap": 2.4233,
+      "hit": false,
+      "n": 214,
+      "offset": 24,
+      "passphrase": "SACRED",
+      "score": -13.6424,
+      "sign": -1
+    },
+    "50": {
+      "conversion": "reject",
+      "gap": 2.4659,
+      "hit": false,
+      "n": 261,
+      "offset": 6,
+      "passphrase": "INSTAR",
+      "score": -13.685,
+      "sign": 1
+    },
+    "51": {
+      "conversion": "mod",
+      "gap": 2.5219,
+      "hit": false,
+      "n": 271,
+      "offset": 4,
+      "passphrase": "DIVINITY",
+      "score": -13.741,
+      "sign": 1
+    },
+    "52": {
+      "conversion": "mod",
+      "gap": 2.4488,
+      "hit": false,
+      "n": 238,
+      "offset": 20,
+      "passphrase": "SOLITAIRE",
+      "score": -13.6679,
+      "sign": 1
+    },
+    "53": {
+      "conversion": "reject",
+      "gap": 2.4836,
+      "hit": false,
+      "n": 228,
+      "offset": 21,
+      "passphrase": "INSTAR",
+      "score": -13.7027,
+      "sign": 1
+    },
+    "54": {
+      "conversion": "mod",
+      "gap": 2.4308,
+      "hit": false,
+      "n": 228,
+      "offset": 2,
+      "passphrase": "EXPERIENCEYOURDEATH",
+      "score": -13.6499,
+      "sign": 1
+    },
+    "55": {
+      "conversion": "reject",
+      "gap": 2.49,
+      "hit": false,
+      "n": 240,
+      "offset": 12,
+      "passphrase": "PONTIFEX",
+      "score": -13.7091,
+      "sign": -1
+    },
+    "56": {
+      "conversion": "reject",
+      "gap": 2.4411,
+      "hit": false,
+      "n": 231,
+      "offset": 12,
+      "passphrase": "INSTAR",
+      "score": -13.6602,
+      "sign": -1
+    },
+    "57": {
+      "conversion": "reject",
+      "gap": 2.4803,
+      "hit": false,
+      "n": 273,
+      "offset": 27,
+      "passphrase": "PILGRIM",
+      "score": -13.6994,
+      "sign": 1
+    },
+    "58": {
+      "conversion": "mod",
+      "gap": 2.5017,
+      "hit": false,
+      "n": 272,
+      "offset": 23,
+      "passphrase": "EXPERIENCEYOURDEATH",
+      "score": -13.7208,
+      "sign": 1
+    },
+    "59": {
+      "conversion": "reject",
+      "gap": 2.4579,
+      "hit": false,
+      "n": 274,
+      "offset": 19,
+      "passphrase": "PILGRIM",
+      "score": -13.677,
+      "sign": -1
+    },
+    "60": {
+      "conversion": "mod",
+      "gap": 2.5116,
+      "hit": false,
+      "n": 273,
+      "offset": 18,
+      "passphrase": "SACRED",
+      "score": -13.7307,
+      "sign": 1
+    },
+    "61": {
+      "conversion": "reject",
+      "gap": 2.5088,
+      "hit": false,
+      "n": 270,
+      "offset": 23,
+      "passphrase": "PILGRIM",
+      "score": -13.7279,
+      "sign": 1
+    },
+    "62": {
+      "conversion": "reject",
+      "gap": 2.4853,
+      "hit": false,
+      "n": 270,
+      "offset": 4,
+      "passphrase": "SELFRELIANCE",
+      "score": -13.7044,
+      "sign": -1
+    },
+    "63": {
+      "conversion": "reject",
+      "gap": 2.5148,
+      "hit": false,
+      "n": 274,
+      "offset": 13,
+      "passphrase": "CIRCUMFERENCE",
+      "score": -13.7339,
+      "sign": -1
+    },
+    "64": {
+      "conversion": "mod",
+      "gap": 2.4779,
+      "hit": false,
+      "n": 271,
+      "offset": 11,
+      "passphrase": "THREETHOUSANDTHREEHUNDREDANDONE",
+      "score": -13.697,
+      "sign": 1
+    },
+    "67": {
+      "conversion": "mod",
+      "gap": 2.2758,
+      "hit": false,
+      "n": 92,
+      "offset": 10,
+      "passphrase": "THEPRIMES",
+      "score": -13.4949,
+      "sign": 1
+    },
+    "68": {
+      "conversion": "mod",
+      "gap": 2.5266,
+      "hit": false,
+      "n": 263,
+      "offset": 9,
+      "passphrase": "WELCOME",
+      "score": -13.7457,
+      "sign": -1
+    },
+    "69": {
+      "conversion": "mod",
+      "gap": 2.4251,
+      "hit": false,
+      "n": 179,
+      "offset": 21,
+      "passphrase": "DIVINITY",
+      "score": -13.6442,
+      "sign": -1
+    },
+    "70": {
+      "conversion": "mod",
+      "gap": 2.4561,
+      "hit": false,
+      "n": 232,
+      "offset": 19,
+      "passphrase": "CIRCUMFERENCE",
+      "score": -13.6752,
+      "sign": 1
+    },
+    "72": {
+      "conversion": "mod",
+      "gap": 2.2649,
+      "hit": false,
+      "n": 85,
+      "offset": 11,
+      "passphrase": "EMERGENCE",
+      "score": -13.484,
+      "sign": -1
+    }
+  },
+  "coverage": "passphrases listed above, two conversions, both signs, 29 stream offsets",
+  "family": "Pontifex/Solitaire over a 54-card deck, 29-rune alphabet",
+  "gate": {
+    "mod": {
+      "passed": true,
+      "top": [
+        [
+          -11.2191,
+          "DIVINITY"
+        ],
+        [
+          -13.7415,
+          "PONTIFEX"
+        ],
+        [
+          -13.8022,
+          "PARABLE"
+        ]
+      ],
+      "true_rank": 1
+    },
+    "reject": {
+      "passed": true,
+      "top": [
+        [
+          -11.2191,
+          "DIVINITY"
+        ],
+        [
+          -13.7859,
+          "EXPERIENCEYOURDEATH"
+        ],
+        [
+          -13.7914,
+          "SOLITAIRE"
+        ]
+      ],
+      "true_rank": 1
+    }
+  },
+  "passphrases": [
+    "DIVINITY",
+    "CIRCUMFERENCE",
+    "CICADA",
+    "CICADA3301",
+    "THREETHOUSANDTHREEHUNDREDANDONE",
+    "INSTAR",
+    "EMERGENCE",
+    "WISDOM",
+    "THEPRIMES",
+    "PARABLE",
+    "SACRED",
+    "WELCOME",
+    "PILGRIM",
+    "BOOKOFTHETRUTH",
+    "THELOSS OFDIVINITY",
+    "KNOWLEDGEFINDYOURTRUTH",
+    "EXPERIENCEYOURDEATH",
+    "SELFRELIANCE",
+    "LIBERPRIMUS",
+    "SOLITAIRE",
+    "PONTIFEX"
+  ],
+  "summary": {
+    "best_block": 72,
+    "blocks": 54,
+    "ceiling": -11.2191,
+    "cells": 131544,
+    "closest_gap": 2.2649,
+    "hits": 0
+  }
+}

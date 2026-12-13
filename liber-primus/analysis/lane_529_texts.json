@@ -3245,6 +3245,135 @@
         }
       ]
     },
+    "49": {
+      "len": 214,
+      "page": 49,
+      "seconds": 572.9,
+      "stage1_max": -12.6667,
+      "stage1_median": -13.2753,
+      "top": [
+        {
+          "decode_per_window": -13.5662,
+          "offset": 160191,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.6667,
+          "text": "arabian_nights_lane.txt"
+        },
+        {
+          "decode_per_window": -13.8821,
+          "offset": 352804,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.8208,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.6251,
+          "offset": 733893,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -12.8858,
+          "text": "blavatsky_secret_doctrine_v1.txt"
+        },
+        {
+          "decode_per_window": -13.8961,
+          "offset": 809409,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9079,
+          "text": "kjv.txt"
+        },
+        {
+          "decode_per_window": -13.9196,
+          "offset": 80503,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9554,
+          "text": "tyndale_new_testament.txt"
+        },
+        {
+          "decode_per_window": -13.8928,
+          "offset": 317407,
+          "repairs": 5,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9854,
+          "text": "poe_complete_works.txt"
+        },
+        {
+          "decode_per_window": -13.7079,
+          "offset": 691345,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0024,
+          "text": "tyndale_new_testament.txt"
+        },
+        {
+          "decode_per_window": -13.9228,
+          "offset": 287702,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0064,
+          "text": "dante_inferno_longfellow.txt"
+        },
+        {
+          "decode_per_window": -13.9148,
+          "offset": 61690,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0066,
+          "text": "bunyan_pilgrims_progress.txt"
+        },
+        {
+          "decode_per_window": -13.8801,
+          "offset": 3291590,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0074,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.7789,
+          "offset": 179198,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0078,
+          "text": "emerson_essays_second_series.txt"
+        },
+        {
+          "decode_per_window": -13.8533,
+          "offset": 2239194,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0113,
+          "text": "kjv.txt"
+        }
+      ]
+    },
     "50": {
       "len": 261,
       "page": 50,

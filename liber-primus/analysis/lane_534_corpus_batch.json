@@ -1099,6 +1099,26 @@
       "restarts": 1024,
       "score": -2965.54,
       "seconds": 79.0
+    },
+    "L18_71": {
+      "key": "PNGCETBINGPEXEAIBYSLT",
+      "len": 76,
+      "length": 18,
+      "page": 71,
+      "per_window": -11.8557,
+      "restarts": 1024,
+      "score": -865.46,
+      "seconds": 45.0
+    },
+    "L18_72": {
+      "key": "AETHBEOCDHNTIJOCAEPBIY",
+      "len": 85,
+      "length": 18,
+      "page": 72,
+      "per_window": -12.0839,
+      "restarts": 1024,
+      "score": -990.88,
+      "seconds": 50.9
     }
   }
 }

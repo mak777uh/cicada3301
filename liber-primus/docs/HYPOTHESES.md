@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 282 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 87 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 89 |
 | ОПРОВЕРГНУТО | 53 |
 | НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 340 |
-| **всего записей** | **792** |
+| экспериментов всего | 342 |
+| **всего записей** | **796** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -416,6 +416,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-208` | The body is not autokeyed under an unknown primer of length one, two or three in the additive direction: 54 blocks read, zero hits, closest 2.1800 nats above a bar whose plant recovers its true prime… | This is the fourth reading of the autokey family and the first that searches the family rather than one instance of it: K-COR-51 and K-INST-123 both fix the key stream to be implied - zeros, or plaintext from a fixed earlier position - and the ledger had no record for the word primer before this lane. The other arms a… | `lane_547_autokey_read.json` |
 | `K-INST-209` | No unsolved block is keyed by another block as a rigid running key: 53 blocks, every ordered pair, every offset, both signs, zero hits and a closest gap of 2.6075 nats against a gate that recovers it… | This is the case between two families that are already closed - a key stream implied by the plaintext at a fixed lag (K-COR-51) and a short unknown primer (K-INST-208) - and it is the one where the primer is longer than the text, so the feedback never fires. Bounded by the library: another block's *ciphertext* is the… | `lane_548_selfkey.json` |
 | `K-INST-210` | No block is keyed by the book's own known plaintext: the five solved pages concatenate to 1 769 runes of prose that reads at -10.51 to -11.39 on the same screen, and searched at every offset and both… | The two gate failures are the part worth carrying forward, because each is a way to get a null that is not a null. First, the canonical pages are longer than their plaintexts: running the documented cipher over the raw rune list pads the result with interrupter material and lands at -13.8, the noise level, so a pool b… | `lane_548c_prose_pool.json` |
+| `K-INST-213` | The card cipher is not the key: Solitaire/Pontifex over a 54-card deck, 21 passphrases, two documented value-to-rune conversions, both signs and every starting offset in the first 29 symbols, gives 1… | This is the first record of the family in the map, and it was chosen because the map's own exclusions leave its shape standing: uniform monogram (K-EX-12 forbids language monograms), not periodic (K-EX-02), not a seeded PRNG (the 648-cell grid), not a book-derived running key (lanes 547/548/548c). Bounded by the passp… | `lane_550_solitaire.json` |
+| `K-INST-214` | The periodic passes at key lengths 16, 17 and 18 are complete over 56 blocks each at 1024 restarts, best per window -11.6025 at length 17 and -11.4333 at length 18, medians -13.0761 and -13.0580. Len… | Stated as coverage rather than as a null on purpose. The map has been bitten twice by calling a score a verdict: the fixed -12.0 bar was retired because permutations of the blocks themselves beat real text at these lengths, and page 65 at length 18 scored -11.4333 against a best permutation of -11.4028. Recording 56 b… | `lane_534_corpus_batch.json` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
@@ -842,6 +844,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-551-PROSE-POOL-KEY` | K-INST-209 closed the class where one block keys another, and named its own gap: an unsolved block can only be attacked with another block's cipherte… | negative | `` |
 | `EXP-552-GENERATOR-COVERAGE-TABLE` | Six generator families are closed across six claims and two artifacts. The tenth intake's useful recommendation is that a scattered closure is how a… | pass | `` |
 | `EXP-553-GLIBC-SCOPE-CORRECTION` | K-INST-206 asserted that 'every glibc grid labelled seeds 0-5 enumerates five distinct keys, and the 648-cell generator grid is 594 distinct cells'.… | pass | `` |
+| `EXP-554-SOLITAIRE` | The additive classes this map has closed leave one shape standing: a keystream with a near-uniform monogram but non-i.i.d. adjacent differences - K-E… | negative | `` |
+| `EXP-555-LENGTH18-COMPLETE` | The length-18 pass over the corpus ran alongside four other lanes for a day. Is it complete, and what does it say? | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
