@@ -4,19 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **456** — bounded 90, established 283, open 23, superseded 53, unverified 7
+claims: **456** — bounded 92, established 283, open 23, superseded 53, unverified 5
 
-experiments: **344**
+experiments: **345**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
-| claims without evidence | 26 | not admissible as established |
+| claims without evidence | 23 | not admissible as established |
 | evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
-Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-03, K-EXT-04, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 ## Do not repeat: rejected or bounded
 
@@ -162,6 +162,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * Recorded a season late, and that is the point of the row rather than an aside: the compute was paid on 2026-09-08 and the verdict sat unwritten while AGENTS §8 asked for it in its first line, which is the failure mode where a campaign pays for a result and then cannot cite it. Nothing here is new measurement - every number is read from RESULTS.md, progress28.json, controls.json, control_e2e.json, hash_gate.json, subsumption.json and dict_meta.json, all committed in September - so the row's value is that a closed cell of the coverage matrix stops being indistinguishable from an unrun one. The …
 * **K-EXT-02** — bounded negative: Community claim: every page carries an OutGuess payload
   * foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable
+* **K-EXT-03** — bounded negative: Payload as meta-parameters (`canon_256.bin`, pp49–51)
+  * contested bytes resolved from master images by ink-height calibration; `canon_256.bin` stands, the `_decpref` variant refuted; the mod-29 stream is unambiguous over 32 variants · [promoted unverified -> bounded 2026-12-11] contested bytes were resolved from the master images by ink-height calibration, and the mod-29 stream is unambiguous over 32 variants; the claim is about our reading of a payload, not about the payload's meaning · [promoted bounded -> unverified 2026-12-11] canon_256.bin is not in this repository, so the byte resolution cannot be re-checked here; the claim is a description,…
+* **K-EXT-04** — bounded negative: `HINTS-NEVER-USED.md` list (2012 P.S. number, wisdom/foolishness files, missing primes in the telnet connection, trailing-space anomalies, onion cookie hashes, maps)
+  * an inventory of untouched hints; nothing in it is closed by us · [promoted unverified -> bounded 2026-12-11] an inventory of hints nobody has used; it asserts nothing that could be false, and nothing in it is closed by us -- recording it as bounded is the honest state · [promoted bounded -> unverified 2026-12-11] the hints inventory is an external document; holding a list is not evidence that any item in it is live · [promoted unverified -> bounded 2026-12-14] the list is in the tree at corpus/H-branch-recovery/recovered/claude_master-roadmap-libra-qk527u/sources/community/krisyotam_HINTS-NEV…
 * **K-EXT-09** — bounded negative: The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the seven non-case offsets loses one to five more matches, and the only three surviving differences are the case pairs 1l, 0l, 3I where the code pages read lowercase l, lowercase l and uppercase I
   * `analysis/pp49_51/variants/` holds 32 renderings plus two canonical files, and the contested offsets across them are exactly {25, 45, 50, 165, 175, 182, 199, 215, 237, 246}. The code pages are an independent rendering of the same glyphs in a notation with its own bounded ambiguity (nine cells, all case pairs), so the agreement spectrum is a test and not a vote: the mismatch counts run 3, 4, 5, 6, 7, 8, 9 in strict order of how many of those offsets a variant flips, with canon_256.bin alone at 3. That confirms the ink-height resolution at every contested offset except the three case pairs -- a…
 * **K-EXT-10** — **rejected**: The contested-cell list is ten, not seven, and the three extra cells are undecidable from the masters: offsets 45, 50 and 246 (cells 1l, 0l, 3I) were never adjudicated, all three differ by exactly 26 — the A->a step of the alphabet — and the campaign's own ink calibration measures the printed bare stroke at 8 px wide and 67-68 px tall whether the transcription calls it I or l, so the payload is ambiguous across eight mutually indistinguishable readings
@@ -1231,6 +1235,7 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * evidence: `analysis/lane_188_php_twist_gate.py`*
 * **K-EX-08** [open]: CPython 2.7 `random` stream (integer seeding object)
   * kernel parity 0 vs CPython; plant recovered 8 192/8 192; full 2³² sweep started · lane 198/199 specs + `parity_py27`/`plant_py27`
+  * evidence: `analysis/lane_520b_familycheck.json`*
 * **K-EX-09** [bounded]: TeX-era timestamp seeds (vdelete era)
   * best −3.4801 against bar −3.4302 → below the bar; 0 flags crossing · `analysis/tex_vdelete_era.log`
   * evidence: `analysis/run_tex.sh`*, `analysis/lane_206_flag_decode.py`*, `analysis/lane_206_flag_decode.json`*
@@ -1504,10 +1509,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
 * **K-EXT-02** [bounded]: Community claim: every page carries an OutGuess payload
   * foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable
   * evidence: `analysis/lane_g02_outguess_control.py`*
-* **K-EXT-03** [unverified]: Payload as meta-parameters (`canon_256.bin`, pp49–51)
+* **K-EXT-03** [bounded]: Payload as meta-parameters (`canon_256.bin`, pp49–51)
   * contested bytes resolved from master images by ink-height calibration; `canon_256.bin` stands, the `_decpref` variant refuted; the mod-29 stream is unambiguous over 32 variants · [promoted unverified -> bounded 2026-12-11] contested bytes were resolved from the master images by ink-height calibration, and the mod-29 stream is unambiguous over 32 variants; the claim is about our reading of a payload, not about the payload's meaning · [promoted bounded -> unverified 2026-12-11] canon_256.bin is not in this repository, so the byte resolution cannot be re-checked here; the claim is a description,…
-* **K-EXT-04** [unverified]: `HINTS-NEVER-USED.md` list (2012 P.S. number, wisdom/foolishness files, missing primes in the telnet connection, trailing-space anomalies, onion cookie hashes, maps)
-  * an inventory of untouched hints; nothing in it is closed by us · [promoted unverified -> bounded 2026-12-11] an inventory of hints nobody has used; it asserts nothing that could be false, and nothing in it is closed by us -- recording it as bounded is the honest state · [promoted bounded -> unverified 2026-12-11] the hints inventory is an external document; holding a list is not evidence that any item in it is live
+  * evidence: `analysis/pp49_51/canon_256.bin`*
+* **K-EXT-04** [bounded]: `HINTS-NEVER-USED.md` list (2012 P.S. number, wisdom/foolishness files, missing primes in the telnet connection, trailing-space anomalies, onion cookie hashes, maps)
+  * an inventory of untouched hints; nothing in it is closed by us · [promoted unverified -> bounded 2026-12-11] an inventory of hints nobody has used; it asserts nothing that could be false, and nothing in it is closed by us -- recording it as bounded is the honest state · [promoted bounded -> unverified 2026-12-11] the hints inventory is an external document; holding a list is not evidence that any item in it is live · [promoted unverified -> bounded 2026-12-14] the list is in the tree at corpus/H-branch-recovery/recovered/claude_master-roadmap-libra-qk527u/sources/community/krisyotam_HINTS-NEV…
+  * evidence: `corpus/H-branch-recovery/recovered/claude_master-roadmap-libra-qk527u/sources/community/krisyotam_HINTS-NEVER-USED.md`
 * **K-EXT-05** [unverified]: The PARABLE audio precedent (`761.mp3` ID3 tags, 2013)
   * the parable first appeared in ID3 metadata of a guitar track a year before the book · [promoted unverified -> bounded 2026-12-11] the 761.mp3 ID3 precedent is a community statement we have not verified ourselves; the arithmetic it points at is verified separately (K-STR-11) · [promoted bounded -> unverified 2026-12-11] the 761.mp3 ID3 precedent is a community statement we never verified ourselves
 * **K-EXT-06** [open]: Cicada's own signed messages (key `7A35090F`)
@@ -3168,6 +3175,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-EX-08, K-OPEN-01, K-OPE
   * method: Plant, both conventions, same key text (kjv.txt), same true offset 400, page 45's own length: as-is (ciphertext and key with F in place, screen as shipped) and skip-aware (both F-stripped, screen unchanged). The question is the rank of the true offset in each.
   * result: Both keep it at rank 0: -11.4764 as-is, -11.5015 skip-aware, over spans of 284 922 and 277 122 offsets. So the leg does not need a skip-aware screen, only a re-run - which is 87 library texts and 21.4 M runes per page at about 180 s a page, 54 pages, resumable through analysis/lane_553_library_skip_sweep.py. The first two pages read -13.6425 (page 16, gap 2.1989 against a plant band of -11.4436) and the sweep continues in the background.
   * artifacts: `analysis/lane_552_library_skip_gate.json`
+* **EXP-558-INTAKE11-VERIFY** [pass] The eleventh intake says two of the frontier's 26 claims are only unverified because their artifacts were believed absent: K-EXT-03 (the payload as meta-parameters, needing analysis/pp49_51/canon_256.bin) and K-EXT-04 (a community hints list). Are they absent here, and do the intake's numbers hold?
+  * method: Look for the files, then re-measure rather than re-quote: the canonical payload's sha256, whether all 32 variants reduce to its mod-29 stream, whether canon_256_decpref.bin differs in bytes and in stream; and for the hints list, its length and the presence of each item the claim enumerates.
+  * result: Both files are in the tree and the claims were unverified against their own repository. canon_256.bin is 256 bytes, sha256 4c8dc85531d25679..., and all 32 variant files reduce to exactly its mod-29 stream; canon_256_decpref.bin differs in 6 of 256 bytes and its mod-29 stream differs, so the refuted variant stays refuted. The hints file is 228 lines and carries telnet (3), wisdom (2), trailing-space (2), the onion p7amjopgric7dfdi (2) and primes (4); one figure does not reproduce - the intake reports 18 mentions of the 2012 P.S. number and the file has 4 occurrences of 2012.
+  * artifacts: `analysis/pp49_51/canon_256.bin`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

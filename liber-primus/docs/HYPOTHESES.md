@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 283 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 90 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 92 |
 | ОПРОВЕРГНУТО | 53 |
-| НЕ ПРОВЕРЕНО | 7 |
-| экспериментов всего | 344 |
-| **всего записей** | **800** |
+| НЕ ПРОВЕРЕНО | 5 |
+| экспериментов всего | 345 |
+| **всего записей** | **801** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -20,7 +20,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 
 | id | утверждение | детали, число, граница | пин |
 |---|---|---|---|
-| `K-EX-08` | CPython 2.7 `random` stream (integer seeding object) | kernel parity 0 vs CPython; plant recovered 8 192/8 192; full 2³² sweep started · lane 198/199 specs + `parity_py27`/`plant_py27` | — |
+| `K-EX-08` | CPython 2.7 `random` stream (integer seeding object) | kernel parity 0 vs CPython; plant recovered 8 192/8 192; full 2³² sweep started · lane 198/199 specs + `parity_py27`/`plant_py27` | `lane_520b_familycheck.json` |
 | `K-EXT-01` | The book as a rendered PDF/JPEG set | machine-rendered, no text layer; page masters available locally; recovery of the *source* (PS/TeX/PDF) is the highest-value external door | — |
 | `K-EXT-06` | Cicada's own signed messages (key `7A35090F`) | the only channel through which a true external pad could be published | — |
 | `K-GEN-02` | glibc, other state-generation conventions | 0 % · — | — |
@@ -391,6 +391,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-EX-47` | Repeating keys of twelve, fourteen and fifteen runes are not excluded: the corpus has not been read at those lengths with an instrument shown to work there, because the F-aware search at eight restar… | What would lift it: the same climb with four to eight times the restarts, which the dynamic program allows at about three to eight minutes a block - affordable for one length in a background run but not for three at once. Recording it bounded is the honest alternative to calling the family closed on the strength of th… | `lane_498_power_gaps.json` |
 | `K-EX-48` | The string-seed dictionary class is closed within its dictionary and its semantics: 2 500 207 candidates over 11 cells, best pmax 6.3148 against frozen bars of 7.3835 and 7.6342, no oracle flags, wit… | Recorded a season late, and that is the point of the row rather than an aside: the compute was paid on 2026-09-08 and the verdict sat unwritten while AGENTS §8 asked for it in its first line, which is the failure mode where a campaign pays for a result and then cannot cite it. Nothing here is new measurement - every n… | `RESULTS.md` |
 | `K-EXT-02` | Community claim: every page carries an OutGuess payload | foreclosed: the shared 1 417-byte prefix is reproduced by a blank control (lanes 70, 94) · [promoted unverified -> bounded 2026-12-11] foreclosed on our side: the shared 1 417-byte prefix is reproduced by a blank image control, which is what makes 'every page carries a payload' untenable | `lane_g02_outguess_control.py` |
+| `K-EXT-03` | Payload as meta-parameters (`canon_256.bin`, pp49–51) | contested bytes resolved from master images by ink-height calibration; `canon_256.bin` stands, the `_decpref` variant refuted; the mod-29 stream is unambiguous over 32 variants · [promoted unverified -> bounded 2026-12-11] contested bytes were resolved from the master images by ink-height calibration, and the mod-29 s… | `canon_256.bin` |
+| `K-EXT-04` | `HINTS-NEVER-USED.md` list (2012 P.S. number, wisdom/foolishness files, missing primes in the telnet connection, trailing-space anomalies, onion cookie hashes, maps) | an inventory of untouched hints; nothing in it is closed by us · [promoted unverified -> bounded 2026-12-11] an inventory of hints nobody has used; it asserts nothing that could be false, and nothing in it is closed by us -- recording it as bounded is the honest state · [promoted bounded -> unverified 2026-12-11] the… | `krisyotam_HINTS-NEVER-USED.md` |
 | `K-EXT-09` | The code pages arbitrate the contested bytes: of 34 renderings of the payload, canon_256.bin (identical to p256_00.bin) is uniquely closest at 253 of 256, every variant that departs from it at the se… | `analysis/pp49_51/variants/` holds 32 renderings plus two canonical files, and the contested offsets across them are exactly {25, 45, 50, 165, 175, 182, 199, 215, 237, 246}. The code pages are an independent rendering of the same glyphs in a notation with its own bounded ambiguity (nine cells, all case pairs), so the… | `lane_237.json` |
 | `K-EXT-15` | Five pages carry isolated round marks away from the text (page 24 five, page 40 five, page 73 five, page 50 three, page 56 three), and pages 24 and 40 hold the same five horizontal positions at diffe… | Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test… | `lane_258c_dots2.py` |
 | `K-GEN-04` | PHP actual `mt_rand` stream | ≈ 40–48 % of two timestamp eras (running) · −4.78…−4.80 · [promoted unverified -> bounded 2026-12-11] the sweep is live and its coverage is the log: 1.94 % of 2^32 on both PHP-actual slices, best -4.8103, zero flags, eta ~93 h | `del_status.txt` |
@@ -499,8 +501,6 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---|---|---|
 | `K-EX-05` | glibc `random()%29`, state-generation 0, full key space | 2³² = 4 294 967 296 seeds; best −13.0298 against bar −12.0602; 0 hits · lane 198 · [promoted bounded -> unverified 2026-12-12] upstream claim imported from the original ledger: its artifact (lane 198, 2^32 glibc seeds) is not in this tree, so it can be cited but not checked here | — |
 | `K-EX-06` | PHP `mt_rand` under three reductions of standard MT seeding (drift decoder) | 378.9 M seeds, best −4.7842 vs readable −4.24, 0 flags · lane 186 · [promoted bounded -> unverified 2026-12-12] upstream claim imported from the original ledger: its artifact (lane 186, PHP mt_rand) is not in this tree | — |
-| `K-EXT-03` | Payload as meta-parameters (`canon_256.bin`, pp49–51) | contested bytes resolved from master images by ink-height calibration; `canon_256.bin` stands, the `_decpref` variant refuted; the mod-29 stream is unambiguous over 32 variants · [promoted unverified -> bounded 2026-12-11] contested bytes were resolved from the master images by ink-height calibration, and the mod-29 s… | — |
-| `K-EXT-04` | `HINTS-NEVER-USED.md` list (2012 P.S. number, wisdom/foolishness files, missing primes in the telnet connection, trailing-space anomalies, onion cookie hashes, maps) | an inventory of untouched hints; nothing in it is closed by us · [promoted unverified -> bounded 2026-12-11] an inventory of hints nobody has used; it asserts nothing that could be false, and nothing in it is closed by us -- recording it as bounded is the honest state · [promoted bounded -> unverified 2026-12-11] the… | — |
 | `K-EXT-05` | The PARABLE audio precedent (`761.mp3` ID3 tags, 2013) | the parable first appeared in ID3 metadata of a guitar track a year before the book · [promoted unverified -> bounded 2026-12-11] the 761.mp3 ID3 precedent is a community statement we have not verified ourselves; the arithmetic it points at is verified separately (K-STR-11) · [promoted bounded -> unverified 2026-12-11… | — |
 | `K-GEN-09` | Generator streams in the aggregate (upstream R48-M1) | ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · — · [promoted bounded -> unverified 2026-12-12] aggregate upstream figure (R48-M1) with no artifact at all: 8.2e11 streams and 60 near-misses cannot be reproduced from anything in this tree | — |
 | `K-INST-03` | Round-19 nine-register panel (`grind27`) | **eight of nine rows reproduce bit-exactly** from Gutenberg R19 corpora + the frozen Welsh substitute; CY's R19 input (4b3fd926, 524 561 B) is lost, so the 64/64 gate is unreachable · [promoted unverified -> bounded 2026-12-11] eight of the nine registers reproduce bit-exactly from the Gutenberg R19 corpora plus the f… | — |
@@ -850,6 +850,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-555-LENGTH18-COMPLETE` | The length-18 pass over the corpus ran alongside four other lanes for a day. Is it complete, and what does it say? | inconclusive | `` |
 | `EXP-556-INTERRUPTER-SKIP` | On the solved pages F is written literally and consumes no keystream (K-COR-73: 03.jpg is a Vigenere under DIVINITY with seven interrupters). Every r… | pass | `` |
 | `EXP-557-LIBRARY-SKIP-GATE` | Row B says every family must be re-read with the interrupter skipped, and the library running key is the only positive-capable one. Its stage 1 is a… | pass | `` |
+| `EXP-558-INTAKE11-VERIFY` | The eleventh intake says two of the frontier's 26 claims are only unverified because their artifacts were believed absent: K-EXT-03 (the payload as m… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

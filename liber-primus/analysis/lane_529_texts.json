@@ -278,6 +278,135 @@
         }
       ]
     },
+    "18": {
+      "len": 201,
+      "page": 18,
+      "seconds": 237.8,
+      "stage1_max": -12.9772,
+      "stage1_median": -13.3288,
+      "top": [
+        {
+          "decode_per_window": -13.8656,
+          "offset": 986814,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -12.9772,
+          "text": "blavatsky_secret_doctrine_v1.txt"
+        },
+        {
+          "decode_per_window": -13.6955,
+          "offset": 3173935,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0243,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.885,
+          "offset": 1202962,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0294,
+          "text": "cervantes_don_quixote_ormsby.txt"
+        },
+        {
+          "decode_per_window": -13.9433,
+          "offset": 977316,
+          "repairs": 4,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0452,
+          "text": "cervantes_don_quixote_ormsby.txt"
+        },
+        {
+          "decode_per_window": -13.5742,
+          "offset": 1626717,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0459,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.6611,
+          "offset": 381342,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0627,
+          "text": "melville_moby_dick.txt"
+        },
+        {
+          "decode_per_window": -13.8544,
+          "offset": 901820,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0819,
+          "text": "bible_douay_rheims.txt"
+        },
+        {
+          "decode_per_window": -13.8725,
+          "offset": 213053,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0869,
+          "text": "bunyan_pilgrims_progress.txt"
+        },
+        {
+          "decode_per_window": -13.9524,
+          "offset": 129013,
+          "repairs": 1,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.0965,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.6851,
+          "offset": 66441,
+          "repairs": 0,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": 1,
+          "stage1": -13.0969,
+          "text": "virgil_aeneid_latin.txt"
+        },
+        {
+          "decode_per_window": -13.8733,
+          "offset": 254952,
+          "repairs": 2,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.103,
+          "text": "blavatsky_secret_doctrine_v2.txt"
+        },
+        {
+          "decode_per_window": -13.7803,
+          "offset": 28130,
+          "repairs": 3,
+          "screen_rate": 0.0,
+          "screen_windows": 7,
+          "sign": -1,
+          "stage1": -13.105,
+          "text": "plato_symposium.txt"
+        }
+      ]
+    },
     "19": {
       "len": 217,
       "page": 19,
