@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 293 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 99 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 100 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 363 |
-| **всего записей** | **837** |
+| экспериментов всего | 364 |
+| **всего записей** | **839** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -439,6 +439,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-223` | The mechanism's surviving doubles carry no marker. Of the 82, four are adjacent to the interrupter F where 5.8 would be expected if a coin decided (4.9 % against a 7.1 % base share, Fisher p = 0.6622… | The value is that it removes the most attractive explanation of an uncomfortable number. A firing probability of 0.82 with one retry is a strange thing to build on purpose and a strange thing to do by hand, so the natural next guess is a conditional rule - suppress inside words but not across separators, or everywhere… | `lane_562_f_doubles.json` |
 | `K-INST-226` | The library running key is null across all 56 unsolved blocks under the convention where the interrupter consumes keystream: no block produced a single 12-rune window above the screen threshold, and… | Bounded, and the record should be read with the gap in view rather than the verdict: the best corpus cell is 0.83 nats from a genuinely decrypted plant, which is nearer than a comfortable null. Two things keep that from being a finding and both are stated here rather than buried. First, the sweep's artifact carries on… | `lane_529_texts.json` |
 | `K-INST-230` | Reuse of a keystream between two individual pages is not testable at this book's page lengths. A shared stream moves a pair's chi-square by about 11 on 240 runes while the scan's family-wise threshol… | The corpus's best pair is pages 28/42 at offset 0 with chi-square 74.1 on 269 runes, which is the 91st percentile of the null maximum over the scan's 21 675 comparisons, expected false count 0.104 - an ordinary draw. So the pairwise door is neither closed nor opened: it is below reach, and the record says which. The d… | `lane_569_reuse_power.json` |
+| `K-INST-235` | Lengths 6, 8 and 12 of the periodic ladder are null under the book's own convention - the interrupters stripped and the 96.4 % core decoded - with 162 cells, zero hits and closest gaps of 1.4590, 1.2… | Bounded, and the bound is the point: K-INST-234 showed all the ladder's nulls over 6 to 18 were read in the wrong convention, and this closes three of those twelve lengths under the right one. Lengths 10, 11 and 13 to 18 are still read only in the consuming convention and must be marked as such until they are re-read… | `lane_577_ladder_fskip.json` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
@@ -887,6 +888,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-574-CONVENTION-MATRIX` | Three turns in a row went wrong the same way: a plant enciphered in one orientation while the decoder inverted another. K-INST-215 found the same cla… | pass | `` |
 | `EXP-575-C9-FSKIP` | Every C9 V-NULL negative in this tree was read with the interrupter consuming keystream, where the reader recovers 1.0000 - but the book's solved pag… | negative | `` |
 | `EXP-576-LADDER-CONVENTION` | K-INST-215 measured that the instrument every lane uses reads a plant built the book's way - F written literally, consuming no keystream - at 0.178,… | pass | `` |
+| `EXP-577-LADDER-FSKIP` | K-INST-234 measured that the periodic ladder recovers a plant built the book's way at 0.069 against 1.0000 for the consuming convention, so its nulls… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

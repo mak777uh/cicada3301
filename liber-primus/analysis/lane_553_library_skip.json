@@ -371,6 +371,78 @@
       "sign": 1,
       "stage1": -13.1021,
       "text": "arabian_nights_burton_v1.txt"
+    },
+    "47": {
+      "decode_per_window": -13.5928,
+      "gap": 2.1492,
+      "hit": false,
+      "n": 260,
+      "offset": 41115,
+      "repairs": 1,
+      "seconds": 181.3,
+      "sign": 1,
+      "stage1": -13.2625,
+      "text": "kjb_isaiah.txt"
+    },
+    "48": {
+      "decode_per_window": -13.3999,
+      "gap": 1.9563,
+      "hit": false,
+      "n": 117,
+      "offset": 70860,
+      "repairs": 0,
+      "seconds": 99.0,
+      "sign": 1,
+      "stage1": -12.8495,
+      "text": "virgil_aeneid_latin.txt"
+    },
+    "49": {
+      "decode_per_window": -13.5637,
+      "gap": 2.1201,
+      "hit": false,
+      "n": 205,
+      "offset": 1067,
+      "repairs": 0,
+      "seconds": 155.5,
+      "sign": 1,
+      "stage1": -13.38,
+      "text": "kjb_job.txt"
+    },
+    "50": {
+      "decode_per_window": -13.6367,
+      "gap": 2.1931,
+      "hit": false,
+      "n": 255,
+      "offset": 5764,
+      "repairs": 1,
+      "seconds": 183.9,
+      "sign": 1,
+      "stage1": -13.1133,
+      "text": "virgil_aeneid_latin.txt"
+    },
+    "51": {
+      "decode_per_window": -13.5528,
+      "gap": 2.1092,
+      "hit": false,
+      "n": 267,
+      "offset": 318995,
+      "repairs": 0,
+      "seconds": 195.6,
+      "sign": 1,
+      "stage1": -12.9867,
+      "text": "schopenhauer_world_will.txt"
+    },
+    "52": {
+      "decode_per_window": -13.5848,
+      "gap": 2.1412,
+      "hit": false,
+      "n": 230,
+      "offset": 112449,
+      "repairs": 3,
+      "seconds": 175.8,
+      "sign": 1,
+      "stage1": -12.8467,
+      "text": "cicero_tusculan_disputations.txt"
     }
   },
   "convention": "F consumes no keystream",
