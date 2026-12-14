@@ -52,3 +52,6 @@ page 67 n=88  best -13.1002 gap +1.6566 (stoker_dracula.txt sign +1 off 8612, 76
 page 68 n=253 best -13.5519 gap +2.1083 (cervantes_don_quixote_ormsby.txt sign +1 off 366057, 255 s)
 page 69 n=174 best -13.5228 gap +2.0792 (mabinogion.txt sign +1 off 3036, 137 s)
 page 70 n=229 best -13.5445 gap +2.1009 (agrippa_occult_philosophy_book3_1651jf.txt sign +1 off 193265, 152 s)
+page 72 n=80  best -13.1566 gap +1.7130 (levi_history_of_magic.txt sign +1 off 271038, 60 s)
+
+54 pages, 0 hits, closest gap +1.6566

@@ -13,13 +13,10 @@ experiments: **365**
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 1 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-235 — analysis/lane_577_ladder_fskip.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1324,7 +1321,7 @@ Drifted:
   * evidence: `analysis/lane_576_ladder_convention.json`*, `analysis/lane_576_ladder_convention.py`*
 * **K-INST-235** [bounded]: Lengths 6, 8 and 12 of the periodic ladder are null under the book's own convention - the interrupters stripped and the 96.4 % core decoded - with 162 cells, zero hits and closest gaps of 1.4590, 1.2111 and 0.9377 nats against a bar of -11.4476 per window, which is the score of the true plaintext. The strip-and-decode recipe was validated on plants first, at 0.9914 to 0.9957.
   * Bounded, and the bound is the point: K-INST-234 showed all the ladder's nulls over 6 to 18 were read in the wrong convention, and this closes three of those twelve lengths under the right one. Lengths 10, 11 and 13 to 18 are still read only in the consuming convention and must be marked as such until they are re-read at this recipe. Two details worth keeping: the bar is identical at every length because an exact recovery scores the plaintext rather than the key, which is what makes a cross-length comparison meaningful; and the first version of this lane built its bar from a generator stream w…
-  * evidence: `analysis/lane_577_ladder_fskip.json`*, `analysis/lane_577_ladder_fskip.py`*
+  * evidence: `analysis/lane_577_ladder_fskip.py`*
 * **K-INST-236** [bounded]: Lengths 6, 8, 11 and 12 of the periodic ladder are null under the book's own convention with length-matched, certified bars: 6 gives closest gap 1.5611 over 54 blocks, 8 gives 1.6013 over 54, 11 gives 1.4062 over 49 and 12 gives 1.3664 over 49, zero hits anywhere. Length 10 is mostly unmeasured - 9 of 54 - because its bucket bar does not certify at the current restart budget, and those 45 blocks are reported as unmeasured rather than null.
   * Four bar-certification failures stand between the first version of this lane and this number, and all four are worth naming because they are the same defect in different clothes: a plant built from a generator stream while the climb searches for a periodic key; a single bar at the median core length judging a 117-rune block and reporting it as a hit at 0.43 nats; certification by comparing key arrays, which fails because a periodic key is defined up to rotation; certification by decrypting with a flat key, which fails because the decoder's answer carries a phase path; and certification by dem…
   * evidence: `analysis/lane_578_ladder_fskip.json`*, `analysis/lane_577_ladder_fskip.py`*

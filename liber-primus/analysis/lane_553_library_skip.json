@@ -635,6 +635,18 @@
       "sign": 1,
       "stage1": -13.2914,
       "text": "agrippa_occult_philosophy_book3_1651jf.txt"
+    },
+    "72": {
+      "decode_per_window": -13.1566,
+      "gap": 1.713,
+      "hit": false,
+      "n": 80,
+      "offset": 271038,
+      "repairs": 0,
+      "seconds": 59.7,
+      "sign": 1,
+      "stage1": -12.543,
+      "text": "levi_history_of_magic.txt"
     }
   },
   "convention": "F consumes no keystream",
@@ -642,6 +654,12 @@
     "n": 200,
     "score": -11.4436,
     "text": "mabinogion.txt"
+  },
+  "summary": {
+    "ceiling": -11.4436,
+    "closest_gap": 1.6566,
+    "hits": 0,
+    "pages": 54
   },
   "texts": 87
 }
