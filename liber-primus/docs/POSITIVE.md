@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 542 claims, 438 experiments.
+Records: 544 claims, 441 experiments.
 
 ## 0. Recorded by experiments
 
@@ -681,6 +681,17 @@ invisible at power 0.04. Further ciphertext statistics cannot move the verdict.
 
 - reproduces: `analysis/lane_747_doublet_mde.json`, `analysis/lane_747_doublet_mde.py`
 - boundary: Why this is worth a claim rather than a sentence. It converts 'the doublet channel is exhausted' from an opinion into a number attached to the instrument that is actually in use, and it makes the boundary explicit: upstream's per-page stationarity statistic reports a sharper floor (R44/C5, k~4.3) which is NOT what this number measures and cannot be checked here because rounds 31-49 are not in this tree. It also explains why the remaining probability mass is named elsewhere - public pads, artefact provenance, external evidence - instead of in more statistics over these 12 956 runes.
+
+**K-INST-303** · `established`
+
+The doublet deficit of LP2 is a property of the ciphertext, not of the book: the pages solved by
+a pure shift - same hand, same font, same transcription - carry 2.41 % [1.65, 3.50] adjacent
+repeats against 0.66 % [0.54, 0.82] in pages 0-54 (P = 3.9e-08 against the book hypothesis). The
+same author-calibrated rate gives a model-free floor: any repeat-preserving construction
+predicts >=312 doublets in these 12 956 runes, and 86 are observed (P = 8.3e-53).
+
+- reproduces: `analysis/lane_748_solved_control.json`, `analysis/lane_748_solved_control.py`, `PROBLEM.json`
+- boundary: What this settles and what it bounds. Settles: the alternative that the deficit comes from the author's habit, the font or the transcription, which every page shares - the 2026-12 impact note's contribution, recomputed here from this tree's corpus rather than taken on trust. Bounds: the data identify suppression of at least 2.5x but cannot separate 3.6x from 5x (P(X<=86) = 0.50 and 0.998), so the pinned p_keep = 0.1879 is compatible with the corpus and NOT an identified constant - that is now stated where the floor is stated, so a later reader cannot mistake it for a measurement. Not covered: a rule applied by hand only to pages 0-54, and the machine-level choice between filter and V-DELETE/V-SILENT, which R48/M1 leaves open. Page 73.jpg is absent from this corpus, so the pool is five pages.
 
 ## 2. Excluded families
 
@@ -3843,6 +3854,16 @@ resume that rebuilds the in-memory counter from it. It compiles clean; it has no
 
 - reproduces: `analysis/lane_743_hits_persistence.py`, `analysis/lane_745_grind_compile.json`
 - boundary: Bounded, and why. A clean compile with -Wall -Wextra proves the patch is well-formed C and that its symbols resolve; the preflight check asserts the five structural pieces are present. It does not prove the log's runtime behaviour - that would need a live lane against the panel, which this image cannot run. Until such a run exists, the honest status is 'the defect class is addressed in code and unproven at runtime', and that is what this claim says. Reopens to established when a resumed lane shows the counter matching the log.
+
+**K-INST-304** · `bounded`
+
+The Marsaglia lane's 8.73 % coverage is documented and arithmetically consistent (63 pads, 756
+units, 679 remaining = 756 - 77, 1 539 996 304 of 17 639 963 712 offsets) but not verifiable
+from a clone: the per-unit checkpoints that prove it are not in the tree. Either they are
+committed, or the coverage stays a claim about a directory no reader has.
+
+- reproduces: `analysis/round19/C2/MARSAGLIA-STATE.md`, `analysis/round19/C2/out_marsaglia_space.json`, `analysis/round19/C2/ledger.json`
+- boundary: Why bounded and not established. The lane's summaries are committed and recomputable, and they give the cost honestly - 21.3 CPU-hours total, about 19.5 remaining, resume command in the artifact - which is why the lane is still the cheapest open one. But the same class of loss that took the R42/S1 bulk outputs with the deleted skyfling project applies here: coverage resting on state a fresh clone does not have. The remedies are named in analysis/round19/C2/MARSAGLIA-STATE.md: commit the 692 KB of checkpoints or a sha256 manifest of them with per-unit completion flags. Reopens to established when a clone can check the 77 units.
 
 ## 8. Instruments, bars and calibration
 

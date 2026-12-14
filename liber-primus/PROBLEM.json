@@ -97,7 +97,7 @@
   "doublet_rate_pct": 0.6638,
   "ioc_times_n": 1.0,
   "shannon_entropy_bits": 4.857,
-  "note": "The doublet rate is THE anomaly: ~0.66% against a >=1.38% plaintext-independent floor for running keys. Everything in the verdict rests on it. Independently recomputed in round12/D2."
+  "note": "The doublet rate is THE anomaly: ~0.66% against a >=1.38% plaintext-independent floor for running keys. Everything in the verdict rests on it. Independently recomputed in round12/D2. Tighter, model-free floor (2026-12-14): the pages solved by a pure shift are the author's own habit measured on the same hand, font and transcription - 26 doublets in 1 080 pairs = 2.41% [1.65, 3.50] - so any repeat-preserving construction predicts >=312 doublets in these 12 956 runes; 86 are observed, P = 8.3e-53 (analysis/lane_748_solved_control.py, K-INST-303). The same page set excludes the alternative that the deficit is a property of the book rather than of the cipher: against the unsolved rate those pages would carry 7.2 doublets, they carry 26, P = 3.9e-08."
  },
  "acceptance_criteria": {
   "$comment": "Fixed in advance. verify_solution.py enforces exactly these.",

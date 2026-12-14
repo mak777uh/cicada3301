@@ -132,6 +132,15 @@ That single ~5× doublet *deficit* is the only real structure in the entire corp
 project pinned what produces it: a **soft rejection-sampling / anti-repeat filter
 (≈83% suppression, p_keep≈0.18) over a memoryless base, against a full-length keystream.**
 
+**The deficit is not a property of the book (measured 2026-12-14).** The pages that are solved by a pure shift — ciphertext =
+plaintext + constant, so their adjacent repeats *are* the author's — carry **2.41 % [1.65, 3.50]** over 1 080 pairs, against
+**0.66 % [0.54, 0.82]** in pages 0–54. Under the alternative that the deficit comes from the hand, the font or the transcription,
+those pages would carry 7.2 doublets; they carry **26**, P = 3.9·10⁻⁸. The same measurement gives a model-free floor: any
+repeat-preserving construction predicts **≥ 312** doublets in these 12 956 runes, and **86** are observed, P = 8.3·10⁻⁵³
+([`analysis/lane_748_solved_control.py`](liber-primus/analysis/lane_748_solved_control.py), `K-INST-303`). It also bounds what the
+data can identify: suppression **≥ 2.5×** is certain, but 3.6× and 5× are not separable, so `p_keep = 0.1879` is compatible and
+**not** an identified constant.
+
 **What that does and does not close.** *If* the keystream is a true external pad, no solver
 recovers the plaintext without it — for any chosen plaintext, a valid structureless key
 exists. But the ciphertext cannot tell that case apart from a keystream **derived** from a

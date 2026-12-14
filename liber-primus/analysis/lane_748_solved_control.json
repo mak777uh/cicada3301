@@ -1,0 +1,143 @@
+{
+ "pages": [
+  {
+   "page": "Runes - 01.jpg",
+   "method": "atbash+shift+0",
+   "runes": 184,
+   "pairs": 183,
+   "doublets": 5,
+   "rate_pct": 2.73224043715847,
+   "ci95_pct": [
+    1.1725746680430384,
+    6.235555683784999
+   ]
+  },
+  {
+   "page": "05.jpg",
+   "method": "shift+0",
+   "runes": 157,
+   "pairs": 156,
+   "doublets": 7,
+   "rate_pct": 4.487179487179487,
+   "ci95_pct": [
+    2.19033374935471,
+    8.971638214820238
+   ]
+  },
+  {
+   "page": "06.jpg",
+   "method": "atbash+shift+3",
+   "runes": 742,
+   "pairs": 741,
+   "doublets": 14,
+   "rate_pct": 1.8893387314439947,
+   "ci95_pct": [
+    1.1287197908823103,
+    3.1462112623794987
+   ]
+  },
+  {
+   "page": "03.jpg",
+   "method": "vigenere(DIVINITY)",
+   "runes": 394,
+   "pairs": 393,
+   "doublets": 14,
+   "rate_pct": 3.5623409669211195,
+   "ci95_pct": [
+    2.1336703137956747,
+    5.89005253898245
+   ]
+  },
+  {
+   "page": "14.jpg",
+   "method": "vigenere(FIRFUMFERENFE)",
+   "runes": 319,
+   "pairs": 318,
+   "doublets": 9,
+   "rate_pct": 2.830188679245283,
+   "ci95_pct": [
+    1.495978632587218,
+    5.290424492953718
+   ]
+  }
+ ],
+ "unsolved": {
+  "pairs": 12955,
+  "doublets": 86,
+  "rate_pct": 0.663836356619066,
+  "ci95_pct": [
+   0.5378849754879643,
+   0.8190377045175399
+  ]
+ },
+ "shift_pool": {
+  "pairs": 1080,
+  "doublets": 26,
+  "rate_pct": 2.4074074074074074,
+  "ci95_pct": [
+   1.6480975290102409,
+   3.504082097099844
+  ],
+  "expected_under_alt": 7.169432651485913,
+  "p_value_alt": 3.8534072005865865e-08
+ },
+ "all_solved": {
+  "pairs": 1791,
+  "doublets": 49,
+  "rate_pct": 2.735901730876605,
+  "ci95_pct": [
+   2.0756326874586497,
+   3.598487348057432
+  ],
+  "expected_under_alt": 11.889309147047472,
+  "p_value_alt": 4.854879015993662e-16
+ },
+ "repeat_preserving_floor": {
+  "author_rate_pct": 2.4074074074074074,
+  "expected_doublets_in_12956": 311.8796296296296,
+  "observed": 86,
+  "p_value": 8.275748317875734e-53
+ },
+ "suppression_identifiability": [
+  {
+   "factor": 1.0,
+   "implied_rate_pct": 2.4074074074074074,
+   "p_observe_86_or_fewer": 8.275748317875734e-53
+  },
+  {
+   "factor": 1.5,
+   "implied_rate_pct": 1.6049382716049383,
+   "p_observe_86_or_fewer": 4.28443499016878e-22
+  },
+  {
+   "factor": 2.0,
+   "implied_rate_pct": 1.2037037037037037,
+   "p_observe_86_or_fewer": 5.534601293368225e-10
+  },
+  {
+   "factor": 2.5,
+   "implied_rate_pct": 0.962962962962963,
+   "p_observe_86_or_fewer": 0.00014340930181315785
+  },
+  {
+   "factor": 3.0,
+   "implied_rate_pct": 0.8024691358024691,
+   "p_observe_86_or_fewer": 0.039707747109717424
+  },
+  {
+   "factor": 3.6,
+   "implied_rate_pct": 0.668724279835391,
+   "p_observe_86_or_fewer": 0.5013521852201862
+  },
+  {
+   "factor": 4.0,
+   "implied_rate_pct": 0.6018518518518519,
+   "p_observe_86_or_fewer": 0.8341123875319892
+  },
+  {
+   "factor": 5.0,
+   "implied_rate_pct": 0.4814814814814815,
+   "p_observe_86_or_fewer": 0.9982015629854368
+  }
+ ]
+}
