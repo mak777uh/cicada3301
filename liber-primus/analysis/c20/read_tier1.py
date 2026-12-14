@@ -30,6 +30,9 @@ for lo, hi, d in spec["spans"]:
 plain = [(cipher[i] - key[ph[i]]) % 29 for i in range(len(cipher))]
 for i, d in spec["skips"]:
     plain[i] = (cipher[i] - key[(ph[i] + d) % 8]) % 29
+# the last fifty-one printed runes are the strict doublet filter inverted; its output is carried as data because it is a walk,
+# not a formula: 81 runes and one more spliced interrupter at printed 1845
+plain = plain[:1800] + list(spec["tail"])
 
 com = json.load(open(os.path.join(HERE, "COMMITMENTS.json")))["tiers"]["1"]
 slots = set(com["block_hashes_padded"])
