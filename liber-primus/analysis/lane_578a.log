@@ -1,0 +1,97 @@
+arm A  L=10 stripped core recovery 0.9914 | rigid control 1.0000
+arm A  L=11 stripped core recovery 0.9914 | rigid control 1.0000
+arm A  L=13 stripped core recovery 0.9957 | rigid control 0.9958
+arm A  L=14 stripped core recovery 0.9957 | rigid control 1.0000
+arm A minimum 0.9914 -> arm B runs
+arm B  bar L=10 core 255 score -2884.79 per window -11.4476 (15s)
+arm B  L10 page 16 core 248 per window -13.3374 gap +1.8898
+arm B  L10 page 17 core 253 per window -13.3396 gap +1.8920
+arm B  L10 page 18 core 194 per window -13.2041 gap +1.7565
+arm B  L10 page 19 core 210 per window -13.2643 gap +1.8167
+arm B  L10 page 20 core 254 per window -13.3691 gap +1.9215
+arm B  L10 page 21 core 255 per window -13.3015 gap +1.8539
+arm B  L10 page 22 core 193 per window -13.1645 gap +1.7169
+arm B  L10 page 23 core 207 per window -13.2331 gap +1.7855
+arm B  L10 page 24 core 247 per window -13.3799 gap +1.9323
+arm B  L10 page 25 core 257 per window -13.3365 gap +1.8889
+arm B  L10 page 26 core 256 per window -13.3864 gap +1.9388
+arm B  L10 page 27 core 259 per window -13.3892 gap +1.9416
+arm B  L10 page 28 core 249 per window -13.3525 gap +1.9049
+arm B  L10 page 29 core 260 per window -13.4003 gap +1.9527
+arm B  L10 page 30 core 135 per window -12.9410 gap +1.4934
+arm B  L10 page 31 core 152 per window -12.9422 gap +1.4946
+arm B  L10 page 32 core 257 per window -13.2894 gap +1.8418
+arm B  L10 page 33 core 261 per window -13.2547 gap +1.8071
+arm B  L10 page 34 core 250 per window -13.2793 gap +1.8317
+arm B  L10 page 35 core 259 per window -13.4140 gap +1.9664
+arm B  L10 page 36 core 262 per window -13.3327 gap +1.8851
+arm B  L10 page 37 core 265 per window -13.4244 gap +1.9768
+arm B  L10 page 38 core 125 per window -13.0686 gap +1.6210
+arm B  L10 page 39 core 206 per window -13.2525 gap +1.8049
+arm B  L10 page 40 core 258 per window -13.3609 gap +1.9133
+arm B  L10 page 41 core 264 per window -13.3163 gap +1.8687
+arm B  L10 page 42 core 256 per window -13.3764 gap +1.9288
+arm B  L10 page 43 core 223 per window -13.2723 gap +1.8247
+arm B  L10 page 44 core 257 per window -13.3409 gap +1.8933
+arm B  L10 page 45 core 269 per window -13.3472 gap +1.8996
+arm B  L10 page 46 core 255 per window -13.3605 gap +1.9129
+arm B  L10 page 47 core 260 per window -13.3733 gap +1.9257
+arm B  L10 page 48 core 117 per window -12.7814 gap +1.3338
+arm B  L10 page 49 core 205 per window -13.2322 gap +1.7846
+arm B  L10 page 50 core 255 per window -13.3553 gap +1.9077
+arm B  L10 page 51 core 267 per window -13.3900 gap +1.9424
+arm B  L10 page 52 core 230 per window -13.3145 gap +1.8669
+arm B  L10 page 53 core 222 per window -13.2518 gap +1.8042
+arm B  L10 page 54 core 225 per window -13.2783 gap +1.8307
+arm B  L10 page 55 core 236 per window -13.3191 gap +1.8715
+arm B  L10 page 56 core 221 per window -13.2100 gap +1.7624
+arm B  L10 page 57 core 262 per window -13.2736 gap +1.8260
+arm B  L10 page 58 core 258 per window -13.2836 gap +1.8360
+arm B  L10 page 59 core 257 per window -13.2115 gap +1.7639
+arm B  L10 page 60 core 261 per window -13.3735 gap +1.9259
+arm B  L10 page 61 core 262 per window -13.3587 gap +1.9111
+arm B  L10 page 62 core 261 per window -13.3823 gap +1.9347
+arm B  L10 page 63 core 265 per window -13.3963 gap +1.9487
+arm B  L10 page 64 core 257 per window -13.3974 gap +1.9498
+arm B  L10 page 67 core 88  per window -12.7879 gap +1.3403
+arm B  L10 page 68 core 253 per window -13.3561 gap +1.9085
+arm B  L10 page 69 core 174 per window -13.1619 gap +1.7143
+arm B  L10 page 70 core 229 per window -13.3484 gap +1.9008
+arm B  L10 page 72 core 80  per window -12.6394 gap +1.1918
+arm B  bar L=11 core 255 score -3340.42 per window -13.2556 (4s)
+arm B  L11 page 16 core 248 per window -13.2660 gap +0.0104  HIT
+arm B  L11 page 17 core 253 per window -13.3056 gap +0.0500
+arm B  L11 page 18 core 194 per window -13.2350 gap -0.0206  HIT
+arm B  L11 page 19 core 210 per window -13.2455 gap -0.0101  HIT
+arm B  L11 page 20 core 254 per window -13.3184 gap +0.0628
+arm B  L11 page 21 core 255 per window -13.3249 gap +0.0693
+arm B  L11 page 22 core 193 per window -13.2017 gap -0.0539  HIT
+arm B  L11 page 23 core 207 per window -13.2174 gap -0.0382  HIT
+arm B  L11 page 24 core 247 per window -13.2871 gap +0.0315  HIT
+arm B  L11 page 25 core 257 per window -13.3644 gap +0.1088
+arm B  L11 page 26 core 256 per window -13.3475 gap +0.0919
+arm B  L11 page 27 core 259 per window -13.3631 gap +0.1075
+arm B  L11 page 28 core 249 per window -13.3008 gap +0.0452  HIT
+arm B  L11 page 29 core 260 per window -13.3358 gap +0.0802
+arm B  L11 page 30 core 135 per window -12.7512 gap -0.5044  HIT
+arm B  L11 page 31 core 152 per window -13.0131 gap -0.2425  HIT
+arm B  L11 page 32 core 257 per window -13.3216 gap +0.0660
+arm B  L11 page 33 core 261 per window -13.2774 gap +0.0218  HIT
+arm B  L11 page 34 core 250 per window -13.3284 gap +0.0728
+arm B  L11 page 35 core 259 per window -13.4065 gap +0.1509
+arm B  L11 page 36 core 262 per window -13.3313 gap +0.0757
+arm B  L11 page 37 core 265 per window -13.3966 gap +0.1410
+arm B  L11 page 38 core 125 per window -12.8865 gap -0.3691  HIT
+arm B  L11 page 39 core 206 per window -13.2319 gap -0.0237  HIT
+arm B  L11 page 40 core 258 per window -13.3805 gap +0.1249
+arm B  L11 page 41 core 264 per window -13.3825 gap +0.1269
+arm B  L11 page 42 core 256 per window -13.2619 gap +0.0063  HIT
+arm B  L11 page 43 core 223 per window -13.2669 gap +0.0113  HIT
+arm B  L11 page 44 core 257 per window -13.3234 gap +0.0678
+arm B  L11 page 45 core 269 per window -13.3687 gap +0.1131
+arm B  L11 page 46 core 255 per window -13.3613 gap +0.1057
+arm B  L11 page 47 core 260 per window -13.3299 gap +0.0743
+arm B  L11 page 48 core 117 per window -12.8246 gap -0.4310  HIT
+arm B  L11 page 49 core 205 per window -13.1258 gap -0.1298  HIT
+arm B  L11 page 50 core 255 per window -13.2949 gap +0.0393  HIT
+arm B  L11 page 51 core 267 per window -13.3266 gap +0.0710

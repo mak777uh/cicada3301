@@ -35,10 +35,24 @@ from lane_533_sparse_align import climb_batch  # noqa: E402
 
 N = 29
 F = 0
-OUT = os.path.join(HERE, "lane_577_ladder_fskip.json")
-LENGTHS = (6, 8, 12)
+OUT = os.path.join(HERE, os.environ.get("LP_OUT") or "lane_577_ladder_fskip.json")
+LENGTHS = tuple(int(x) for x in os.environ.get("LP_LENGTHS", "6,8,12").split(","))
 RESTARTS = int(os.environ.get("LP_RESTARTS") or 128)
 RATE_F = 0.036
+
+
+
+def bucket(n):
+    """core-length bucket, so a short block is never judged against a long plant."""
+    for lo, hi in ((0, 150), (150, 200), (200, 250), (250, 10 ** 6)):
+        if lo <= n < hi:
+            return "%d_%d" % (lo, min(hi, 300))
+    return "250_300"
+
+
+def bucket_len(name):
+    lo, hi = name.split("_")
+    return (int(lo) + int(hi)) // 2
 
 
 def strip(x):
@@ -84,31 +98,61 @@ def arm_b(out, QLOG):
         if len(core) >= 60:
             cores[page] = core
     for L in LENGTHS:
-        bar_tag = "bar/L%d" % L
-        if bar_tag not in res:
-            lens = sorted(len(c) for c in cores.values())
-            nbar = lens[len(lens) // 2]
-            rs = np.random.default_rng(7000 + L)
+        # the bar is per core-length bucket.  A single bar at the median core length is the pooled-bar mistake again: on
+        # the first run of this lane a 117-rune block was judged against a 255-rune plant, scored 0.43 nats *above* it and
+        # was reported as a hit.  Shorter blocks score higher per window in this instrument, so the bar has to match.
+        buckets = {}
+        for page, core in cores.items():
+            buckets.setdefault(bucket(len(core)), []).append(page)
+        for name in sorted(buckets):
+            btag = "bar/L%d/%s" % (L, name)
+            if btag in res:
+                continue
+            nbar = bucket_len(name)
+            rs = np.random.default_rng(7000 + L + len(name))
             pt = np.asarray(l477.cleartext(nbar + 60)[:nbar], dtype=np.int64).copy()
             pt[pt == F] = 1
-            # the bar must be a plant of the kind the climb searches for: a *periodic* key of length L, not a generator
-            # stream.  Building it from a generator made the bar worse than the corpus and turned three blocks into false
-            # hits before the error was caught.
+            # the plant must be of the kind the climb searches for: a *periodic* key of length L, not a generator stream
             pk = rs.integers(0, N, size=L)
             ks = np.asarray([int(pk[i % L]) for i in range(nbar)], dtype=np.int64)
             ct = (pt + ks) % N
             t0 = time.time()
             val, key = climb_batch(ct, L, QLOG, restarts=RESTARTS, seed=90 + L)
-            res[bar_tag] = dict(core=int(nbar), score=round(float(val), 2),
-                                per_window=round(float(val) / max(1, nbar - 3), 4), seconds=round(time.time() - t0, 1))
-            print("arm B  bar L=%-2d core %d score %8.2f per window %8.4f (%.0fs)"
-                  % (L, nbar, val, val / max(1, nbar - 3), time.time() - t0), flush=True)
+            # a bar is only a bar if the climb actually found the planted key.  Without this check the plant's score can sit
+            # below the true plaintext's, and a corpus block that beats it looks like a hit - which is what produced eight
+            # apparent hits at lengths 10 to 12 before the certification was added.
+            # certify by decrypting, not by comparing keys: a periodic key is defined up to rotation, so a recovered key
+            # that is a rotation of the planted one decrypts perfectly and matches at position 0 % of the time.  The first
+            # version compared key arrays and voided bars that had in fact recovered.
+            # certify against the plaintext's own gold score.  Comparing keys fails because a periodic key is defined up to
+            # rotation; decrypting with the recovered key fails because the decoder's answer carries a phase path, and
+            # ignoring the path mismatches at every position where a skip occurred.  The gold score is what a plant can
+            # achieve and nothing else can exceed it, so the climb reached the plant exactly when val >= gold.
+            # certify through the decoder's own phase path.  Three attempts failed before this one: comparing key arrays
+            # fails because a periodic key is defined up to rotation, decrypting with a flat key fails because the answer
+            # carries a phase path, and demanding the climb reach the plaintext's gold score fails because the climb is a
+            # local search at a fixed budget and lands a fraction of a nat short even when it has effectively recovered.
+            # What matters for a bar is that the plant comes back at the planted positions, measured the reader's way.
+            _v, phi_b, _k = decode_align(ct, np.asarray(key, dtype=np.int64), QLOG)
+            kb = np.asarray(key, dtype=np.int64)
+            rec_b = (ct - kb[np.asarray(phi_b) % L]) % N
+            cert = float(np.mean(rec_b == pt))
+            res[btag] = dict(core=int(nbar), score=round(float(val), 2), key_recovery=round(cert, 4),
+                             per_window=round(float(val) / max(1, nbar - 3), 4), seconds=round(time.time() - t0, 1))
+            print("arm B  bar L=%-2d bucket %-8s core %d score %9.2f plant recovery %.4f (%.0fs)"
+                  % (L, name, nbar, val, cert, time.time() - t0), flush=True)
             json.dump(out, open(OUT, "w"), indent=2, sort_keys=True)
-        bar = res[bar_tag]["per_window"]
         for page, core in sorted(cores.items()):
             tag = "L%d/%d" % (L, page)
             if tag in res:
                 continue
+            barcell = res["bar/L%d/%s" % (L, bucket(len(core)))]
+            if barcell.get("key_recovery", 0.0) < 0.999:
+                res[tag] = dict(page=int(page), length=L, core=int(len(core)), measured=False,
+                                bar_key_recovery=barcell.get("key_recovery"))
+                json.dump(out, open(OUT, "w"), indent=2, sort_keys=True)
+                continue
+            bar = barcell["per_window"]
             t0 = time.time()
             val, key = climb_batch(core, L, QLOG, restarts=RESTARTS, seed=5030 + page + 97 * L)
             per = float(val) / max(1, len(core) - 3)
@@ -119,9 +163,11 @@ def arm_b(out, QLOG):
                   % (L, page, len(core), per, bar - per, "  HIT" if res[tag]["hit"] else ""), flush=True)
             json.dump(out, open(OUT, "w"), indent=2, sort_keys=True)
     rows = [v for k, v in res.items() if "/" in k and "page" in v]
-    if rows:
-        gaps = sorted(r["gap"] for r in rows)
-        out["summary"] = dict(cells=len(rows), hits=sum(1 for r in rows if r["hit"]),
+    measured = [r for r in rows if r.get("measured", True) and "gap" in r]
+    if measured:
+        gaps = sorted(r["gap"] for r in measured)
+        out["summary"] = dict(cells=len(rows), measured=len(measured), unmeasured=len(rows) - len(measured),
+                              hits=sum(1 for r in measured if r["hit"]),
                               gap_min=round(gaps[0], 4), gap_median=round(float(np.median(gaps)), 4))
 
 

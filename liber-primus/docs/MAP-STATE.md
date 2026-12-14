@@ -4,19 +4,22 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **475** — bounded 100, established 293, open 23, superseded 54, unverified 5
+claims: **476** — bounded 101, established 293, open 23, superseded 54, unverified 5
 
-experiments: **364**
+experiments: **365**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 1 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-235 — analysis/lane_577_ladder_fskip.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -278,6 +281,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * The corpus's best pair is pages 28/42 at offset 0 with chi-square 74.1 on 269 runes, which is the 91st percentile of the null maximum over the scan's 21 675 comparisons, expected false count 0.104 - an ordinary draw. So the pairwise door is neither closed nor opened: it is below reach, and the record says which. The distinction matters for a future reader, because 'no pair shows reuse' and 'this test cannot see reuse' lead to opposite decisions about whether to spend anything on a two-time-pad attack.
 * **K-INST-235** — bounded negative: Lengths 6, 8 and 12 of the periodic ladder are null under the book's own convention - the interrupters stripped and the 96.4 % core decoded - with 162 cells, zero hits and closest gaps of 1.4590, 1.2111 and 0.9377 nats against a bar of -11.4476 per window, which is the score of the true plaintext. The strip-and-decode recipe was validated on plants first, at 0.9914 to 0.9957.
   * Bounded, and the bound is the point: K-INST-234 showed all the ladder's nulls over 6 to 18 were read in the wrong convention, and this closes three of those twelve lengths under the right one. Lengths 10, 11 and 13 to 18 are still read only in the consuming convention and must be marked as such until they are re-read at this recipe. Two details worth keeping: the bar is identical at every length because an exact recovery scores the plaintext rather than the key, which is what makes a cross-length comparison meaningful; and the first version of this lane built its bar from a generator stream w…
+* **K-INST-236** — bounded negative: Lengths 6, 8, 11 and 12 of the periodic ladder are null under the book's own convention with length-matched, certified bars: 6 gives closest gap 1.5611 over 54 blocks, 8 gives 1.6013 over 54, 11 gives 1.4062 over 49 and 12 gives 1.3664 over 49, zero hits anywhere. Length 10 is mostly unmeasured - 9 of 54 - because its bucket bar does not certify at the current restart budget, and those 45 blocks are reported as unmeasured rather than null.
+  * Four bar-certification failures stand between the first version of this lane and this number, and all four are worth naming because they are the same defect in different clothes: a plant built from a generator stream while the climb searches for a periodic key; a single bar at the median core length judging a 117-rune block and reporting it as a hit at 0.43 nats; certification by comparing key arrays, which fails because a periodic key is defined up to rotation; certification by decrypting with a flat key, which fails because the decoder's answer carries a phase path; and certification by dem…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -1320,6 +1325,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-235** [bounded]: Lengths 6, 8 and 12 of the periodic ladder are null under the book's own convention - the interrupters stripped and the 96.4 % core decoded - with 162 cells, zero hits and closest gaps of 1.4590, 1.2111 and 0.9377 nats against a bar of -11.4476 per window, which is the score of the true plaintext. The strip-and-decode recipe was validated on plants first, at 0.9914 to 0.9957.
   * Bounded, and the bound is the point: K-INST-234 showed all the ladder's nulls over 6 to 18 were read in the wrong convention, and this closes three of those twelve lengths under the right one. Lengths 10, 11 and 13 to 18 are still read only in the consuming convention and must be marked as such until they are re-read at this recipe. Two details worth keeping: the bar is identical at every length because an exact recovery scores the plaintext rather than the key, which is what makes a cross-length comparison meaningful; and the first version of this lane built its bar from a generator stream w…
   * evidence: `analysis/lane_577_ladder_fskip.json`*, `analysis/lane_577_ladder_fskip.py`*
+* **K-INST-236** [bounded]: Lengths 6, 8, 11 and 12 of the periodic ladder are null under the book's own convention with length-matched, certified bars: 6 gives closest gap 1.5611 over 54 blocks, 8 gives 1.6013 over 54, 11 gives 1.4062 over 49 and 12 gives 1.3664 over 49, zero hits anywhere. Length 10 is mostly unmeasured - 9 of 54 - because its bucket bar does not certify at the current restart budget, and those 45 blocks are reported as unmeasured rather than null.
+  * Four bar-certification failures stand between the first version of this lane and this number, and all four are worth naming because they are the same defect in different clothes: a plant built from a generator stream while the climb searches for a periodic key; a single bar at the median core length judging a 117-rune block and reporting it as a hit at 0.43 nats; certification by comparing key arrays, which fails because a periodic key is defined up to rotation; certification by decrypting with a flat key, which fails because the decoder's answer carries a phase path; and certification by dem…
+  * evidence: `analysis/lane_578_ladder_fskip.json`*, `analysis/lane_577_ladder_fskip.py`*
 
 ### 4. Refuted
 
@@ -3333,6 +3341,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Two arms, plants first. Arm A: a 240-rune plant with seven interrupters, enciphered under a periodic key at lengths 6, 8 and 12 with the cursor frozen at each interrupter, then stripped and decoded by the ladder's own instrument at the true key; the recipe is only usable if this recovers at 0.90. Arm B: the same strip on every corpus block, decoded by lane 533's batched climb (which reproduces lane 503 to the digit at a tenth of the cost) at 128 restarts, lengths 6, 8 and 12, each block judged against a stripped-core plant at its own core length enciphered with a periodic key of that length. …
   * result: Arm A: 0.9914, 0.9957, 0.9914 at lengths 6, 8, 12 - the recipe recovers plants, so the corpus arm runs. Arm B: 162 cells, zero hits. Closest gaps by length: 1.4590 at length 6 (median 2.0039), 1.2111 at length 8 (median 1.9308), 0.9377 at length 12 (median 1.8083). The bar is -11.4476 per window and is identical at all three lengths, which is the check that it is right: an exact recovery scores the plaintext, not the key.
   * artifacts: `analysis/lane_577_ladder_fskip.json`
+* **EXP-578-LADDER-FSKIP-WIDE** [negative] K-INST-235 closed lengths 6, 8 and 12 under the book's convention but its bars were single plants at one core length, so a 117-rune block was judged against a 255-rune plant and appeared as a hit. With bars matched to core length and certified on their own plant, what do lengths 6, 8, 10, 11 and 12 read?
+  * method: Interrupters stripped, the 96.3 % core decoded by lane 533's batched climb at 128 restarts, every block judged against a plant of its own core-length bucket enciphered with a periodic key of the same length. Every bar is certified before it is used: the plant is decoded through the decoder's own phase path and must come back at 0.999 of its positions, otherwise the block is reported unmeasured rather than null. Checkpointed per cell.
+  * result: 270 cells, 215 measured, 55 unmeasured, zero hits. Per length: 6 gives 54 of 54 measured with closest gap 1.5611 (median 2.0481); 8 gives 54 of 54 at 1.6013 (1.9627); 10 gives 9 of 54 measured at 1.3353 (1.6357), the rest unmeasured because that bucket's bar does not certify at 128 restarts; 11 gives 49 of 54 at 1.4062 (1.8776); 12 gives 49 of 54 at 1.3664 (1.8561). Overall closest gap 1.3353, median 1.9286.
+  * artifacts: `analysis/lane_578_ladder_fskip.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
