@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 549 claims, 446 experiments.
+Records: 551 claims, 448 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3985,6 +3985,27 @@ anywhere, and the footprint is pinned in lean/lp2/AXIOMS.txt so any drift fails 
 - reproduces: `lean/lp2/AXIOMS.txt`, `analysis/lane_756_lean_axioms.py`, `lean/lp2/lean-toolchain`
 - boundary: Why it matters more than another negative. The project's two strongest statements are exclusions by proof rather than by search: a strict-filter keyskip cipher cannot print the corpus at all, and with a free key every plaintext of the right length is compatible with it. Until this lane, both were valid only if a reader trusted a sentence. Now the build, the axiom names and the absence of sorry are checked in 2.5 s by analysis/lane_756_lean_axioms.py, which was seen RED on an injected sorry before it was trusted - the project's own rule for gates. The limit is named at the artifact and not hidden: four native_decide auxiliaries stand for closed computations over the corpus, so the headline theorems hold conditional on those computations, which is what the registry always meant by 'corpus facts by native_decide'. Not covered: whether the *encodings* of the mechanisms in Lean match the Python decoders' behaviour - a formal model can be internally perfect and describe the wrong cipher, and no build can tell us that.
 
+**K-INST-310** · `established`
+
+Every audit finding of December 2026 is a row in analysis/audit-findings.jsonl with a status and
+resolvable evidence - 25 rows, 18 fixed, 5 open with a next step and a cost, 1 rejected with its
+reason, 1 by-policy - and analysis/check_audit_findings.py fails preflight on a fixed row
+without evidence, an open row without a plan or a duplicate id, so a finding cannot be forgotten
+by being left in prose.
+
+- reproduces: `analysis/audit-findings.jsonl`, `analysis/check_audit_findings.py`, `analysis/build_audit_findings.py`, `docs/AUDIT-FINDINGS.md`, `PROTOCOL.md`, `AGENTS.md`
+- boundary: Why a register rather than diligence. The project's characteristic failure is generation outrunning verification: a critical import bug (A1-F1) sat unfixed while commit messages said PREFLIGHT_GREEN, because the finding existed in a chat message and in no file the build touched. The register makes the finding a build input. The four statuses are chosen so that each has a checkable obligation: fixed needs evidence that resolves, open needs a next step and a cost, rejected needs the reason it is not a defect, by-policy needs the policy. What stays open and why is the plan: the beam length confound (measure before changing a ranking every pinned artifact depends on), the grind27 counter patch (apply at resume; a patch that never ran is not a fix), the six rounds without a SYNTHESIS and the round index, the 922 unmentioned scripts, and the Marsaglia coverage statement. Not covered: whether the register is complete - it contains every finding the audits reported, and one the audits did not report would still be invisible, which is why each external audit's findings must be transcribed on arrival rather than summarised.
+
+**K-INST-311** · `established`
+
+On this project's own scorer the anchors are: KJV -3.963 per quadgram, the oracle's self-test
+plaintext -4.075, pages 0-54 rune-transliterated -7.440, uniform random runes -7.509. 'Solid
+English' is therefore about -4.0, not the -2.2 the classical quadgram tables quote, and the
+unsolved corpus sits 0.07 nats per quadgram above random.
+
+- reproduces: `src/lp/score.py`
+- boundary: Why it matters beyond hygiene. A calibration constant that is 1.9 nats off is not cosmetic: every bar expressed in 'nats above English' inherits the error, and a reader comparing our numbers to a textbook would conclude the instrument was broken or the corpus was half- English. The random anchor is the sharper fact - the distance between the unsolved corpus and uniform noise is 0.07 nats per quadgram, which is the flat-cipher verdict stated as one measurement rather than as an argument. Not covered: the anchors are for this model (KJV- weighted, data/english_quadgrams.txt) and do not transfer to other quadgram tables, whose absolute scales differ; comparisons are meaningful within this instrument, which is the only way the project has ever used them.
+
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
 **K-AUD-01** · `established`
@@ -4044,7 +4065,7 @@ preflight was green. The code was nevertheless in two files, referenced two modu
 imported, and would have raised NameError under 3.13 or on any call. Both copies are removed and
 every gate is now checked for names it never binds.
 
-- reproduces: `analysis/check_imports.py`, `analysis/lane_739_contamination_probe.json`, `analysis/preflight.sh`, `analysis/check_evidence_paths.py`, `analysis/lane_756_lean_axioms.py`
+- reproduces: `analysis/check_imports.py`, `analysis/lane_739_contamination_probe.json`, `analysis/preflight.sh`, `analysis/check_evidence_paths.py`, `analysis/lane_756_lean_axioms.py`, `analysis/check_audit_findings.py`
 - boundary: What changed in the tree, and what it cost the audit's credibility. Changed: check_imports.py (a name-resolution pass over eight gate scripts), a preflight section that runs it, and a planted-defect proof that the probe goes red on exactly the pattern that was there (analysis/lane_739_contamination_probe.py). Cost: a finding that reported a red gate was itself unverified on the interpreter it was reported against - the second time in this collaboration that a failure to measure the instrument produced a confident wrong conclusion, which is why LESSONS 2 applies to auditors as much as to us. Reopens if: a gate script gains a name it does not bind, which the probe now catches.
 
 **K-INST-295** · `established`

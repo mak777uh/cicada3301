@@ -4,9 +4,17 @@ Used to (a) rank candidate decryptions and (b) drive the interrupter search.
 Model built from a public-domain corpus weighted toward archaic English (KJV),
 which matches the Liber Primus plaintext register far better than modern prose.
 
-The scorer also doubles as an honest BS-detector: high quadgram fitness on real
-English is ~ -2.2 per quadgram; random text scores far lower (~ -4.5). An LLM or
-a human staring at runes will see patterns everywhere — this gives a number.
+The scorer also doubles as an honest BS-detector, and the anchors below were measured on THIS model on 2026-12-14
+rather than quoted from quadgram folklore, which is 1.9 nats per quadgram away from what this model actually does:
+
+    data/kjv.txt, 200 000 characters (the model's own register)   -3.963
+    the oracle's self-test plaintext                              -4.075
+    pages 0-54, rune-transliterated (what every decoder scores)    -7.440
+    uniform random runes, transliterated                          -7.509
+
+So "solid English" is about -4.0 here, not the -2.2 the classical tables quote, and the unsolved corpus sits
+0.07 nats per quadgram above random - which is the flat-cipher statement as a single number. An LLM or a human
+staring at runes will see patterns everywhere; this gives a number that says how much there is.
 """
 import math
 import os
@@ -46,7 +54,9 @@ class Quadgram:
         return s
 
     def score_norm(self, text):
-        """Per-quadgram average; ~ -2.2 = solid English, < -4 = noise."""
+        """Per-quadgram average. Measured anchors on this model: KJV -3.96, the oracle's own plaintext -4.08,
+        the rune-transliterated corpus -7.44, uniform random runes -7.51. Nothing below about -4.5 reads as
+        English; the distance between two candidates is what matters, not the absolute value."""
         t = _NONALPHA.sub("", text.upper())
         n = len(t) - 3
         if n <= 0:

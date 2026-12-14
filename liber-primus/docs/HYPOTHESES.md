@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 34 |
-| ПРОВЕРЕНО | 328 |
+| ПРОВЕРЕНО | 330 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 126 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 6 |
-| экспериментов всего | 446 |
-| **всего записей** | **995** |
+| экспериментов всего | 448 |
+| **всего записей** | **999** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -297,6 +297,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `a
 | `K-INST-306` | Regime segmentation by doublet density is not decidable on LP2 at its current data volume. A Poisson change-point detector calibrated against constant-rate chains recovers 32 % of four implanted boun… | This is a measured property of the instrument, not a result about the cipher, which is why it is filed as established: it says what our own tests can and cannot see. The power curve is 0.32 / 0.62 / 0.94 / 1.00 at 12 956 / 25 912 / 51 824 / 103 648 runes, with invented boundaries per constant-rate chain rising 1.8 / 3… | `lane_750_doublet_change_points.py` |
 | `K-INST-309` | The Lean core is machine-checked, not merely reported: `lake build` with the toolchain its lean-toolchain names succeeds in 2.5 s, its 8 theorems carry 21 axioms in total - propext, Classical.choice,… | Why it matters more than another negative. The project's two strongest statements are exclusions by proof rather than by search: a strict-filter keyskip cipher cannot print the corpus at all, and with a free key every plaintext of the right length is compatible with it. Until this lane, both were valid only if a reade… | `AXIOMS.txt` |
 | `K-INST-31` | The periodic-key screens are bounded by memory bandwidth, not by cores: seven shards give 1.9 million keys per second in total and fourteen give 1.8, at half the per-process rate. | Each batch materialises a 52 MB key tile (252 000 keys x 103 columns, int16), and that traffic is the ceiling; adding processes divides it rather than multiplying it. Recorded so a later run does not spend a restart to find this out again, and because it is the third instance of the same lesson - the campaign is limit… | `lane_340_six_keys.py` |
+| `K-INST-310` | Every audit finding of December 2026 is a row in analysis/audit-findings.jsonl with a status and resolvable evidence - 25 rows, 18 fixed, 5 open with a next step and a cost, 1 rejected with its reaso… | Why a register rather than diligence. The project's characteristic failure is generation outrunning verification: a critical import bug (A1-F1) sat unfixed while commit messages said PREFLIGHT_GREEN, because the finding existed in a chat message and in no file the build touched. The register makes the finding a build… | `audit-findings.jsonl` |
+| `K-INST-311` | On this project's own scorer the anchors are: KJV -3.963 per quadgram, the oracle's self-test plaintext -4.075, pages 0-54 rune-transliterated -7.440, uniform random runes -7.509. 'Solid English' is… | Why it matters beyond hygiene. A calibration constant that is 1.9 nats off is not cosmetic: every bar expressed in 'nats above English' inherits the error, and a reader comparing our numbers to a textbook would conclude the instrument was broken or the corpus was half-English. The random anchor is the sharper fact - t… | `score.py` |
 | `K-INST-33` | A screen that lets each window pick its own key phase beats the rigid one by about a third at a hundred-rune prefix and fourfold over a whole page, and it is the right instrument wherever a page carr… | Both solved pages, true key against 2 000 random keys of the same length: prefix 100 gives z 16.8 (rigid, shift 0) against 21.2 (phase free over all eight rotations) on 03.jpg, and 16.5 against 22.8 on 14.jpg; the whole page gives 8.4 against 36.2 and 9.0 against 45.5. The true key is rank 1 of 2 001 in every cell, so… | `lane_394_drift_screen.json` |
 | `K-INST-36` | The forward marginal at quadgram order is the strongest ranker found so far: over a whole page it separates a true key by z 35.2 and 46.8 where the rigid quadgram manages 9.0 and 9.3, and at a hundre… | Same automaton and prior as K-INST-35 (honest move advances one key step, repair advances two, Q = 0.002) with the plaintext model raised to rune quadgrams and a beam over the 29^3 state space; B = 300 and B = 1200 give the same score, so the beam is not truncating. 03.jpg: z 17.3 at prefix 100 and 35.2 over 394 runes… | `lane_400_quad_forward.json` |
 | `K-INST-37` | qforward recovers a planted six- or eight-rune key at rank 1 of 201 in eighteen of eighteen plantings, with a whole-page margin of at least z 22.6 even when the plaintext is book English, two per cen… | Cleartext blocks 9, 10 and 11 enciphered with random 6- and 8-rune keys, honestly, with repaired repeats, and with four interrupters: rank 1 of 201 in all eighteen cells, whole-page z minimum 22.6, median 34.1, maximum 44.0; prefix-100 z 16.6 to 33.9. The confirmation stage for any ladder is therefore not the bottlene… | `lane_401_qforward_six.json` |
@@ -1045,6 +1047,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `a
 | `EXP-658-DOUBLET-F-COVARIATE-TEST` | Does the local density of the F-rune - the rune that marks word boundaries - predict the local doublet rate, as a key-or-plaintext modulation would r… | negative | `` |
 | `EXP-659-INTEGRATION-DEBT-MEASURED` | Do the strategic note's seven process counts - unmentioned scripts, rounds without a synthesis, front-door lag, reproduce-command coverage, dangling… | pass | `` |
 | `EXP-660-LEAN-CORE-RECHECK` | Does the formal core still build with the toolchain it names, and does each theorem still depend only on the axioms the registry claims - or was 'no… | pass | `` |
+| `EXP-661-AUDIT-FINDINGS-REGISTER` | Did every finding of the three December audit passes, and of the two strategy notes, end up as a row with a status, and can a gate tell an addressed… | pass | `` |
+| `EXP-662-SCORE-ANCHORS` | What do the instrument's own anchors actually read, rather than what the quadgram folklore says they read? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

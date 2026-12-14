@@ -68,6 +68,22 @@ Two fields are mandatory in the ledger for any negative: the **power envelope** 
 instrument solves and the null it reports) and **reopens_if** (the concrete observation that would make us redo it). "We found
 nothing" without those is not a result.
 
+## 4a. An audit is finished when its findings are rows, not when it is read
+
+Every finding from an external or internal audit goes into `analysis/audit-findings.jsonl` with a status, and the status decides what it
+owes:
+
+| status | what it must carry |
+|---|---|
+| `fixed` | at least one evidence path that resolves, and a resolution saying what was done |
+| `open` | a named next step **and** a cost - an open finding is a plan item, not a shrug |
+| `rejected` | the reason it is not a defect; the reason is the deliverable |
+| `by-policy` | the policy that makes it correct as it stands |
+
+`analysis/check_audit_findings.py` runs in preflight, and `docs/AUDIT-FINDINGS.md` is generated from the register so the reader's view
+cannot drift. The reason this is a rule rather than good manners: a critical finding sat unfixed for weeks while commit messages said
+PREFLIGHT_GREEN, because nobody was reading the audit - and a finding that is only in a chat message is a finding nobody owns.
+
 ## 5. Publishing
 
 Anything that goes to an external repository is first committed here, with the published text kept under `analysis/` so the

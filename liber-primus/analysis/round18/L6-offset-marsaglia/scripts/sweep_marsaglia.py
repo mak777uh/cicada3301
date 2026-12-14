@@ -19,6 +19,7 @@ import numpy as np
 import lib_l6 as X
 import lib_padsweep as L
 
+LOAD = os.environ.get("MARSAGLIA_LOAD", "memmap")
 KEEP = 1000
 TOP = 40
 BUILDERS = ["mod29", "hi_nibble", "lo_nibble", "byte_scaled", "prime_to_idx", "nibbles"]
@@ -33,7 +34,13 @@ def _init():
 
 def _unit(job):
     uid, path, name, builder, rev, nbytes = job
-    a = np.fromfile(path, dtype=np.uint8)
+    # One pad per worker is 634 MB; np.fromfile copies it per process, which caps --nproc at about three on a 7 GB host.
+    # A read-only memmap shares one pad's pages through the page cache instead, so the same bytes cost one copy in total.
+    # LOAD=fromfile keeps the old path available for the equivalence check that must precede trusting this one.
+    if LOAD == "memmap":
+        a = np.memmap(path, dtype=np.uint8, mode="r")
+    else:
+        a = np.fromfile(path, dtype=np.uint8)
     C = _G["C"]
     res = {"uid": uid, "pad": name, "builder": builder, "rev": bool(rev),
            "bytes": int(a.size), "n_offsets": 0, "rows": []}

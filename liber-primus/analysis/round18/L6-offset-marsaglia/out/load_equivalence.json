@@ -1,0 +1,12 @@
+{
+ "pad": "iso/BITS.01",
+ "slice_bytes": 8388608,
+ "slice_identical": true,
+ "unit_identical": true,
+ "unit_secs": {
+  "fromfile": 24.81,
+  "memmap": 23.35
+ },
+ "unit_offsets": 19999952,
+ "ok": true
+}

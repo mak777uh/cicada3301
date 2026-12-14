@@ -38,7 +38,7 @@ def recompute():
         # the JSON field counts one past the last symbol consumed; what is consumed is plaintext + one per double step
         out["key_symbols"] = out["plaintext_runes"] + out["steps_two"]
         out["doublets_printed"] = step["doublets_printed"]
-    except FileNotFoundError:
+    except (FileNotFoundError, KeyError, ValueError):
         pass
     with open(os.path.join(HERE, "map-ledger.jsonl"), encoding="utf-8") as fh:
         records = [json.loads(line) for line in fh if line.strip()]

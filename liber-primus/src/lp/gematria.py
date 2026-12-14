@@ -75,12 +75,25 @@ def runes_to_indices(text: str):
     return [RUNE_TO_IDX[c] for c in text if c in RUNE_TO_IDX]
 
 
+def _checked_index(i) -> int:
+    """Reject an out-of-range rune index instead of wrapping it.
+
+    The earlier version wrote `i % N`, so a decoder that produced 31 or -2 printed a plausible rune and the bug
+    surfaced only as a strange score (2026-12 audit F8). Failing here costs one exception and names the caller's
+    mistake.
+    """
+    j = int(i)
+    if not 0 <= j < N:
+        raise ValueError("rune index %r is outside 0..%d; a silent modulo used to hide this" % (i, N - 1))
+    return j
+
+
 def indices_to_runes(idxs) -> str:
-    return "".join(IDX_TO_RUNE[i % N] for i in idxs)
+    return "".join(IDX_TO_RUNE[_checked_index(i)] for i in idxs)
 
 
 def indices_to_translit(idxs, sep: str = "") -> str:
-    return sep.join(IDX_TO_TRANS[i % N] for i in idxs)
+    return sep.join(IDX_TO_TRANS[_checked_index(i)] for i in idxs)
 
 
 def runes_to_translit(text: str, sep: str = "") -> str:
