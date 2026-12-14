@@ -1,0 +1,85 @@
+{
+ "hits": [
+  0,
+  1,
+  3,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "pairs": {
+  "4": {
+   "hit": "None",
+   "tried": 4162950
+  },
+  "18": {
+   "hit": "None",
+   "tried": 2792961
+  }
+ },
+ "padding": {
+  "const0": "ca59eee2741f88fb",
+  "const1": "89ad701cb0c1b307",
+  "const2": "b486ec909832a0d8",
+  "const3": "e88cfaca11e4988e",
+  "const4": "16aae210e832b6ae",
+  "const5": "8cb97bdfeae24117",
+  "const6": "523fa606d7ff3553",
+  "const7": "7aae6afcc8d02b33",
+  "const8": "1af867fb2191bee4",
+  "const9": "a489dfc0aece9c31",
+  "const10": "e0514519b0829a81",
+  "const11": "4664ee618bd57e80",
+  "const12": "62bb81a8065cdd85",
+  "const13": "cb99f014467837ca",
+  "const14": "02373ac8730122f0",
+  "const15": "d5de2f2f952c1492",
+  "const16": "9aae03d102891140",
+  "const17": "bb5a28beef384885",
+  "const18": "e603d5439d964e26",
+  "const19": "64c7fef2b6dc1975",
+  "const20": "13d2da0f04e0e71c",
+  "const21": "5838c78fc5df4cff",
+  "const22": "368d981391dc2b17",
+  "const23": "6bc3ef12c525681c",
+  "const24": "a46e65520086d845",
+  "const25": "5450d72cc80dab72",
+  "const26": "865336c1639a69a4",
+  "const27": "5e11b97e1c51e8c7",
+  "const28": "fb3290b677bc50a3",
+  "asc": "61644dd66a7efa66",
+  "head": "8ea7c5546c003330",
+  "tailrev": "1f3b2813dc6827fb"
+ },
+ "final": {
+  "hits": [
+   0,
+   1,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "whole": false
+ }
+}

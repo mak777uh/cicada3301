@@ -1,0 +1,18 @@
+{
+ "1": {
+  "mu": 210014,
+  "lambda": 343896,
+  "mu_plus_lambda": 553910
+ },
+ "3301": {
+  "mu": 499658,
+  "lambda": 343896,
+  "mu_plus_lambda": 843554
+ },
+ "123459876": {
+  "mu": 439365,
+  "lambda": 343896,
+  "mu_plus_lambda": 783261
+ },
+ "divisor_check": true
+}
