@@ -1,0 +1,420 @@
+{
+  "arm_a": {
+    "L18": {
+      "core": 233,
+      "recovery_rigid": 1.0,
+      "recovery_stripped": 0.9914
+    }
+  },
+  "arm_a_min": 0.9914,
+  "arm_b": {
+    "L18/16": {
+      "bar_key_recovery": 0.9956,
+      "core": 248,
+      "length": 18,
+      "measured": false,
+      "page": 16
+    },
+    "L18/17": {
+      "bar_key_recovery": 0.9964,
+      "core": 253,
+      "length": 18,
+      "measured": false,
+      "page": 17
+    },
+    "L18/18": {
+      "bar_key_recovery": 0.9943,
+      "core": 194,
+      "length": 18,
+      "measured": false,
+      "page": 18
+    },
+    "L18/19": {
+      "bar_key_recovery": 0.9956,
+      "core": 210,
+      "length": 18,
+      "measured": false,
+      "page": 19
+    },
+    "L18/20": {
+      "bar_key_recovery": 0.9964,
+      "core": 254,
+      "length": 18,
+      "measured": false,
+      "page": 20
+    },
+    "L18/21": {
+      "bar_key_recovery": 0.9964,
+      "core": 255,
+      "length": 18,
+      "measured": false,
+      "page": 21
+    },
+    "L18/22": {
+      "bar_key_recovery": 0.9943,
+      "core": 193,
+      "length": 18,
+      "measured": false,
+      "page": 22
+    },
+    "L18/23": {
+      "bar_key_recovery": 0.9956,
+      "core": 207,
+      "length": 18,
+      "measured": false,
+      "page": 23
+    },
+    "L18/24": {
+      "bar_key_recovery": 0.9956,
+      "core": 247,
+      "length": 18,
+      "measured": false,
+      "page": 24
+    },
+    "L18/25": {
+      "bar_key_recovery": 0.9964,
+      "core": 257,
+      "length": 18,
+      "measured": false,
+      "page": 25
+    },
+    "L18/26": {
+      "bar_key_recovery": 0.9964,
+      "core": 256,
+      "length": 18,
+      "measured": false,
+      "page": 26
+    },
+    "L18/27": {
+      "bar_key_recovery": 0.9964,
+      "core": 259,
+      "length": 18,
+      "measured": false,
+      "page": 27
+    },
+    "L18/28": {
+      "bar_key_recovery": 0.9956,
+      "core": 249,
+      "length": 18,
+      "measured": false,
+      "page": 28
+    },
+    "L18/29": {
+      "bar_key_recovery": 0.9964,
+      "core": 260,
+      "length": 18,
+      "measured": false,
+      "page": 29
+    },
+    "L18/30": {
+      "bar_key_recovery": 0.0533,
+      "core": 135,
+      "length": 18,
+      "measured": false,
+      "page": 30
+    },
+    "L18/31": {
+      "bar_key_recovery": 0.9943,
+      "core": 152,
+      "length": 18,
+      "measured": false,
+      "page": 31
+    },
+    "L18/32": {
+      "bar_key_recovery": 0.9964,
+      "core": 257,
+      "length": 18,
+      "measured": false,
+      "page": 32
+    },
+    "L18/33": {
+      "bar_key_recovery": 0.9964,
+      "core": 261,
+      "length": 18,
+      "measured": false,
+      "page": 33
+    },
+    "L18/34": {
+      "bar_key_recovery": 0.9964,
+      "core": 250,
+      "length": 18,
+      "measured": false,
+      "page": 34
+    },
+    "L18/35": {
+      "bar_key_recovery": 0.9964,
+      "core": 259,
+      "length": 18,
+      "measured": false,
+      "page": 35
+    },
+    "L18/36": {
+      "bar_key_recovery": 0.9964,
+      "core": 262,
+      "length": 18,
+      "measured": false,
+      "page": 36
+    },
+    "L18/37": {
+      "bar_key_recovery": 0.9964,
+      "core": 265,
+      "length": 18,
+      "measured": false,
+      "page": 37
+    },
+    "L18/38": {
+      "bar_key_recovery": 0.0533,
+      "core": 125,
+      "length": 18,
+      "measured": false,
+      "page": 38
+    },
+    "L18/39": {
+      "bar_key_recovery": 0.9956,
+      "core": 206,
+      "length": 18,
+      "measured": false,
+      "page": 39
+    },
+    "L18/40": {
+      "bar_key_recovery": 0.9964,
+      "core": 258,
+      "length": 18,
+      "measured": false,
+      "page": 40
+    },
+    "L18/41": {
+      "bar_key_recovery": 0.9964,
+      "core": 264,
+      "length": 18,
+      "measured": false,
+      "page": 41
+    },
+    "L18/42": {
+      "bar_key_recovery": 0.9964,
+      "core": 256,
+      "length": 18,
+      "measured": false,
+      "page": 42
+    },
+    "L18/43": {
+      "bar_key_recovery": 0.9956,
+      "core": 223,
+      "length": 18,
+      "measured": false,
+      "page": 43
+    },
+    "L18/44": {
+      "bar_key_recovery": 0.9964,
+      "core": 257,
+      "length": 18,
+      "measured": false,
+      "page": 44
+    },
+    "L18/45": {
+      "bar_key_recovery": 0.9964,
+      "core": 269,
+      "length": 18,
+      "measured": false,
+      "page": 45
+    },
+    "L18/46": {
+      "bar_key_recovery": 0.9964,
+      "core": 255,
+      "length": 18,
+      "measured": false,
+      "page": 46
+    },
+    "L18/47": {
+      "bar_key_recovery": 0.9964,
+      "core": 260,
+      "length": 18,
+      "measured": false,
+      "page": 47
+    },
+    "L18/48": {
+      "bar_key_recovery": 0.0533,
+      "core": 117,
+      "length": 18,
+      "measured": false,
+      "page": 48
+    },
+    "L18/49": {
+      "bar_key_recovery": 0.9956,
+      "core": 205,
+      "length": 18,
+      "measured": false,
+      "page": 49
+    },
+    "L18/50": {
+      "bar_key_recovery": 0.9964,
+      "core": 255,
+      "length": 18,
+      "measured": false,
+      "page": 50
+    },
+    "L18/51": {
+      "bar_key_recovery": 0.9964,
+      "core": 267,
+      "length": 18,
+      "measured": false,
+      "page": 51
+    },
+    "L18/52": {
+      "bar_key_recovery": 0.9956,
+      "core": 230,
+      "length": 18,
+      "measured": false,
+      "page": 52
+    },
+    "L18/53": {
+      "bar_key_recovery": 0.9956,
+      "core": 222,
+      "length": 18,
+      "measured": false,
+      "page": 53
+    },
+    "L18/54": {
+      "bar_key_recovery": 0.9956,
+      "core": 225,
+      "length": 18,
+      "measured": false,
+      "page": 54
+    },
+    "L18/55": {
+      "bar_key_recovery": 0.9956,
+      "core": 236,
+      "length": 18,
+      "measured": false,
+      "page": 55
+    },
+    "L18/56": {
+      "bar_key_recovery": 0.9956,
+      "core": 221,
+      "length": 18,
+      "measured": false,
+      "page": 56
+    },
+    "L18/57": {
+      "bar_key_recovery": 0.9964,
+      "core": 262,
+      "length": 18,
+      "measured": false,
+      "page": 57
+    },
+    "L18/58": {
+      "bar_key_recovery": 0.9964,
+      "core": 258,
+      "length": 18,
+      "measured": false,
+      "page": 58
+    },
+    "L18/59": {
+      "bar_key_recovery": 0.9964,
+      "core": 257,
+      "length": 18,
+      "measured": false,
+      "page": 59
+    },
+    "L18/60": {
+      "bar_key_recovery": 0.9964,
+      "core": 261,
+      "length": 18,
+      "measured": false,
+      "page": 60
+    },
+    "L18/61": {
+      "bar_key_recovery": 0.9964,
+      "core": 262,
+      "length": 18,
+      "measured": false,
+      "page": 61
+    },
+    "L18/62": {
+      "bar_key_recovery": 0.9964,
+      "core": 261,
+      "length": 18,
+      "measured": false,
+      "page": 62
+    },
+    "L18/63": {
+      "bar_key_recovery": 0.9964,
+      "core": 265,
+      "length": 18,
+      "measured": false,
+      "page": 63
+    },
+    "L18/64": {
+      "bar_key_recovery": 0.9964,
+      "core": 257,
+      "length": 18,
+      "measured": false,
+      "page": 64
+    },
+    "L18/67": {
+      "bar_key_recovery": 0.0533,
+      "core": 88,
+      "length": 18,
+      "measured": false,
+      "page": 67
+    },
+    "L18/68": {
+      "bar_key_recovery": 0.9964,
+      "core": 253,
+      "length": 18,
+      "measured": false,
+      "page": 68
+    },
+    "L18/69": {
+      "bar_key_recovery": 0.9943,
+      "core": 174,
+      "length": 18,
+      "measured": false,
+      "page": 69
+    },
+    "L18/70": {
+      "bar_key_recovery": 0.9956,
+      "core": 229,
+      "length": 18,
+      "measured": false,
+      "page": 70
+    },
+    "L18/72": {
+      "bar_key_recovery": 0.0533,
+      "core": 80,
+      "length": 18,
+      "measured": false,
+      "page": 72
+    },
+    "bar/L18/0_150": {
+      "core": 75,
+      "key_recovery": 0.0533,
+      "per_window": -11.5279,
+      "score": -830.01,
+      "seconds": 324.4
+    },
+    "bar/L18/150_200": {
+      "core": 175,
+      "key_recovery": 0.9943,
+      "per_window": -11.6001,
+      "score": -1995.21,
+      "seconds": 240.3
+    },
+    "bar/L18/200_250": {
+      "core": 225,
+      "key_recovery": 0.9956,
+      "per_window": -11.4447,
+      "score": -2540.72,
+      "seconds": 191.5
+    },
+    "bar/L18/250_300": {
+      "core": 275,
+      "key_recovery": 0.9964,
+      "per_window": -11.3955,
+      "score": -3099.58,
+      "seconds": 219.1
+    }
+  },
+  "arm_b_required": true,
+  "verdict": "the ladder re-read under the book's convention: stripped-core recipe recovers plants at 0.9914, and the corpus arm is still running"
+}

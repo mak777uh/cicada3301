@@ -1,0 +1,7 @@
+arm A  L=17 stripped core recovery 0.9871 | rigid control 0.9875
+arm A minimum 0.9871 -> arm B runs
+arm B  bar L=17 bucket 0_150    core 75 score   -838.58 plant recovery 0.4800 (286s)
+arm B  bar L=17 bucket 150_200  core 175 score  -1995.84 plant recovery 0.9829 (253s)
+arm B  bar L=17 bucket 200_250  core 225 score  -2541.34 plant recovery 0.9867 (191s)
+arm B  bar L=17 bucket 250_300  core 275 score  -3100.20 plant recovery 0.9891 (158s)
+the ladder re-read under the book's convention: stripped-core recipe recovers plants at 0.9871, and the corpus arm is still running

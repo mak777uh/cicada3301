@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 295 |
+| ПРОВЕРЕНО | 296 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 105 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 370 |
-| **всего записей** | **852** |
+| экспериментов всего | 371 |
+| **всего записей** | **854** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -247,6 +247,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-24` | The ladder's decoder recovers real solved pages at their true keys - 0.856 and 0.959 of the plaintext against 0.198 and 0.254 for a wrong key of the same length - so its negatives do not rest on the… | 03.jpg under DIVINITY: 0.856 overlap and score -3.0851, control -4.1235; 14.jpg under FIRFUMFERENFE: 0.959 and -2.8557, control -4.0752. The decode is exact up to the page's first interrupter and drifts after it, because dp_key models a repeat that suppresses a draw and not a rune that carries nothing, so the gap is t… | `lane_365_decoder_on_real.py` |
 | `K-INST-241` | No periodic key with a period of 400 or less survives on the body: the lag screen's largest statistic is z = +3.919 at lag 365 and the maximum that within-block shuffles of the same corpus produce is… | Recorded because the tempting reading is the wrong one and three of the four tests encouraged it. Lag 365 passed the sharpness test, passed the both-halves test, and beat 400 of 400 independent-key plants - and it is still nothing, because all three of those tests share one blind spot: they treat the 12 076 pairs at l… | `lane_588_shuffle_null.json` |
 | `K-INST-242` | A lag statistic computed on a concatenation of blocks must be nulled by shuffling each block within itself. A single continuous independent-key plant has no block marginals and therefore no cross-blo… | This is the fifth member of one family the map now holds: the pooled bar (K-INST-236), the selection bias of fitting unshuffled and scoring shuffled (the 46-of-56 effect), the wrong-kind plant (a generator stream judging a periodic search), the absent null for a maximum over many statistics, and now the null that igno… | `lane_588_shuffle_null.json` |
+| `K-INST-243` | The periodic ladder's certification envelope is measured, and it is per (period, block length, budget) rather than a single number. Period 19 certifies a 233-rune block at 512 restarts and a 175-rune… | This is the number that decides where future periodic work goes, and it is non-monotonic in block length, which is the part worth flagging: the 275-rune plants are harder than the 233-rune ones at both 19 and 22 (0.9927 and 0.7273 against 1.0000), so a longer block is not automatically a better-measured one and the bu… | `lane_581_reach_L19.json` |
 | `K-INST-26` | A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key b… | The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviatio… | `qscreen.py` |
 | `K-INST-27` | Seven completed pages of the six-rune sweep are not evidence: they were screened with a pool of 300 chosen by bigrams alone, which is marginal at exactly the level a true key occupies, so they were b… | The checkpoints held one page per shard (blocks 2, 3, 13, 14, 16, 17, 18) with a best score around -3.5 to -3.9 and zero dictionary pairs. Those values are what the screen was expected to produce; they are not a negative on those pages, because the pool could have excluded the key before decoding. The backups are lane… | `rebased_340.py` |
 | `K-INST-28` | Seven-rune keys are searchable at about three hours a page, not 12.4: a coarse two-window quadgram pass keeps the key (control at rank 1) and runs at 1.6 million keys per second, and only its survivo… | 29^7 = 1.7e10 keys. Coarse pass: two windows, best of shifts 0/1, pool of 100 000 of the whole space, 1.6e6 keys/s measured on the control. Fine pass: three windows on the survivors, then dp_key on 300; the quadgram channel margin (18-25 sd against the 5.4 sd bar for a keep of 300 out of 1.7e10) makes that sound. The… | `lane_376_seven_keys.py` |
@@ -902,6 +903,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-581-LADDER-19-22` | The ladder was never read past eighteen. A keyword can be a phrase rather than a word. Do lengths 19 to 22 return anything on the blocks whose bars c… | negative | `` |
 | `EXP-582-LAGSCREEN` | The climb cannot certify a period past about twenty (K-INST-239, lane 581). A coincidence screen at lag L costs nothing and reaches any period: posit… | negative | `` |
 | `EXP-583-LAG365` | z = +3.919 at lag 365 is above the largest statistic any of 400 independent-key plants produced. Is it a period, duplicated content, or the maximum o… | negative | `` |
+| `EXP-584-LADDER-REACH` | The periodic ladder's nulls above twelve are unmeasured rather than null, and the cause is the climb's own budget. Where exactly does the climb stop… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

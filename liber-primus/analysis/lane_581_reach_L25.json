@@ -1,0 +1,102 @@
+{
+  "cells": {
+    "L25/175/128": {
+      "core": 175,
+      "plant_recovery": 0.0629,
+      "recovered": false,
+      "restarts": 128,
+      "score": -2164.19,
+      "seconds": 10.7
+    },
+    "L25/175/2048": {
+      "core": 175,
+      "plant_recovery": 0.0571,
+      "recovered": false,
+      "restarts": 2048,
+      "score": -2141.85,
+      "seconds": 174.0
+    },
+    "L25/175/512": {
+      "core": 175,
+      "plant_recovery": 0.0629,
+      "recovered": false,
+      "restarts": 512,
+      "score": -2164.19,
+      "seconds": 42.7
+    },
+    "L25/233/128": {
+      "core": 233,
+      "plant_recovery": 0.0644,
+      "recovered": false,
+      "restarts": 128,
+      "score": -2953.8,
+      "seconds": 11.8
+    },
+    "L25/233/2048": {
+      "core": 233,
+      "plant_recovery": 0.0258,
+      "recovered": false,
+      "restarts": 2048,
+      "score": -2930.35,
+      "seconds": 398.8
+    },
+    "L25/233/512": {
+      "core": 233,
+      "plant_recovery": 0.0773,
+      "recovered": false,
+      "restarts": 512,
+      "score": -2942.27,
+      "seconds": 44.3
+    },
+    "L25/275/128": {
+      "core": 275,
+      "plant_recovery": 0.0618,
+      "recovered": false,
+      "restarts": 128,
+      "score": -3552.15,
+      "seconds": 61.5
+    },
+    "L25/275/2048": {
+      "core": 275,
+      "plant_recovery": 0.5745,
+      "recovered": false,
+      "restarts": 2048,
+      "score": -3310.69,
+      "seconds": 321.1
+    },
+    "L25/275/512": {
+      "core": 275,
+      "plant_recovery": 0.4109,
+      "recovered": false,
+      "restarts": 512,
+      "score": -3435.44,
+      "seconds": 119.9
+    },
+    "L25/75/128": {
+      "core": 75,
+      "plant_recovery": 0.12,
+      "recovered": false,
+      "restarts": 128,
+      "score": -829.38,
+      "seconds": 7.0
+    },
+    "L25/75/2048": {
+      "core": 75,
+      "plant_recovery": 0.0533,
+      "recovered": false,
+      "restarts": 2048,
+      "score": -802.23,
+      "seconds": 111.3
+    },
+    "L25/75/512": {
+      "core": 75,
+      "plant_recovery": 0.04,
+      "recovered": false,
+      "restarts": 512,
+      "score": -808.72,
+      "seconds": 27.2
+    }
+  },
+  "length": 25,
+  "reach": {}
+}
