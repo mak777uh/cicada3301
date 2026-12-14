@@ -36,6 +36,30 @@ def classify(rec):
     return [w for w in CONTROL_WORDS if w in text]
 
 
+
+
+def _add_scope_reference(db: pathlib.Path, task_id: str, spec_name: str) -> None:
+    """Добавить в базу версию задачи, которая называет спеку в write_scope (P-107)."""
+    payload = json.dumps({"id": task_id, "write_scope": ["docs/designs/" + spec_name]})
+    con = sqlite3.connect(db)
+    con.execute("create table if not exists task_versions (task_id text, payload_json text)")
+    con.execute("insert into task_versions values (?, ?)", (task_id, payload))
+    con.commit()
+    con.close()
+
+def write_if_changed(path, payload):
+    """an artifact that changes only when its content does, so a pinned hash cannot drift on a re-run"""
+    text = json.dumps(payload, indent=1)
+    try:
+        if open(path, encoding="utf-8").read() == text:
+            return False
+    except FileNotFoundError:
+        pass
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return True
+
+
 def main():
     recs = load()
     exps = [r for r in recs if r.get("kind") == "experiment"]
@@ -59,7 +83,7 @@ def main():
     out = {"experiments": len(exps), "negatives": len(negs), "with_control": len(with_ctl),
            "without_control": [r.get("id") for r in without],
            "single_keyword": [r.get("id") for r in thin]}
-    json.dump(out, open(os.path.join(HERE, "control_gate.json"), "w"), indent=1)
+    write_if_changed(os.path.join(HERE, "control_gate.json"), out)
     print("\nwrote control_gate.json")
 
 

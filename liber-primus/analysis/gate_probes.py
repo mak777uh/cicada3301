@@ -110,6 +110,30 @@ def mutations(records):
     return out
 
 
+
+
+def _add_scope_reference(db: pathlib.Path, task_id: str, spec_name: str) -> None:
+    """Добавить в базу версию задачи, которая называет спеку в write_scope (P-107)."""
+    payload = json.dumps({"id": task_id, "write_scope": ["docs/designs/" + spec_name]})
+    con = sqlite3.connect(db)
+    con.execute("create table if not exists task_versions (task_id text, payload_json text)")
+    con.execute("insert into task_versions values (?, ?)", (task_id, payload))
+    con.commit()
+    con.close()
+
+def write_if_changed(path, payload):
+    """an artifact that changes only when its content does, so a pinned hash cannot drift on a re-run"""
+    text = json.dumps(payload, indent=1)
+    try:
+        if open(path, encoding="utf-8").read() == text:
+            return False
+    except FileNotFoundError:
+        pass
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return True
+
+
 def main():
     mod = load_validator()
     with open(LEDGER, encoding="utf-8") as fh:
@@ -138,7 +162,7 @@ def main():
     out = {"records": len(records), "baseline_strict": rc_clean_strict, "baseline_plain": rc_clean_lax,
            "probes": [{"mutation": n, "caught": c, "last_line": l} for n, c, l in rows],
            "holes": holes, "plain_check_on_broken_ledger": rc_lax_dup}
-    json.dump(out, open(os.path.join(HERE, "gate_probes.json"), "w"), indent=1)
+    write_if_changed(os.path.join(HERE, "gate_probes.json"), out)
     print("\n%d of %d probes caught; %d hole(s); wrote gate_probes.json" % (len(rows) - len(holes), len(rows), len(holes)))
     return 1 if holes else 0
 

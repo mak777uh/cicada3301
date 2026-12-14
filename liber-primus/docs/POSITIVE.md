@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 524 claims, 410 experiments.
+Records: 525 claims, 411 experiments.
 
 ## 0. Recorded by experiments
 
@@ -595,6 +595,16 @@ by it.
 
 - reproduces: `analysis/lane_711_trigger_sweep.py`, `analysis/lane_711_trigger_sweep.json`, `analysis/lane_707_step_rule.json`
 - boundary: What this closes and what it leaves. Closed: every simple trigger we could state - ciphertext doublet avoided, plaintext doublet, key equal to its neighbour, arithmetic relation between key, plaintext and ciphertext, word boundaries, alphabet class - is excluded at measured power, because each was compared against its own measured base rate rather than against an assumption. Left: the vowel excess, which is a lead rather than a mechanism and could equally be an artefact of the duplication distribution (A 16, G 10, O 6, I 6, M 5, D 4, R 3, L 1) refracting through the vowel set. Also left: any trigger that needs the *previous* few symbols' history rather than a single predicate, and any trigger defined on the maker's source text rather than on the plaintext he committed - which the segmentation here only approximates, since tier 1's reading is spaceless. Reopens if: a two- or three-symbol condition is found that covers most of the 51, or the vowel excess survives conditioning on letter.
+
+**K-INST-285** · `bounded`
+
+No conjunction of two of the twenty-two single-predicate features explains tier 1's 51 extra key
+symbols: of 253 candidates under an exact hypergeometric null and Bonferroni correction (bar p <
+0.00020), none passes, and the best - ciphertext below plaintext together with a vowel key
+symbol - reaches only p = 0.000354 while covering 8 of the 51.
+
+- reproduces: `analysis/lane_712_depth_two.py`, `analysis/lane_712_depth_two.json`, `analysis/lane_711_trigger_sweep.json`
+- boundary: What this closes: the class of triggers that needs one extra symbol of history on top of a single predicate. With EXP-624 this means the extra symbols are not produced by any condition on one or two of (plaintext rune, ciphertext rune, key symbol, position in a word) - the whole space of simple local rules is now excluded at a measured, corrected bar rather than by inspection. What remains open is narrower and harder: conditions on three or more symbols (22^3 plus mixed lengths, where the Bonferroni bar becomes brutal and a different strategy - a likelihood model rather than a significance hunt - is needed); triggers defined on the maker's *source* text, which we only approximate through a greedy segmentation because the reading is spaceless; and the possibility that the extra symbols carry no condition at all, i.e. that the maker's key stream was simply generated with a random duplication probability near 2.7 % per symbol. The last of those is not excluded and cannot be excluded by a trigger hunt - it is the null hypothesis this hunt has been failing to reject. Reopens if: a three-symbol condition covers a large share of the 51, or the duplication rate is shown to vary with position in a way a per-symbol draw cannot produce.
 
 ## 2. Excluded families
 

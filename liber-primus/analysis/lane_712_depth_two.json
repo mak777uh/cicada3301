@@ -1,0 +1,68 @@
+{
+ "features": 253,
+ "extras": 51,
+ "bonferroni_bar": 0.0001976284584980237,
+ "top": [
+  {
+   "name": "cipher less than plain & key is a vowel rune",
+   "hits": 8,
+   "positions": 68,
+   "p": 0.00035418776529201395
+  },
+  {
+   "name": "key is a vowel rune",
+   "hits": 22,
+   "positions": 470,
+   "p": 0.0030991439828256407
+  },
+  {
+   "name": "key equals previous cipher & cipher is F",
+   "hits": 1,
+   "positions": 1,
+   "p": 0.027113237639592003
+  },
+  {
+   "name": "cipher less than plain & position is penultimate in a word",
+   "hits": 7,
+   "positions": 136,
+   "p": 0.07035678049050706
+  },
+  {
+   "name": "plain equals plain two back & key is a vowel rune",
+   "hits": 2,
+   "positions": 22,
+   "p": 0.11803821047820962
+  },
+  {
+   "name": "key is a vowel rune & position is penultimate in a word",
+   "hits": 5,
+   "positions": 99,
+   "p": 0.1266253084355542
+  },
+  {
+   "name": "key equals plain & key is a vowel rune",
+   "hits": 2,
+   "positions": 23,
+   "p": 0.12711887064537902
+  },
+  {
+   "name": "key equals plain & plain is a vowel rune",
+   "hits": 2,
+   "positions": 23,
+   "p": 0.12711887064537902
+  },
+  {
+   "name": "plain equals plain two back",
+   "hits": 4,
+   "positions": 73,
+   "p": 0.13286764388334202
+  },
+  {
+   "name": "plain equals plain two back & position is penultimate in a word",
+   "hits": 1,
+   "positions": 6,
+   "p": 0.15223192806035826
+  }
+ ],
+ "passed": []
+}

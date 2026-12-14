@@ -754,5 +754,9 @@ because the maker swapped and dropped words and the greedy walk lost the thread
 two candidate conditions cover them better than chance, once chance is measured and the family of tests
 accounted for?
   → No condition explains them
+- **EXP-625-C20-EXTRA-TRIGGER-DEPTH2** — Single predicates do not explain tier 1's 51 extra key symbols (EXP-624). Does any conjunction of two of them
+- a condition that needs two symbols of history rather than one - cover them better than chance, under an
+exact null and a correction for the size of the search?
+  → Nothing passes
 
-Total: 210 eliminated or failed.
+Total: 211 eliminated or failed.

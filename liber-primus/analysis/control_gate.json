@@ -1,7 +1,7 @@
 {
- "experiments": 410,
- "negatives": 210,
- "with_control": 135,
+ "experiments": 411,
+ "negatives": 211,
+ "with_control": 136,
  "without_control": [
   "EXP-209-WORD-STATS",
   "EXP-211-PHP-SWEEP",
@@ -155,6 +155,7 @@
   "EXP-610-TIER-CLIMB",
   "EXP-614-DRIFT-DECODER-POWER",
   "EXP-617-C20-CRIB-DRAG-FILTER",
-  "EXP-618-C20-BOOK-ANCHOR-STRICT-LIMIT"
+  "EXP-618-C20-BOOK-ANCHOR-STRICT-LIMIT",
+  "EXP-625-C20-EXTRA-TRIGGER-DEPTH2"
  ]
 }

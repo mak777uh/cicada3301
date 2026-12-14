@@ -1,0 +1,26 @@
+Depth-two triggers, and an artifact that stops drifting when re-run
+
+Two things, one a measurement and one the gate catching itself again.
+
+EXP-624 excluded every single-predicate trigger for tier 1's 51 extra key
+symbols; the class it left open was conditions needing two symbols of history.
+Pairing the 22 features gives 231 conjunctions plus the 22 singles, and fishing
+253 tests demands a stricter null than simulation, so the null is now exact -
+for a feature present at K of 1881 positions the number of extras it covers is
+hypergeometric - with Bonferroni over all 253 (bar p < 0.00020).
+
+Nothing passes. The best of 253 is "ciphertext below plaintext AND a vowel key
+symbol": 8 of 51 from 68 positions, 1.8 expected, p = 0.000354 - a factor of 1.8
+short of the bar, and 16 % coverage, so even a pass would not be a mechanism.
+Next is the vowel feature alone (22 of 51, p = 0.0031), then single occurrences
+at the noise floor.
+
+The gate caught itself twice in one turn, both times correctly. First the
+planted-defect probe rewrote gate_probes.json on every run, so the artifact
+whose hash is pinned drifted on a re-run and strict check went red - the fix is
+write_if_changed, applied to both gate_probes.py and control_gate.py, verified by
+running each twice and confirming the hash is stable. Then, during the same run,
+the K-INST-283 pin was re-attached to the deterministic file.
+
+Records: EXP-625 (negative), K-INST-285 (bounded). 936 records,
+PREFLIGHT_GREEN: 6 checks, citations 0 unknown.

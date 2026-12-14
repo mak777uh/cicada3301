@@ -4,19 +4,22 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **524** — bounded 116, established 316, open 32, superseded 55, unverified 5
+claims: **525** — bounded 117, established 316, open 32, superseded 55, unverified 5
 
-experiments: **410**
+experiments: **411**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 1 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-283 — analysis/gate_probes.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -312,6 +315,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * Why this is filed as a caution rather than as progress. K-INST-281 counted 51 duplications in the key stream and EXP-619 counted 51 extra advances; both are correct arithmetic and both describe the same steps as the spans of the original fit, which were introduced to make the decode work. A reader could take the coincidence of three descriptions as three findings. It is one: the maker's key stream takes 51 more symbols than the plaintext has runes, and nothing yet says why. The punctuation hypothesis stays open and cheap to settle - a proper Needleman-Wunsch alignment of 1 881 against ~2 300 …
 * **K-INST-284** — bounded negative: No single boolean condition among twenty-two explains tier 1's 51 extra key symbols, tested with a permutation null over 10 000 draws and a family-wise correction. The only excess is that the duplicated symbol sits on a vowel rune more often than chance (22 of 51 against 12.7, family-wise p = 0.022), and that is a bias in which positions are picked, not a rule for when a duplication is spent: 43 % of the vowel positions carrying an extra would still be unexplained by it.
   * What this closes and what it leaves. Closed: every simple trigger we could state - ciphertext doublet avoided, plaintext doublet, key equal to its neighbour, arithmetic relation between key, plaintext and ciphertext, word boundaries, alphabet class - is excluded at measured power, because each was compared against its own measured base rate rather than against an assumption. Left: the vowel excess, which is a lead rather than a mechanism and could equally be an artefact of the duplication distribution (A 16, G 10, O 6, I 6, M 5, D 4, R 3, L 1) refracting through the vowel set. Also left: any …
+* **K-INST-285** — bounded negative: No conjunction of two of the twenty-two single-predicate features explains tier 1's 51 extra key symbols: of 253 candidates under an exact hypergeometric null and Bonferroni correction (bar p < 0.00020), none passes, and the best - ciphertext below plaintext together with a vowel key symbol - reaches only p = 0.000354 while covering 8 of the 51.
+  * What this closes: the class of triggers that needs one extra symbol of history on top of a single predicate. With EXP-624 this means the extra symbols are not produced by any condition on one or two of (plaintext rune, ciphertext rune, key symbol, position in a word) - the whole space of simple local rules is now excluded at a measured, corrected bar rather than by inspection. What remains open is narrower and harder: conditions on three or more symbols (22^3 plus mixed lengths, where the Bonferroni bar becomes brutal and a different strategy - a likelihood model rather than a significance hu…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -670,6 +675,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-284** [bounded]: No single boolean condition among twenty-two explains tier 1's 51 extra key symbols, tested with a permutation null over 10 000 draws and a family-wise correction. The only excess is that the duplicated symbol sits on a vowel rune more often than chance (22 of 51 against 12.7, family-wise p = 0.022), and that is a bias in which positions are picked, not a rule for when a duplication is spent: 43 % of the vowel positions carrying an extra would still be unexplained by it.
   * What this closes and what it leaves. Closed: every simple trigger we could state - ciphertext doublet avoided, plaintext doublet, key equal to its neighbour, arithmetic relation between key, plaintext and ciphertext, word boundaries, alphabet class - is excluded at measured power, because each was compared against its own measured base rate rather than against an assumption. Left: the vowel excess, which is a lead rather than a mechanism and could equally be an artefact of the duplication distribution (A 16, G 10, O 6, I 6, M 5, D 4, R 3, L 1) refracting through the vowel set. Also left: any …
   * evidence: `analysis/lane_711_trigger_sweep.py`*, `analysis/lane_711_trigger_sweep.json`*, `analysis/lane_707_step_rule.json`*
+* **K-INST-285** [bounded]: No conjunction of two of the twenty-two single-predicate features explains tier 1's 51 extra key symbols: of 253 candidates under an exact hypergeometric null and Bonferroni correction (bar p < 0.00020), none passes, and the best - ciphertext below plaintext together with a vowel key symbol - reaches only p = 0.000354 while covering 8 of the 51.
+  * What this closes: the class of triggers that needs one extra symbol of history on top of a single predicate. With EXP-624 this means the extra symbols are not produced by any condition on one or two of (plaintext rune, ciphertext rune, key symbol, position in a word) - the whole space of simple local rules is now excluded at a measured, corrected bar rather than by inspection. What remains open is narrower and harder: conditions on three or more symbols (22^3 plus mixed lengths, where the Bonferroni bar becomes brutal and a different strategy - a likelihood model rather than a significance hu…
+  * evidence: `analysis/lane_712_depth_two.py`*, `analysis/lane_712_depth_two.json`*, `analysis/lane_711_trigger_sweep.json`*
 
 ### 2. Excluded families
 
@@ -3722,6 +3730,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Tier 1's plaintext, ciphertext and used key symbol were aligned per plaintext position from the step rule of EXP-619. Twenty-two boolean features were computed at every position, spanning arithmetic relations (cipher equals plain, key equals plain, key equals previous plain or cipher, cipher equals its predecessor one and two back, key equals its predecessor), alphabet classes (key or plaintext a vowel rune, key index odd, rune is F), and text structure (first, second, penultimate and last rune of a word, from a greedy longest-match segmentation, since the reading is spaceless). For each feat…
   * result: No condition explains them. The best feature is 'the key symbol at this position is a vowel rune': 22 of the 51 extras against 12.7 expected by chance, nominal p = 0.0019, family-wise p = 0.0218 - a real excess that nonetheless fails as a mechanism, because vowel key symbols are 470 of 1 881 positions and 22 of 51 extras is 43 % of them left unexplained, and because it says which positions are more likely, never when a duplication is spent. Everything else is flat: position at a word start 9 of 51 against 9.7 chance, word end 8 against 9.7, second rune 7 against 9.8, cipher below plain 23 aga…
   * artifacts: `analysis/lane_711_trigger_sweep.json`
+* **EXP-625-C20-EXTRA-TRIGGER-DEPTH2** [negative] Single predicates do not explain tier 1's 51 extra key symbols (EXP-624). Does any conjunction of two of them - a condition that needs two symbols of history rather than one - cover them better than chance, under an exact null and a correction for the size of the search?
+  * method: The twenty-two single-predicate features of EXP-624 were paired with each other, giving 231 conjunctions plus the 22 singles (253 features). For each feature the null is exact rather than simulated: with the feature present at K of N = 1881 positions, the number of the 51 extras it covers is hypergeometric, and the p is that distribution's exact upper tail, summed in log-space. Fisher's correction is Bonferroni over all 253 tests, so the bar is p < 0.05/253 = 0.00020.
+  * result: Nothing passes. The best of 253 is 'ciphertext below plaintext AND the key symbol is a vowel': 8 of the 51 extras from 68 positions, 1.8 expected, p = 0.000354 - a factor of 1.8 short of the corrected bar, and it covers 16 % of the extras, so even a pass would not be a mechanism. Next: the vowel feature alone (22 of 51, p = 0.0031), then 'key equals previous cipher AND the cipher is F' with a single occurrence, which is the noise floor. The depth-two class is empty at this power, and the bar is stated so a future run does not have to guess what 'significant' meant.
+  * artifacts: `analysis/lane_712_depth_two.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
