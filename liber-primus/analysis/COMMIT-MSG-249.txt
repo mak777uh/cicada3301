@@ -1,0 +1,4 @@
+Pin REPRODUCE.md to the commit the green gate was observed at
+
+656642e is where PREFLIGHT_GREEN: 6 checks was printed; this commit changes
+only the pin line.

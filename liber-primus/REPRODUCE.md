@@ -1,7 +1,7 @@
 # REPRODUCE — one command, one pin
 
-Pin: `f81bd63` (the commit before this file; the next commit only adds this document). Everything below was run at that pin
-from a clean tree, and the numbers quoted are command output, not a summary.
+Pin: `656642e` — the gate below was run green at that commit; the commit carrying this line only updates the pin itself.
+Everything below is command output from that tree, not a summary.
 
 ## What you need
 
