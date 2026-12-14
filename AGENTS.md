@@ -53,7 +53,7 @@ Also treat with suspicion, and check before repeating:
 | **Answer a factual question about Cicada 3301** | **`KNOWLEDGE.json`** — timeline, the PGP authenticity test, attribution status, the rune table, 8 common misconceptions with corrections, and a reliability rating for external sources |
 | Quote what the solved pages say | `liber-primus/SOLVED-PAGES.json` — decoded text, derived by running the cipher rather than copied from a wiki |
 | Answer a question about the *cipher* | `liber-primus/PROBLEM.json` — machine-readable, no prose |
-| "Has X been tried?" | `liber-primus/LEDGER.json` — every hypothesis, threshold, coverage bound |
+| "Has X been tried?" | `liber-primus/analysis/map-ledger.jsonl` — the live registry, 856 records (484 claims, 372 experiments), each with epistemic status, pinned evidence and its experiment. Read it through the generated `liber-primus/docs/MAP-STATE.md` (frontier + statuses) and `liber-primus/docs/HYPOTHESES.md`. **`liber-primus/LEDGER.json` is a stale snapshot** — 172 records, generated 2026-08-24 — and agrees with the live registry on nothing newer than that |
 | "Is this solution correct?" | `liber-primus/verify_solution.py` — the oracle, §3 |
 | You want to attack it yourself | `liber-primus/handoff/FOR-FUTURE-SOLVERS.md`, then `liber-primus/benchmark/` |
 | **You are about to run a round / campaign / armada** | **`liber-primus/ARMADA-DOCTRINE.md`** — binding. The Aiming Test (5 questions per lane) and the seven rules |
@@ -187,8 +187,10 @@ What is genuinely useful:
 
 ## 7. Read closures as bounds, not as verdicts
 
-If you are here to attack the cipher, the most useful habit is this: **`LEDGER.json`'s
-`status` field is the least reliable thing in it.** Read `coverage` and `not_covered` instead.
+If you are here to attack the cipher, the most useful habit is this: **a claim's `text` is the
+least reliable thing in it.** Read `detail`, `evidence` and the experiment's `method` instead — and
+for anything older than 2026-08-24, `LEDGER.json`'s `status` field is a snapshot of a different
+registry two generations back.
 
 A status of `eliminated` whose coverage says *"10 generators over ~3% of each seed space"* is an
 **open** lane wearing a closed label. That is not hypothetical — it is how PHP `mt_rand` went
@@ -219,7 +221,7 @@ Four things worth more than a fresh sweep, roughly cheapest first:
 
 1. **Write up Round 28's L3 lane.** Its sweep *finished* — 2,500,207 seeds, 226 stage-B
    escalations, best pmax 6.3148, no survivors, control gate stamped — and it has no
-   `RESULTS.md` and no ledger row, so the result does not exist as far as `LEDGER.json` is
+   `RESULTS.md` and no ledger row, so the result does not exist as far as the registries are
    concerned. The compute is already paid for. State the control's measured recovery, the
    null, the threshold, coverage and `not_covered`, then file the row.
 2. **[ADJUDICATED — see `liber-primus/analysis/round27/K-EX-49`]** Resolve the one unadjudicated flag. `analysis/round27/P1-engine/run/HIT-CANDIDATE.json`

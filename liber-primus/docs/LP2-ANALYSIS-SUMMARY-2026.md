@@ -1,5 +1,26 @@
 # Liber Primus 2 (pages 0–54) — Five-Campaign Analysis Summary (2026)
 
+> **Historical snapshot, not the current state.** This file describes the five campaigns of
+> 2026-08 and stops there. Three things have changed since, and a reader who takes this document
+> alone will get them wrong:
+>
+> 1. **The mechanism is now measured, not assumed.** The ciphertext's doublet deficit is explained
+>    by a probabilistic retry — when the rune about to be written would repeat the previous one,
+>    the keystream advances and the rune is recomputed, firing at ≈0.82 (`K-INST-222`); the
+>    additive space without such a filter is closed by a floor inequality that needs 175 doubles
+>    where the body has 82 (`K-INST-220`).
+> 2. **A decoder exists that inverts it**, recovering text and repair positions at 1.0000 on
+>    controlled data (`K-INST-147`), so "the decoders could not have worked" is no longer the
+>    explanation for a negative.
+> 3. **The conclusion below is bounded, not final.** Every family closed here was closed with a
+>    language screen and a bar; the limits of those instruments are now measured and recorded
+>    (`K-INST-240`, `K-INST-243`), and several families were re-read afterwards under the
+>    convention the solved pages actually use (`K-INST-235` … `K-INST-239`).
+>
+> The live state is `docs/MAP-STATE.md` and `docs/HYPOTHESES.md`, generated from
+> `analysis/map-ledger.jsonl` (856 records). Nothing in this file should be cited for a closure
+> that is not also a claim in that registry.
+
 A solver-facing summary of an exhaustive, adversarially-verified attack on the **unsolved**
 Liber Primus pages, run as five multi-agent campaigns (~55 distinct approaches) against a
 validated cryptanalysis rig. **Headline: LP2 was not broken** — but the analysis closed several
