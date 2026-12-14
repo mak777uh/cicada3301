@@ -1,0 +1,33 @@
+Take the whole discipline: preflight, POSITIVE/ELIMINATED, PROTOCOL, LESSONS, REPRODUCE
+
+The rest of marfagenez's apparatus, adopted in one increment.
+
+analysis/preflight.sh - one command, six instruments, PREFLIGHT_GREEN or the
+name of the one that is red. Ledger check (now strict by default), the nine
+planted-defect probes (now exit non-zero on any hole), the control-gate report,
+the citation lint, the tier-1 reader against the committed hash, and a new
+documented-numbers check.
+
+analysis/check_doc_numbers.py - every number in the prose is recomputed from an
+artifact and must agree. Its first run already earned its keep: the key-symbol
+count in lane_707's JSON is one past the last consumed symbol (1933 against the
+real 1932), which nothing in the prose would have revealed.
+
+analysis/build_positive.py - docs/POSITIVE.md (431 established or bounded
+claims, each with evidence and experiment) and docs/ELIMINATED.md (209 negatives
+and failures, one line each) generated from the ledger so they cannot drift.
+
+PROTOCOL.md - arithmetic before the run; a control passes three tests; three
+fates for an assertion and no fourth; mandatory power envelope and reopens_if;
+publishing keeps the external text under analysis/; one increment per commit.
+
+LESSONS.md - eight lessons that cost something, each with the number that made
+it real: the three weak nulls, the gate that had never been seen red, prose
+drifting from artifacts, one finding described three times, a solver finding
+English in noise, a symmetry assumption broken by the first doublet, the maker's
+mechanism not being the paper's, and the WSL/host interpreter split.
+
+REPRODUCE.md - the pin, the version table, the one command, and what the gate
+does and does not prove.
+
+No ledger records: this is apparatus.

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Preflight: one command, and it either says PREFLIGHT_GREEN or names the instrument that is red.
+#
+# Adopted from marfagenez's `run.sh preflight`: every section here is an instrument, an instrument prints what did not agree, and
+# no section may fail silently. Run from anywhere; it walks to the repository root first.
+set -u
+cd "$(dirname "$0")/.." || exit 2
+
+pass=0
+fail=0
+log=$(mktemp)
+
+run() {
+  name=$1
+  shift
+  if "$@" >"$log" 2>&1; then
+    printf '  ok    %s\n' "$name"
+    pass=$((pass + 1))
+  else
+    printf '  RED   %s\n' "$name"
+    sed 's/^/          /' "$log" | tail -6
+    fail=$((fail + 1))
+  fi
+}
+
+printf 'preflight in %s\n' "$(pwd)"
+run "ledger check (strict)"            python3 analysis/map_ledger.py check
+run "ledger gate probes (9 defects)"   python3 analysis/gate_probes.py
+run "control gate report"              python3 analysis/control_gate.py
+run "citation lint"                    python3 analysis/lint_citations.py
+run "tier 1 reader (hash match)"       python3 analysis/c20/read_tier1.py
+run "documented numbers vs artifacts"  python3 analysis/check_doc_numbers.py
+
+rm -f "$log"
+if [ "$fail" -eq 0 ]; then
+  printf 'PREFLIGHT_GREEN: %d checks\n' "$pass"
+  exit 0
+fi
+printf 'PREFLIGHT_RED: %d of %d checks failed\n' "$fail" "$((pass + fail))"
+exit 1

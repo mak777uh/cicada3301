@@ -140,7 +140,8 @@ def main():
            "holes": holes, "plain_check_on_broken_ledger": rc_lax_dup}
     json.dump(out, open(os.path.join(HERE, "gate_probes.json"), "w"), indent=1)
     print("\n%d of %d probes caught; %d hole(s); wrote gate_probes.json" % (len(rows) - len(holes), len(rows), len(holes)))
+    return 1 if holes else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
