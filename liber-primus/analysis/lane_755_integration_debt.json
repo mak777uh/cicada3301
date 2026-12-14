@@ -1,0 +1,138 @@
+{
+ "records": 991,
+ "claims": 547,
+ "experiments": 444,
+ "dangling": {
+  "count": 15,
+  "rows": 14,
+  "detail": [
+   {
+    "id": "K-COR-01",
+    "path": "analysis/lane_191_*"
+   },
+   {
+    "id": "K-COR-05",
+    "path": "analysis/lane_193*"
+   },
+   {
+    "id": "K-COR-08",
+    "path": "analysis/lane_191_*"
+   },
+   {
+    "id": "K-COR-09",
+    "path": "analysis/lane_191_*"
+   },
+   {
+    "id": "K-COR-10",
+    "path": "analysis/lane_189*"
+   },
+   {
+    "id": "K-STAT-02",
+    "path": "analysis/lane_189*"
+   },
+   {
+    "id": "K-STAT-10",
+    "path": "analysis/lane_193*"
+   },
+   {
+    "id": "K-EX-16",
+    "path": "analysis/lane_gpu_twooffset.log"
+   },
+   {
+    "id": "K-EXT-11",
+    "path": "observation of the masters, crops in analysis/pageimg/"
+   },
+   {
+    "id": "K-EX-35",
+    "path": "analysis/lane_415_cribdrag.json"
+   },
+   {
+    "id": "K-EX-41",
+    "path": "analysis/lane_439_deep55.json"
+   },
+   {
+    "id": "K-INST-265",
+    "path": "analysis/lane_663_tail_words.json"
+   },
+   {
+    "id": "K-INST-267",
+    "path": "analysis/lane_667_tail_prefix.json"
+   },
+   {
+    "id": "K-INST-267",
+    "path": "analysis/lane_663_tail_words.json"
+   },
+   {
+    "id": "K-INST-270",
+    "path": "analysis/lane_677_tail_cluster_triples.json"
+   }
+  ]
+ },
+ "singular_artifact_key": [
+  "EXP-422-CALIBRATION"
+ ],
+ "reproducible": {
+  "experiments": 444,
+  "names_a_script": 160,
+  "names_a_script_pct": 36.03603603603604,
+  "artifact_resolves": 444,
+  "artifact_resolves_pct": 100.0
+ },
+ "scripts": {
+  "total": 1973,
+  "unmentioned": 922,
+  "unmentioned_pct": 46.73086670045616,
+  "examples": [
+   "conftest.py",
+   "analysis/alphabet_census.py",
+   "analysis/amend_324.py",
+   "analysis/amend_328.py",
+   "analysis/amend_329.py",
+   "analysis/amend_337.py",
+   "analysis/amend_338.py",
+   "analysis/amend_339.py",
+   "analysis/amend_376.py",
+   "analysis/amend_382.py",
+   "analysis/audit_community.py",
+   "analysis/audit_structural.py",
+   "analysis/bench_call.py",
+   "analysis/bench_coarse.py",
+   "analysis/bench_coarse2.py",
+   "analysis/blob_structure.py",
+   "analysis/c20_commit_test.py",
+   "analysis/c20_extract.py",
+   "analysis/c20_extract_wells.py",
+   "analysis/c20_inspect_top.py",
+   "analysis/c20_majority.py",
+   "analysis/c20_polish.py",
+   "analysis/c20_polish2.py",
+   "analysis/c20_refine.py",
+   "analysis/diag_lane593.py"
+  ]
+ },
+ "rounds": {
+  "total": 22,
+  "without_synthesis": 6,
+  "list": [
+   "round10b",
+   "round12",
+   "round13",
+   "round14",
+   "round15",
+   "round19"
+  ]
+ },
+ "front_door": {
+  "claimed": 30,
+  "highest_round_dir": 30,
+  "lag": 0
+ },
+ "marsaglia_rows": [
+  {
+   "id": "K-INST-304",
+   "epistemic": "bounded",
+   "says_coverage": true,
+   "says_never_run": false
+  }
+ ]
+}

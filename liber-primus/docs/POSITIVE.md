@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 547 claims, 444 experiments.
+Records: 548 claims, 445 experiments.
 
 ## 0. Recorded by experiments
 
@@ -175,7 +175,7 @@ i), while the same rows print an unambiguous capital L with a visible foot. cano
 L, i are therefore wrong, and the true values are the I-or-l readings {78 or 107}, {18 or 47},
 {198 or 227}
 
-- reproduces: `analysis/lane_239.json`, `observation of the masters, crops in analysis/pageimg/`
+- reproduces: `analysis/lane_239.json`, `analysis/pageimg/anend_bot0.png`
 - boundary: Read by eye from the masters at 400 dpi, which is the only way this could be settled because the campaign's classifier had already found that capital I and lowercase l are drawn identically (8 px wide, 67-68 px tall). The discriminator that does work is the foot: row 3 prints both '3l' (bare) and '2L' (footed) in one line, row 30 prints both '3I' (bare, no dot) and '2L' (footed), and row 6 prints '0l' (bare). Page mapping for anyone repeating this: PDF page 67 = the book's 66.jpg = printed page 49, and the table splits 10 / 13 / 9 rows across the three pages. Consequence: the admissible payload set changes axis -- it is not code-pages against canon but I against l in each of the three cells, eight readings in all, and canon_256.bin is not one of them.
 
 **K-EXT-13** · `established`
@@ -322,7 +322,7 @@ The sacred-prime theme leaves nothing at page scale: 14 of 55 page rune counts a
 
 Book pages (slots) transcribed
 
-- reproduces: `data/krisyotam_runes.txt`, `analysis/lane_191_*`, `analysis/audit_pass4.json`
+- reproduces: `data/krisyotam_runes.txt`, `analysis/lane_191_corpus_counts.py`, `analysis/lane_191_corpus_counts.out.txt`, `analysis/audit_pass4.json`
 - boundary: 57 · `data/krisyotam_runes.txt`, `analysis/lane_191_*` · [promoted unverified -> established 2026-12-11] recomputed: 57 slots in data/krisyotam_runes.txt
 
 **K-COR-02** · `established`
@@ -343,7 +343,7 @@ Unsolved runes (book pages 0–54)
 
 Book page 57 (slot 56)
 
-- reproduces: `analysis/lane_193*`, `analysis/audit_pass4.json`
+- reproduces: `analysis/lane_193_word_validity.py`, `analysis/lane_193_word_validity.out.txt`, `analysis/audit_pass4.json`
 - boundary: `PARABLE`, 95 runes, **plaintext**, must never be scored as ciphertext · `analysis/lane_193*` rediscovered it unprompted at 53.8 % word validity vs ≤ 9.1 % everywhere else · [promoted unverified -> established 2026-12-11] recomputed: slot 56 carries 95 runes and is the PARABLE, plaintext
 
 **K-COR-14** · `established`
@@ -2371,7 +2371,7 @@ alone. The repairs that were needed are all local shifts of the key phase - one 
 3, 11, 15 and 16, two isolated one-position skips in block 9, one seven-rune shift in block 2
 and two shifts in block 4 - and each block's plaintext is therefore fixed, not merely plausible.
 
-- reproduces: `analysis/lane_658_two_excursions.json`, `analysis/lane_660_verify.json`, `analysis/c20/tier1_read_lane660.txt`, `analysis/lane_661_tail_spans.json`, `analysis/lane_663_tail_words.json`
+- reproduces: `analysis/lane_658_two_excursions.json`, `analysis/lane_660_verify.json`, `analysis/c20/tier1_read_lane660.txt`, `analysis/lane_661_tail_spans.json`, `analysis/lane_663_tail_words.py`
 - boundary: A block hash is 256 bits, so an eighteen-block crossing cannot be a fit: the plaintext of those blocks is the committed one. What the phase spans describe is how that plaintext sits against the flat key cycle, and the description is consistent across every block, which is why the same search shape that opened block 9 also opens 2 and 4. The independent rebuild matters: it re-derives the phase path from decode_align and applies only the recorded specs, so the sweep's own bookkeeping is not trusted. The tail remains, and it is now the only block that does: its span sweeps are negative for one span at any offset up to seven and for two spans at one and two steps, so if it is a phase object at all it needs three spans.
 
 **K-INST-268** · `established`
@@ -3288,15 +3288,6 @@ keys score at best -40.15 over the fifty-six unsolved blocks where the same rune
 - reproduces: `analysis/lane_410_wordpairs.json`, `analysis/lane_410_wordpairs_null.json`
 - boundary: Forty-one thematic words, every ordered pair and triple of joined length 8 to 40 runes, both signs, pscreen's two-window screen on the book-register mixture, all fifty-six unsolved blocks. Real: max -40.15 (PILGRIMAGEJOURNEYLIBERPRIMUS on page 32), median -42.46. Matched null - each key's runes permuted, same lengths and count, same blocks: max -38.07, median -41.09. The null is the better of the two, so the phrase structure contributes nothing and the family is out. The two keys the book does state are one word (DIVINITY) and a phrase of the page's own title (FIRFUMFERENFE), and neither form works on the unsolved pages.
 
-**K-EX-35** · `established`
-
-No stretch of the book's stock English stands anywhere in the unsolved blocks: thirty cribs slid
-along all fifty-six of them leave tails no dictionary can read (coverage 0.000 to 0.154), while
-the same machinery recovers 03.jpg's key exactly as a control.
-
-- reproduces: `analysis/lane_415_cribdrag.json`
-- boundary: The crib drag derives the key instead of searching it - c = p - k fixes the stream at the crib's positions, and its period is read off that stream's own repeats - so it reaches any period up to the crib's length, which no exhaustive sweep can. Control: WELCOMEWELCOMEPILGRIMTOTHEGREAT on block 2 gives DIUINITY with periods 8, 16, 24 and the page's plaintext; honours the interrupter rule, since a crib rune F must sit on a bare F and must not advance the key. Attack: thirty cribs, all offsets, best twenty candidates a page re-decoded with the resync beam, tail scored alone - every block fails, with the periods found equal to the crib lengths, which is what a coincidence looks like. One instrument note for the map: this drag is generic, so any future guess at a page's wording can be tested at no search cost.
-
 **K-EX-36** · `established`
 
 The book does not quote itself: none of the three thousand three hundred and twenty-three
@@ -3341,7 +3332,7 @@ No unsolved block carries a six-rune repeating key: over all fifty-six blocks th
 at -16.532 to -20.003 with no page exceeding its own rune-shuffled control by more than a unit,
 and the highest pages decode to coverage 0.013 against 0.253 for a real reading.
 
-- reproduces: `analysis/lane_438_climb_corpus.json`, `analysis/lane_439_deep55.json`
+- reproduces: `analysis/lane_438_climb_corpus.json`, `analysis/lane_439_deep55.py`
 - boundary: Supersedes the bounded K-EX-40 now that the walk is complete. Instrument: the thousand- restart climb that reproduces the exhaustive sweep exactly on thirteen of fourteen blocks it can be checked against (0.134 short on the fourteenth, never long), so it under-reports and cannot manufacture a hit. Results: mean -19.325, range -20.003 to -16.532; excesses over rune-shuffled controls -1.299 to +1.011. The high end is a length effect, not a signal - page 67 is 92 runes, 71 is 76, 72 is 85, 38 is 131, and a short page gives the screen fewer windows to average. The two pages that looked worth a second pass, 55 (-18.479, excess +1.011) and 46 (-18.568, +0.854), decode with the rotation and interrupter search to coverage 0.013 and nothing readable. Evidence: analysis/lane_438_climb_corpus.json, analysis/lane_439_deep55.json.
 
 **K-EX-42** · `established`
@@ -3744,7 +3735,7 @@ Hash-expanded keystreams from book-grounded secrets: negative, and the bound is 
 The glibc family was swept with a decoder blind to the deletion class, so the same 2^32 is being
 re-swept with the exact deletion DP
 
-- reproduces: `analysis/lane_gpu_twooffset.py`, `analysis/lane_gpu_twooffset.log`
+- reproduces: `analysis/lane_gpu_twooffset.py`
 - boundary: K-EX-05 closed glibc random()%29 over the full 2^32 with the keyskip instrument, whose measured power on the deletion class is 0.000 (lane 196). The exact V-DELETE DP exists and runs at 4-7 k seeds/s, so a full-range vdelete sweep costs about 200 hours; it is running for glibc with a checkpoint. Until it finishes, the statement 'glibc is excluded' covers keyskip and periodic deletions, not arbitrary ones. Rate corrected and the gate closed: EXP-336-VDELETE-PLANT recovers a corpus-length plant at rank 1 of 4 096 (score -2.7965 against a -3.582 null), and EXP-336-VDELETE-RATE measures the resumed GPU sweep at 17 476 seeds/s with a bar of -3.4312 calibrated on its own cells, so the remaining range costs about 67 hours, not 200. At 45 million seeds the best score is -3.4717, below the bar. The claim stays bounded until the range is finished.
 
 **K-GEN-04** · `bounded`
@@ -3971,6 +3962,19 @@ corpus's resolution.
 - reproduces: `analysis/lane_754_doublet_F_covariate.py`, `analysis/lane_754_doublet_F_covariate.json`
 - boundary: Why this is the right form of the question. Free-form segmentation of the doublet rate is uninformative at 86 doublets(EXP-657: 32 % power, 1.8 false boundaries per chain), but a fixed predictor costs a single degree of freedom and 86 events can pay for one. The F-rune is the predictor worth paying for because it is the plaintext's word boundary: if the suppression comes from key or text structure rather than one global coin, dense-F regions are where the rate should move, and that is a prediction fixed before the data speak. The answer is a zero with a measured ceiling: strong co-modulation excluded at power 1.00, medium at 0.28, weak at 0.04. Not covered: modulation by a predictor other than F density, coupling weaker than the medium plant, and any structure that moves the doublet rate without moving F density. Reopens if a longer stream or a sharper predictor arrives; the plant contrasts and the bar are in the artifact so the same calibration can be reused.
 
+**K-INST-308** · `bounded`
+
+The integration debt of this tree is measured, not estimated: 160 of 444 experiment rows (36 %)
+name an existing script and 51 more pin one as an artifact, so 48 % carry a runnable command
+while 100 % have their pinned artifacts present, 46.7 % of 1 973 scripts are mentioned nowhere,
+6 of 22 rounds carry no SYNTHESIS.md (including round19, which holds carrying negatives), and 15
+pinned evidence paths resolved to nothing before this measurement — six of them globs and two
+the string '.'. Front-door staleness and the reported Marsaglia contradiction do not reproduce
+here (lag 0; one bounded row).
+
+- reproduces: `analysis/lane_755_integration_debt.py`, `analysis/lane_755_integration_debt.json`, `analysis/check_evidence_paths.py`, `docs/VERIFICATION-DEBT.md`, `docs/REPRODUCE.md`, `analysis/build_reproduce.py`
+- boundary: Why this is bounded and not established. The counts are exact for this tree on 2026-12-14 and the gate analysis/check_evidence_paths.py now enforces the two classes that can be enforced (literal, existing, non-directory paths, and at least one artifact per experiment), so those numbers cannot silently come back. What is NOT closed: five lanes (415, 439, 663, 667, 677) have no committed output because their scripts print to stdout or cost hours to run - 71 million hashes in lane 677, a GPU DP in lane_gpu_twooffset - so their claims are demoted to unverified where the missing artifact was the only evidence, and recorded with a cost estimate in docs/VERIFICATION-DEBT.md. The 36 % command coverage is not hand-edited: docs/REPRODUCE.md is generated from the ledger and lists every experiment with its artifacts, their sha256 and the command that re-pins them, so a reader can check a pin without a command being written into 233 rows that carry neither. Not covered: whether an experiment's method text is itself sufficient to reproduce the result, which no mechanical check can decide.
+
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
 **K-AUD-01** · `established`
@@ -4030,7 +4034,7 @@ preflight was green. The code was nevertheless in two files, referenced two modu
 imported, and would have raised NameError under 3.13 or on any call. Both copies are removed and
 every gate is now checked for names it never binds.
 
-- reproduces: `analysis/check_imports.py`, `analysis/lane_739_contamination_probe.json`, `analysis/preflight.sh`
+- reproduces: `analysis/check_imports.py`, `analysis/lane_739_contamination_probe.json`, `analysis/preflight.sh`, `analysis/check_evidence_paths.py`
 - boundary: What changed in the tree, and what it cost the audit's credibility. Changed: check_imports.py (a name-resolution pass over eight gate scripts), a preflight section that runs it, and a planted-defect proof that the probe goes red on exactly the pattern that was there (analysis/lane_739_contamination_probe.py). Cost: a finding that reported a red gate was itself unverified on the interpreter it was reported against - the second time in this collaboration that a failure to measure the instrument produced a confident wrong conclusion, which is why LESSONS 2 applies to auditors as much as to us. Reopens if: a gate script gains a name it does not bind, which the probe now catches.
 
 **K-INST-295** · `established`
