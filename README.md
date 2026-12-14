@@ -169,14 +169,32 @@ koan "seek within") read as *gated, not published*.
 > char-recovery, vs −7.349 on a wrong seed) — so "no compute recovers it" is demonstrably
 > false over the derived-key lane. The claim is narrowed, not withdrawn.
 
-**The creator.** Every name-first path is dead — and one of them is dead *provably*:
-Cicada's entire corpus of authentic connected prose is **359 words**, far below any
-stylometric attribution floor, so authorship is **un-attributable**, not merely unknown.
-What replaced the name is a **technique fingerprint**: the anti-repeat hardening is not a
-named cryptographic construction — it is a **Smirnov word / Carlitz composition** from
-enumerative combinatorics, a *mathematician's* reflex, applied softly enough to suggest a
-human calligrapher following a "never write the same rune twice" rule by hand. See
-[`liber-primus/FINAL-SYNTHESIS.md`](liber-primus/FINAL-SYNTHESIS.md) for the full profile.
+**The creator.** Every name-first path is dead. What follows is split the way it should have been from the start: what is measured,
+and what is profile. The correction is dated in [`liber-primus/docs/FRONT-DOOR-CORRECTIONS.md`](liber-primus/docs/FRONT-DOOR-CORRECTIONS.md)
+because this section previously said the opposite of its own evidence two paragraphs above.
+
+*Measured.* The corpus of authentic connected prose available here is **359 words** — **below our attribution floor**, so authorship
+is unattributable *by the tests we have*, which is a statement about the method and not about Cicada; an instrument this archive does
+not possess could clear that floor. The anti-repeat hardening is real and measured: 86 doublets in 12 956 runes (IoC 1/29.00,
+z ≈ −17), and Round 17 established at ≥ 0.99 power that it was applied by a **machine, not by hand**. Which machine-level
+construction produced it is **not identifiable from the ciphertext**: this archive's own registry holds four mechanisms that
+reproduce the doublet statistic equally well with none preferred by the data (`K-STR-07`), so every reading of the *creator* from
+this statistic alone — hand or machine — is interpretation.
+
+*Profile, not measurement.* What replaced the name is a **technique fingerprint** — the hardening read as a Smirnov word / Carlitz
+composition from enumerative combinatorics, a mathematician's reflex — and, more softly, a calligrapher obeying "never write the same
+rune twice" by hand. The first half is a candidate mechanism nobody has graded; the second is a story about a person that the
+non-identifiability above rules out as a *testable* claim. Both belong in a profile section, and
+[`liber-primus/FINAL-SYNTHESIS.md`](liber-primus/FINAL-SYNTHESIS.md) carries the long form.
+
+> **What more analysis of these runes cannot do — measured.** The doublet channel is at its power ceiling. With 86 events over
+> 12 956 runes, the pooled test this archive actually uses (one-sided binomial, α = 0.01) needs an excess of **+30 doublets** to reach
+> 0.8 power — 0.232 % of the corpus, i.e. ~0.56 extra doubles per page spread over all 54. A handful of pages carrying one extra
+> double each is invisible by construction (power 0.04 at +5), measured here in
+> [`liber-primus/analysis/lane_747_doublet_mde.py`](liber-primus/analysis/lane_747_doublet_mde.py). Upstream's per-page stationarity
+> statistic reports a sharper floor (R44/C5, k ≈ 4.3) and is not in this tree, so it is quoted as theirs, not checked here. The
+> probability mass that remains sits elsewhere: named public pads (Marsaglia), artefact and provenance (PDF, fonts), and external
+> evidence — not in further statistics over this ciphertext.
 
 ## Start here
 
@@ -305,7 +323,9 @@ self-corrections are recorded rather than quietly dropped.
 > `R16-PRNG`, `R17-PUBLIC-PAD` and `B-21`, each preserving its original text in `restated_from`.
 > → [`liber-primus/analysis/round18/SYNTHESIS.md`](liber-primus/analysis/round18/SYNTHESIS.md)
 
-*Status current as of 2026-10-05 (Round 30 merged; nothing running). The OTP-class headline is
+*Status current as of 2026-12-14 (latest round in this tree: 30 — nothing running, `STATUS-NOW.json`). Upstream
+`Dukotah/cicada3301` has filed rounds 31–49 since this fork's base commit (`a571a66`, 2026-12-13); those round directories are
+**not** in this tree, so this fork cannot speak for them and does not claim to. The OTP-class headline is
 unchanged: Rounds 19–30 moved the **instrument** and the **measured status of branches inside
 it**, not the verdict.* **Rounds 22–24** read every channel the signed hints point at — the
 hidden message inside the *already-solved* plaintext, the numbers-as-direction turtle render,

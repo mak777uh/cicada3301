@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 34 |
-| ПРОВЕРЕНО | 324 |
+| ПРОВЕРЕНО | 326 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 122 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 435 |
-| **всего записей** | **975** |
+| экспериментов всего | 438 |
+| **всего записей** | **980** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -292,6 +292,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-298` | The round-27 panel is usable on a fresh host without the lost Welsh corpus: panel.npz loads all nine registers and its recomputed float32 export matches the committed panel_lm.f32 bit for bit. Varian… | What this does and does not settle. It settles that the instrument the bars were computed against is the instrument present, so R27-S2 is resumable from this tree and the December 'cannot resume here' blocker no longer applies - the re-score in K-INST-297 ran through this panel. It does not settle reproducibility from… | `lane_744_panel_pin.json` |
 | `K-INST-30` | A first-stage pool wider than one batch silently becomes the whole key space: with a pool of two million and a batch of 252 000, stage one kept every key it saw, and the campaign would have accumulat… | Found within minutes of the change, on the running shards' own log line (pool grew 252 000 per batch with no trimming), and stopped before memory ran out. The repair is a running pool: carry the best sixty-fourth of each batch - thirty-seven times more generous than the global ratio the pool is meant to hold - and tri… | `lane_340_six_keys.py` |
 | `K-INST-300` | The four legibility defects of 2026-12 are fixed and guarded: CI badge names this fork, the newcomer's ledger pointer is the live registry rather than the archived snapshot, running-status claims are… | Why this is filed as an instrument claim rather than housekeeping. The drift it fixes is the same failure mode the project wrote PARKED-SWEEPS about, mirrored: prose asserting a state the artifacts contradict, which is how a later reader skips a live branch or trusts a dead one. The guard makes the class mechanically… | `check_status_consistency.py` |
+| `K-INST-301` | The front doors now state the round the tree holds, and a gate enforces it: every door carries 'latest round in this tree: 30' generated from STATUS-NOW.json, the number is checked against the round… | What the audit was right about and what it missed. Right: the doors had drifted (October dates, rounds 28/44/45/48 named as current) and no existing check compared a round or a status date - the drift class the project had already written up in PARKED-SWEEPS, mirrored. Missed: this fork holds only rounds 1-30 because… | `check_status_consistency.py` |
+| `K-INST-302` | The doublet channel is at its power ceiling, measured on this corpus: the pooled one-sided test the verdict uses needs an excess of +30 doublets to reach 0.8 power at alpha=0.01 - 0.232 % of the corp… | Why this is worth a claim rather than a sentence. It converts 'the doublet channel is exhausted' from an opinion into a number attached to the instrument that is actually in use, and it makes the boundary explicit: upstream's per-page stationarity statistic reports a sharper floor (R44/C5, k~4.3) which is NOT what thi… | `lane_747_doublet_mde.json` |
 | `K-INST-31` | The periodic-key screens are bounded by memory bandwidth, not by cores: seven shards give 1.9 million keys per second in total and fourteen give 1.8, at half the per-process rate. | Each batch materialises a 52 MB key tile (252 000 keys x 103 columns, int16), and that traffic is the ceiling; adding processes divides it rather than multiplying it. Recorded so a later run does not spend a restart to find this out again, and because it is the third instance of the same lesson - the campaign is limit… | `lane_340_six_keys.py` |
 | `K-INST-33` | A screen that lets each window pick its own key phase beats the rigid one by about a third at a hundred-rune prefix and fourfold over a whole page, and it is the right instrument wherever a page carr… | Both solved pages, true key against 2 000 random keys of the same length: prefix 100 gives z 16.8 (rigid, shift 0) against 21.2 (phase free over all eight rotations) on 03.jpg, and 16.5 against 22.8 on 14.jpg; the whole page gives 8.4 against 36.2 and 9.0 against 45.5. The true key is rank 1 of 2 001 in every cell, so… | `lane_394_drift_screen.json` |
 | `K-INST-36` | The forward marginal at quadgram order is the strongest ranker found so far: over a whole page it separates a true key by z 35.2 and 46.8 where the rigid quadgram manages 9.0 and 9.3, and at a hundre… | Same automaton and prior as K-INST-35 (honest move advances one key step, repair advances two, Q = 0.002) with the plaintext model raised to rune quadgrams and a beam over the 29^3 state space; B = 300 and B = 1200 give the same score, so the beam is not truncating. 03.jpg: z 17.3 at prefix 100 and 35.2 over 394 runes… | `lane_400_quad_forward.json` |
@@ -1025,6 +1027,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-647-GRIND27-HITS-PERSISTENCE` | Can the hit counter and the hit flag desynchronise again after a restart? | inconclusive | `` |
 | `EXP-648-ROUND27-PANEL-PIN` | Can the December panel blocker be lifted without the lost Welsh corpus, and does the pinned panel verify? | pass | `` |
 | `EXP-649-FRONT-DOOR-LEGIBILITY` | Do the front doors tell a reader the truth about this fork - the CI it runs, the ledger it keeps, what is running, and where it diverged? | pass | `` |
+| `EXP-650-FORK-DEFAULT-BRANCH-CURRENT` | Does this fork's default branch really sit at an old snapshot, as the third audit reports? | negative | `` |
+| `EXP-651-FRONT-DOOR-ROUND-AND-CLAIM-CORRECTIONS` | Do the front doors name a round and a set of claims that the tree actually supports? | pass | `` |
+| `EXP-652-DOUBLET-CHANNEL-MDE` | How large an excess of doublets could this archive's pooled test actually detect? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

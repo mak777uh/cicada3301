@@ -779,5 +779,7 @@ truth's -2.876, by declaring short fragments words wherever the letters happened
   → Empty, at the top of the impostor band rather than at a true-key score
 - **EXP-638-C20-TIER3-KEYWORD-SWEEP** — Is tier 3's key a single English word of length 4-12?
   → Empty the same way
+- **EXP-650-FORK-DEFAULT-BRANCH-CURRENT** — Does this fork's default branch really sit at an old snapshot, as the third audit reports?
+  → Not any more
 
-Total: 218 eliminated or failed.
+Total: 219 eliminated or failed.

@@ -60,6 +60,25 @@ def main():
                 bad.append("AUDIT-PLAN.md:%d calls a lane 'running' while STATUS-NOW.running is empty: %s"
                            % (i, line.strip()[:90]))
 
+    # the round the front doors claim must be the round the tree actually holds, and every door must say it
+    rounds = []
+    for name in os.listdir(os.path.join(ROOT, "analysis")):
+        m = re.fullmatch(r"round(\d+)", name)
+        if m:
+            rounds.append(int(m.group(1)))
+    latest = max(rounds) if rounds else None
+    claimed = data.get("latest_round_in_tree")
+    if latest is not None and claimed != latest:
+        bad.append("STATUS-NOW.latest_round_in_tree is %r but the tree contains round%d" % (claimed, latest))
+    if latest is not None:
+        phrase = "latest round in this tree: %d" % latest
+        for path in DOCS:
+            if not os.path.exists(path):
+                continue
+            if phrase not in open(path, encoding="utf-8").read():
+                bad.append("%s: does not carry %r" % (os.path.relpath(path, REPO), phrase))
+        print("round check: tree holds round%d, %d round director%s" % (latest, len(rounds), "y" if len(rounds) == 1 else "ies"))
+
     print("as_of %s, running %d, docs pointing at it: %d" % (as_of, len(running), len(DOCS) - 0))
     if bad:
         print("status drift:")

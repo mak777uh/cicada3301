@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 540 claims, 435 experiments.
+Records: 542 claims, 438 experiments.
 
 ## 0. Recorded by experiments
 
@@ -671,6 +671,16 @@ informative, which the earlier quadgram sweep's was not.
 
 - reproduces: `analysis/lane_735_tier2.json`, `analysis/lane_735_tier3.json`, `analysis/lane_736_fork_equivalence.json`, `analysis/lane_735_tier2.log`, `analysis/lane_735_tier3.log`
 - boundary: What this rules out and what it leaves. Ruled out: a key that is one dictionary word of length 4-12, used as a repeating cycle with duplications free and interrupters at the printed F - the construction that reads tier 1. Left open, and now the whole of the problem for these tiers: a key of several words, a key longer than twelve letters, a key that is not a word at all, or a different construction for the withheld tiers than for the published one. The screen's own boundary is measured rather than assumed: on tier 1 the impostor band is -4.00 to -19.49 and the truth -2.319, so a key of the tier-1 kind would have stood out; both tiers' best sit at the band's top edge. Reopens if: any of those four shapes is tried and reaches a committed block.
+
+**K-INST-302** · `established`
+
+The doublet channel is at its power ceiling, measured on this corpus: the pooled one-sided test
+the verdict uses needs an excess of +30 doublets to reach 0.8 power at alpha=0.01 - 0.232 % of
+the corpus, ~0.56 doubles per page over 54 - while a five-page excess of one double each is
+invisible at power 0.04. Further ciphertext statistics cannot move the verdict.
+
+- reproduces: `analysis/lane_747_doublet_mde.json`, `analysis/lane_747_doublet_mde.py`
+- boundary: Why this is worth a claim rather than a sentence. It converts 'the doublet channel is exhausted' from an opinion into a number attached to the instrument that is actually in use, and it makes the boundary explicit: upstream's per-page stationarity statistic reports a sharper floor (R44/C5, k~4.3) which is NOT what this number measures and cannot be checked here because rounds 31-49 are not in this tree. It also explains why the remaining probability mass is named elsewhere - public pads, artefact provenance, external evidence - instead of in more statistics over these 12 956 runes.
 
 ## 2. Excluded families
 
@@ -3997,6 +4007,17 @@ divergence it demands of itself. The status guard was seen red before green.
 
 - reproduces: `analysis/check_status_consistency.py`, `STATUS-NOW.json`, `PROVENANCE.md`, `FORK-DELTA.md`
 - boundary: Why this is filed as an instrument claim rather than housekeeping. The drift it fixes is the same failure mode the project wrote PARKED-SWEEPS about, mirrored: prose asserting a state the artifacts contradict, which is how a later reader skips a live branch or trusts a dead one. The guard makes the class mechanically detectable - it fails if a document's STATUS-NOW marker date differs from the JSON, if a document stops pointing at the JSON, or if AUDIT- PLAN calls a lane 'running' while the JSON's running list is empty. AUDIT-PLAN row 2 was corrected in place with a date rather than quietly, per the project's superseded-culture.
+
+**K-INST-301** · `established`
+
+The front doors now state the round the tree holds, and a gate enforces it: every door carries
+'latest round in this tree: 30' generated from STATUS-NOW.json, the number is checked against
+the round directories that exist, and the same guard already covers what is running and the
+status date. The main page's creator section separates measured facts from profile and cites the
+non-identifiability rather than asserting a calligrapher.
+
+- reproduces: `analysis/check_status_consistency.py`, `STATUS-NOW.json`, `liber-primus/docs/FRONT-DOOR-CORRECTIONS.md`
+- boundary: What the audit was right about and what it missed. Right: the doors had drifted (October dates, rounds 28/44/45/48 named as current) and no existing check compared a round or a status date - the drift class the project had already written up in PARKED-SWEEPS, mirrored. Missed: this fork holds only rounds 1-30 because it is 35 commits behind upstream, so the honest fix is not to name Round 49 but to name 30 and say who has the rest; and the fork's default branch was current, not stale (EXP-650). Left deliberately: upstream's own LEDGER.json reproduce-command gap and its strict-mode errors are upstream's files, not this fork's registry, and are not touched here.
 
 ## audit flags
 

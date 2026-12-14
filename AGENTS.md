@@ -216,8 +216,9 @@ route, and the ledger now carries **no** `in-flight` row.
 cross-checked by CI, because the same drift happened again in the other direction: this file
 and `llms.txt` still said "nothing is running, stopped for lack of a machine", while
 `liber-primus/docs/AUDIT-PLAN.md` row 2 called the corpus reads at 16/17/18 "running" although
-its own text records them finished at 56/56. Measured today with `ps`: nothing is running.
-What changed is the reason nothing needs to stay parked — the R27 panel is pinned and verified
+its own text records them finished at 56/56. Measured today with `ps`: nothing is running;
+latest round in this tree: 30 (upstream has filed 31–49 since this fork's base, and those rounds
+are not here). What changed is the reason nothing needs to stay parked — the R27 panel is pinned and verified
 (`liber-primus/analysis/round27/P1-engine/PANEL-PIN.md`), so the S2 grind is resumable from
 this tree, and its one claim-bar crosser is resolved as noise
 (`liber-primus/analysis/round27/ROUND27-S2-FLAG-RESOLUTION.md`).

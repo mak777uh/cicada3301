@@ -9,8 +9,9 @@
 
 The Liber Primus is NOT solved. LP2 pages 0-54 remain unsolved as of 2026-12-14 (fork HEAD).
 
-**Status as of 2026-12-14 (machine-readable: `STATUS-NOW.json`, checked by CI):** no sweep is
-running — verified with `ps`, not assumed. R27-S1 finished and is NULL. R27-S2 is parked at
+**Status as of 2026-12-14 (machine-readable: `STATUS-NOW.json`, checked by CI):** latest round in this tree: 30 — upstream
+`Dukotah/cicada3301` has filed rounds 31–49 since this fork's base, and those round directories are not here, so this fork does not
+speak for them. No sweep is running — verified with `ps`, not assumed. R27-S1 finished and is NULL. R27-S2 is parked at
 44.14 % coverage and is **resumable from this tree**, because the panel it needs is pinned and
 verified (`liber-primus/analysis/round27/P1-engine/PANEL-PIN.md`); its single claim-bar crosser
 is resolved as noise (`liber-primus/analysis/round27/ROUND27-S2-FLAG-RESOLUTION.md`). C20 tier 1

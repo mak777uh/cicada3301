@@ -44,6 +44,21 @@ blocks (`EXP-618`, `K-INST-279`).
 **We do not claim the maker's plaintext is Wells unedited.** It begins at book rune 408 and matches exactly for twenty runes;
 beyond that the words are swapped and dropped, and we have not measured the edit rate (`EXP-622`).
 
+**We do not claim tier 1 demonstrates anything about LP2's construction class.** Tier 1's ciphertext is a period-8 repeating key
+word with an output-side interrupter convention and free duplications — a construction orders of magnitude weaker than anything LP2
+is believed to use. Reading it validates the *mechanics* (a pipeline that recovers 1 881 runes of LP2-shaped ciphertext from the
+ciphertext alone), and nothing about the verdict on the real book.
+
+**We do not claim tier 1's plaintext was unfindable.** It is a lightly mutated passage of a **public** novel (Wells, *The Time
+Machine*), so there is a legitimate second attack the challenge does not exclude: sweep public-domain classics with small edits.
+That path is cheaper than cryptanalysis and is not a criticism of the tier — it is a property of the corpus choice that any reader
+should know before treating a solve as a cryptanalytic result.
+
+**We do not claim tier 1 grades the mechanism.** The submission is graded on the plaintext: the recovered text hashes to the committed
+blocks, while the phase path that produces it involves roughly fifty non-arithmetic decisions (which key symbol is duplicated where)
+that no instrument here derives. A score for *recovering the mechanism* would be a different, harder challenge, and this archive does
+not pass it.
+
 ---
 
 ## About the real book (LP2)

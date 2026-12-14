@@ -1,0 +1,79 @@
+{
+ "runes": 12956,
+ "doublets": 86,
+ "p0": 0.006637851188638469,
+ "alpha": 0.01,
+ "trials": 2000,
+ "critical_count": 107.50194207463188,
+ "rows": [
+  {
+   "excess_doubles": 0,
+   "power": 0.0125,
+   "per_page_if_spread_over_54": 0.0
+  },
+  {
+   "excess_doubles": 5,
+   "power": 0.0405,
+   "per_page_if_spread_over_54": 0.093
+  },
+  {
+   "excess_doubles": 10,
+   "power": 0.101,
+   "per_page_if_spread_over_54": 0.185
+  },
+  {
+   "excess_doubles": 15,
+   "power": 0.244,
+   "per_page_if_spread_over_54": 0.278
+  },
+  {
+   "excess_doubles": 20,
+   "power": 0.4355,
+   "per_page_if_spread_over_54": 0.37
+  },
+  {
+   "excess_doubles": 25,
+   "power": 0.6305,
+   "per_page_if_spread_over_54": 0.463
+  },
+  {
+   "excess_doubles": 30,
+   "power": 0.8185,
+   "per_page_if_spread_over_54": 0.556
+  },
+  {
+   "excess_doubles": 35,
+   "power": 0.942,
+   "per_page_if_spread_over_54": 0.648
+  },
+  {
+   "excess_doubles": 40,
+   "power": 0.9885,
+   "per_page_if_spread_over_54": 0.741
+  },
+  {
+   "excess_doubles": 45,
+   "power": 0.9965,
+   "per_page_if_spread_over_54": 0.833
+  },
+  {
+   "excess_doubles": 50,
+   "power": 0.9995,
+   "per_page_if_spread_over_54": 0.926
+  },
+  {
+   "excess_doubles": 55,
+   "power": 1.0,
+   "per_page_if_spread_over_54": 1.019
+  },
+  {
+   "excess_doubles": 60,
+   "power": 1.0,
+   "per_page_if_spread_over_54": 1.111
+  }
+ ],
+ "mde_doubles": 30,
+ "mde_fraction_of_corpus": 0.002315529484408768,
+ "mde_per_page_spread": 0.5555555555555556,
+ "note": "pooled test; a per-page stationarity test (upstream R44/C5 reports k~4.3 for that one) has a different floor"
+}

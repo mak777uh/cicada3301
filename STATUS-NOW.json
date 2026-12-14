@@ -1,6 +1,8 @@
 {
  "as_of": "2026-12-14",
- "as_of_utc": "2026-12-14T20:30:00Z",
+ "as_of_utc": "2026-12-14T21:10:00Z",
+ "latest_round_in_tree": 30,
+ "upstream_rounds_not_in_tree": "31-49 (upstream master a571a66, 2026-12-13); this fork is 35 commits behind and does not hold those round directories",
  "running": [],
  "measured_by": "ps aux in WSL: no grind27, pscreen or lane process alive at the timestamp above",
  "parked": [
@@ -24,9 +26,17 @@
   "C20 tier 1 solved and checker-verified (analysis/c20/)",
   "C20 tiers 2 and 3 swept over 312 976 keywords each, both empty at the top of the impostor band (K-INST-293)"
  ],
+ "front_door_lines": {
+  "README.md": "latest round in this tree: 30",
+  "AGENTS.md": "latest round in this tree: 30",
+  "llms.txt": "latest round in this tree: 30",
+  "liber-primus/README.md": "latest round in this tree: 30"
+ },
  "stale_statements_now_corrected": [
   "llms.txt said 'nothing in the archive is currently running' with an October date - true, but undated",
   "AGENTS.md (root) said the same at the Round-30 epoch",
-  "AUDIT-PLAN.md row 2 called the 16/17/18 corpus reads 'running' while its own text says they finished at 56/56"
+  "AUDIT-PLAN.md row 2 called the 16/17/18 corpus reads 'running' while its own text says they finished at 56/56",
+  "README.md said 'applied ... by hand' for the anti-repeat filter one page after saying Round 17 measured it as by machine at power >= 0.99 (corrected in docs/FRONT-DOOR-CORRECTIONS.md)",
+  "README.md said authorship is 'un-attributable' rather than 'below our attribution floor' (corrected in docs/FRONT-DOOR-CORRECTIONS.md)"
  ]
 }

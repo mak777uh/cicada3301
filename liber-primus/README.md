@@ -3,7 +3,7 @@
 > **stale**: the authoritative state of this fork is [`docs/MAP-STATE.md`](docs/MAP-STATE.md) and
 > [`docs/POSITIVE.md`](docs/POSITIVE.md), and what has been added here is listed in [`FORK-DELTA.md`](FORK-DELTA.md). Read that
 > before believing a claim below. What is running right now lives in [`../STATUS-NOW.json`](../STATUS-NOW.json) —
-> `STATUS-NOW: 2026-12-14`, nothing running, checked by CI, not by prose.
+> `STATUS-NOW: 2026-12-14`, latest round in this tree: 30, nothing running, checked by CI, not by prose.
 
 # Liber Primus
 
