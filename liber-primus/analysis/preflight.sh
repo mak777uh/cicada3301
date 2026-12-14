@@ -41,6 +41,7 @@ run "grind27 patch compiles"           python3 analysis/lane_745_grind_compile.p
 run "status consistency"               python3 analysis/check_status_consistency.py
 run "evidence paths resolve"           python3 analysis/check_evidence_paths.py
 run "lean core re-checked"             python3 analysis/lane_756_lean_axioms.py
+run "lean numbers live"                python3 analysis/lane_762_lean_numbers.py
 run "audit findings register"          python3 analysis/check_audit_findings.py
 run "generated indexes current"        python3 analysis/build_indexes.py --check
 run "impact plan current"              python3 analysis/build_plan.py --check

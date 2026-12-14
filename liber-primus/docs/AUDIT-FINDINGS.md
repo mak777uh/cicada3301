@@ -6,7 +6,7 @@ The rule: **an audit is finished when each of its findings is a row here with a 
 
 | status | n |
 |---|---|
-| fixed | 19 |
+| fixed | 21 |
 | open | 3 |
 | rejected | 2 |
 | by-policy | 1 |
@@ -55,6 +55,13 @@ The rule: **an audit is finished when each of its findings is a row here with a 
 | `A3-LEAN` | medium | The formal core was described as 'kernel-checked, no sorry, minimum axioms' while nothing in the tree rebuilt it, so the project's strongest claim was prose. | **fixed** |
 | `A3-MARS` | medium | The Marsaglia lane's 8.73 % coverage rested on per-unit checkpoints living in a gitignored directory, so a fresh clone could not verify that those units were run; the note also recommended finishing it in 19.5 CPU-hours. | **open** |
 | `A3-23CLAIMS` | low | Some registry claims carry no evidence pin. | **by-policy** |
+
+## pass 4 — Lean and mathematics audit (2026-12-14)
+
+| id | severity | finding | status |
+|---|---|---|---|
+| `A4-LEAN-COVERAGE` | critical | The Lean gate checked the theorems somebody had listed in LP2/Main.lean, not the library: 8 of 39 declarations were pinned. The unpinned 31 included every mechanism lemma (go_noAdj, not_in_range, dec_enc, key_for_plai... | **fixed** |
+| `A4-LEAN-NOAXIOM` | medium | Theorems with an empty axiom footprint could not be pinned at all: the parser matched only Lean's 'depends on axiomis' shape, so a kernel-only proof - the strongest kind this project has - was invisible to the gate th... | **fixed** |
 
 ## What is still open, as a plan
 

@@ -23,6 +23,10 @@ import LP2.Filter
 import LP2.Identifiability
 import LP2.Corpus
 import LP2.Invariants
+import LP2.StrictOuter
+import LP2.Certificate
+import LP2.Deletion
+import LP2.SampleBound
 
 namespace LP2
 
@@ -54,4 +58,45 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 #print axioms dec_of_enc
 #print axioms enc_key_unique
 
+-- The strict filter excludes a family, not one cipher: any composition whose last stage is strict.
+#print axioms strictPrint_noAdj
+#print axioms strictPrint_ne_of_doublet
+#print axioms twolayer_strict_outer_ne
+
+-- A solution is a certificate the kernel checks: sound and complete in both directions.
+#print axioms checkTriple_sound
+#print axioms checkTriple_complete
+#print axioms checkSolution_sound
+#print axioms checkSolution_complete
+
+-- What a deletion does to the doublet count, proved rather than measured.
+#print axioms delete_middle_creates_iff
+#print axioms delete_middle_creates
+#print axioms delete_middle_conserves
+
+-- The sample bound had three theorems outside the axiom gate until the coverage check was added.
+#print axioms corpus_is_thirty_five_times_short
+#print axioms excess_below_three_sigma
+#print axioms excess_below_a_fifth_of_the_bar
+#print axioms lag2_needs_more_than_the_book
+#print axioms lag2_between_464600_and_464700
+#print axioms lag2_needs_more_for_five_sigma
+#print axioms corpus_all_lt
+#print axioms corpus_entries_lt
+
+-- The sample bound had three theorems outside the axiom gate until the coverage check was added.
+
+#print axioms corpus_len
+#print axioms corpus_has_doublet
+#print axioms corpus_not_noAdj
+#print axioms emit_ne
+#print axioms go_noAdj
+#print axioms not_in_range
+#print axioms hasDoublet_iff
+#print axioms dec_enc
+#print axioms enc_keyFor
+#print axioms key_for_symbol
+#print axioms keyFor_length
+#print axioms key_for_plain
+#print axioms cnt_map_of_injective
 end LP2

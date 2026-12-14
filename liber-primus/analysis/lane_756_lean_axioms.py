@@ -36,6 +36,7 @@ PIN = os.path.join(LEAN, "AXIOMS.txt")
 ELAN_BIN = "/root/.elan/bin"
 FORBIDDEN = ("sorryAx", "sorry", "admit")
 AXIOM_LINE = re.compile(r"depends on axioms: \[(.*?)\]", re.S)
+NO_AXIOM_LINE = re.compile(r"'([\w.]+)' does not depend on any axioms")
 
 
 def env_with_lean():
@@ -69,6 +70,8 @@ def footprint(output):
         theo = re.findall(r"'([\w.]+)'", head)
         if theo:
             out[theo[-1]] = sorted(names)
+    for m in NO_AXIOM_LINE.finditer(output):
+        out.setdefault(m.group(1), [])
     return out
 
 
@@ -96,7 +99,22 @@ def main():
             for tok in ("sorry", "admit"):
                 if re.search(r"\b%s\b" % tok, text):
                     bad.append("%s contains %s" % (src, tok))
-    lines = ["%s : %s" % (n, ", ".join(a)) for n, a in sorted(fp.items())]
+    # Coverage: every theorem declared in the sources must be pinned. Without this the gate checks
+    # only the theorems somebody remembered to list in Main.lean, so a new proof is invisible by
+    # default - which is the failure this project writes against, in the one place it trusts most.
+    declared = []
+    for src in sorted(os.listdir(os.path.join(LEAN, "LP2"))):
+        if not src.endswith(".lean"):
+            continue
+        for line in open(os.path.join(LEAN, "LP2", src), encoding="utf-8"):
+            m = re.match(r"^(?:theorem|lemma)\s+([A-Za-z0-9_'.]+)", line)
+            if m:
+                declared.append("LP2." + m.group(1))
+    if not pin:
+        for d in declared:
+            if d not in fp:
+                bad.append("%s is declared in the sources but has no pinned axiom footprint - add `#print axioms` for it in LP2/Main.lean" % d)
+    lines = ["%s : %s" % (n, (", ".join(a) if a else "none")) for n, a in sorted(fp.items())]
     if pin:
         open(PIN, "w", encoding="utf-8").write("\n".join(lines) + "\n")
         print("pinned %d theorems -> lean/lp2/AXIOMS.txt" % len(fp))
