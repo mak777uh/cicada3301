@@ -1,0 +1,140 @@
+{
+ "extras": 51,
+ "features": [
+  {
+   "name": "key is a vowel rune",
+   "hits": 22,
+   "positions": 470,
+   "p": 0.0019
+  },
+  {
+   "name": "plain equals plain two back",
+   "hits": 4,
+   "positions": 73,
+   "p": 0.1311
+  },
+  {
+   "name": "position is penultimate in a word",
+   "hits": 13,
+   "positions": 359,
+   "p": 0.1601
+  },
+  {
+   "name": "cipher less than plain",
+   "hits": 23,
+   "positions": 776,
+   "p": 0.343
+  },
+  {
+   "name": "cipher equals previous plain",
+   "hits": 3,
+   "positions": 76,
+   "p": 0.3451
+  },
+  {
+   "name": "position starts a word",
+   "hits": 9,
+   "positions": 359,
+   "p": 0.6547
+  },
+  {
+   "name": "key equals plain",
+   "hits": 2,
+   "positions": 89,
+   "p": 0.7163
+  },
+  {
+   "name": "plain is F",
+   "hits": 1,
+   "positions": 46,
+   "p": 0.7211
+  },
+  {
+   "name": "key equals previous cipher",
+   "hits": 1,
+   "positions": 52,
+   "p": 0.7622
+  },
+  {
+   "name": "position ends a word",
+   "hits": 8,
+   "positions": 359,
+   "p": 0.7879
+  },
+  {
+   "name": "key equals previous plain",
+   "hits": 2,
+   "positions": 108,
+   "p": 0.8011
+  },
+  {
+   "name": "cipher is F",
+   "hits": 1,
+   "positions": 71,
+   "p": 0.8585
+  },
+  {
+   "name": "position is second rune of a word",
+   "hits": 7,
+   "positions": 359,
+   "p": 0.8861
+  },
+  {
+   "name": "plain is a vowel rune",
+   "hits": 12,
+   "positions": 584,
+   "p": 0.9159
+  },
+  {
+   "name": "key is an odd index",
+   "hits": 13,
+   "positions": 704,
+   "p": 0.9755
+  },
+  {
+   "name": "cipher equals cipher two back",
+   "hits": 0,
+   "positions": 86,
+   "p": 1.0
+  },
+  {
+   "name": "cipher equals plain",
+   "hits": 0,
+   "positions": 0,
+   "p": 1.0
+  },
+  {
+   "name": "cipher equals previous cipher",
+   "hits": 0,
+   "positions": 16,
+   "p": 1.0
+  },
+  {
+   "name": "key equals key two back",
+   "hits": 0,
+   "positions": 0,
+   "p": 1.0
+  },
+  {
+   "name": "key equals previous key",
+   "hits": 0,
+   "positions": 0,
+   "p": 1.0
+  },
+  {
+   "name": "plain equals previous cipher",
+   "hits": 0,
+   "positions": 47,
+   "p": 1.0
+  },
+  {
+   "name": "plain equals previous plain",
+   "hits": 0,
+   "positions": 64,
+   "p": 1.0
+  }
+ ],
+ "top_hits": 22,
+ "family_wise_p": 0.0218,
+ "trials": 10000
+}

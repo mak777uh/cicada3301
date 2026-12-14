@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 523 claims, 409 experiments.
+Records: 524 claims, 410 experiments.
 
 ## 0. Recorded by experiments
 
@@ -583,6 +583,18 @@ sliver sits at a mark.
 
 - reproduces: `analysis/lane_710_punct_test.py`, `analysis/lane_710_punct_test.json`, `analysis/c20/tier1_spec.json`
 - boundary: Why this is filed as a caution rather than as progress. K-INST-281 counted 51 duplications in the key stream and EXP-619 counted 51 extra advances; both are correct arithmetic and both describe the same steps as the spans of the original fit, which were introduced to make the decode work. A reader could take the coincidence of three descriptions as three findings. It is one: the maker's key stream takes 51 more symbols than the plaintext has runes, and nothing yet says why. The punctuation hypothesis stays open and cheap to settle - a proper Needleman-Wunsch alignment of 1 881 against ~2 300 runes would place the marks, and the test is the same one - but it must not be counted as supported until an aligner holds most of the text. Reopens if: a full alignment places the marks, or the extra advances are shown to follow the source's sentence structure.
+
+**K-INST-284** · `bounded`
+
+No single boolean condition among twenty-two explains tier 1's 51 extra key symbols, tested with
+a permutation null over 10 000 draws and a family-wise correction. The only excess is that the
+duplicated symbol sits on a vowel rune more often than chance (22 of 51 against 12.7, family-
+wise p = 0.022), and that is a bias in which positions are picked, not a rule for when a
+duplication is spent: 43 % of the vowel positions carrying an extra would still be unexplained
+by it.
+
+- reproduces: `analysis/lane_711_trigger_sweep.py`, `analysis/lane_711_trigger_sweep.json`, `analysis/lane_707_step_rule.json`
+- boundary: What this closes and what it leaves. Closed: every simple trigger we could state - ciphertext doublet avoided, plaintext doublet, key equal to its neighbour, arithmetic relation between key, plaintext and ciphertext, word boundaries, alphabet class - is excluded at measured power, because each was compared against its own measured base rate rather than against an assumption. Left: the vowel excess, which is a lead rather than a mechanism and could equally be an artefact of the duplication distribution (A 16, G 10, O 6, I 6, M 5, D 4, R 3, L 1) refracting through the vowel set. Also left: any trigger that needs the *previous* few symbols' history rather than a single predicate, and any trigger defined on the maker's source text rather than on the plaintext he committed - which the segmentation here only approximates, since tier 1's reading is spaceless. Reopens if: a two- or three-symbol condition is found that covers most of the 51, or the vowel excess survives conditioning on letter.
 
 ## 2. Excluded families
 

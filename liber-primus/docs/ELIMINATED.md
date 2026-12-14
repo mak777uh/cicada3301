@@ -750,5 +750,9 @@ runes, about a sentence, so punctuation stripped from the committed plaintext is
 the book is identified, so its punctuation can be consulted.
   → Inconclusive, and the alignment is the reason: only 220 of 1 881 plaintext runes (11.7 %) could be placed,
 because the maker swapped and dropped words and the greedy walk lost the thread
+- **EXP-624-C20-EXTRA-TRIGGER-SWEEP** — What condition spends tier 1's 51 extra key symbols? Four guesses have failed separately; does any of twenty-
+two candidate conditions cover them better than chance, once chance is measured and the family of tests
+accounted for?
+  → No condition explains them
 
-Total: 209 eliminated or failed.
+Total: 210 eliminated or failed.

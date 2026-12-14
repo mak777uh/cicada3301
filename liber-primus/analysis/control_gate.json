@@ -1,6 +1,6 @@
 {
- "experiments": 409,
- "negatives": 209,
+ "experiments": 410,
+ "negatives": 210,
  "with_control": 135,
  "without_control": [
   "EXP-209-WORD-STATS",
@@ -76,7 +76,8 @@
   "EXP-606-C20-TIER-KEY",
   "EXP-608-C20-CLUSTER-QUADS",
   "EXP-609-C20-EDIT-SCRIPT",
-  "EXP-622-C20-EXTRA-ADVANCE-SOURCE"
+  "EXP-622-C20-EXTRA-ADVANCE-SOURCE",
+  "EXP-624-C20-EXTRA-TRIGGER-SWEEP"
  ],
  "single_keyword": [
   "EXP-206-FLAG-DECODE",

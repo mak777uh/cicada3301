@@ -1,0 +1,23 @@
+Twenty-two candidate triggers for tier 1's extra key symbols, and none of them
+
+Four one-at-a-time guesses had failed to explain the 51 extra symbols, so the
+question is asked properly here: twenty-two boolean features at all 1 881
+positions, each scored against its own measured null (10 000 random draws of 51
+positions from the same text), with a family-wise correction because twenty-two
+tests always produce a winner.
+
+No condition explains them. The best is "the key symbol is a vowel rune": 22 of
+51 extras against 12.7 expected, nominal p = 0.0019, family-wise p = 0.0218. It
+fails as a mechanism for two reasons - vowel key symbols are 470 of 1 881
+positions and 22 of 51 covers 43 % of them, and it says which positions are
+likelier, never when a duplication is spent.
+
+Everything else is flat and each is quoted against its own base rate: word start
+9 of 51 against 9.7 chance, word end 8 against 9.7, second rune of a word 7
+against 9.8, cipher below plain 23 against 21.1, cipher equal to its predecessor
+0 against 0.4, plaintext doublet 0 against 1.7. The word features are the one
+approximate part and it is stated in the result: tier 1's reading is spaceless,
+so boundaries come from greedy longest-match segmentation.
+
+Records: EXP-624 (negative), K-INST-284 (bounded). 934 records, PREFLIGHT_GREEN:
+6 checks, citations 0 unknown.
