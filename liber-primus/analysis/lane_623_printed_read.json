@@ -1,0 +1,29 @@
+[
+ {
+  "label": "core 1810",
+  "score": -4.494203160558767,
+  "runes": 1810,
+  "interrupters": 0,
+  "skips": 121,
+  "longest_book_run": 68,
+  "whole": false,
+  "blocks": []
+ },
+ {
+  "label": "printed 1889",
+  "score": -4.442186343136898,
+  "runes": 1880,
+  "interrupters": 9,
+  "skips": 51,
+  "longest_book_run": 75,
+  "whole": false,
+  "blocks": [
+   0,
+   1,
+   5,
+   6,
+   7,
+   8
+  ]
+ }
+]

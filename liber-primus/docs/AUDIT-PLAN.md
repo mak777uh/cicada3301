@@ -589,3 +589,32 @@ alignment reaches 84.6 % explained on the real passage against 18–27 % on null
 the key's cyclic order**. An explained fraction is evidence of a plaintext only if the cycle is followed inside the runs.
 This is the fifth self-referential reference value in this map, and the first where the null was measured and the number
 still misled.
+
+### 2026-12-13 — partial credit on the sealed book: fifteen of nineteen blocks
+
+The sealed C20 tier 1 is now **partially crossed**. A reading of 1 882 runes reproduces **15 of the 19 committed 100-rune
+block hashes** (blocks 0, 1, 3, 5, 6, 7, 8, 10–17). The whole-plaintext hash still misses, so this is the checker's exit 2,
+not a crossing — but it is the first credit this project has taken against an external benchmark, and by their own rules
+partial blocks are credited.
+
+What unlocked it was not compute. The tier had been read as 1 810 runes with all 79 printed F runes stripped as interrupters.
+Decoding the **1 889 printed** runes and letting the model decide which F runes are nulls changes that to **7 nulls and 72
+real runes**, and the text stops garbling:
+
+```
+before  WAS EXPOUNDING A RPONITE MATTER TO US GREY SHONE EES AND TWINCLED AND HLISUALLY PALE FACE WAS FLUSHED
+after   WAS EXPOUNDING A RECONDITE MATTER TO US GREY EYES SHONE AND TWINCLED AND HIS USUALLY PALE FACE WAS FLUSHED
+```
+
+The key never moved (`[20, 23, 19, 24, 4, 10, 6, 3]`). A convention error is invisible to a quadgram score — the misread text
+already scored at English level, −4.49 — and only the block hash could see it (`K-INST-257`, `K-INST-258`).
+
+The four blocks that survive (2, 4, 9, 18) are the honest frontier (`K-INST-259`). Four others were repaired by canceling
+phase pairs — a skip sitting one to three runes from where the decoder put it — and those four resist every member of the same
+family: no canceling pair up to two key steps, no single or paired interrupter flip, no polish round. So the repair family is
+right for half the errors and wrong for the other half, and what is left is a wrong key value at a phase, a transcription
+artefact, or a three-shift pattern.
+
+Verification is deliberately cheap for a stranger: the plaintext is written out as runes
+(`analysis/c20/tier1_read_lane631.txt`), and the block hashes are recomputed from that file alone, with no model and no
+phase path.

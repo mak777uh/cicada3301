@@ -1,0 +1,274 @@
+[
+ {
+  "p_skip": 0.95,
+  "p_f": 0.05,
+  "strict": false,
+  "score": -6.377153649290158,
+  "doubles": 61,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.5,
+  "p_f": 0.036,
+  "strict": false,
+  "score": -6.379413724341213,
+  "doubles": 45,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.5,
+  "p_f": 0.05,
+  "strict": false,
+  "score": -6.379413724341213,
+  "doubles": 45,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.66,
+  "p_f": 0.036,
+  "strict": false,
+  "score": -6.379413724341213,
+  "doubles": 45,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.66,
+  "p_f": 0.05,
+  "strict": false,
+  "score": -6.379413724341213,
+  "doubles": 45,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.83,
+  "p_f": 0.036,
+  "strict": false,
+  "score": -6.379413724341213,
+  "doubles": 45,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.83,
+  "p_f": 0.05,
+  "strict": false,
+  "score": -6.379413724341213,
+  "doubles": 45,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.95,
+  "p_f": 0.036,
+  "strict": false,
+  "score": -6.379413724341213,
+  "doubles": 45,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.5,
+  "p_f": 0.036,
+  "strict": true,
+  "score": -7.107198991859211,
+  "doubles": 61,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.5,
+  "p_f": 0.05,
+  "strict": true,
+  "score": -7.107198991859211,
+  "doubles": 61,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.66,
+  "p_f": 0.036,
+  "strict": true,
+  "score": -7.107198991859211,
+  "doubles": 61,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.66,
+  "p_f": 0.05,
+  "strict": true,
+  "score": -7.107198991859211,
+  "doubles": 61,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.83,
+  "p_f": 0.036,
+  "strict": true,
+  "score": -7.107198991859211,
+  "doubles": 61,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.83,
+  "p_f": 0.05,
+  "strict": true,
+  "score": -7.107198991859211,
+  "doubles": 61,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.95,
+  "p_f": 0.036,
+  "strict": true,
+  "score": -7.107198991859211,
+  "doubles": 61,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ },
+ {
+  "p_skip": 0.95,
+  "p_f": 0.05,
+  "strict": true,
+  "score": -7.107198991859211,
+  "doubles": 61,
+  "hashes": {
+   "noF": {
+    "whole": false,
+    "blocks": []
+   },
+   "withF": {
+    "whole": false,
+    "blocks": []
+   }
+  }
+ }
+]
