@@ -1,0 +1,112 @@
+{
+  "blocks": 54,
+  "excess_pairs": 78.6,
+  "expected_pairs": 416.4,
+  "matching_pairs": 495,
+  "multiples": {
+    "lag1095": {
+      "coinc": 0.03517,
+      "pairs": 11346,
+      "z": 0.399
+    },
+    "lag365": {
+      "coinc": 0.04099,
+      "pairs": 12076,
+      "z": 3.919
+    },
+    "lag730": {
+      "coinc": 0.03723,
+      "pairs": 11711,
+      "z": 1.629
+    }
+  },
+  "runes": 12441,
+  "top_block_pairs": [
+    {
+      "expected": 9.0,
+      "from_block": 60,
+      "matches": 13,
+      "to_block": 61,
+      "z": 1.36
+    },
+    {
+      "expected": 8.8,
+      "from_block": 21,
+      "matches": 10,
+      "to_block": 23,
+      "z": 0.41
+    },
+    {
+      "expected": 7.9,
+      "from_block": 52,
+      "matches": 10,
+      "to_block": 54,
+      "z": 0.75
+    },
+    {
+      "expected": 8.9,
+      "from_block": 59,
+      "matches": 10,
+      "to_block": 60,
+      "z": 0.39
+    },
+    {
+      "expected": 7.1,
+      "from_block": 39,
+      "matches": 9,
+      "to_block": 40,
+      "z": 0.72
+    },
+    {
+      "expected": 8.7,
+      "from_block": 68,
+      "matches": 9,
+      "to_block": 70,
+      "z": 0.1
+    },
+    {
+      "expected": 8.8,
+      "from_block": 20,
+      "matches": 8,
+      "to_block": 21,
+      "z": -0.26
+    },
+    {
+      "expected": 6.7,
+      "from_block": 22,
+      "matches": 8,
+      "to_block": 24,
+      "z": 0.53
+    },
+    {
+      "expected": 8.9,
+      "from_block": 32,
+      "matches": 8,
+      "to_block": 33,
+      "z": -0.29
+    },
+    {
+      "expected": 8.8,
+      "from_block": 50,
+      "matches": 8,
+      "to_block": 51,
+      "z": -0.27
+    },
+    {
+      "expected": 9.2,
+      "from_block": 51,
+      "matches": 8,
+      "to_block": 52,
+      "z": -0.4
+    },
+    {
+      "expected": 9.1,
+      "from_block": 63,
+      "matches": 8,
+      "to_block": 64,
+      "z": -0.38
+    }
+  ],
+  "top_pair_share": 0.051,
+  "verdict": "lag 365 carries 495 matches against 416.4 expected (z +3.919); the second multiple, lag 730, reads z 1.629, and the first block pair alone supplies 5 % of the excess, so the spike is repeated content rather than a keystream period"
+}

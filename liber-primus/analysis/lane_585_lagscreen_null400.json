@@ -1,0 +1,32 @@
+{
+  "arms": {
+    "collapsed/retry_082": {
+      "max_z_mean": 3.02,
+      "max_z_sd": 0.3894,
+      "max_z_worst": 4.563,
+      "p_value": 0.025,
+      "plants": 400,
+      "z_at_body_lag_mean": -0.028,
+      "z_at_body_lag_sd": 1.023
+    },
+    "collapsed/unfiltered": {
+      "max_z_mean": 3.051,
+      "max_z_sd": 0.3957,
+      "max_z_worst": 4.474,
+      "p_value": 0.0325,
+      "plants": 400,
+      "z_at_body_lag_mean": -0.044,
+      "z_at_body_lag_sd": 0.988
+    }
+  },
+  "corpus": {
+    "argmax_lag": 365,
+    "blocks": 54,
+    "lags_tested": 399,
+    "max_z": 3.919,
+    "runes": 12441
+  },
+  "dmax": 400,
+  "plants": 400,
+  "verdict": "the body's largest lag statistic over 2..400 is 3.919 at lag 365.  Against the null built the body's own way - an independent key with the retry filter firing at 0.82, 400 plants - the same lag gives -0.028 +- 1.023 and the maximum over all lags averages 3.020 with a worst plant of 4.563, so p = 0.025 and the body does not exceed what the maximum of 399 correlated statistics produces by chance"
+}

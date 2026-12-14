@@ -1,0 +1,50 @@
+{
+  "arms": {
+    "collapsed/retry_082": {
+      "max_z_mean": 3.121,
+      "max_z_sd": 0.4593,
+      "max_z_worst": 4.781,
+      "p_value": 0.05,
+      "plants": 60,
+      "z_at_body_lag_mean": -0.009,
+      "z_at_body_lag_sd": 0.925
+    },
+    "collapsed/unfiltered": {
+      "max_z_mean": 3.105,
+      "max_z_sd": 0.3747,
+      "max_z_worst": 3.976,
+      "p_value": 0.0167,
+      "plants": 60,
+      "z_at_body_lag_mean": 0.079,
+      "z_at_body_lag_sd": 1.068
+    },
+    "one_to_one/retry_082": {
+      "max_z_mean": 3.054,
+      "max_z_sd": 0.3506,
+      "max_z_worst": 3.733,
+      "p_value": 0.0,
+      "plants": 60,
+      "z_at_body_lag_mean": -0.007,
+      "z_at_body_lag_sd": 1.081
+    },
+    "one_to_one/unfiltered": {
+      "max_z_mean": 3.175,
+      "max_z_sd": 0.383,
+      "max_z_worst": 4.299,
+      "p_value": 0.0333,
+      "plants": 60,
+      "z_at_body_lag_mean": -0.139,
+      "z_at_body_lag_sd": 1.029
+    }
+  },
+  "corpus": {
+    "argmax_lag": 365,
+    "blocks": 54,
+    "lags_tested": 399,
+    "max_z": 3.919,
+    "runes": 12441
+  },
+  "dmax": 400,
+  "plants": 60,
+  "verdict": "the body's largest lag statistic over 2..400 is 3.919 at lag 365.  Against the null built the body's own way - an independent key with the retry filter firing at 0.82, 60 plants - the same lag gives -0.009 +- 0.925 and the maximum over all lags averages 3.121 with a worst plant of 4.781, so p = 0.050 and the body does not exceed what the maximum of 399 correlated statistics produces by chance"
+}

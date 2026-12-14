@@ -1,0 +1,258 @@
+{
+  "corpus": {
+    "argmax_lag": 365,
+    "exceeds_null": true,
+    "max_z": 3.919,
+    "n_lags": 399,
+    "null_max_z": 3.095,
+    "pages": 54,
+    "runes": 12441,
+    "z_at_argmax": 3.919
+  },
+  "dmax": 400,
+  "null": {
+    "collapsed": {
+      "max_z_max": 3.605,
+      "max_z_mean": 2.971,
+      "max_z_sd": 0.324,
+      "plants": 10
+    },
+    "one_to_one": {
+      "max_z_max": 3.483,
+      "max_z_mean": 3.095,
+      "max_z_sd": 0.33,
+      "plants": 10
+    }
+  },
+  "plaintext": {
+    "collapsed": {
+      "coinc_lag1": 0.02952,
+      "coinc_lags": [
+        0.02952,
+        0.05305,
+        0.07349,
+        0.06886,
+        0.06236,
+        0.06993,
+        0.07106,
+        0.07726
+      ],
+      "runes": 15515,
+      "x29": 0.8561
+    },
+    "one_to_one": {
+      "coinc_lag1": 0.03181,
+      "coinc_lags": [
+        0.03181,
+        0.05488,
+        0.07663,
+        0.0687,
+        0.07485,
+        0.07481,
+        0.07816,
+        0.07829
+      ],
+      "runes": 16001,
+      "x29": 0.9226
+    }
+  },
+  "plants": {
+    "collapsed/L12/no_filter": {
+      "beats_null": true,
+      "coinc": 0.07225,
+      "power": 1.0,
+      "z": 23.076,
+      "z_sd": 0.0
+    },
+    "collapsed/L12/retry_082": {
+      "beats_null": true,
+      "coinc": 0.06308,
+      "power": 1.0,
+      "z": 17.472,
+      "z_sd": 1.159
+    },
+    "collapsed/L160/no_filter": {
+      "beats_null": true,
+      "coinc": 0.06872,
+      "power": 1.0,
+      "z": 20.796,
+      "z_sd": 0.0
+    },
+    "collapsed/L160/retry_082": {
+      "beats_null": false,
+      "coinc": 0.03425,
+      "power": 0.0,
+      "z": -0.143,
+      "z_sd": 0.911
+    },
+    "collapsed/L20/no_filter": {
+      "beats_null": true,
+      "coinc": 0.07552,
+      "power": 1.0,
+      "z": 25.064,
+      "z_sd": 0.0
+    },
+    "collapsed/L20/retry_082": {
+      "beats_null": true,
+      "coinc": 0.05803,
+      "power": 1.0,
+      "z": 14.383,
+      "z_sd": 0.519
+    },
+    "collapsed/L320/no_filter": {
+      "beats_null": true,
+      "coinc": 0.07235,
+      "power": 1.0,
+      "z": 22.85,
+      "z_sd": 0.0
+    },
+    "collapsed/L320/retry_082": {
+      "beats_null": false,
+      "coinc": 0.03472,
+      "power": 0.0,
+      "z": 0.141,
+      "z_sd": 0.524
+    },
+    "collapsed/L40/no_filter": {
+      "beats_null": true,
+      "coinc": 0.07604,
+      "power": 1.0,
+      "z": 25.364,
+      "z_sd": 0.0
+    },
+    "collapsed/L40/retry_082": {
+      "beats_null": true,
+      "coinc": 0.04575,
+      "power": 1.0,
+      "z": 6.879,
+      "z_sd": 1.05
+    },
+    "collapsed/L6/no_filter": {
+      "beats_null": true,
+      "coinc": 0.0694,
+      "power": 1.0,
+      "z": 21.34,
+      "z_sd": 0.0
+    },
+    "collapsed/L6/retry_082": {
+      "beats_null": true,
+      "coinc": 0.06572,
+      "power": 1.0,
+      "z": 19.089,
+      "z_sd": 0.78
+    },
+    "collapsed/L80/no_filter": {
+      "beats_null": true,
+      "coinc": 0.07119,
+      "power": 1.0,
+      "z": 22.367,
+      "z_sd": 0.0
+    },
+    "collapsed/L80/retry_082": {
+      "beats_null": false,
+      "coinc": 0.03932,
+      "power": 0.4,
+      "z": 2.946,
+      "z_sd": 0.868
+    },
+    "one_to_one/L12/no_filter": {
+      "beats_null": true,
+      "coinc": 0.07724,
+      "power": 1.0,
+      "z": 26.124,
+      "z_sd": 0.0
+    },
+    "one_to_one/L12/retry_082": {
+      "beats_null": true,
+      "coinc": 0.0663,
+      "power": 1.0,
+      "z": 19.438,
+      "z_sd": 1.154
+    },
+    "one_to_one/L160/no_filter": {
+      "beats_null": true,
+      "coinc": 0.08346,
+      "power": 1.0,
+      "z": 29.747,
+      "z_sd": 0.0
+    },
+    "one_to_one/L160/retry_082": {
+      "beats_null": false,
+      "coinc": 0.03575,
+      "power": 0.0,
+      "z": 0.767,
+      "z_sd": 1.285
+    },
+    "one_to_one/L20/no_filter": {
+      "beats_null": true,
+      "coinc": 0.08453,
+      "power": 1.0,
+      "z": 30.571,
+      "z_sd": 0.0
+    },
+    "one_to_one/L20/retry_082": {
+      "beats_null": true,
+      "coinc": 0.06325,
+      "power": 1.0,
+      "z": 17.57,
+      "z_sd": 2.453
+    },
+    "one_to_one/L320/no_filter": {
+      "beats_null": true,
+      "coinc": 0.07887,
+      "power": 1.0,
+      "z": 26.783,
+      "z_sd": 0.0
+    },
+    "one_to_one/L320/retry_082": {
+      "beats_null": false,
+      "coinc": 0.03501,
+      "power": 0.0,
+      "z": 0.32,
+      "z_sd": 1.109
+    },
+    "one_to_one/L40/no_filter": {
+      "beats_null": true,
+      "coinc": 0.08515,
+      "power": 1.0,
+      "z": 30.925,
+      "z_sd": 0.0
+    },
+    "one_to_one/L40/retry_082": {
+      "beats_null": true,
+      "coinc": 0.05062,
+      "power": 1.0,
+      "z": 9.852,
+      "z_sd": 0.72
+    },
+    "one_to_one/L6/no_filter": {
+      "beats_null": true,
+      "coinc": 0.07527,
+      "power": 1.0,
+      "z": 24.928,
+      "z_sd": 0.0
+    },
+    "one_to_one/L6/retry_082": {
+      "beats_null": true,
+      "coinc": 0.06895,
+      "power": 1.0,
+      "z": 21.065,
+      "z_sd": 0.818
+    },
+    "one_to_one/L80/no_filter": {
+      "beats_null": true,
+      "coinc": 0.08478,
+      "power": 1.0,
+      "z": 30.649,
+      "z_sd": 0.0
+    },
+    "one_to_one/L80/retry_082": {
+      "beats_null": false,
+      "coinc": 0.03916,
+      "power": 0.4,
+      "z": 2.847,
+      "z_sd": 1.619
+    }
+  },
+  "verdict": "the body's largest lag statistic over 2..400 is z = +3.919 at lag 365, against a null maximum of +3.095; the screen is powered for periods up to 6 and blind from 80 onward under the retry filter"
+}

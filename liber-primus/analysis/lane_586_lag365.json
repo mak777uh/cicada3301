@@ -1,0 +1,28 @@
+{
+  "corpus": {
+    "blocks": 54,
+    "halves": [
+      3.089,
+      2.454
+    ],
+    "neighbour_max_abs_z": 2.879,
+    "runes": 12441,
+    "z_at_lag": 3.919
+  },
+  "lag": 365,
+  "null": {
+    "halves_mean": 0.019,
+    "halves_sd": 0.994,
+    "neighbour_max_mean": 2.288,
+    "plants": 400,
+    "z_mean": 0.027,
+    "z_sd": 0.963,
+    "z_worst": 2.722
+  },
+  "tests": {
+    "p_both_halves": 0.0,
+    "p_single_lag": 0.0,
+    "p_with_neighbours_quiet": 0.0
+  },
+  "verdict": "lag 365 is 3.919 against a null of 0.027 +- 0.963 (single-lag p = 0.000), its neighbourhood is quiet at 2.879 against 2.288 (joint p = 0.000) and the halves are +3.089 / +2.454 against a split null of 0.019 +- 0.994 (joint p = 0.000), so the spike survives every one of the three tests"
+}

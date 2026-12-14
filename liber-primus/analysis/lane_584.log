@@ -1,0 +1,6 @@
+body 12441 runes: max z 3.919 at lag 365 over lags 2..400
+  null collapsed  unfiltered max z 3.105 +- 0.375 (worst 3.976), z at lag 365 0.079 +- 1.068, p = 0.017
+  null collapsed  retry_082 max z 3.121 +- 0.459 (worst 4.781), z at lag 365 -0.009 +- 0.925, p = 0.050
+  null one_to_one unfiltered max z 3.175 +- 0.383 (worst 4.299), z at lag 365 -0.139 +- 1.029, p = 0.033
+  null one_to_one retry_082 max z 3.054 +- 0.351 (worst 3.733), z at lag 365 -0.007 +- 1.081, p = 0.000
+the body's largest lag statistic over 2..400 is 3.919 at lag 365.  Against the null built the body's own way - an independent key with the retry filter firing at 0.82, 60 plants - the same lag gives -0.009 +- 0.925 and the maximum over all lags averages 3.121 with a worst plant of 4.781, so p = 0.050 and the body does not exceed what the maximum of 399 correlated statistics produces by chance
