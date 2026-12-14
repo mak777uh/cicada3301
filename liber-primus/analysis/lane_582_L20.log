@@ -14,3 +14,8 @@ arm B  L20 page 29 core 260 per window -13.0467 gap +1.6469
 arm B  L20 page 32 core 257 per window -12.9311 gap +1.5313
 arm B  L20 page 33 core 261 per window -13.0501 gap +1.6503
 arm B  L20 page 34 core 250 per window -12.9552 gap +1.5554
+arm B  L20 page 35 core 259 per window -12.9604 gap +1.5606
+arm B  L20 page 36 core 262 per window -12.9853 gap +1.5855
+arm B  L20 page 37 core 265 per window -13.0294 gap +1.6296
+arm B  L20 page 40 core 258 per window -13.0265 gap +1.6267
+arm B  L20 page 41 core 264 per window -12.8738 gap +1.4740

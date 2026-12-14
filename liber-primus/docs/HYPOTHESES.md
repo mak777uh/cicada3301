@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 296 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 106 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 107 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 372 |
-| **всего записей** | **856** |
+| экспериментов всего | 373 |
+| **всего записей** | **858** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -449,6 +449,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-239` | Lengths 19 and 20 of the periodic ladder are null on the blocks long enough to be judged: 62 measured cells, zero hits, closest gaps 1.6121 and 1.5545 against bars that certify at 1.0000. They are me… | This is the first periodic read past eighteen that is not blind, and it is worth stating what it does not say. It does not say a 19- or 20-rune keyword is excluded for the book: it says it is excluded on the 31 longest blocks, with a bar certified on a plant of the same kind, and that the shorter 23 blocks cannot be j… | `lane_580_ladder_fskip_19_22.json` |
 | `K-INST-240` | A lag-coincidence screen reaches every period the climb cannot, and its power is now measured: the plaintext's coincidence at the true lag is 0.055 to 0.085 against 0.0345 uniform, worth z = +21 to +… | This is the first instrument in this map that reaches past period 20 at all, and the price is visible in the same table: the retry mechanism that K-INST-222 established is exactly what blinds it. That is worth keeping because the two instruments fail in opposite directions - the climb is strong on short periods and ca… | `lane_583_lagscreen.json` |
 | `K-INST-244` | Read as one 12 441-rune stream - which is the only reading under which K-STAT-19's continuity makes the phase non-free - periods 2 and 3 are null with gaps of 2.8067 and 2.7091 nats against plants th… | The value of this lane is the reading, not the numbers: it is the first in the map that lets one key run across the whole body, and at periods 2 and 3 it answers with a margin no near miss approaches. What it also shows is that the climb does not scale to this length - not because the body is large but because the pla… | `lane_589_cont_a.json` |
+| `K-INST-245` | Carrying the keystream index across a page boundary - the smallest form of K-STAT-19's continuity - reads nothing on the body: over 6 families, seeds 0 to 24, both signs and all 53 adjacent block pai… | The instrument is what makes this a result rather than a shrug, and the instrument is cheap: the same decode with the index carried and with it restarted, compared on the same pair, so the statistic has no dependence on block length or on the plaintext's own quality, and a wrong family sits at zero by construction (-0… | `lane_591_continuity_pair.json` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
@@ -906,6 +907,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-583-LAG365` | z = +3.919 at lag 365 is above the largest statistic any of 400 independent-key plants produced. Is it a period, duplicated content, or the maximum o… | negative | `` |
 | `EXP-584-LADDER-REACH` | The periodic ladder's nulls above twelve are unmeasured rather than null, and the cause is the climb's own budget. Where exactly does the climb stop… | negative | `` |
 | `EXP-585-CONTINUOUS-PERIODIC` | Every periodic read in this map decodes a ~250-rune block with the key starting at its first rune. K-STAT-19 concluded the stream runs continuously a… | negative | `` |
+| `EXP-586-CONTINUITY-PAIR` | K-STAT-19 concluded the stream runs continuously across the body, which makes every index-0 read in this map the wrong slice for every block but the… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

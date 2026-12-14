@@ -128,6 +128,73 @@
       "score": -3316.07,
       "seconds": 338.9
     },
+    "L19/28": {
+      "core": 249,
+      "gap": 1.5614,
+      "hit": false,
+      "length": 19,
+      "page": 28,
+      "per_window": -13.0114,
+      "score": -3200.81,
+      "seconds": 248.1
+    },
+    "L19/29": {
+      "core": 260,
+      "gap": 1.6443,
+      "hit": false,
+      "length": 19,
+      "page": 29,
+      "per_window": -13.0441,
+      "score": -3352.34,
+      "seconds": 221.8
+    },
+    "L19/30": {
+      "bar_key_recovery": 0.52,
+      "core": 135,
+      "length": 19,
+      "measured": false,
+      "page": 30
+    },
+    "L19/31": {
+      "core": 152,
+      "gap": 1.0131,
+      "hit": false,
+      "length": 19,
+      "page": 31,
+      "per_window": -12.62,
+      "score": -1880.38,
+      "seconds": 303.9
+    },
+    "L19/32": {
+      "core": 257,
+      "gap": 1.6229,
+      "hit": false,
+      "length": 19,
+      "page": 32,
+      "per_window": -13.0227,
+      "score": -3307.77,
+      "seconds": 233.7
+    },
+    "L19/33": {
+      "core": 261,
+      "gap": 1.6176,
+      "hit": false,
+      "length": 19,
+      "page": 33,
+      "per_window": -13.0174,
+      "score": -3358.5,
+      "seconds": 227.4
+    },
+    "L19/34": {
+      "core": 250,
+      "gap": 1.5916,
+      "hit": false,
+      "length": 19,
+      "page": 34,
+      "per_window": -12.9914,
+      "score": -3208.87,
+      "seconds": 145.7
+    },
     "bar/L19/0_150": {
       "core": 75,
       "key_recovery": 0.52,

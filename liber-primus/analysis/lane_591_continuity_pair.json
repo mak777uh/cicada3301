@@ -1,12 +1,12 @@
 {
   "best": {
-    "carried": -13.8641,
-    "family": "glibc",
-    "gain": -0.0773,
-    "gap": 2.1928,
-    "index0": -13.7869,
-    "seed": 7,
-    "sign": 1
+    "carried": -13.8674,
+    "family": "mt19937",
+    "gain": -0.075,
+    "gap": 2.196,
+    "index0": -13.7923,
+    "seed": 6,
+    "sign": -1
   },
   "blocks": 54,
   "families": [
@@ -20,11 +20,13 @@
   "pairs": 53,
   "power": {
     "carried": -11.6713,
+    "gain": 0.9956,
     "gain_of_carrying": 0.9956,
     "index0_both_halves": -12.6669,
     "pair": "1-2",
     "restarted_at_true_slice": -12.6539,
     "runes": 501
   },
-  "seeds": 25
+  "seeds": 25,
+  "verdict": "the best gain over 6 families x 25 seeds x 2 signs and 53 pairs is -0.0750 nats (mt19937/6/-1), against a continuous plant's own gain of 0.9956 and a bar of -11.6713; the best carried read reaches -13.8674, which is 2.1960 short of that bar"
 }

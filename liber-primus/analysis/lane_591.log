@@ -1,1 +1,51 @@
 power: 501-rune pair built continuously -> carried -11.6713, true slice restarted -12.6539, index 0 -12.6669
+300 cells x 53 pairs, 8 workers
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:132: RuntimeWarning: overflow encountered in scalar multiply
+  mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:136: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:146: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:132: RuntimeWarning: overflow encountered in scalar multiply
+  mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:136: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:146: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:132: RuntimeWarning: overflow encountered in scalar multiply
+  mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:136: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:146: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:132: RuntimeWarning: overflow encountered in scalar multiply
+  mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:136: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:146: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:132: RuntimeWarning: overflow encountered in scalar multiply
+  mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:136: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:146: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:132: RuntimeWarning: overflow encountered in scalar multiply
+  mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:136: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:146: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:132: RuntimeWarning: overflow encountered in scalar multiply
+  mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:136: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:146: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:132: RuntimeWarning: overflow encountered in scalar multiply
+  mt[k] = (1812433253 * (mt[k - 1] ^ (mt[k - 1] >> 30)) + k) & M32
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:136: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1664525)) + key[j] + j
+/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_520_families.py:146: RuntimeWarning: overflow encountered in scalar multiply
+  mt[i] = (mt[i] ^ ((mt[i - 1] ^ (mt[i - 1] >> 30)) * 1566083941)) - i
+the best gain over 6 families x 25 seeds x 2 signs and 53 pairs is -0.0750 nats (mt19937/6/-1), against a continuous plant's own gain of 0.9956 and a bar of -11.6713; the best carried read reaches -13.8674, which is 2.1960 short of that bar
