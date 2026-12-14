@@ -670,3 +670,40 @@ agree with the book. Two language models and the source text all call that readi
 So the residue is not an error in the text — it is a **convention**: how the plaintext is written down at the interrupters,
 what happens at the two doublets inside those spans, or a rune whose transcription is not the value the generator used.
 Those are the benchmark's hidden choices, and 15 of 19 blocks is where a decoder that does not know them stops.
+
+## Sixteen of nineteen: the repair is a one-position key skip
+
+The book-guided sweep changed the picture. Aligning the whole reading to the book rune by rune — a full DP, not word-level
+difflib — placed 1 859 of 1 882 runes at 15.9 % disagreement and named eleven positions inside block 2, seven inside block 4.
+Enumerating substitutions at exactly those positions broke **block 9** on a pair: offsets 12 and 46, values 1 → 24 and
+23 → 6.
+
+Those two deltas are the whole story. The key is `[20, 23, 19, 24, 4, 10, 6, 3]`, so one step of the cycle changes the
+plaintext by `-(k[j+1] - k[j])`. Offset 12 needs `-6`, which is `-(10 - 4)`. Offset 46 needs `+12`, which is
+`-(20 - 3)` mod 29. Both repairs are **single key steps**: at that position the generator used the next key value and then
+carried on as if nothing had happened. That is a *self-correcting* repair — it never propagates — which is exactly what a
+corpus with sixteen good blocks and three bad ones requires.
+
+The search that follows from the rule is deterministic: per position there are two alternatives, not twenty-eight, so
+subsets of skips can be hashed. Run first as a control on block 9, it returns the same two positions in **2 311 hashes**.
+The rule is not a description invented after the fact.
+
+| sweep | scope | result |
+|---|---|---|
+| up to four key skips, both signs to k = 3 | blocks 2, 4, 18 | nothing |
+| every rotation of a span (the general move/adjacent-segment swap) | 166 650 per block | nothing |
+| every single and paired adjacent transposition | blocks 2, 4, 18 | nothing |
+| every two-jump phase profile, offsets −3…+3 | 568 818 hashes | nothing |
+| every tail/padding convention for the last block | 15 combinations | nothing |
+| triples at the book's disagreement positions | block 2, 4 070 759 hashes | nothing |
+| quadruples at the book's disagreement positions | block 4, 25 626 314 hashes | nothing |
+| triples at segmentation wildcards | blocks 2, 4, 487 780 hashes | nothing |
+
+One family is closed by counting rather than by search: block 2 carries four printed interrupters and no nulls, block 4 six
+and none, block 18 two and none. Treating one of those as a decoy while keeping the block 100 runes long would have to be
+balanced inside the same block, and no committed hash allows it. So a different interrupter bookkeeping cannot be the answer
+for these three — they need five or more isolated skips, or a repair that **redraws** a rune from the key instead of the
+ciphertext, which is what an advance-versus-redraw distinction would look like in the hash.
+
+The reproducible artifact is `analysis/c20/tier1_read_lane652.txt`: the 1 882-rune reading behind sixteen matched blocks,
+and the two key skips that turned the fifteenth into the sixteenth.

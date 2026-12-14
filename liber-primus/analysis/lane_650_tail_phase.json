@@ -1,0 +1,51 @@
+{
+ "hits": [
+  0,
+  1,
+  3,
+  5,
+  6,
+  7,
+  8,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "tail": {
+  "as-read/zeros": "9b45f86fc1e2e9d5",
+  "as-read/none": "1e3c82b96e5d0482",
+  "as-read/repeat": "f77d3af94282c1d7",
+  "drop@1808/zeros": "28ffa6c698a61eb4",
+  "drop@1808/none": "3bcf5d0722d1553f",
+  "drop@1808/repeat": "3de2fae48df206af",
+  "drop@1808+keepF/zeros": "28ffa6c698a61eb4",
+  "drop@1808+keepF/none": "41bc2be4dd1b25b5",
+  "drop@1808+keepF/repeat": "33c0f74c18f79747",
+  "drop@1845/zeros": "945c89f602a93696",
+  "drop@1845/none": "4d2d2c73092af053",
+  "drop@1845/repeat": "efe08201dfaba8c8",
+  "drop@1845+keepF/zeros": "945c89f602a93696",
+  "drop@1845+keepF/none": "13084a02f52dfcaf",
+  "drop@1845+keepF/repeat": "2e1b729211876fbd"
+ },
+ "swap": {
+  "2": "None",
+  "4": "None",
+  "18": "None"
+ },
+ "triples": {
+  "2": {
+   "hit": "None",
+   "tried": 243890
+  },
+  "4": {
+   "hit": "None",
+   "tried": 243890
+  }
+ }
+}
