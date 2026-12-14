@@ -1,0 +1,26 @@
+Tier 1's key is MARIGOLD
+
+Spell the key stream out and it reads: MARIGOLD, repeated. The spec key
+[20, 23, 19, 24, 4, 10, 6, 3] is that word rotated to start on L, which is why a
+period-eight fit worked and why nothing said what the word was.
+
+1 932 key symbols for 1 881 plaintext runes, so 51 symbols are extra, and in the
+stream every extra is a single duplication of one keyword letter: no triples, all
+eight letters carry some (A 16, G 10, O 6, I 6, M 5, D 4, R 3, L 1), gaps 3 to
+212 with mean 39. Not a period, not a restart rule.
+
+Four triggers tested against their own base rates, none explains them: plaintext
+doublet 0 of 51 (64 such positions in the tier), key equal to plaintext 2 of 51
+(89 positions), key equal to predecessor 0 of 51 (0 positions), ciphertext
+doublet avoided 0 of 51 (0 positions - EXP-619 seen from the other side). The
+duplications are a property of the maker's key stream with no ciphertext cause.
+
+So the maker's convention is a memorable English word in runes, repeated. That is
+the most transferable fact about all three tiers. It is also why the dictionary
+sweep of tiers 2 and 3 cannot yet decide anything: 47 101 words, 94 202 readings
+per tier, both directions, zero hits - but with the correct keyword in hand no
+decoder here reproduces tier 1 either, because the 51 duplications are
+unexplained. Filed as a weak null, not a strong one.
+
+Records: EXP-620 (pass), EXP-621 (negative), K-INST-281 (established).
+928 records, check clean, citations 0 unknown.

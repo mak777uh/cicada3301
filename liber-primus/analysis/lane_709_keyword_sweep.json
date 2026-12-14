@@ -1,0 +1,12 @@
+{
+ "candidates": 47101,
+ "control": [],
+ "tier2": {
+  "tried": 94202,
+  "hits": []
+ },
+ "tier3": {
+  "tried": 94202,
+  "hits": []
+ }
+}
