@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 29 |
+| ОТКРЫТО | 30 |
 | ПРОВЕРЕНО | 309 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 108 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 388 |
-| **всего записей** | **894** |
+| экспериментов всего | 389 |
+| **всего записей** | **896** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -31,6 +31,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-260` | Blocks 2, 4, 9 and 18 of the C20 tier-1 reading resist every repair family tried: canceling phase pairs up to two key steps, single and paired interrupter flips, interrupter transpositions inside a b… | What makes this a wall rather than a puzzle is that the four blocks are fluent English while sharing only 5-8 runes of 100 with the book at a fixed offset - the reading has drifted out of correspondence with the source, so the book cannot name the wrong runes, and the hash cannot be inverted. The remaining error is a… | `lane_631_wide2.json` |
 | `K-INST-262` | The four unmatched C20 tier-1 blocks are excluded for every error class a decoder can enumerate - phase paths with key steps 0-3 in 40 000-path quadgram and word-level beams (320 000 paths hashed), s… | The shape of this negative points away from the text and towards a convention: a phase path exists inside each failing block whose plaintext equals the book at 99 of 100 runes, and neither it nor 320 of its relatives hashes with any one or two of its few disagreement positions corrected. When the text is right by ever… | `lane_641_step0.json` |
 | `K-INST-264` | For C20 tier-1 blocks 2, 4 and 18 the neighbourhood is closed: no arrangement of up to four single-position key skips, no rotation, no adjacent transposition, no two-jump phase profile at any offset… | The interrupter count makes one part of this exact rather than empirical: each of the three blocks carries printed interrupters and no nulls, so treating one of those interrupters as a decoy while keeping the block length would have to be balanced inside the block, which no committed block hash allows. What is left is… | `lane_651_rotation.json` |
+| `K-INST-267` | The last C20 tier-1 block is excluded for every class the mechanism has produced so far: no phase profile of up to three segments at any offset up to seven in any sign combination, no value substitut… | Three hundred and eighty-six million hash tests against a 256-bit target make this an exclusion rather than a search that stopped. Two things are settled on the way: the plaintext does not end before eighty-two runes, because no prefix hashes at any length, and the disagreement is not about the last block's length, be… | `lane_670_tail_keysteps.json` |
 | `K-OPEN-01` | A pad or key stream generated from something outside the book (external object, event stream, physical source) | no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01) | — |
 | `K-OPEN-02` | A decoder-blind construction: the true key exists but every beam scores it as noise | upstream R47: with the **correct** key, beam recovery is 0/40 under deletion / silent / two-layer variants, while keyskip is 40/40 · rebuild the decoder around the construction (V-BACK / C11 / C13) | — |
 | `K-OPEN-03` | Running key over texts the ~200-text sweep did not contain | R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus | — |
@@ -944,6 +945,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-600-C20-RESIDUE-CLOSED` | The three surviving blocks resist substitutions. Do they also resist every structural change a printed layer can express - reordering, phase profiles… | negative | `` |
 | `EXP-601-C20-EIGHTEEN` | Blocks 3, 11, 15 and 16 each needed one local shift of the key phase and block 9 needed two isolated skips. Do the blocks that resist both - 2, 4 and… | pass | `` |
 | `EXP-602-BASH42-CYCLE` | An external reviewer rejected our claim that a 343 896-phase pass covers only about 40 percent of the bash-4.2 generator's state space, saying 868 18… | pass | `` |
+| `EXP-603-C20-TAIL` | Eighteen of nineteen blocks match. Is the last block - the eighty-two-rune tail, which the commitment file says may be shorter than a hundred - a pha… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
