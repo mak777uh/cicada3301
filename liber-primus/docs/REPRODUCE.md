@@ -5,7 +5,7 @@ Generated from `analysis/map-ledger.jsonl` by `analysis/build_reproduce.py`. Do 
 Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c` checks them in place), the lane script the row names when it names one, and the claims that rest on it. A row marked **no script named** is not missing its artifact - the file is there and hashable - it simply does not tell the reader what produced it; those are listed in `docs/VERIFICATION-DEBT.md`.
 ---
 
-452 experiments: 163 name an existing script (36 %), 52 more pin one as an artifact (48 % together), 237 carry neither.
+454 experiments: 164 name an existing script (36 %), 52 more pin one as an artifact (48 % together), 238 carry neither.
 
 ## EXP-205-SEGMENTATION
 
@@ -1450,7 +1450,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 443
 - run: `python3 analysis/amend_055.py`
 - artifacts:
-    - `analysis/map-ledger.jsonl` — sha256 `7ebdb41f4beac7cf…`
+    - `analysis/map-ledger.jsonl` — sha256 `e261810c00e4cacc…`
 
 ## EXP-444-ALPHABET-COLLAPSE
 
@@ -3032,7 +3032,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 735
 - run: `python3 analysis/run_bench.py`
 - artifacts:
-    - `analysis/preflight.sh` — sha256 `f7d427f0de9102d72a591fb613d56e2461af6e87b960a732cc6e76c6bb62c3f6`
+    - `analysis/preflight.sh` — sha256 `5ffbc728d4f6d25fb42b261a486e5754aa76f8c32ff2b52ffd4db11f6cdf3d3f`
 
 ## EXP-645-C20-FORK-DELTA
 
@@ -3109,7 +3109,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **inconclusive**  ·  lane 750
 - run: **no script in this row or among its artifacts**
 - artifacts:
-    - `analysis/round19/C2/MARSAGLIA-STATE.md` — sha256 `8b63cdee147fe2616c1b3418a1164444af81c496d310ef10a2ae07f0cbc5077a`
+    - `analysis/round19/C2/MARSAGLIA-STATE.md` — sha256 `af6ce403b3a088ae2bf43c09c499d421f52f5b55b3ddfbc6001e075d92d6556e`
 
 ## EXP-656-DOUBLET-ORDERING-ROBUSTNESS
 
@@ -3165,7 +3165,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 758
 - run: **no script in this row or among its artifacts**
 - artifacts:
-    - `analysis/plan-by-impact.jsonl` — sha256 `5b94740ef679b771f1fe601fac09a966ad3db9a52953db9401b07809b55dcdfd`
+    - `analysis/plan-by-impact.jsonl` — sha256 `12e610ce6c4123506dd86bd3901b6b7a2ce7a0373ad616d49d1a17330cfbbc5e`
 
 ## EXP-664-TREE-INDEXES
 
@@ -3187,6 +3187,20 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - run: **no script in this row or among its artifacts**
 - artifacts:
     - `analysis/lane_757_beam_ranking.json` — sha256 `264b503789816dd03c21826ed819fb9e7c7e2e24f20093ce30d485445a186f03`
+
+## EXP-667-PROBE-GATE
+
+- verdict: **pass**  ·  lane 758
+- run: `python3 analysis/build_plan.py`
+- artifacts:
+    - `tests/test_probe_gate.py` — sha256 `20b28c1d49524e8994efd6d762cfb21cefc4254d136aa3f2140c510445b1a500`
+
+## EXP-668-OPTIMIZATION-CATALOGUE
+
+- verdict: **pass**  ·  lane 758
+- run: **no script in this row or among its artifacts**
+- artifacts:
+    - `docs/OPTIMIZATIONS.md` — sha256 `b80bde6db49447e082b89d446369af60874148c5087d9fe4c91ac7543d870685`
 
 ## EXP-AUDIT-1
 

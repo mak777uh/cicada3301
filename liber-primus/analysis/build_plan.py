@@ -32,7 +32,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 REPO = os.path.dirname(ROOT)
 SRC = os.path.join(HERE, "plan-by-impact.jsonl")
+PROBE_LOG = os.path.join(HERE, "probe-log.jsonl")
 OUT = os.path.join(ROOT, "docs", "PLAN-BY-IMPACT.md")
+PROBE_STATUSES = ("pending", "done", "not_applicable")
 WEIGHTS = {3: "can yield a reading", 2: "removes an exception or lifts every decoder", 1: "external artifact or external check",
            0.5: "reader access only"}
 
@@ -55,8 +57,16 @@ def resolve(path):
 
 
 def validate(items):
-    """every plan row must be schedulable: a weight on the scale, hours or a blocked reason, an optimisation, resolving evidence."""
+    """every plan row must be schedulable: a weight on the scale, hours or a blocked reason, an optimisation, resolving evidence,
+    and a probe - the cheap measurement that decides whether the hours are worth spending at all."""
     bad = []
+    logged = set()
+    if os.path.exists(PROBE_LOG):
+        with open(PROBE_LOG, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line:
+                    logged.add(json.loads(line)["id"])
     for it in items:
         rid = it.get("id") or "(no id)"
         if not it.get("id") or not it.get("title") or not it.get("buys"):
@@ -68,6 +78,16 @@ def validate(items):
             bad.append("%s: unscored (no hours, and the basis does not say blocked)" % rid)
         if not it.get("optimization"):
             bad.append("%s: no optimisation listed" % rid)
+        probe = str(it.get("probe") or "").strip()
+        if len(probe) < 20:
+            bad.append("%s: no probe - every row needs the cheap measurement that decides whether it is worth its hours" % rid)
+        status = it.get("probe_status")
+        if status not in PROBE_STATUSES:
+            bad.append("%s: probe_status %r not in %s" % (rid, status, "|".join(PROBE_STATUSES)))
+        elif status == "done" and rid not in logged:
+            bad.append("%s: probe_status done without an entry in analysis/probe-log.jsonl (record it with analysis/probe.py)" % rid)
+        elif status == "not_applicable" and "blocked" not in probe.lower():
+            bad.append("%s: probe_status not_applicable, but the probe does not say what it is blocked on" % rid)
         ev = it.get("evidence") or []
         if not ev:
             bad.append("%s: no evidence" % rid)
@@ -104,7 +124,26 @@ def render(items):
     lines += ["", "**The tie-break is interpretability, not cost.** A clock-space or pad sweep returns a negative that only means something if ",
               "the decoder can see the construction it swept; today it cannot - the drift decoders recover 2 % and 4 % of a plant ",
               "(EXP-614). So `P1-DECODER` is worked before the sweeps below it, even though it costs more hours per point of weight: it is the ",
-              "item that makes the others' negatives readable. Everything else keeps the cost order above.", ""]
+              "item that makes the others' negatives readable. Everything else keeps the cost order above.", "",
+              "The techniques that make each row cheaper, separated into what has been measured on this host and what is only reported",
+              "elsewhere, are kept in [`OPTIMIZATIONS.md`](OPTIMIZATIONS.md). The rule they encode is the one this plan is built on: measure",
+              "whether the work is worth doing before measuring how fast it can be done.", ""]
+    owed = [it for it in items if it.get("probe_status") == "pending"]
+    if owed:
+        lines += ["## The first hour, before any of the above is started", "",
+                  "Every row above carries a *probe*: the smallest measurement - minutes, not hours - whose outcome decides whether the row",
+                  "deserves its budget. This is the habit the audits paid for three times over. The beam-ranking probe took two minutes and",
+                  "retired a three-hour lane; the loader-equivalence probe retired a rewrite of the sweep; the score anchors retired a",
+                  "folklore threshold that was two nats off. None of these were planned as probes; they were what a careful reader did",
+                  "before starting, and each one was worth more than the work it replaced.", "",
+                  "So it is a field now, and `analysis/build_plan.py` refuses a row without one. The probes still owed, cheapest first:", "",
+                  "| item | budget it decides | what the probe measures |", "|---|---|---|"]
+        for it in sorted(owed, key=lambda r: (r.get("hours") is None, r.get("hours") or 0, r["id"])):
+            lines.append("| `%s` | %s | %s |" % (it["id"], ("%.1f h" % it["hours"]) if it.get("hours") else "unscored",
+                                                 it["probe"]))
+        lines += ["", "Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|retired --note \"<what it measured>\"`.",
+                  "`retired` removes the row from this file: an item whose probe made it unnecessary is not pending work, it is done.",
+                  ""]
     if blocked:
         lines += ["## Recorded but blocked on input", ""]
         for b in blocked:
@@ -116,6 +155,8 @@ def render(items):
         lines.append("**What it buys.** %s" % it["buys"])
         lines.append("")
         lines.append("**Cost.** %.1f h — %s" % (it["hours"], it["hours_basis"]))
+        lines.append("")
+        lines.append("**The probe that decides it** (%s). %s" % (it.get("probe_status"), it.get("probe")))
         lines.append("")
         lines.append("**How it gets cheaper.**")
         for o in it["optimization"]:

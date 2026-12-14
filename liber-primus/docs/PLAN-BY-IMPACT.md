@@ -32,8 +32,35 @@ the decoder can see the construction it swept; today it cannot - the drift decod
 (EXP-614). So `P1-DECODER` is worked before the sweeps below it, even though it costs more hours per point of weight: it is the 
 item that makes the others' negatives readable. Everything else keeps the cost order above.
 
+The techniques that make each row cheaper, separated into what has been measured on this host and what is only reported
+elsewhere, are kept in [`OPTIMIZATIONS.md`](OPTIMIZATIONS.md). The rule they encode is the one this plan is built on: measure
+whether the work is worth doing before measuring how fast it can be done.
+
+## The first hour, before any of the above is started
+
+Every row above carries a *probe*: the smallest measurement - minutes, not hours - whose outcome decides whether the row
+deserves its budget. This is the habit the audits paid for three times over. The beam-ranking probe took two minutes and
+retired a three-hour lane; the loader-equivalence probe retired a rewrite of the sweep; the score anchors retired a
+folklore threshold that was two nats off. None of these were planned as probes; they were what a careful reader did
+before starting, and each one was worth more than the work it replaced.
+
+So it is a field now, and `analysis/build_plan.py` refuses a row without one. The probes still owed, cheapest first:
+
+| item | budget it decides | what the probe measures |
+|---|---|---|
+| `P9-GNHITS` | 0.8 h | Apply the patch to a copy and make the engine restart against a fixture. If the counter in STATUS equals the count in the hit file after the restart, the item is done inside an hour. 15 min. |
+| `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
+| `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
+| `P4-CLOCK` | 5.0 h | Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min. |
+| `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
+| `P1-DECODER` | 8.0 h | Run the shipped beam on a V-DELETE plant at three deletion rates and read the recovery. If recovery is at chance, the decoder is the entire problem and the lane is worth its hours; if it recovers, the reason the sweeps came back null is elsewhere. 15 min. |
+
+Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|retired --note "<what it measured>"`.
+`retired` removes the row from this file: an item whose probe made it unnecessary is not pending work, it is done.
+
 ## Recorded but blocked on input
 
+- `P10-GPU` — The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. **Cost basis.** blocked on input: this host has no GPU and wsl reports none, so the hours cannot be measured here. A rented card turns the lane into a purchase decision, not a schedule item.
 - `P8-MEDIA` — Nothing yet, because there is no video: measured on 2026-12-15, this tree and the operator's download folder hold no LP source video, and the host has neither ffmpeg nor OpenCV. Recorded as a conditional item so the idea is not lost and so nobody re-proposes it as if it were ready. **Cost basis.** blocked on input: needs the video's path and its properties (duration, fps, resolution), which decide whether frame extraction is a 20-minute job or a 12-hour one
 
 ## 1. Make the round-27 hit counter persistent, so a resume cannot manufacture a contradiction
@@ -41,6 +68,8 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 **What it buys.** Removes the class of defect that produced round 27's unresolved conflict: a hit file that survives a restart next to a counter that does not, so the two files on disk disagree and nobody can tell which is right. The resolution document explains the mechanism; this makes it impossible.
 
 **Cost.** 0.8 h — estimate: the patch exists and compiles (analysis/lane_743_hits_persistence.py, proven by preflight's compile check); the work is applying it at the next resume and asserting counter equals line count before and after a deliberate restart
+
+**The probe that decides it** (pending). Apply the patch to a copy and make the engine restart against a fixture. If the counter in STATUS equals the count in the hit file after the restart, the item is done inside an hour. 15 min.
 
 **How it gets cheaper.**
 - apply at resume rather than in a standalone run: the assertion needs a real restart to be evidence
@@ -53,6 +82,8 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 **What it buys.** Closes the last named open lane in the registry: either a plaintext or a hard, complete negative on 17.6e9 offsets of published physical randomness from 1995. Nothing else in the tree can say 'we looked everywhere in this space'.
 
 **Cost.** 2.0 h — measured: 19.16 CPU-hours remaining at 101.58 CPU-s per unit, divided by 12 workers; 197 of 768 units were checkpointed in 40 min of wall clock
+
+**The probe that decides it** (done). Already probed before the sweep started: one unit through both loaders compared byte for byte, and the image extracted and hash-verified against the published manifest. Done.
 
 **How it gets cheaper.**
 - memmap instead of np.fromfile: one 634 MB pad is shared through the page cache, so nproc went from a memory-capped 3 to 12 (verified byte-invisible on a slice and a whole unit)
@@ -67,6 +98,8 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 **Cost.** 5.0 h — estimate: the generator families exist, so the work is the screen and the null
 
+**The probe that decides it** (pending). Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min.
+
 **How it gets cheaper.**
 - C kernel for the dense screen, Python only on survivors
 - one null per family, not per offset
@@ -79,6 +112,8 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 **What it buys.** The only item here whose failure mode is 'our instrument cannot see it' rather than 'the space is empty'. strict-keyskip is excluded by theorem, so the answer lives in these constructions or in no construction; the drift decoders built for them recover 2 % and 4 % of a plant while scoring at or above real English (EXP-614), which is a blind instrument, not a negative result.
 
 **Cost.** 8.0 h — estimate: scaffold from the existing beam plus drift DP, plant lane at three planted deletion rates, one adjudication; no from-scratch work
+
+**The probe that decides it** (pending). Run the shipped beam on a V-DELETE plant at three deletion rates and read the recovery. If recovery is at chance, the decoder is the entire problem and the lane is worth its hours; if it recovers, the reason the sweeps came back null is elsewhere. 15 min.
 
 **How it gets cheaper.**
 - plant first: build the plant at the exact skip pattern and measure recovery before any corpus reading, so the lane cannot end in an uninterpretable number
@@ -95,6 +130,8 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 **Cost.** 3.0 h — estimate: rebuild their commit, re-run the stated check, report
 
+**The probe that decides it** (pending). Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min.
+
 **How it gets cheaper.**
 - reuse the oracle and the panel pin rather than re-deriving the instrument
 
@@ -106,6 +143,8 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 **Cost.** 2.0 h — estimate: two documents from artifacts that already exist
 
+**The probe that decides it** (pending). Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min.
+
 **How it gets cheaper.**
 - generate the skeleton from the round's artifacts, then write only the 'what it closed' paragraph
 
@@ -116,6 +155,8 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 
 **Cost.** 6.0 h — estimate: assemble from existing generated docs, one methods note, DOI deposit
+
+**The probe that decides it** (pending). Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min.
 
 **How it gets cheaper.**
 - build the capsule from the generated docs (MAP-STATE, POSITIVE, ELIMINATED, AUDIT-FINDINGS, REPRODUCE) instead of writing prose

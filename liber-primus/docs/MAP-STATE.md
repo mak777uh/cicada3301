@@ -4,26 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **554** — bounded 128, established 331, open 34, superseded 55, unverified 6
+claims: **555** — bounded 128, established 332, open 34, superseded 55, unverified 6
 
-experiments: **452**
+experiments: **454**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-304 — analysis/round19/C2/MARSAGLIA-STATE.md (changed)
-* K-INST-310 — analysis/audit-findings.jsonl (changed)
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — analysis/audit-findings.jsonl (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1959,6 +1952,9 @@ Drifted:
 * **K-INST-314** [bounded]: The beam decoder's cumulative ranking is length-neutral in practice: a variant that divides the running quadgram sum by the number of completed quadgrams recovers exactly the same plaintext (0.997 / 1.000 / 0.997 at depths 12 / 20 / 30 runes, 24 plants, beam width 20, skip budget 8), so the variable-length confound the audit raised does not decide any head in this instrument's operating regime and no ranking change is warranted.
   * Why bounded. The measurement covers the regime the project uses - a correct keystream, English plaintext, and a beam wide enough to keep the true path. It does not show that no plant could be built where ordering decides: the plants this lane can construct are all won by the true path on score, which is why the two rankings agree to three decimals. What it does establish is the practical question that mattered: whether a decoder change was owed, and whether the pinned beam artifacts had to be re-derived. Neither was, and the row that asked is closed by measurement rather than by estimate - tw…
   * evidence: `analysis/lane_757_beam_ranking.py`*, `analysis/lane_757_beam_ranking.json`*, `analysis/campaign18_skip/skipdecode.py`*, `analysis/audit-findings.jsonl`*
+* **K-INST-315** [established]: The plan now fails closed on its own cheapest rule: no row of analysis/plan-by-impact.jsonl can be loaded without a probe - the measurement of minutes that decides whether the row's hours are worth spending - and a probe outcome of `retired` deletes the row, so unnecessary work leaves the plan instead of ageing in it. Provenance of a `done` status is a line in analysis/probe-log.jsonl, not a claim in prose, and the refusals are covered by five passing assertions in tests/test_probe_gate.py.
+  * Why established. The gate is code, it has been run in both directions (clean plan green, four bad plans red with named errors), and the tests are in the tree rather than in this sentence. What it encodes is the only habit in this repository with a three-for-three record of paying: the beam ranking probe (two minutes against three estimated hours), the loader equivalence probe (retired a rewrite and made the sweep readable), and the score anchors (a folklore bar two nats off). What it does not establish is that a probe is always cheap or always right - a probe can itself be expensive enough to…
+  * evidence: `analysis/probe.py`*, `analysis/build_plan.py`*, `analysis/plan-by-impact.jsonl`*, `analysis/probe-log.jsonl`*, `tests/test_probe_gate.py`*, `docs/PLAN-BY-IMPACT.md`*, `docs/OPTIMIZATIONS.md`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4021,6 +4017,14 @@ Drifted:
   * method: A length-neutral variant of the shipped beam was written with an identical search and a different pruning key (running sum divided by completed quadgrams). Both were run on 24 plants at cipher depths 12, 20 and 30 runes, with the beam narrowed to 20 and the skip budget widened to 8 so the ranking would be contested if it ever is. Recovery is the fraction of plaintext runes the beam returns correctly, compared against the plant's known answer.
   * result: No measurable difference: recovery 0.997 / 1.000 / 0.997 for both rankings at depths 12 / 20 / 30, with identical average scores. The true path wins regardless of ordering, because the signal gap between the true and a wrong path dwarfs the length penalty - the audit's estimate, now measured. The finding closes as rejected-by-measurement rather than fixed-by-rewrite, the plan row P3-BEAM is retired, and the pinned beam artifacts do not need re-deriving. Honest limit: this establishes immateriality in the operating regime (correct keystream, English plaintext, beam width 20 or more), not that …
   * artifacts: `analysis/lane_757_beam_ranking.json`
+* **EXP-667-PROBE-GATE** [pass] Can the cheap measurement that decides whether an expensive item is worth starting be made a gate that fails closed, rather than a habit that depends on whoever is working?
+  * method: Every row of analysis/plan-by-impact.jsonl was given a `probe` (the smallest measurement whose outcome decides the row's budget) and a `probe_status` in {pending, done, not_applicable}. analysis/build_plan.py refuses a row whose probe is missing or too short, whose status is outside the set, which claims `done` without an entry in analysis/probe-log.jsonl, or which claims `not_applicable` without naming what it is blocked on. analysis/probe.py records outcomes and, on `--outcome retired`, removes the row. tests/test_probe_gate.py asserts all five behaviours: the clean plan passes and the four…
+  * result: Five tests pass in 0.311 s: the shipped plan validates clean, and a row with no probe, a row claiming `done` with no log entry, a row claiming `not_applicable` with no blocked reason, and a row with an unknown status are each refused with a named error. Nine rows now carry probes and the seven still owed are printed by `analysis/probe.py --list` ahead of any work. The one probe already decided is Marsaglia's loader check, backfilled from the artifacts that produced it.
+  * artifacts: `tests/test_probe_gate.py`
+* **EXP-668-OPTIMIZATION-CATALOGUE** [pass] Which speed-ups have actually paid on this host, and which reported techniques are still unpriced hypotheses about our own runs?
+  * method: The measured entries were collected from the runs that produced them, each with the command that reproduces the number: the exact transition replacing rejection sampling, memmap in place of a per-worker pad copy, the measured worker plateau, the standard-library ISO9660 extractor, checkpoint-and-resume, and the byte-level equivalence check that makes an optimisation admissible at all. The literature entries were collected from published accounts of the same workload shapes (integer prefilter scanning, keystream search on consumer GPUs) and left unmeasured, because a reported speed-up on someo…
+  * result: docs/OPTIMIZATIONS.md separates the two kinds of claim in two tables. Measured: 290 s to 7.7 s for the 600-chain doublet null by replacing the rejection loop with its exact transition; nproc 3 to 12 by memmapping a 634 MB pad, with identical hits and an identical best score before it was used; 0.099 units/s at twelve workers against 0.100 at fifteen, which settles that the ceiling is eight physical cores; 18.5 s to extract an ISO and verify 110/110 inner hashes without 7z. Unpriced: physical-core pinning, cache-line padding of per-worker counters, huge pages, -O3 -march=native and OMP binding…
+  * artifacts: `docs/OPTIMIZATIONS.md`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

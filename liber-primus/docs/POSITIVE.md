@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 554 claims, 452 experiments.
+Records: 555 claims, 454 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4039,6 +4039,18 @@ operating regime and no ranking change is warranted.
 
 - reproduces: `analysis/lane_757_beam_ranking.py`, `analysis/lane_757_beam_ranking.json`, `analysis/campaign18_skip/skipdecode.py`, `analysis/audit-findings.jsonl`
 - boundary: Why bounded. The measurement covers the regime the project uses - a correct keystream, English plaintext, and a beam wide enough to keep the true path. It does not show that no plant could be built where ordering decides: the plants this lane can construct are all won by the true path on score, which is why the two rankings agree to three decimals. What it does establish is the practical question that mattered: whether a decoder change was owed, and whether the pinned beam artifacts had to be re-derived. Neither was, and the row that asked is closed by measurement rather than by estimate - two minutes of work replacing three estimated hours, which is the plan's own optimisation rule applied to the plan.
+
+**K-INST-315** · `established`
+
+The plan now fails closed on its own cheapest rule: no row of analysis/plan-by-impact.jsonl can
+be loaded without a probe - the measurement of minutes that decides whether the row's hours are
+worth spending - and a probe outcome of `retired` deletes the row, so unnecessary work leaves
+the plan instead of ageing in it. Provenance of a `done` status is a line in analysis/probe-
+log.jsonl, not a claim in prose, and the refusals are covered by five passing assertions in
+tests/test_probe_gate.py.
+
+- reproduces: `analysis/probe.py`, `analysis/build_plan.py`, `analysis/plan-by-impact.jsonl`, `analysis/probe-log.jsonl`, `tests/test_probe_gate.py`, `docs/PLAN-BY-IMPACT.md`
+- boundary: Why established. The gate is code, it has been run in both directions (clean plan green, four bad plans red with named errors), and the tests are in the tree rather than in this sentence. What it encodes is the only habit in this repository with a three-for-three record of paying: the beam ranking probe (two minutes against three estimated hours), the loader equivalence probe (retired a rewrite and made the sweep readable), and the score anchors (a folklore bar two nats off). What it does not establish is that a probe is always cheap or always right - a probe can itself be expensive enough to need probing, which is why the field asks for minutes and the row still carries its hours. related: EXP-667-PROBE-GATE, EXP-668-OPTIMIZATION-CATALOGUE, K-INST-314.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
