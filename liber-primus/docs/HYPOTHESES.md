@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 30 |
+| ОТКРЫТО | 31 |
 | ПРОВЕРЕНО | 310 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 109 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 391 |
-| **всего записей** | **900** |
+| экспериментов всего | 393 |
+| **всего записей** | **903** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -32,6 +32,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-262` | The four unmatched C20 tier-1 blocks are excluded for every error class a decoder can enumerate - phase paths with key steps 0-3 in 40 000-path quadgram and word-level beams (320 000 paths hashed), s… | The shape of this negative points away from the text and towards a convention: a phase path exists inside each failing block whose plaintext equals the book at 99 of 100 runes, and neither it nor 320 of its relatives hashes with any one or two of its few disagreement positions corrected. When the text is right by ever… | `lane_641_step0.json` |
 | `K-INST-264` | For C20 tier-1 blocks 2, 4 and 18 the neighbourhood is closed: no arrangement of up to four single-position key skips, no rotation, no adjacent transposition, no two-jump phase profile at any offset… | The interrupter count makes one part of this exact rather than empirical: each of the three blocks carries printed interrupters and no nulls, so treating one of those interrupters as a decoy while keeping the block length would have to be balanced inside the block, which no committed block hash allows. What is left is… | `lane_651_rotation.json` |
 | `K-INST-267` | The last C20 tier-1 block is excluded for every class the mechanism has produced so far: no phase profile of up to three segments at any offset up to seven in any sign combination, no value substitut… | Three hundred and eighty-six million hash tests against a 256-bit target make this an exclusion rather than a search that stopped. Two things are settled on the way: the plaintext does not end before eighty-two runes, because no prefix hashes at any length, and the disagreement is not about the last block's length, be… | `lane_670_tail_keysteps.json` |
+| `K-INST-270` | The tail's remaining error is not expressed by the tier key, by a beam under an in-domain language model, or by any of the substitution classes now swept: singles and pairs are excluded, triples with… | The value of this entry is the shape of what is left. The plaintext length is fixed at eighty-two by the block rule and the interrupter count; deletions, insertions, alternate lengths and every span profile are excluded; so the difference is substitutions and nothing else. Since the text reads as English outside two c… | `lane_672_tail_triples_all.json` |
 | `K-OPEN-01` | A pad or key stream generated from something outside the book (external object, event stream, physical source) | no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01) | — |
 | `K-OPEN-02` | A decoder-blind construction: the true key exists but every beam scores it as noise | upstream R47: with the **correct** key, beam recovery is 0/40 under deletion / silent / two-layer variants, while keyskip is 40/40 · rebuild the decoder around the construction (V-BACK / C11 / C13) | — |
 | `K-OPEN-03` | Running key over texts the ~200-text sweep did not contain | R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus | — |
@@ -950,6 +951,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-603-C20-TAIL` | Eighteen of nineteen blocks match. Is the last block - the eighty-two-rune tail, which the commitment file says may be shorter than a hundred - a pha… | negative | `` |
 | `EXP-604-C20-REPRO` | The eighteen-block crossing was produced by our decoder stack. Can it be reproduced from the committed printed runes and a flat specification, with n… | pass | `` |
 | `EXP-605-C20-TAIL-BOOK` | If the plaintext is the book's sentence with word drops, the tail should be recoverable from the book without any phase reasoning at all. Is it? | negative | `` |
+| `EXP-606-C20-TIER-KEY` | Tier 1's key is period eight. Do tiers 2 and 3 reuse it, with or without a different starting phase, so that their block hashes fall out for free? | negative | `` |
+| `EXP-607-C20-TAIL-BEAM` | With 1 800 runes of verified plaintext, a language model can be trained on this exact text rather than on the book or on the corpus. Does a phase-spa… | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
