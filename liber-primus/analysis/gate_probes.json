@@ -4,48 +4,39 @@
  "probes": [
   {
    "mutation": "duplicate id",
-   "caught": true,
-   "last_line": "  1 problem(s)"
+   "caught": true
   },
   {
    "mutation": "bad epistemic level",
-   "caught": true,
-   "last_line": "  1 problem(s)"
+   "caught": true
   },
   {
    "mutation": "established claim with no evidence",
-   "caught": true,
-   "last_line": "  1 problem(s)"
+   "caught": true
   },
   {
    "mutation": "bad verdict",
-   "caught": true,
-   "last_line": "  1 problem(s)"
+   "caught": true
   },
   {
    "mutation": "unknown kind",
-   "caught": true,
-   "last_line": "  1 problem(s)"
+   "caught": true
   },
   {
    "mutation": "evidence file that does not exist",
-   "caught": true,
-   "last_line": "  1 problem(s)"
+   "caught": true
   },
   {
    "mutation": "evidence changed since the claim was pinned",
-   "caught": true,
-   "last_line": "  1 problem(s)"
+   "caught": true
   },
   {
    "mutation": "claim citing a superseded claim",
-   "caught": true,
-   "last_line": "  1 problem(s)"
+   "caught": true
   },
   {
    "mutation": "evidence entry in the old string shape",
-   "caught": true,
-   "last_line": "  1 problem(s)"
+   "caught": true
   }
  ],
  "holes": [],

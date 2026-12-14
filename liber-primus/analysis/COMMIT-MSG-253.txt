@@ -1,0 +1,33 @@
+Book-trained quadgrams take tier 1 from 4 blocks to 13, and the residual is ranking, not counting
+
+Both fixes K-INST-286 named were built.
+
+The quadgram table is now counted in the maker's own register: 131 669 runes of
+The Time Machine, add-one smoothed and mean-centred, instead of seventeenth
+century English. The splice count became part of the search state instead of a
+price the score could trade away, and the cap was swept.
+
+Tier 1, decoded from MARIGOLD alone, goes from 4 of 19 committed blocks to 13.
+
+The splice sweep then rules out the obvious remaining explanation. Blocks by
+splices used: 0 - 0, 5 - 8, 6 - 9, 7 - 13, 8 - 2, 9 - 1, 10 to 14 - 1 each. The
+true count of 8 scores worse than 7, so forcing the count makes the decode worse
+and the failure is not a counting error.
+
+The hash-verified prefix is 8 consecutive blocks (800 runes); replaying it gives
+key index 5 and 4 splices used across 804 printed runes, and a tail search
+launched from that verified state with the remaining budget of 4 splices
+assembles 1 882 runes and still matches 13 blocks. The residual is confined to
+the last thousand runes and is a ranking failure.
+
+Two levers are named and unrun: rank survivors by wordhood inside the tail search
+rather than after it, and constrain the search to the exact length once the
+splice count is fixed. Neither has been tried, and 'nearly reproduced' is not
+'reproduced' - 13 of 19 is not a match.
+
+Also fixed: gate_probes.json recorded the validator's own summary line, which
+contains the ledger size, so the pinned hash drifted on every new record. The
+artifact now carries only the mutation names and whether each was caught.
+
+Records: EXP-627 (pass), K-INST-287 (bounded). 940 records,
+PREFLIGHT_GREEN: 6 checks, citations 0 unknown.

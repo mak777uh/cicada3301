@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 526 claims, 412 experiments.
+Records: 527 claims, 413 experiments.
 
 ## 0. Recorded by experiments
 
@@ -616,6 +616,18 @@ is blocked by the instrument, not the model - the decode spends 25 splices where
 
 - reproduces: `analysis/lane_713_keyword_gate.py`, `analysis/lane_714_reank.py`, `analysis/lane_713_keyword_gate_tier1.json`, `analysis/lane_712_depth_two.json`
 - boundary: What the confirmation buys. The 51 unexplained key symbols are no longer a mystery in kind: they are duplications with no trigger (EXP-624, EXP-625), and a search over their placements reconstructs readable Wells from an eight-letter word. That is a complete, if unpolished, generator for tier 1 - 'MARIGOLD, repeated, sometimes doubled' - and it is the first construction in this project that was recovered from the plaintext rather than fitted to it. What it does not buy: the keyword sweep still cannot be trusted, because a sweep needs a decoder that reproduces a known tier and this one reproduces two hundred runes of it. Two concrete fixes are named and neither is speculative: a quadgram table built from the book the maker drew on (131 669 runes of Wells, already staged) instead of the KJV, and a hard cap on the splice count in the dynamic program so 25 cannot happen where 8 is possible. Reopens if: with the book-trained model and a splice cap the same beam reaches 19 of 19 - at which point the keyword sweep over tiers 2 and 3 becomes evidence and this claim should be promoted.
+
+**K-INST-287** · `bounded`
+
+With quadgrams counted in the maker's own book and the splice count carried in the search state,
+tier 1 decoded from MARIGOLD alone reaches 13 of 19 committed blocks (from 4), with 8
+consecutive blocks verified and the residual confined to the last thousand runes. The remaining
+failure is ranking, not counting: the true splice count of 8 scores worse than 7 (2 blocks
+against 13), so forcing the count makes it worse and a better language model is the only lever
+left.
+
+- reproduces: `analysis/lane_715_book_model.py`, `analysis/lane_716_splice_count.py`, `analysis/lane_717_tail_from_state.py`, `analysis/lane_716_splice_count.json`, `analysis/lane_717_tail_from_state.json`
+- boundary: What this establishes about the construction, and what it does not. Established: the generator is real and now nearly reproduces a tier it was never fitted to - a word, repeated, occasionally doubled, with 8 spliced interrupters - and the decode is driven by hashed evidence for its first 800 runes. Not established: the tier itself, because 13 of 19 is not a match and the words 'nearly reproduced' must not be read as 'reproduced'. The two remaining levers are named and cheap: rank the survivors by wordhood inside the tail search instead of after it (K-INST-276 measured that channel separating English from noise by five nats, and word-level re-ranking failed earlier only because the beam had collapsed to near- identical paths), and constrain the search to the true length once the splice count is fixed, since ciphertext length minus splices is known exactly. Neither has been run. Reopens if: either lever reaches 19 of 19, at which point the keyword sweep over tiers 2 and 3 becomes evidence.
 
 ## 2. Excluded families
 

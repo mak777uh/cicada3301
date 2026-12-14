@@ -161,7 +161,8 @@ def main():
 
     # the ledger size is deliberately not recorded: a pinned artifact must not drift every time a record is added
     out = {"baseline_strict": rc_clean_strict, "baseline_plain": rc_clean_lax,
-           "probes": [{"mutation": n, "caught": c, "last_line": l} for n, c, l in rows],
+           # the validator prints the ledger size, so its text is not recorded: a pinned artifact must not drift
+           "probes": [{"mutation": n, "caught": c} for n, c, l in rows],
            "holes": holes, "plain_check_on_broken_ledger": rc_lax_dup}
     write_if_changed(os.path.join(HERE, "gate_probes.json"), out)
     print("\n%d of %d probes caught; %d hole(s); wrote gate_probes.json" % (len(rows) - len(holes), len(rows), len(holes)))

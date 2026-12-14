@@ -1,0 +1,283 @@
+{
+ "tier1": {
+  "printed": 1889,
+  "rows": [
+   {
+    "splices": 0,
+    "runes": 1889,
+    "blocks": 0,
+    "score": 2.0994524567276844,
+    "whole": false
+   },
+   {
+    "splices": 1,
+    "runes": 1888,
+    "blocks": 0,
+    "score": 2.104140840757472,
+    "whole": false
+   },
+   {
+    "splices": 2,
+    "runes": 1887,
+    "blocks": 0,
+    "score": 2.1078196408350287,
+    "whole": false
+   },
+   {
+    "splices": 3,
+    "runes": 1886,
+    "blocks": 0,
+    "score": 2.1113924543310096,
+    "whole": false
+   },
+   {
+    "splices": 4,
+    "runes": 1885,
+    "blocks": 0,
+    "score": 2.1123896962732256,
+    "whole": false
+   },
+   {
+    "splices": 5,
+    "runes": 1884,
+    "blocks": 8,
+    "score": 2.113915683899475,
+    "whole": false
+   },
+   {
+    "splices": 6,
+    "runes": 1883,
+    "blocks": 9,
+    "score": 2.1149129258416908,
+    "whole": false
+   },
+   {
+    "splices": 7,
+    "runes": 1882,
+    "blocks": 13,
+    "score": 2.1157624980859824,
+    "whole": false
+   },
+   {
+    "splices": 8,
+    "runes": 1881,
+    "blocks": 2,
+    "score": 2.1187281544220564,
+    "whole": false
+   },
+   {
+    "splices": 9,
+    "runes": 1880,
+    "blocks": 1,
+    "score": 2.11768725741359,
+    "whole": false
+   },
+   {
+    "splices": 10,
+    "runes": 1879,
+    "blocks": 1,
+    "score": 2.1166397841637274,
+    "whole": false
+   },
+   {
+    "splices": 11,
+    "runes": 1878,
+    "blocks": 1,
+    "score": 2.115521964069478,
+    "whole": false
+   },
+   {
+    "splices": 12,
+    "runes": 1877,
+    "blocks": 1,
+    "score": 2.1139983585477635,
+    "whole": false
+   },
+   {
+    "splices": 13,
+    "runes": 1876,
+    "blocks": 1,
+    "score": 2.1120140046741773,
+    "whole": false
+   },
+   {
+    "splices": 14,
+    "runes": 1875,
+    "blocks": 1,
+    "score": 2.1094958570447866,
+    "whole": false
+   }
+  ]
+ },
+ "tier2": {
+  "printed": 1897,
+  "rows": [
+   {
+    "splices": 0,
+    "runes": 1897,
+    "blocks": 0,
+    "score": 0.717548716073213,
+    "whole": false
+   },
+   {
+    "splices": 1,
+    "runes": 1896,
+    "blocks": 0,
+    "score": 0.7177591917091064,
+    "whole": false
+   },
+   {
+    "splices": 2,
+    "runes": 1895,
+    "blocks": 0,
+    "score": 0.7173960246060702,
+    "whole": false
+   },
+   {
+    "splices": 3,
+    "runes": 1894,
+    "blocks": 0,
+    "score": 0.7167625779511146,
+    "whole": false
+   },
+   {
+    "splices": 4,
+    "runes": 1893,
+    "blocks": 0,
+    "score": 0.7158692871140628,
+    "whole": false
+   },
+   {
+    "splices": 5,
+    "runes": 1892,
+    "blocks": 0,
+    "score": 0.7147524062270637,
+    "whole": false
+   },
+   {
+    "splices": 6,
+    "runes": 1891,
+    "blocks": 0,
+    "score": 0.7131391155642741,
+    "whole": false
+   },
+   {
+    "splices": 7,
+    "runes": 1890,
+    "blocks": 0,
+    "score": 0.7112393458023375,
+    "whole": false
+   },
+   {
+    "splices": 8,
+    "runes": 1889,
+    "blocks": 0,
+    "score": 0.7093085583809267,
+    "whole": false
+   }
+  ]
+ },
+ "tier3": {
+  "printed": 1555,
+  "rows": [
+   {
+    "splices": 0,
+    "runes": 1555,
+    "blocks": 0,
+    "score": 0.6741442609478985,
+    "whole": false
+   },
+   {
+    "splices": 1,
+    "runes": 1554,
+    "blocks": 0,
+    "score": 0.6749474113923146,
+    "whole": false
+   },
+   {
+    "splices": 2,
+    "runes": 1553,
+    "blocks": 0,
+    "score": 0.6748300717463892,
+    "whole": false
+   },
+   {
+    "splices": 3,
+    "runes": 1552,
+    "blocks": 0,
+    "score": 0.6750008011379423,
+    "whole": false
+   },
+   {
+    "splices": 4,
+    "runes": 1551,
+    "blocks": 0,
+    "score": 0.673952709683041,
+    "whole": false
+   },
+   {
+    "splices": 5,
+    "runes": 1550,
+    "blocks": 0,
+    "score": 0.6719817342890468,
+    "whole": false
+   },
+   {
+    "splices": 6,
+    "runes": 1549,
+    "blocks": 0,
+    "score": 0.6700107588950526,
+    "whole": false
+   },
+   {
+    "splices": 7,
+    "runes": 1548,
+    "blocks": 0,
+    "score": 0.6679838276316118,
+    "whole": false
+   },
+   {
+    "splices": 8,
+    "runes": 1547,
+    "blocks": 0,
+    "score": 0.6657434320071064,
+    "whole": false
+   },
+   {
+    "splices": 9,
+    "runes": 1546,
+    "blocks": 0,
+    "score": 0.6646507042490716,
+    "whole": false
+   },
+   {
+    "splices": 10,
+    "runes": 1545,
+    "blocks": 0,
+    "score": 0.6619732257755481,
+    "whole": false
+   },
+   {
+    "splices": 11,
+    "runes": 1544,
+    "blocks": 0,
+    "score": 0.6592372744555226,
+    "whole": false
+   },
+   {
+    "splices": 12,
+    "runes": 1543,
+    "blocks": 0,
+    "score": 0.6556682883542693,
+    "whole": false
+   },
+   {
+    "splices": 13,
+    "runes": 1542,
+    "blocks": 0,
+    "score": 0.6503798534506988,
+    "whole": false
+   }
+  ]
+ }
+}
