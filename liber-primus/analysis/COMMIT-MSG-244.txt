@@ -1,0 +1,12 @@
+Record the MARIGOLD comment as published
+
+Posted to Dukotah/cicada3301#52 as issuecomment-7709061022: the tier-1 key
+reads MARIGOLD, the accounting is exact (1 829 steps of one, 51 of two, 8
+interrupters, 1 932 key symbols), no doublet filter is present in either
+direction (0 of 51 extras legal by the strict condition, 16 of 16 doublets
+printed), and the doublet deficit is therefore evidence of a structured key
+rather than of a local filter. The 51 duplications are stated as unexplained,
+and the tier-2/3 keyword sweep is explicitly withheld as a weak null.
+
+The comment text is kept here as analysis/GH52-MARIGOLD.md so the record of
+what was claimed externally lives with the evidence for it.
