@@ -31,6 +31,20 @@ EULER_GAMMA = 0.5772156649015329
 DEFAULT_MU = -7.2517      # Gumbel location, L~120 segments, skip-aware beam
 DEFAULT_BETA = 0.0725     # Gumbel scale, fitted from real order statistics
 FIXED_BAR = -5.5          # the repo's historical confirm threshold
+CALIB_L = 120             # the segment length DEFAULT_MU and DEFAULT_BETA were fitted on
+
+
+def beta_for(segment_len=None, beta=DEFAULT_BETA, calib_len=CALIB_L):
+    """The Gumbel scale for a segment of this length, from the measured law beta proportional to 1/sqrt(L).
+
+    The audit of this bench (L7-C) measured the ratio between L=31 and L=120 as 2.00 against a predicted 1.97, so the length law is
+    measured, not assumed: a bar fitted on 120-rune segments is too loose on short ones (beta too small) and too tight on long ones.
+    This is the half of the discharge that can be done without new nulls - the location mu still has to be refitted per length, and
+    that needs a null run at that length rather than arithmetic.
+    """
+    if not segment_len or segment_len <= 0:
+        return beta
+    return beta * math.sqrt(calib_len / float(segment_len))
 
 # --- CALIBRATION, and a trap worth knowing about --------------------------------
 # The obvious way to get beta is from the null's standard deviation
@@ -78,16 +92,16 @@ def gumbel_params(sd):
     return sd * math.sqrt(6) / math.pi
 
 
-def expected_max(n_trials, mu=DEFAULT_MU, beta=DEFAULT_BETA):
-    """Where the best-of-N *wrong* answer is expected to land."""
+def expected_max(n_trials, mu=DEFAULT_MU, beta=DEFAULT_BETA, segment_len=None):
+    """Where the best-of-N *wrong* answer is expected to land, for a segment of this length."""
     if n_trials < 2:
         return mu
-    return mu + beta * (math.log(n_trials) + EULER_GAMMA)
+    return mu + beta_for(segment_len, beta) * (math.log(n_trials) + EULER_GAMMA)
 
 
 def threshold_for(n_trials, segment_len=None, alpha=0.01,
                   mu=DEFAULT_MU, beta=DEFAULT_BETA, floor=FIXED_BAR):
-    """THE function to use. Family-wise threshold over n_trials at level alpha.
+    """THE function to use. Family-wise threshold over n_trials at level alpha, for a segment of this length.
 
     Returns the more conservative of (a) the scale-corrected family-wise bar and (b) the
     historical -5.5 floor, because at small N the floor is the binding constraint and at
@@ -97,10 +111,14 @@ def threshold_for(n_trials, segment_len=None, alpha=0.01,
     True
     >>> threshold_for(10**9) > threshold_for(10**3)    # bigger sweep, higher bar
     True
+    >>> round(beta_for(400), 4)                        # L7-C: beta ~ 1/sqrt(L)
+    0.0397
+    >>> round(beta_for(31) / beta_for(120), 2)         # measured 2.00 against 1.97 predicted
+    1.97
     """
     if n_trials < 2:
         return floor
-    fw = mu + beta * (math.log(n_trials) - math.log(-math.log(1 - alpha)))
+    fw = mu + beta_for(segment_len, beta) * (math.log(n_trials) - math.log(-math.log(1 - alpha)))
     return max(floor, fw)
 
 

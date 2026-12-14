@@ -1,0 +1,15 @@
+{
+ "page": 0,
+ "shuffles": 60,
+ "window": 120,
+ "single_variant": {
+  "mean": -7.365369765909859,
+  "max": -6.820245809295674
+ },
+ "matched_variants": {
+  "mean": -7.221855074701525,
+  "max": -6.820245809295674
+ },
+ "mean_shift": 0.1435146912083347,
+ "max_shift": 0.0
+}

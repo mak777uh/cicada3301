@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 533 claims, 425 experiments.
+Records: 536 claims, 431 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3922,6 +3922,39 @@ a recorded claim
 
 - reproduces: `analysis/audit_pass2.json`
 - boundary: not established either way — they are simply unmeasured by us (K-OPEN-07) · [promoted unverified -> bounded 2026-12-11] split verdict. The code table is *not* obviously arbitrary: its first field is 60/58/65/56/17, chi-square 29.4 on 4 df, p about 6e-6, which is hard to get from a decorative list (K-COR-23). The 5 x 5 square on page 16 remains unmeasured by us, so 'decorative' is unsupported for the table and undecided for the square; both stay under K-OPEN-07
+
+## 9. Instruments and discipline
+
+**K-INST-294** · `established`
+
+The external audit of 2026-12 was right that dead foreign code sat in the gate scripts and wrong
+about why it mattered: on Python 3.14 the annotations are lazy, so gate_probes.py imported and
+preflight was green. The code was nevertheless in two files, referenced two modules neither
+imported, and would have raised NameError under 3.13 or on any call. Both copies are removed and
+every gate is now checked for names it never binds.
+
+- reproduces: `analysis/check_imports.py`, `analysis/lane_739_contamination_probe.json`, `analysis/preflight.sh`
+- boundary: What changed in the tree, and what it cost the audit's credibility. Changed: check_imports.py (a name-resolution pass over eight gate scripts), a preflight section that runs it, and a planted-defect proof that the probe goes red on exactly the pattern that was there (analysis/lane_739_contamination_probe.py). Cost: a finding that reported a red gate was itself unverified on the interpreter it was reported against - the second time in this collaboration that a failure to measure the instrument produced a confident wrong conclusion, which is why LESSONS 2 applies to auditors as much as to us. Reopens if: a gate script gains a name it does not bind, which the probe now catches.
+
+**K-INST-295** · `established`
+
+The bench's threshold now depends on segment length: the Gumbel spread scales as 1/sqrt(L) from
+the L~120 calibration, which makes the family-wise bar stricter on short segments (L=31: -3.640
+against -5.416 at N=1e9) and leaves long ones at the -5.5 floor. The location is still length-
+blind, and that half needs a null run per length.
+
+- reproduces: `benchmark/null.py`, `analysis/lane_737_null_bars.json`, `analysis/lane_737_null_bars.py`
+- boundary: Measured, not assumed: beta(400)=0.0397 and beta(31)/beta(120)=1.967 reproduce the L7-C audit's numbers (0.0397 predicted; 2.00 measured). The direction deserves a sentence because it inverts intuitions: a short segment has a wider null, so a bar calibrated on 120-rune segments let short segments pass too easily - the defect was permission, not strictness. Boundary: mu is not refit, so bars for L far from 120 carry a location error this patch does not remove; the honest description is half a discharge, and it says so in the module.
+
+**K-INST-296** · `established`
+
+The oracle's null now has the same freedom as its candidate, and a submitted key module runs in
+its own process rather than inside the oracle. The measured cost of the old asymmetry is +0.144
+nats of null mean on page 0; the measured limit of the isolation is that a submission can still
+write to an absolute path, which process isolation does not prevent.
+
+- reproduces: `verify_solution.py`, `analysis/lane_738_oracle_symmetry.json`, `analysis/run_bench.py`
+- boundary: Two fixes, both with their size written down. The null: judge_keystream used four decoder variants and null_band one, so a candidate had a selection advantage; both now share CANDIDATE_VARIANTS, and the mean null rose from -7.365 to -7.222 while the maximum did not move (-6.820). The isolation: exec_module in-process became a child interpreter with -I, a scratch cwd, RLIMIT_CPU/AS/FSIZE/NPROC, and a keystream passed by file, verified with three modules including one that prints and one that writes outside its cwd. Left open on purpose, not dropped: F7 of the audit (cumulative-score length confound in beam_decode, scoped by the audit itself to short or marginal heads) and its suggestion to read the lag-2 bleed as a prediction of the rejection sampler - both are worth doing and neither was done here.
 
 ## audit flags
 

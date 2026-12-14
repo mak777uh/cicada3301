@@ -59,7 +59,7 @@ Before judging anything, this script re-derives the five known solved pages thro
 rig. If that fails, the rig is broken and no verdict from it means anything, so the oracle
 refuses to run. That check is why a PASS here is worth something.
 """
-import argparse, hashlib, importlib.util, json, os, random, sys, time
+import argparse, hashlib, importlib.util, json, os, random, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "src"))
@@ -81,6 +81,11 @@ ENGLISH_BAR = -5.5        # the repo's long-standing confirm threshold
 STRONG_BAR = -4.6         # where genuine solved pages actually land
 MIN_PAGES = 2             # must work on more than one page independently
 NULL_N = 200
+
+# The four decoders a candidate is judged on. Named once, because the null has to be given the same freedom as the candidate:
+# when this tuple was written out twice, the judge used all four draws and the null used one, and the verdict's error rate was
+# larger than the threshold in benchmark/null.py assumes (F3 of the 2026-12 external audit).
+CANDIDATE_VARIANTS = (("rigid", sk.rigid_decode), ("beam", sk.beam_decode))
 NULL_MARGIN = 0.5         # must beat the shuffle null's max by this
 
 
@@ -107,14 +112,71 @@ def load_keystream_file(path):
     return vals
 
 
-def load_key_module(path):
-    spec = importlib.util.spec_from_file_location("candidate_key", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    if not hasattr(mod, "keystream"):
-        raise SystemExit(f"{path} must expose `keystream(n) -> list[int]` "
-                         f"(values 0..28).")
-    ks = list(mod.keystream(EXPECT_N + 512))
+KEYS_MODULE_RUNNER = (
+    "import importlib.util, json, sys\n"
+    "spec = importlib.util.spec_from_file_location('candidate_key', sys.argv[1])\n"
+    "mod = importlib.util.module_from_spec(spec)\n"
+    "spec.loader.exec_module(mod)\n"
+    "ks = list(mod.keystream(int(sys.argv[2])))\n"
+    "with open(sys.argv[3], 'w', encoding='utf-8') as fh:\n"
+    "    json.dump(ks, fh)\n"
+)
+
+
+def _limits():
+    """applied in the child before the submission's code runs; best-effort because not every platform allows it"""
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_CPU, (600, 600))
+        resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))
+        resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))
+        resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
+    except Exception:
+        pass
+
+
+def load_key_module(path, in_process=False):
+    """Run the submitted key module in its own process, not inside the oracle.
+
+    A key module is arbitrary code from someone else. The first version of this oracle imported it into its own process with
+    `exec_module`, which made every submission a remote-code-execution request (F4 of the 2026-12 external audit). It now runs in a
+    separate interpreter started with `-I` (no PYTHONPATH, no user site, no cwd on the path), in a scratch directory, under CPU,
+    address-space, file-size and process limits, and only its keystream crosses back.
+
+    The boundary is honest but not absolute: this keeps a submission out of this process, its files and its libraries, and it stops
+    runaway resource use, but it does not sandbox the kernel - a submission still runs as this user with the syscalls the platform
+    allows. `in_process=True` (CLI: --unsafe-in-process) is for modules you wrote yourself.
+    """
+    if in_process:
+        spec = importlib.util.spec_from_file_location("candidate_key", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        if not hasattr(mod, "keystream"):
+            raise SystemExit(f"{path} must expose `keystream(n) -> list[int]` (values 0..28).")
+        ks = list(mod.keystream(EXPECT_N + 512))
+    else:
+        import shutil, tempfile
+        scratch = tempfile.mkdtemp(prefix="keymodule-")
+        out = os.path.join(scratch, "keystream.json")
+        try:
+            res = subprocess.run([sys.executable, "-I", "-c", KEYS_MODULE_RUNNER, os.path.abspath(path),
+                                  str(EXPECT_N + 512), out],
+                                 capture_output=True, text=True, timeout=900, cwd=scratch, preexec_fn=_limits)
+        except subprocess.TimeoutExpired:
+            raise SystemExit(f"{path} did not finish within 900 s; a keystream of {EXPECT_N + 512} values should be instant.")
+        finally:
+            pass
+        if res.returncode != 0:
+            tail = (res.stderr or res.stdout or "").strip().splitlines()[-6:]
+            shutil.rmtree(scratch, ignore_errors=True)
+            raise SystemExit(f"{path} failed in isolation (exit {res.returncode}):\n  " + "\n  ".join(tail))
+        try:
+            with open(out, encoding="utf-8") as fh:
+                ks = [int(v) for v in json.load(fh)]
+        except Exception:
+            shutil.rmtree(scratch, ignore_errors=True)
+            raise SystemExit(f"{path} produced no parseable keystream: keystream(n) must RETURN a list of ints 0..28.")
+        shutil.rmtree(scratch, ignore_errors=True)
     bad = [v for v in ks if not 0 <= v < N]
     if bad:
         raise SystemExit(f"keystream() returned {len(bad)} values outside 0..28.")
@@ -122,13 +184,29 @@ def load_key_module(path):
 
 
 def null_band(seg, K, n=NULL_N, seed0=3301):
+    """The null must be given the same freedom as the candidate, or the comparison is a selection effect.
+
+    judge_keystream takes the best of four draws per page - rigid and beam, sign -1 and +1. An earlier version of this function
+    measured one draw (beam, sign -1), so a candidate had four chances against a null with one, and the family-wise error of the
+    verdict was larger than the threshold in benchmark/null.py assumes. Every shuffle is now scored the same way the candidate is,
+    and the variants are named so the two functions cannot drift apart again.
+    """
     vals = []
     for k in range(n):
         r = random.Random(seed0 + k)
         s = list(seg)
         r.shuffle(s)
-        vals.append(sk.beam_decode(s, K, sign=-1, o=0, beam_w=400,
-                                   max_skip=3)["score"])
+        best = None
+        for mech, fn in CANDIDATE_VARIANTS:
+            for sign in (-1, 1):
+                kw = {} if mech == "rigid" else {"beam_w": 400, "max_skip": 3}
+                try:
+                    d = fn(s, K, sign=sign, o=0, **kw)
+                except TypeError:
+                    d = fn(s, K, sign=sign, **kw)
+                if best is None or d["score"] > best:
+                    best = d["score"]
+        vals.append(best)
     return sum(vals) / len(vals), max(vals)
 
 
@@ -137,7 +215,7 @@ def judge_keystream(K, segments, label):
     rows = []
     for i, seg in enumerate(segments):
         best = None
-        for mech, fn in (("rigid", sk.rigid_decode), ("beam", sk.beam_decode)):
+        for mech, fn in CANDIDATE_VARIANTS:
             for sign in (-1, 1):
                 kw = {} if mech == "rigid" else {"beam_w": 400, "max_skip": 3}
                 try:
@@ -235,6 +313,8 @@ def main():
                         "and FAIL on a wrong one. Run this before trusting any verdict.")
     g.add_argument("--keystream", help="file of >=12,956 integers 0-28")
     g.add_argument("--key-module", help=".py exposing keystream(n) -> list[int]")
+    g.add_argument("--unsafe-in-process", action="store_true",
+                   help="import the key module into this process (only for a module you wrote)")
     g.add_argument("--plaintext", help="file with your claimed plaintext")
     ap.add_argument("--pages", type=int, default=6,
                     help="how many unsolved pages to test (default 6)")
@@ -304,7 +384,7 @@ def main():
 
     # ---- 3. key submissions
     K = (load_keystream_file(a.keystream) if a.keystream
-         else load_key_module(a.key_module))
+         else load_key_module(a.key_module, in_process=a.unsafe_in_process))
     if len(K) < EXPECT_N:
         print(f"\n!! keystream is {len(K):,} symbols; LP2 0-54 needs {EXPECT_N:,}.")
         return 2

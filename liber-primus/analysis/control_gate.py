@@ -37,16 +37,6 @@ def classify(rec):
 
 
 
-
-def _add_scope_reference(db: pathlib.Path, task_id: str, spec_name: str) -> None:
-    """Добавить в базу версию задачи, которая называет спеку в write_scope (P-107)."""
-    payload = json.dumps({"id": task_id, "write_scope": ["docs/designs/" + spec_name]})
-    con = sqlite3.connect(db)
-    con.execute("create table if not exists task_versions (task_id text, payload_json text)")
-    con.execute("insert into task_versions values (?, ?)", (task_id, payload))
-    con.commit()
-    con.close()
-
 def write_if_changed(path, payload):
     """an artifact that changes only when its content does, so a pinned hash cannot drift on a re-run"""
     text = json.dumps(payload, indent=1)

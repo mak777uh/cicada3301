@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 34 |
-| ПРОВЕРЕНО | 318 |
+| ПРОВЕРЕНО | 321 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 121 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 425 |
-| **всего записей** | **958** |
+| экспериментов всего | 431 |
+| **всего записей** | **967** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -285,6 +285,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-29` | A screen change must be verified by identical ranking against the reference on a sample, because speed measurements hide correctness bugs: an int16 reformulation looked 1.6x faster and scored at corr… | Eight-bit decode, small-intermediate arithmetic and sum-instead-of-mean variants were compared: none beat the reference by more than 1.6x, and the one that did was wrong until the 29^3 multiplication was moved into int32 (28 * 24389 exceeds int16's range). The failure is silent - no exception, plausible scores - so th… | `lane_377_screen_speed.py` |
 | `K-INST-290` | A within-word letter bigram does not make the per-letter reward sharp, so it cannot repair tier 1's residual: on the solved tier it separates the true phase from a lost duplication at AUC 0.42-0.52 a… | What this settles. Two decoders failed on this family (lane_720 with the trie inside the state, lane_721 with the bigram reward) and the separation test explains both without appealing to beam width or lexicon coverage: the statistic they optimised is a coin flip at exactly the decision that matters. It also retires a… | `lane_723_separation.py` |
 | `K-INST-292` | Under the prefix-count word model a candidate keyword is ranked by its best-path score with a separation of 5.1 nats per rune at sweep speed and 1.7 nats at full width, on the one tier whose key is k… | Why this matters for the withheld tiers and what it does not claim. It does not claim any key for tiers 2 or 3 - it claims that a null over them will mean something, which the quadgram sweep's null did not (that sweep could not recover tier 1 from a list containing MARIGOLD, so it measured itself). The separation also… | `lane_729_keyword_screen.py` |
+| `K-INST-294` | The external audit of 2026-12 was right that dead foreign code sat in the gate scripts and wrong about why it mattered: on Python 3.14 the annotations are lazy, so gate_probes.py imported and preflig… | What changed in the tree, and what it cost the audit's credibility. Changed: check_imports.py (a name-resolution pass over eight gate scripts), a preflight section that runs it, and a planted-defect proof that the probe goes red on exactly the pattern that was there (analysis/lane_739_contamination_probe.py). Cost: a… | `check_imports.py` |
+| `K-INST-295` | The bench's threshold now depends on segment length: the Gumbel spread scales as 1/sqrt(L) from the L~120 calibration, which makes the family-wise bar stricter on short segments (L=31: -3.640 against… | Measured, not assumed: beta(400)=0.0397 and beta(31)/beta(120)=1.967 reproduce the L7-C audit's numbers (0.0397 predicted; 2.00 measured). The direction deserves a sentence because it inverts intuitions: a short segment has a wider null, so a bar calibrated on 120-rune segments let short segments pass too easily - the… | `null.py` |
+| `K-INST-296` | The oracle's null now has the same freedom as its candidate, and a submitted key module runs in its own process rather than inside the oracle. The measured cost of the old asymmetry is +0.144 nats of… | Two fixes, both with their size written down. The null: judge_keystream used four decoder variants and null_band one, so a candidate had a selection advantage; both now share CANDIDATE_VARIANTS, and the mean null rose from -7.365 to -7.222 while the maximum did not move (-6.820). The isolation: exec_module in-process… | `verify_solution.py` |
 | `K-INST-30` | A first-stage pool wider than one batch silently becomes the whole key space: with a pool of two million and a batch of 252 000, stage one kept every key it saw, and the campaign would have accumulat… | Found within minutes of the change, on the running shards' own log line (pool grew 252 000 per batch with no trimming), and stopped before memory ran out. The repair is a running pool: carry the best sixty-fourth of each batch - thirty-seven times more generous than the global ratio the pool is meant to hold - and tri… | `lane_340_six_keys.py` |
 | `K-INST-31` | The periodic-key screens are bounded by memory bandwidth, not by cores: seven shards give 1.9 million keys per second in total and fourteen give 1.8, at half the per-process rate. | Each batch materialises a 52 MB key tile (252 000 keys x 103 columns, int16), and that traffic is the ceiling; adding processes divides it rather than multiplying it. Recorded so a later run does not spend a restart to find this out again, and because it is the third instance of the same lesson - the campaign is limit… | `lane_340_six_keys.py` |
 | `K-INST-33` | A screen that lets each window pick its own key phase beats the rigid one by about a third at a hundred-rune prefix and fourfold over a whole page, and it is the right instrument wherever a page carr… | Both solved pages, true key against 2 000 random keys of the same length: prefix 100 gives z 16.8 (rigid, shift 0) against 21.2 (phase free over all eight rotations) on 03.jpg, and 16.5 against 22.8 on 14.jpg; the whole page gives 8.4 against 36.2 and 9.0 against 45.5. The true key is rank 1 of 2 001 in every cell, so… | `lane_394_drift_screen.json` |
@@ -1008,6 +1011,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-637-C20-TIER2-KEYWORD-SWEEP` | Is tier 2's key a single English word of length 4-12, used as MARIGOLD is used on tier 1? | negative | `` |
 | `EXP-638-C20-TIER3-KEYWORD-SWEEP` | Is tier 3's key a single English word of length 4-12? | negative | `` |
 | `EXP-639-C20-FORK-EQUIVALENCE` | Does the forked screen compute the same statistic as the serial one, so that the sweep's numbers can be trusted? | pass | `` |
+| `EXP-640-C20-AUDIT-F1-GATE-CONTAMINATION` | Is analysis/gate_probes.py unimportable at HEAD, as the 2026-12 external audit reports, and how far did the foreign code spread? | pass | `` |
+| `EXP-641-C20-NULL-LENGTH-LAW` | Does the bench's threshold actually depend on segment length, as its signature claims? | pass | `` |
+| `EXP-642-C20-ORACLE-NULL-SYMMETRY` | What did the oracle's null lose by scoring one decoder variant where the candidate was scored on four? | pass | `` |
+| `EXP-643-C20-KEY-MODULE-ISOLATION` | Can a submitted key module still execute arbitrary code inside the oracle, and what does process isolation actually buy? | pass | `` |
+| `EXP-644-C20-PREFLIGHT-RIG-COVERAGE` | Does the fork's preflight certify the inherited rig, or only the fork's own bookkeeping? | pass | `` |
+| `EXP-645-C20-FORK-DELTA` | Does the fork say, in a dated file, how far it has diverged from upstream - as PROVENANCE.md requires of a fork that has diverged? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

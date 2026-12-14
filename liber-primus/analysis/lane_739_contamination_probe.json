@@ -1,0 +1,9 @@
+{
+ "planted_flagged": [
+  "pathlib",
+  "sqlite3"
+ ],
+ "healed_flagged": [],
+ "repo_gates_flagged": {},
+ "probe_detects_defect": true
+}

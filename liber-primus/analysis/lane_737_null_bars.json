@@ -1,0 +1,50 @@
+{
+ "n_trials": 1000000000,
+ "alpha": 0.01,
+ "calibrated_on": 120,
+ "rows": [
+  {
+   "segment_len": 31,
+   "beta": 0.1426,
+   "family_wise": -3.64,
+   "bar": -3.64,
+   "floor_binds": false
+  },
+  {
+   "segment_len": 60,
+   "beta": 0.1025,
+   "family_wise": -4.655,
+   "bar": -4.655,
+   "floor_binds": false
+  },
+  {
+   "segment_len": 120,
+   "beta": 0.0725,
+   "family_wise": -5.416,
+   "bar": -5.416,
+   "floor_binds": false
+  },
+  {
+   "segment_len": 240,
+   "beta": 0.0513,
+   "family_wise": -5.953,
+   "bar": -5.5,
+   "floor_binds": true
+  },
+  {
+   "segment_len": 400,
+   "beta": 0.0397,
+   "family_wise": -6.246,
+   "bar": -5.5,
+   "floor_binds": true
+  },
+  {
+   "segment_len": 800,
+   "beta": 0.0281,
+   "family_wise": -6.541,
+   "bar": -5.5,
+   "floor_binds": true
+  }
+ ],
+ "length_blind_bar": -5.416
+}

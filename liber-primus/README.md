@@ -1,3 +1,9 @@
+> **FORK NOTICE (2026-12-14).** This is `mak777uh/cicada3301`, 547 commits ahead of upstream `f08b20b` (2026-10-07) and 35 behind
+> `a571a66` (2026-12-13). The README, `PROBLEM.json` and `KNOWLEDGE.json` below are inherited from upstream `v2026.10.7` and are
+> **stale**: the authoritative state of this fork is [`docs/MAP-STATE.md`](docs/MAP-STATE.md) and
+> [`docs/POSITIVE.md`](docs/POSITIVE.md), and what has been added here is listed in [`FORK-DELTA.md`](FORK-DELTA.md). Read that
+> before believing a claim below.
+
 # Liber Primus
 
 [![CI](https://github.com/Dukotah/cicada3301/actions/workflows/ci.yml/badge.svg)](https://github.com/Dukotah/cicada3301/actions/workflows/ci.yml)
