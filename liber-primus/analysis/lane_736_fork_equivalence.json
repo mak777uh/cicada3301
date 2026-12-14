@@ -1,0 +1,22 @@
+{
+ "serial": {
+  "MARIGOLD": -4.160858,
+  "DESMOSITE": -3.954815,
+  "BEDQUILTS": -4.144377,
+  "STUPEFY": -4.272923,
+  "UNINTERESTED": -4.018577,
+  "OVERSTATES": -4.051703
+ },
+ "forked": {
+  "STUPEFY": -4.272923,
+  "BEDQUILTS": -4.144377,
+  "UNINTERESTED": -4.018577,
+  "OVERSTATES": -4.051703,
+  "DESMOSITE": -3.954815,
+  "MARIGOLD": -4.160858
+ },
+ "identical": true,
+ "width": 32,
+ "seconds_serial": 1.206,
+ "seconds_forked": 0.615
+}

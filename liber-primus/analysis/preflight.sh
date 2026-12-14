@@ -30,6 +30,7 @@ run "control gate report"              python3 analysis/control_gate.py
 run "citation lint"                    python3 analysis/lint_citations.py
 run "tier 1 reader (hash match)"       python3 analysis/c20/read_tier1.py
 run "documented numbers vs artifacts"  python3 analysis/check_doc_numbers.py
+run "runtime rule still in the tree"   python3 analysis/check_runtime_rule.py
 
 rm -f "$log"
 if [ "$fail" -eq 0 ]; then

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 532 claims, 422 experiments.
+Records: 533 claims, 425 experiments.
 
 ## 0. Recorded by experiments
 
@@ -660,6 +660,17 @@ recovers MARIGOLD from a list of 57 English words, first, at every setting tried
 
 - reproduces: `analysis/lane_729_keyword_screen.py`, `analysis/lane_729_keyword_screen.json`, `analysis/lane_731_screen_settings.json`
 - boundary: Why this matters for the withheld tiers and what it does not claim. It does not claim any key for tiers 2 or 3 - it claims that a null over them will mean something, which the quadgram sweep's null did not (that sweep could not recover tier 1 from a list containing MARIGOLD, so it measured itself). The separation also fixes the budget: at width 6 over 400 printed runes a candidate costs 0.010 s, so the full 313 000-word lexicon can be screened in about an hour a tier, and the survivors re-scored at full width. Reopens if: the sweep over tiers 2 and 3 returns a top-ranked word whose decryption does not hash to the committed blocks, which would mean the screen ranks decoys.
+
+**K-INST-293** · `bounded`
+
+Neither withheld tier has a single English word of four to twelve letters for a key. Swept over
+312 976 words with a screen that recovers MARIGOLD from the lexicon it contains - first, by 1.7
+to 5.1 nats - tier 2's best candidate scores -3.955 and tier 3's -4.110 against the true key's
+-2.319 on tier 1, and no candidate matches one of the nineteen committed blocks. The null is now
+informative, which the earlier quadgram sweep's was not.
+
+- reproduces: `analysis/lane_735_tier2.json`, `analysis/lane_735_tier3.json`, `analysis/lane_736_fork_equivalence.json`, `analysis/lane_735_tier2.log`, `analysis/lane_735_tier3.log`
+- boundary: What this rules out and what it leaves. Ruled out: a key that is one dictionary word of length 4-12, used as a repeating cycle with duplications free and interrupters at the printed F - the construction that reads tier 1. Left open, and now the whole of the problem for these tiers: a key of several words, a key longer than twelve letters, a key that is not a word at all, or a different construction for the withheld tiers than for the published one. The screen's own boundary is measured rather than assumed: on tier 1 the impostor band is -4.00 to -19.49 and the truth -2.319, so a key of the tier-1 kind would have stood out; both tiers' best sit at the band's top edge. Reopens if: any of those four shapes is tried and reaches a committed block.
 
 ## 2. Excluded families
 

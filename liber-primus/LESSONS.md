@@ -93,3 +93,13 @@ of the text. The same class of error hides in any no-consumption transition - a 
 
 **Rule.** Assert the count: letters out plus interrupters equals printed runes in. An instrument that cannot
 account for its input is measuring itself.
+
+## 11. Fifteen minutes is the budget, and the run is the problem
+
+The keyword sweep was launched at 244 candidates a second: twenty-one minutes a tier, twice, with a third stage behind it. The
+same code forked over twelve cores - after building the trie in the parent so the children share it - does 1 400 a second and
+four minutes a tier. Nothing about the statistic changed. The only thing the slow version bought was waiting.
+
+**Rule.** Measure throughput on a hundred items first; if the projection is over fifteen minutes, optimise before launching.
+Fork (`analysis/parallel.py`), vectorise, cheapen the statistic *after* measuring that its separation survives, and make the run
+resumable. This is now in `AGENTS.md` and `PROTOCOL.md` 1a, because a rule that lives only in a message is not a rule.

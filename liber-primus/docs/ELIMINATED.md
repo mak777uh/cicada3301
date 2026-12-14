@@ -775,5 +775,9 @@ from a phase that has lost a duplication?
 truth's -2.876, by declaring short fragments words wherever the letters happened to fit ('MOUNPTYPOWHEAE')
 - **EXP-634-C20-COMBINED-REWARDS** — Does the word model plus the book quadgrams beat either alone?
   → No
+- **EXP-637-C20-TIER2-KEYWORD-SWEEP** — Is tier 2's key a single English word of length 4-12, used as MARIGOLD is used on tier 1?
+  → Empty, at the top of the impostor band rather than at a true-key score
+- **EXP-638-C20-TIER3-KEYWORD-SWEEP** — Is tier 3's key a single English word of length 4-12?
+  → Empty the same way
 
-Total: 216 eliminated or failed.
+Total: 218 eliminated or failed.

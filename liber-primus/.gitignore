@@ -1,1 +1,8 @@
 coarse_kernel.so
+analysis/lane_732_stage1_tier*_w*.jsonl
+analysis/lane_732.log
+analysis/lane_734_tier*.jsonl
+analysis/lane_735_tier*_stage1.jsonl
+analysis/lane_735_tier*_stage2.jsonl
+analysis/lane_735_tier*.log
+analysis/lane_732_tier*_top.json

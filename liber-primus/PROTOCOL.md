@@ -24,6 +24,25 @@ Before an experiment that compares a search against a null, compute what the dif
 not move the number - if the plant gap is smaller than the search's own noise - the experiment is insensitive by construction
 and does not get run. When in doubt, run the plant first and quote its gap.
 
+## 1a. Fifteen minutes is the budget, and the run is the problem
+
+Measure throughput on a hundred items before launching a sweep. If the projection is over **fifteen minutes**, stop and make it
+faster first: the work here is parallel and vectorisable, the machine has sixteen cores, and hours spent waiting buy nothing.
+
+In order of what usually pays:
+
+1. **Fork across cores.** Build the read-only state (the trie, the quadgram table, the ciphertext) in the parent, then
+   `mp.get_context("fork").Pool(...)` so children share it copy-on-write. Use `analysis/parallel.py` rather than hand-rolling a
+   pool: `parallel_map(fn, items)`.
+2. **Vectorise.** One numpy operation over a batch beats a Python loop over the batch; a Python beam with width 4 costs
+   microseconds per state, which is the whole cost of a sweep.
+3. **Shrink the statistic, not the search.** A cheaper setting is only acceptable if its separation was measured first - see
+   EXP-636, where width 4 over 300 runes kept the true keyword first by 5.1 nats at a hundredth of the cost.
+4. **Make it resumable**, so an interrupted run is still a result.
+
+Measured once, on this repository's own sweep: single process 244 candidates per second, twenty-one minutes a tier; forked over
+twelve cores 1 400 per second, four minutes a tier. The same code, the same statistic, the same answer.
+
 ## 2. A control passes three tests
 
 It **fires** where the effect is known present, it **stays silent** where the effect is known absent, and it is **specific** -

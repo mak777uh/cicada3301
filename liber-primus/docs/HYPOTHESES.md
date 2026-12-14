@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 34 |
 | ПРОВЕРЕНО | 318 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 120 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 121 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 422 |
-| **всего записей** | **954** |
+| экспериментов всего | 425 |
+| **всего записей** | **958** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -497,6 +497,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-286` | Tier 1's construction is confirmed as MARIGOLD repeated with unconditional per-symbol duplications: searching the placements, with the keyword as the only key material, reproduces the tier's opening… | What the confirmation buys. The 51 unexplained key symbols are no longer a mystery in kind: they are duplications with no trigger (EXP-624, EXP-625), and a search over their placements reconstructs readable Wells from an eight-letter word. That is a complete, if unpolished, generator for tier 1 - 'MARIGOLD, repeated,… | `lane_713_keyword_gate.py` |
 | `K-INST-287` | With quadgrams counted in the maker's own book and the splice count carried in the search state, tier 1 decoded from MARIGOLD alone reaches 13 of 19 committed blocks (from 4), with 8 consecutive bloc… | What this establishes about the construction, and what it does not. Established: the generator is real and now nearly reproduces a tier it was never fitted to - a word, repeated, occasionally doubled, with 8 spliced interrupters - and the decode is driven by hashed evidence for its first 800 runes. Not established: th… | `lane_715_book_model.py` |
 | `K-INST-291` | The sharp per-letter reward for this ciphertext is the count on a node of the word trie together with a probability of ending the word. On that reward a beam reproduces tier 1's exact shape - 1 889 p… | What holds and what does not. Holds: the gap between the true reading (-2.876 nats per rune) and a phase that has lost a duplication (-6.128) is 3.2 nats, measured, so the reward is sharp where the bigram was blind; and the decoder reproduces the reference counts exactly, which no earlier instrument did. Does not hold… | `lane_724_prefix_separation.json` |
+| `K-INST-293` | Neither withheld tier has a single English word of four to twelve letters for a key. Swept over 312 976 words with a screen that recovers MARIGOLD from the lexicon it contains - first, by 1.7 to 5.1… | What this rules out and what it leaves. Ruled out: a key that is one dictionary word of length 4-12, used as a repeating cycle with duplications free and interrupters at the printed F - the construction that reads tier 1. Left open, and now the whole of the problem for these tiers: a key of several words, a key longer… | `lane_735_tier2.json` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
 | `K-INST-45` | A page boundary inside the fifty runes a screen scores halves its margin - z 4.8 to 8.5 where the same key cleanly gives 7.5 to 16 - and because the master's blocks are not the book's pages, roughly… | Planted six-rune keys with a second key taking over at runes 25, 40 and 90: pscreen z 4.8, 8.5 and 12.1 against 7.5 for the clean page; the max-over-windows variant reads 16.1 clean but 4.4 and 4.2 when the boundary splits its windows, since its null rises with the number of windows it may choose from. Nothing in the… | `lane_412_straddle.json` |
@@ -1004,6 +1005,9 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-634-C20-COMBINED-REWARDS` | Does the word model plus the book quadgrams beat either alone? | negative | `` |
 | `EXP-635-C20-KEYWORD-SCREEN-SEPARATION` | Does the prefix-count word model rank a candidate keyword by its best-path score sharply enough to pick the true key out of a list of English words? | pass | `` |
 | `EXP-636-C20-SCREEN-CHEAP-SETTINGS` | How cheap can that screen be made before the separation dies, and therefore what does a sweep of 313 000 candidates cost? | pass | `` |
+| `EXP-637-C20-TIER2-KEYWORD-SWEEP` | Is tier 2's key a single English word of length 4-12, used as MARIGOLD is used on tier 1? | negative | `` |
+| `EXP-638-C20-TIER3-KEYWORD-SWEEP` | Is tier 3's key a single English word of length 4-12? | negative | `` |
+| `EXP-639-C20-FORK-EQUIVALENCE` | Does the forked screen compute the same statistic as the serial one, so that the sweep's numbers can be trusted? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
