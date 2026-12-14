@@ -1,0 +1,11 @@
+{
+ "anchor": 116,
+ "census": {
+  "equal": 1666,
+  "replace": 52,
+  "delete": 92,
+  "insert": 558
+ },
+ "equal_frac": 0.9204419889502763,
+ "longest_run": 68
+}

@@ -1,0 +1,11 @@
+cell L8 L=8 per window -11.5835
+  orientation abc           mean quadgram -11.2904
+  orientation newest_first  mean quadgram -13.0569
+using orientation abc
+pass 1: 1807 changed, blocks 0/19, whole False
+pass 2: 1807 changed, blocks 0/19, whole False
+pass 3: 1807 changed, blocks 0/19, whole False
+pass 4: 1807 changed, blocks 0/19, whole False
+pass 5: 1807 changed, blocks 0/19, whole False
+pass 6: 1807 changed, blocks 0/19, whole False
+best: {'blocks': 0, 'of': 19, 'whole': False, 'pass_no': 6}

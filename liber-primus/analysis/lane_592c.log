@@ -3,3 +3,17 @@ parsed 1889 runes, 79 F interrupters, core 1810, doublets 22 (1.2160 %)
 L=2  per window -13.5917  blocks matched 0/19 (437s)
 L=3  per window -13.5040  blocks matched 0/19 (783s)
 L=4  per window -13.2773  blocks matched 0/19 (1141s)
+L=5  per window -13.5485  blocks matched 0/19 (1511s)
+L=6  per window -13.4908  blocks matched 0/19 (1910s)
+L=7  per window -13.4865  blocks matched 0/19 (2323s)
+L=8  per window -11.5835  blocks matched 0/19 (2780s)
+tier 1 read at lengths 2-8: best per window -11.5835 at length 8, committed blocks matched 0, whole plaintext not matched
+power: plant at length 6 -> found length 6 (true length per window -11.8432, recovery 0.9779, rank 1)
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_592_c20_tier1.py", line 223, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_592_c20_tier1.py", line 190, in main
+    kb = np.asarray(cells_p["L%d" % L_true]["key"], dtype=np.int64)
+                    ~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'L10'

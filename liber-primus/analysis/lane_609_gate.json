@@ -1,0 +1,20 @@
+{
+ "gate": {
+  "planted_skips": 21,
+  "frac": 1.0,
+  "skips": 21,
+  "shifts": 0
+ },
+ "printed": {
+  "frac": 0.17469560614081525,
+  "matches": 330,
+  "skips": 119,
+  "shifts": 13
+ },
+ "core": {
+  "frac": 0.15138121546961325,
+  "matches": 274,
+  "skips": 126,
+  "shifts": 8
+ }
+}

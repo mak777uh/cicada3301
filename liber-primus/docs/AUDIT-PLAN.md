@@ -531,3 +531,28 @@ and this is the third self-referential reference value this fortnight - after th
 mechanism bar of row A. It is now the first thing to check when a lane reports success.
 
 | Continuity for generator streams | **measurable one boundary at a time, and now being measured** (`lane_591`). K-STAT-19 says the stream runs continuously across the body, so every block's slice should start where the stream has arrived, not at index 0, and the whole-body version is out of reach: the repair-aware climb does not separate its own plant at 12 441 runes from period 4 upward (`K-INST-244`, 0.11 nats where period 2 gives 2.83). At one boundary it is in reach, and the instrument is calibrated: a 501-rune pair built continuously reads -11.6713 with the index carried and -12.6669 with both halves restarted at 0, so carrying the index is worth **1.00 nat** when continuity is real and -0.08 nats when it is not (best of 6 families x seeds 0 x 2 signs x 53 pairs). A corpus gain near 1.0 would be a hit; it is **-0.0750** over seeds 0-24 (best of 300 cells, mt19937/6/-1), and the best carried read sits 2.196 nats short of the plant (`K-INST-245`) |
+
+### 2026-12-13 — the sealed tier-1 plaintext is a real book, and that is the whole result
+
+The user named the source of the `lane_592` read: H. G. Wells, *The Time Machine*, chapter I. The book was fetched
+(Gutenberg #35, sha256 `ea5bf4eb`) and transliterated with the repo's own greedy rules, and the naming holds up under
+measurement — **1 666 of 1 810 decode runes (92.0 %) are identical to the book in 153 blocks, the longest 68 runes**
+(`K-INST-250`). A wrong key gives 1/29 agreement, so a 68-rune exact run settles it: the first foreign ciphertext this
+project has ever read has been identified against a public source, and the recovered key stream is confirmed in substance
+by something other than a quadgram.
+
+The tempting consequence — hash the book, take the tier — is closed, and closed by measurement rather than by argument:
+**no 1 889-rune or 1 810-rune window of the 133 699 transliterated runes reproduces the committed plaintext hash or any of
+its 19 real block hashes**, at whole-text, 100-rune block or 89-rune tail level, against all three tiers' slot sets, with
+the interrupters kept or stripped (`K-INST-251`). The checker's own docstring says why: the plaintexts are "plaintext you
+cannot find". So the 92 % is a ceiling of resemblance, not a step on the way — the commitment counts every rune.
+
+Filed open with it (`K-INST-252`): the missing 8 % is a mechanism gap, not a key gap, and the evidence is that the first
+properly gated instrument in this map says so. The exact-fit DP (a monotone alignment of ciphertext onto book under a
+period-8 key with key-skips) recovers **800 of 800 planted runes and exactly 21 of 21 planted skips** — and then explains
+only 15-17 % of the real tier, because the decode sits progressively *behind* the book: drift 0 at the start, +87 runes by
+rune 800, +234 by the end. The printed F runes are not the plaintext's own F letters (1 of 79 lands on one; chance 1.9),
+so the interrupter reading survives unchanged. Two readings remain and the book cannot separate them: the plaintext carries
+the benchmark's own edits, or the construction moves the plaintext cursor in a way the repair model does not express.
+
+| C20 tiers 2-3 | **not attempted, and now for a measured reason.** Tier 1's plaintext is a public book with unknown private edits, so the tier cannot be crossed by recognition, only by exact recovery — and exact recovery of the 92 %-readable tier 1 is the open item `K-INST-252` measures. Attacking tiers 2 and 3 before that mechanism gap is closed would produce three readable texts and three misses |

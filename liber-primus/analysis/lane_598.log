@@ -1,0 +1,11 @@
+page 1: 219 runes, best length 8 at -11.4480 per window (131s)
+page 2: 260 runes, best length 8 at -11.4247 per window (265s)
+page 3: 207 runes, best length 8 at -11.4253 per window (388s)
+page 4: 231 runes, best length 8 at -11.5817 per window (514s)
+page 5: 253 runes, best length 8 at -12.0846 per window (639s)
+page 6: 219 runes, best length 8 at -11.4131 per window (764s)
+page 7: 213 runes, best length 8 at -11.4388 per window (999s)
+page 8: 208 runes, best length 8 at -11.7152 per window (1125s)
+stripped: 1810 runes, whole False, blocks 0/19
+interleaved: 1889 runes, whole False, blocks 0/19
+page-wise read of tier 1: stripped 0/19 blocks, interleaved 0/19, whole False

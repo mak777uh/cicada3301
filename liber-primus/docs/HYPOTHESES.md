@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 24 |
-| ПРОВЕРЕНО | 298 |
+| ОТКРЫТО | 25 |
+| ПРОВЕРЕНО | 300 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 108 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 377 |
-| **всего записей** | **866** |
+| экспериментов всего | 378 |
+| **всего записей** | **870** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -26,6 +26,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-GEN-02` | glibc, other state-generation conventions | 0 % · — | — |
 | `K-GEN-08` | Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails) | **0 %** · — | — |
 | `K-INST-249` | The sealed C20 tier 1 is readable but not yet exact. The 1 024-restart climb returns a plaintext that is continuous English at -11.5835 nats per window (length 8) and the same text at -11.7088 from l… | This is the first time this project has read anything outside its own corpus, and the shape of the result is worth more than the wording: a key recovered blind from a ciphertext whose construction was disclosed but whose keyword was not, producing prose about an incandescent light and silvery bubbles. What it is not i… | `lane_592_c20_tier1_r1024.json` |
+| `K-INST-252` | Against a known plaintext the decode is 92% exact, and the remaining 8% is a mechanism gap, not a key gap: a validated exact-fit search explains only 15-17% of the tier under a fixed book cursor, the… | The exact-fit DP is the first instrument in this project to be gated on a planted control before use: it recovers 800 of 800 planted runes, exactly 21 of 21 planted key-skips and the planted cursor offset, and still explains only a sixth of the real ciphertext - which says the drift is not a search failure. Two readin… | `lane_609_gate.json` |
 | `K-OPEN-01` | A pad or key stream generated from something outside the book (external object, event stream, physical source) | no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01) | — |
 | `K-OPEN-02` | A decoder-blind construction: the true key exists but every beam scores it as noise | upstream R47: with the **correct** key, beam recovery is 0/40 under deletion / silent / two-layer variants, while keyskip is 40/40 · rebuild the decoder around the construction (V-BACK / C11 / C13) | — |
 | `K-OPEN-03` | Running key over texts the ~200-text sweep did not contain | R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus | — |
@@ -251,6 +252,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-243` | The periodic ladder's certification envelope is measured, and it is per (period, block length, budget) rather than a single number. Period 19 certifies a 233-rune block at 512 restarts and a 175-rune… | This is the number that decides where future periodic work goes, and it is non-monotonic in block length, which is the part worth flagging: the 275-rune plants are harder than the 233-rune ones at both 19 and 22 (0.9927 and 0.7273 against 1.0000), so a longer block is not automatically a better-measured one and the bu… | `lane_581_reach_L19.json` |
 | `K-INST-246` | A plant's spliced interrupters must be removed by position, never by value: a ciphertext rune can itself be index 0, so stripping every zero from a printed stream deletes real ciphertext and desynchr… | This is the same defect as the map's other plant errors - a plant that is not of the kind the search looks for measures nothing - but it is worse than them in one way: it fails silently and it fails downward, so an instrument that works looks blind. It also propagates, because the corpus's own convention is to treat e… | `lane_593_filtered_plant.json` |
 | `K-INST-248` | The periodic climb's reach is set by period *and* block size *and* budget, and it shrinks with block size: at 240 runes periods 6 and 12 both recover at 0.98 to 1.00, while at 1 800 runes period 6 ne… | Two consequences, both of them about claims already in the map. First, every periodic null recorded at block scale - K-INST-235, K-INST-236, K-INST-238, K-INST-239 - was certified on 233 to 277 rune cores where this lane measures recovery at 0.98 and above, so those closures are inside the instrument's validated regim… | `lane_593_filtered_plant.json` |
+| `K-INST-250` | The sealed C20 tier-1 plaintext is H. G. Wells, The Time Machine, chapter I. A decode recovered blind from a ciphertext whose construction was not disclosed agrees with the Project Gutenberg text at… | This is the first external text this project has ever read, and the first time a blind decode of a foreign ciphertext has been identified against a public source. The identification matters for two reasons. It confirms the recovered key stream in substance: a wrong key yields 1/29 agreement, so 92% in runs of up to 68… | `lane_600_wells_crib.json` |
+| `K-INST-251` | The committed C20 plaintext is not the public Gutenberg text. No 1 889-rune or 1 810-rune window of the 133 699 transliterated runes of The Time Machine reproduces the tier-1 plaintext hash or any of… | This closes the shortcut route: the tier cannot be crossed by hashing a public book, even though its plaintext is recognisably that book. The benchmark's own checker says why - the plaintexts are 'plaintext you cannot find' - so the plaintext is a private copy, edited or generated, and only an exact recovery from the… | `lane_606_crib_len1889.json` |
 | `K-INST-26` | A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key b… | The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviatio… | `qscreen.py` |
 | `K-INST-27` | Seven completed pages of the six-rune sweep are not evidence: they were screened with a pool of 300 chosen by bigrams alone, which is marginal at exactly the level a true key occupies, so they were b… | The checkpoints held one page per shard (blocks 2, 3, 13, 14, 16, 17, 18) with a best score around -3.5 to -3.9 and zero dictionary pairs. Those values are what the screen was expected to produce; they are not a negative on those pages, because the pool could have excluded the key before decoding. The backups are lane… | `rebased_340.py` |
 | `K-INST-28` | Seven-rune keys are searchable at about three hours a page, not 12.4: a coarse two-window quadgram pass keeps the key (control at rank 1) and runs at 1.6 million keys per second, and only its survivo… | 29^7 = 1.7e10 keys. Coarse pass: two windows, best of shifts 0/1, pool of 100 000 of the whole space, 1.6e6 keys/s measured on the control. Fine pass: three windows on the survivors, then dp_key on 300; the quadgram channel margin (18-25 sd against the 5.4 sd bar for a keep of 300 out of 1.7e10) makes that sound. The… | `lane_376_seven_keys.py` |
@@ -916,6 +919,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-589-C20-TIER1` | C20 tier 1 is an external sealed benchmark: a periodic-keyword Vigenere through an LP2 doublet filter with F interrupters, 1 889 printed runes, plain… | negative | `` |
 | `EXP-590-CLIMB-REACH` | The sealed tier is 1 810 runes and the ladder's plants are 240. Does the climb read a plant of the tier's own shape at the tier's own size, with and… | negative | `` |
 | `EXP-591-C20-TIER1-READ` | The 1 024-restart sweep of the sealed C20 tier 1 changed the answer: one cell read at -11.58 nats per window, which is plaintext level, while the 128… | inconclusive | `` |
+| `EXP-592-C20-WELLS-CRIB` | The C20 tier-1 decode is continuous English and the user identified it as H. G. Wells, The Time Machine, chapter I. If that is right, the tier's comm… | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

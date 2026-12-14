@@ -1,0 +1,149 @@
+{
+  "cells": {},
+  "interleaved": {
+    "blocks": 0,
+    "of": 19,
+    "runes": 1889,
+    "whole": false
+  },
+  "maxlen": 14,
+  "pages": [
+    {
+      "key": [
+        24,
+        4,
+        10,
+        6,
+        3,
+        20,
+        23,
+        19
+      ],
+      "length": 8,
+      "page": 1,
+      "per_window": -11.448,
+      "runes": 219
+    },
+    {
+      "key": [
+        24,
+        4,
+        10,
+        6,
+        3,
+        20,
+        23,
+        19
+      ],
+      "length": 8,
+      "page": 2,
+      "per_window": -11.4247,
+      "runes": 260
+    },
+    {
+      "key": [
+        23,
+        19,
+        24,
+        4,
+        10,
+        6,
+        3,
+        20
+      ],
+      "length": 8,
+      "page": 3,
+      "per_window": -11.4253,
+      "runes": 207
+    },
+    {
+      "key": [
+        3,
+        20,
+        23,
+        19,
+        24,
+        4,
+        10,
+        6
+      ],
+      "length": 8,
+      "page": 4,
+      "per_window": -11.5817,
+      "runes": 231
+    },
+    {
+      "key": [
+        4,
+        10,
+        6,
+        3,
+        20,
+        23,
+        19,
+        24
+      ],
+      "length": 8,
+      "page": 5,
+      "per_window": -12.0846,
+      "runes": 253
+    },
+    {
+      "key": [
+        10,
+        6,
+        3,
+        20,
+        23,
+        19,
+        24,
+        4
+      ],
+      "length": 8,
+      "page": 6,
+      "per_window": -11.4131,
+      "runes": 219
+    },
+    {
+      "key": [
+        20,
+        23,
+        19,
+        24,
+        4,
+        10,
+        6,
+        3
+      ],
+      "length": 8,
+      "page": 7,
+      "per_window": -11.4388,
+      "runes": 213
+    },
+    {
+      "key": [
+        24,
+        4,
+        10,
+        6,
+        3,
+        20,
+        23,
+        19
+      ],
+      "length": 8,
+      "page": 8,
+      "per_window": -11.7152,
+      "runes": 208
+    }
+  ],
+  "restarts": 512,
+  "stripped": {
+    "blocks": 0,
+    "of": 19,
+    "runes": 1810,
+    "whole": false
+  },
+  "tier": "1",
+  "verdict": "page-wise read of tier 1: stripped 0/19 blocks, interleaved 0/19, whole False"
+}

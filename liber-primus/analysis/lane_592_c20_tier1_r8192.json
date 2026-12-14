@@ -1,4 +1,20 @@
 {
+  "best": {
+    "blocks_matched": 0,
+    "key": [
+      20,
+      23,
+      19,
+      24,
+      4,
+      10,
+      6,
+      3
+    ],
+    "length": 8,
+    "per_window": -11.5835,
+    "whole": false
+  },
   "cells": {
     "L2": {
       "blocks_matched": 0,
@@ -45,6 +61,51 @@
       ],
       "length": 5,
       "per_window": -13.5485
+    },
+    "L6": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        14,
+        19,
+        24,
+        4,
+        10,
+        11
+      ],
+      "length": 6,
+      "per_window": -13.4908
+    },
+    "L7": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        4,
+        10,
+        6,
+        3,
+        7,
+        25,
+        13
+      ],
+      "length": 7,
+      "per_window": -13.4865
+    },
+    "L8": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        20,
+        23,
+        19,
+        24,
+        4,
+        10,
+        6,
+        3
+      ],
+      "length": 8,
+      "per_window": -11.5835
     }
   },
   "committed_sha256": "f972650977c47049dd478842d11af41fc87c4fd3e958319313dfdcffc68789b4",
@@ -55,6 +116,19 @@
   "file_sha256": "f972650977c47049dd478842d11af41fc87c4fd3e958319313dfdcffc68789b4",
   "integrity": true,
   "parsed_runes": 1889,
+  "power": {
+    "L6": {
+      "found_length": 6,
+      "found_per_window": -11.8432,
+      "rank_of_true": 1,
+      "recovery_at_true_length": 0.9779,
+      "runes": 1810,
+      "seconds": 2993.6,
+      "true_length": 6,
+      "true_length_per_window": -11.8432
+    }
+  },
   "printed_runes": 1889,
-  "tier": "1"
+  "tier": "1",
+  "verdict": "tier 1 read at lengths 2-8: best per window -11.5835 at length 8, committed blocks matched 0, whole plaintext not matched"
 }
