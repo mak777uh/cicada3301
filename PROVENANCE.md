@@ -29,6 +29,28 @@ copies, not independent corroboration. To confirm you have the origin, check tha
 A fork that has *diverged* (added its own analysis) should say so and date it; a fork that is
 byte-identical is a mirror and carries this file's provenance unchanged.
 
+## 1a. Divergence of record — this tree (added 2026-12-14)
+
+This checkout is the fork **`mak777uh/cicada3301`**, and by the rule in §1 it declares itself here.
+
+| | |
+|---|---|
+| Canonical origin, unchanged | `Dukotah/cicada3301`, base commit `f08b20b` (2026-10-07, tag `v2026.10.7`) |
+| Diverged | 2026-10-07 |
+| Divergence size | **547 commits ahead, 35 behind** `upstream/master` (latest upstream `a571a66`, 2026-12-13), measured with `git rev-list --left-right --count` |
+| Full statement | [`FORK-DELTA.md`](FORK-DELTA.md) |
+
+What the fork adds, in one line each: the sealed C20 benchmark **tier 1 solved and checker-verified** (key `MARIGOLD`, 19/19
+committed blocks, `liber-primus/analysis/c20/`); a **Lean 4 formal core** (`liber-primus/lean/lp2/`, strict-filter exclusion and
+plaintext-compatibility, kernel-checked); a **map ledger** of 967 records with generated state (`liber-primus/analysis/map-ledger.jsonl`,
+`liber-primus/docs/MAP-STATE.md`); **instrument discipline** as executable gates (12 preflight checks, nine planted defects, oracle
+self-test, plant-and-recover); and a resolution of round-27's open `HIT-CANDIDATE` vs `STATUS` conflict with a re-score
+(`liber-primus/analysis/round27/ROUND27-S2-FLAG-RESOLUTION.md`) plus a pinned, verified panel
+(`liber-primus/analysis/round27/P1-engine/PANEL-PIN.md`).
+
+What it does **not** change: the priority claim over the negative map, the methods or the oracle, which remain the origin's, and
+the statement that the Liber Primus is not solved — LP2 pages 0-54 are still unsolved in this tree.
+
 ---
 
 ## 2. What this archive claims priority over

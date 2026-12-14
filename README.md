@@ -22,14 +22,14 @@ that first proves it can find the answers we already know.
 |---|---|---|
 | 1 | [`liber-primus/PROBLEM.json`](liber-primus/PROBLEM.json) | The problem stated machine-readably: the alphabet, the ciphertext pinned by SHA-256, the measured statistics, the acceptance criteria, and which regions of the search space are already eliminated. |
 | 2 | [`liber-primus/verify_solution.py`](liber-primus/verify_solution.py) | **The oracle.** Think you solved it? Submit a key and get a mechanical verdict against criteria fixed in advance. Run `--selftest` first — it proves the judge accepts a known-good key and rejects a wrong one. |
-| 3 | [`liber-primus/LEDGER.json`](liber-primus/LEDGER.json) | Every hypothesis ever tested here, with its threshold, its coverage bound, whether its positive control passed, and what would reopen it. Query it instead of reading forty documents. |
+| 3 | [`liber-primus/analysis/map-ledger.jsonl`](liber-primus/analysis/map-ledger.jsonl) | The live registry: 967 records (536 claims, 431 experiments), each with an epistemic status, an experiment id and a pinned artifact. Read [`liber-primus/docs/MAP-STATE.md`](liber-primus/docs/MAP-STATE.md) for the generated overview. `liber-primus/LEDGER.json` (172 records, 2026-08-24) is an **archived snapshot** — do not start there. |
 | 4 | [`liber-primus/benchmark/`](liber-primus/benchmark/) | Plant-and-recover gates. **Run these before trusting any null you produce.** |
 | 5 | [**`PAPER.md`**](PAPER.md) | **The write-up.** What ~10¹⁰ pre-registered decode attempts actually measured, the four instrument defects that bounded them, the three terminal verdicts this archive has retracted, and the generalisable lesson. Start here if you want the argument rather than the data. |
 
 ```bash
 python3 liber-primus/tests/validate.py            # 1. the rig reproduces known solves
 python3 liber-primus/verify_solution.py --selftest # 2. the judge is itself validated
-jq -r '.entries[] | select(.status=="never-run") | .id' liber-primus/LEDGER.json  # 3. what's open
+jq -r 'select(.kind=="claim") | select(.epistemic=="open") | .id' liber-primus/analysis/map-ledger.jsonl  # 3. what's open
 ```
 
 **Three things this repo learned the expensive way. They will save you months:**
@@ -186,7 +186,7 @@ human calligrapher following a "never write the same rune twice" rule by hand. S
 | **Everything tried and why it's dead** — the complete index | [`liber-primus/ELIMINATION-LEDGER.md`](liber-primus/ELIMINATION-LEDGER.md) |
 | **To attack LP2 yourself** — verified facts + reproduce commands | [`liber-primus/SOLVERS-DOSSIER.md`](liber-primus/SOLVERS-DOSSIER.md) |
 | **The map of all analysis scripts** | [`liber-primus/analysis/README.md`](liber-primus/analysis/README.md) |
-| **The machine-readable falsification ledger** — every lane, status, control, coverage bound, as JSON | [`liber-primus/LEDGER.json`](liber-primus/LEDGER.json) · [`liber-primus/analysis/handoff/LEDGER-README.md`](liber-primus/analysis/handoff/LEDGER-README.md) |
+| **The machine-readable falsification ledger** — every lane, status, control, coverage bound, as JSON | [`liber-primus/analysis/map-ledger.jsonl`](liber-primus/analysis/map-ledger.jsonl) (live, 967 records) · [`liber-primus/docs/MAP-STATE.md`](liber-primus/docs/MAP-STATE.md) (generated) · [`liber-primus/LEDGER.json`](liber-primus/LEDGER.json) (archived 2026-08-24 snapshot) |
 | **The 2026-08 attack loop** — Rounds 1–8, pre-registered | [`research/LEDGER.md`](research/LEDGER.md) · [`research/DEAD_ENDS.md`](research/DEAD_ENDS.md) |
 | **Rounds 9–12** — multi-lens armada, number channel, red-team | [`liber-primus/analysis/round10/SYNTHESIS.md`](liber-primus/analysis/round10/SYNTHESIS.md) · [`liber-primus/analysis/round11/SYNTHESIS.md`](liber-primus/analysis/round11/SYNTHESIS.md) · [`liber-primus/analysis/round12/`](liber-primus/analysis/round12/) |
 | **Round 16** — derived-keystream armada (KDF, PRNG family, F-01, A-03, zeroFP, scorer) | [`liber-primus/analysis/round16/SYNTHESIS.md`](liber-primus/analysis/round16/SYNTHESIS.md) |

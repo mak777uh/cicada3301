@@ -1,0 +1,32 @@
+{
+ "as_of": "2026-12-14",
+ "as_of_utc": "2026-12-14T20:30:00Z",
+ "running": [],
+ "measured_by": "ps aux in WSL: no grind27, pscreen or lane process alive at the timestamp above",
+ "parked": [
+  {
+   "what": "R27-S2 grind (exact relation, 2^32 seeds)",
+   "coverage": "1895728884 of 4294967296 seeds = 0.441383776",
+   "state_file": "liber-primus/analysis/round27/P1-engine/run/STATUS.json",
+   "resumable": true,
+   "blocker": "none now: the panel is pinned and verified (analysis/round27/P1-engine/PANEL-PIN.md), so the December rebuild blocker does not apply to this tree",
+   "adjudication_debt": "none: the only claim-bar crosser, seed 35563892, is resolved in analysis/round27/ROUND27-S2-FLAG-RESOLUTION.md (relation-invariant decode, zero skips, same object the oracle killed)"
+  },
+  {
+   "what": "R27-S1 grind (pair relation, 2^32 seeds)",
+   "coverage": "complete",
+   "state_file": "liber-primus/analysis/round27/P1-engine/run/STATUS.json",
+   "resumable": false,
+   "verdict": "NULL, three claim-bar crossers all adjudicated NOISE-CROSSER"
+  }
+ ],
+ "finished_this_month": [
+  "C20 tier 1 solved and checker-verified (analysis/c20/)",
+  "C20 tiers 2 and 3 swept over 312 976 keywords each, both empty at the top of the impostor band (K-INST-293)"
+ ],
+ "stale_statements_now_corrected": [
+  "llms.txt said 'nothing in the archive is currently running' with an October date - true, but undated",
+  "AGENTS.md (root) said the same at the Round-30 epoch",
+  "AUDIT-PLAN.md row 2 called the 16/17/18 corpus reads 'running' while its own text says they finished at 56/56"
+ ]
+}

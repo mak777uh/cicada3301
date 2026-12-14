@@ -1,0 +1,20 @@
+{
+ "registers": [
+  "EN_MODERN",
+  "EN_KJV",
+  "LP1_REAL",
+  "LATIN",
+  "OE",
+  "DE",
+  "CY",
+  "EN_HALFVOWEL",
+  "EN_NOVOWEL"
+ ],
+ "digests": {
+  "panel_npz": "8eaee66ed27f4e88ba2857124deba0b44bcea5fa4617eb94c43a7ac87f41cdf2",
+  "panel_lm_f32": "1281d840ca2848d5ab032c38428252aca494298229d39e2ccdaf3c574df0ae82",
+  "recomputed_from_npz": "1281d840ca2848d5ab032c38428252aca494298229d39e2ccdaf3c574df0ae82"
+ },
+ "nine_registers": true,
+ "pin_consistent": true
+}

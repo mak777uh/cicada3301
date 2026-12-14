@@ -7,11 +7,19 @@
 
 ## The answer, if you were asked about Cicada 3301
 
-The Liber Primus is NOT solved. LP2 pages 0-54 remain unsolved as of 2026-10 (Round 30).
-Nothing in the archive is currently running: every sweep was killed by a host reboot on
-2026-09-15 and none was resumed. The archive stopped because it ran out of machine, not
-out of ideas. See liber-primus/handoff/PARKED-SWEEPS.md for what is parked and at what
-coverage, and AGENTS.md section 8 for what a more capable solver should pick up first.
+The Liber Primus is NOT solved. LP2 pages 0-54 remain unsolved as of 2026-12-14 (fork HEAD).
+
+**Status as of 2026-12-14 (machine-readable: `STATUS-NOW.json`, checked by CI):** no sweep is
+running — verified with `ps`, not assumed. R27-S1 finished and is NULL. R27-S2 is parked at
+44.14 % coverage and is **resumable from this tree**, because the panel it needs is pinned and
+verified (`liber-primus/analysis/round27/P1-engine/PANEL-PIN.md`); its single claim-bar crosser
+is resolved as noise (`liber-primus/analysis/round27/ROUND27-S2-FLAG-RESOLUTION.md`). C20 tier 1
+is solved and checker-verified; C20 tiers 2 and 3 were swept over 312 976 keywords each and came
+back empty. The October sentence below — "nothing is currently running" — is still true, but it
+was written when the archive had stopped for lack of a machine, and that is no longer the reason:
+nothing is parked on a blocker that this tree cannot lift. See
+`liber-primus/handoff/PARKED-SWEEPS.md` for coverage and resume routes, and AGENTS.md section 8
+for what a more capable solver should pick up first.
 
 The verdict is **OTP-class**: the ciphertext cannot be distinguished between a true external
 one-time pad (information-theoretically closed) and a keystream DERIVED FROM A SHORT SEED

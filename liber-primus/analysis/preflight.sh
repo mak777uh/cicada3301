@@ -36,6 +36,9 @@ run "inherited rig: solved pages"      python3 tests/validate.py
 run "oracle self-test"                 python3 verify_solution.py --selftest
 run "plant-and-recover gates"          python3 analysis/run_bench.py
 run "null.py doctests (length law)"    python3 -m doctest benchmark/null.py
+run "panel pin (round 27)"             python3 analysis/lane_744_panel_pin.py
+run "grind27 patch compiles"           python3 analysis/lane_745_grind_compile.py
+run "status consistency"               python3 analysis/check_status_consistency.py
 
 rm -f "$log"
 if [ "$fail" -eq 0 ]; then

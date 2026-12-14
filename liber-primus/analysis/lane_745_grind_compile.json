@@ -1,0 +1,12 @@
+{
+ "compile_exit": 0,
+ "errors": [],
+ "checks": {
+  "append_hit_line": true,
+  "count_hit_lines": true,
+  "restore_hits": true,
+  "status_reads_disk": true,
+  "resume_restores": true
+ },
+ "ok": true
+}

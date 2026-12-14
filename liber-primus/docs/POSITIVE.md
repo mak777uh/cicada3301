@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 536 claims, 431 experiments.
+Records: 540 claims, 435 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3802,6 +3802,38 @@ under both anti-repeat models, and has 0 candidates
 - reproduces: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`
 - boundary: `pnotisdev/cicada3301`, STATUS.md generated from docs/registry.toml, updated 2026-10-21: 56 families excluded, 33 partly, 3 untestable at LP2's effect size, 8 open, 23 phenomena observed, and 'Candidates that survived whole-section verification: 0'. It states its own corpus as 'LP2 (sections 0.7-0.15, 12,956 runes)', which is ours. Its skip model is the same 81% we measured as 80.7%, and its Rust `kscreen` engine is described as measuring 'IoC under both anti-repeat models'. Consequence for us: K-STAT-20 and K-EX-18 are independent re- derivations of a known effect, not discoveries, and no lane of ours should spend more time establishing the suppression
 
+## 7. Round 27 and the engine
+
+**K-INST-297** · `established`
+
+Round 27's open conflict is resolved by measurement: seed 35563892 was genuinely re-flagged by
+lane S2 under the exact relation (pmax 7.6707232992600876, reproduced to the last digit with
+zero skips in the optimal path), and STATUS.json's n_claim_bar_hits: 0 is an artifact of an in-
+memory counter that a restart zeroes and a resume never restores. S2 at 44.14 % coverage has no
+live candidate and no adjudication debt.
+
+- reproduces: `analysis/lane_742_round27_rescore.json`, `analysis/round27/ROUND27-S2-FLAG-RESOLUTION.md`, `analysis/round27/ORACLE-35563892.md`
+- boundary: The evidence chain, and the part that is stronger than the audit's reading. Identity of pmax across skip budgets 8, 3 and 0 is not a coincidence to be explained by physics - the decode takes **no skips**, so the skip budget cannot affect it, and the relation lives only in that budget. The counter's zero is likewise structural, not accidental: load_lane_state() restores cursors, seeds_done, n_candidates, best_pmax and best_word, and not the hit list, while the flagged seed sits 284M behind its band's resumed cursor - so no later checkpoint can ever see it again. The consequence stands: the only claim-bar crosser of S2 is the decode the oracle killed on 2026-09-07, and resuming S2 requires no adjudication first. Reopens if: a re-score under a relation that changes more than the skip budget returns a different pmax - which this write-up does not cover.
+
+**K-INST-298** · `established`
+
+The round-27 panel is usable on a fresh host without the lost Welsh corpus: panel.npz loads all
+nine registers and its recomputed float32 export matches the committed panel_lm.f32 bit for bit.
+Variant (a) - pin the artifact - is in force and enforced by preflight; only *rebuilding* the
+panel remains blocked on CY.
+
+- reproduces: `analysis/lane_744_panel_pin.json`, `analysis/round27/P1-engine/PANEL-PIN.md`
+- boundary: What this does and does not settle. It settles that the instrument the bars were computed against is the instrument present, so R27-S2 is resumable from this tree and the December 'cannot resume here' blocker no longer applies - the re-score in K-INST-297 ran through this panel. It does not settle reproducibility from corpora: CY (524 561 B) is still missing, so variant (b) would change every Gumbel bar and is not taken. The distiction to keep straight is build-versus-use, and it is the reason the blocker was over-read.
+
+**K-INST-299** · `bounded`
+
+The engine's hit accounting is patched so that a restart cannot desynchronise the counter from
+the flag: an append-only per-lane hits_<lane>.jsonl, a STATUS count read from that file, and a
+resume that rebuilds the in-memory counter from it. It compiles clean; it has not been run.
+
+- reproduces: `analysis/lane_743_hits_persistence.py`, `analysis/lane_745_grind_compile.json`
+- boundary: Bounded, and why. A clean compile with -Wall -Wextra proves the patch is well-formed C and that its symbols resolve; the preflight check asserts the five structural pieces are present. It does not prove the log's runtime behaviour - that would need a live lane against the panel, which this image cannot run. Until such a run exists, the honest status is 'the defect class is addressed in code and unproven at runtime', and that is what this claim says. Reopens to established when a resumed lane shows the counter matching the log.
+
 ## 8. Instruments, bars and calibration
 
 **K-INST-12** · `established`
@@ -3955,6 +3987,16 @@ write to an absolute path, which process isolation does not prevent.
 
 - reproduces: `verify_solution.py`, `analysis/lane_738_oracle_symmetry.json`, `analysis/run_bench.py`
 - boundary: Two fixes, both with their size written down. The null: judge_keystream used four decoder variants and null_band one, so a candidate had a selection advantage; both now share CANDIDATE_VARIANTS, and the mean null rose from -7.365 to -7.222 while the maximum did not move (-6.820). The isolation: exec_module in-process became a child interpreter with -I, a scratch cwd, RLIMIT_CPU/AS/FSIZE/NPROC, and a keystream passed by file, verified with three modules including one that prints and one that writes outside its cwd. Left open on purpose, not dropped: F7 of the audit (cumulative-score length confound in beam_decode, scoped by the audit itself to short or marginal heads) and its suggestion to read the lag-2 bleed as a prediction of the rejection sampler - both are worth doing and neither was done here.
+
+**K-INST-300** · `established`
+
+The four legibility defects of 2026-12 are fixed and guarded: CI badge names this fork, the
+newcomer's ledger pointer is the live registry rather than the archived snapshot, running-status
+claims are generated from STATUS-NOW.json and checked against it, and PROVENANCE.md declares the
+divergence it demands of itself. The status guard was seen red before green.
+
+- reproduces: `analysis/check_status_consistency.py`, `STATUS-NOW.json`, `PROVENANCE.md`, `FORK-DELTA.md`
+- boundary: Why this is filed as an instrument claim rather than housekeeping. The drift it fixes is the same failure mode the project wrote PARKED-SWEEPS about, mirrored: prose asserting a state the artifacts contradict, which is how a later reader skips a live branch or trusts a dead one. The guard makes the class mechanically detectable - it fails if a document's STATUS-NOW marker date differs from the JSON, if a document stops pointing at the JSON, or if AUDIT- PLAN calls a lane 'running' while the JSON's running list is empty. AUDIT-PLAN row 2 was corrected in place with a date rather than quietly, per the project's superseded-culture.
 
 ## audit flags
 

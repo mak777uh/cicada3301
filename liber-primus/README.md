@@ -2,11 +2,12 @@
 > `a571a66` (2026-12-13). The README, `PROBLEM.json` and `KNOWLEDGE.json` below are inherited from upstream `v2026.10.7` and are
 > **stale**: the authoritative state of this fork is [`docs/MAP-STATE.md`](docs/MAP-STATE.md) and
 > [`docs/POSITIVE.md`](docs/POSITIVE.md), and what has been added here is listed in [`FORK-DELTA.md`](FORK-DELTA.md). Read that
-> before believing a claim below.
+> before believing a claim below. What is running right now lives in [`../STATUS-NOW.json`](../STATUS-NOW.json) —
+> `STATUS-NOW: 2026-12-14`, nothing running, checked by CI, not by prose.
 
 # Liber Primus
 
-[![CI](https://github.com/Dukotah/cicada3301/actions/workflows/ci.yml/badge.svg)](https://github.com/Dukotah/cicada3301/actions/workflows/ci.yml)
+[![CI](https://github.com/mak777uh/cicada3301/actions/workflows/ci.yml/badge.svg)](https://github.com/mak777uh/cicada3301/actions/workflows/ci.yml)
 
 The runic "First Book" that the 2014 Cicada 3301 puzzle pointed to as the ongoing
 challenge. ~58 pages in the **Gematria Primus** runic alphabet (each rune maps to

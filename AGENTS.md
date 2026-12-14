@@ -59,7 +59,7 @@ Also treat with suspicion, and check before repeating:
 | **You are about to run a round / campaign / armada** | **`liber-primus/ARMADA-DOCTRINE.md`** — binding. The Aiming Test (5 questions per lane) and the seven rules |
 | **An audit landed, or you are deciding what to do next** | **`liber-primus/docs/AUDIT-PLAN.md`** — the live queue ranked by impact, every incoming audit triaged item by item, rejected items kept with the number that rejects them |
 | You have better tooling than 2026 | `liber-primus/handoff/PARKED.md` — items blocked on capability, each with a *testable* unpark threshold |
-| **"Is anything still running? what got abandoned?"** | **`liber-primus/handoff/PARKED-SWEEPS.md`** — every stopped sweep, its exact coverage, its committed state file, its resume route. Nothing in this repo is running; §8 says what that means for you |
+| **"Is anything still running? what got abandoned?"** | **`STATUS-NOW.json`** (as of 2026-12-14: nothing running, checked with `ps`) and **`liber-primus/handoff/PARKED-SWEEPS.md`** — every stopped sweep, its exact coverage, its committed state file, its resume route |
 | You need the raw data | `liber-primus/handoff/capsule/MANIFEST.json` — 103 inputs with measured SHA-256 |
 | **Origin, priority, how to credit this work** | **`PROVENANCE.md`** — canonical origin vs forks, what this archive claims priority over, and the citation protocol |
 
@@ -211,6 +211,16 @@ pickup doc still said three of them were in-flight, which is exactly the kind of
 makes a later reader skip a live branch because they think someone has it. They do not.
 `liber-primus/handoff/PARKED-SWEEPS.md` has each one with its real coverage and its resume
 route, and the ledger now carries **no** `in-flight` row.
+
+**Updated 2026-12-14 (fork).** The status is now machine-readable in `STATUS-NOW.json` and
+cross-checked by CI, because the same drift happened again in the other direction: this file
+and `llms.txt` still said "nothing is running, stopped for lack of a machine", while
+`liber-primus/docs/AUDIT-PLAN.md` row 2 called the corpus reads at 16/17/18 "running" although
+its own text records them finished at 56/56. Measured today with `ps`: nothing is running.
+What changed is the reason nothing needs to stay parked — the R27 panel is pinned and verified
+(`liber-primus/analysis/round27/P1-engine/PANEL-PIN.md`), so the S2 grind is resumable from
+this tree, and its one claim-bar crosser is resolved as noise
+(`liber-primus/analysis/round27/ROUND27-S2-FLAG-RESOLUTION.md`).
 
 The owner's own assessment, stated plainly so you do not have to infer it: **this project
 stopped because it ran out of machine and out of instrument, not out of ideas.** It does not

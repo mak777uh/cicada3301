@@ -770,6 +770,54 @@ static void write_hits_file(const Lane *ln) {
     rename(tp, p);
 }
 
+
+/* --- persistent hit accounting (round-27 post-mortem, 2026-12-14) -------------------------------
+ * G_NHITS lives in memory and is zeroed at lane start, while the hit list is persistent, so a restart made STATUS.json report
+ * zero hits while HIT-CANDIDATE.json still flagged one. The log below is the source of truth: append-only, fsynced, re-read on
+ * resume. n_claim_bar_hits in STATUS comes from the file, not from the counter.
+ */
+static void append_hit_line(const Lane *ln, uint64_t seed, double pmax) {
+    char p[1200]; snprintf(p, sizeof p, "%s/hits_%s.jsonl", G_RUNDIR, ln->name);
+    FILE *f = fopen(p, "a");
+    if (!f) return;
+    fprintf(f, "{\"lane\": \"%s\", \"seed\": %llu, \"pmax\": %.17g}\n",
+            ln->name, (unsigned long long)seed, pmax);
+    fflush(f);
+    fsync(fileno(f));
+    fclose(f);
+}
+
+static int count_hit_lines(const Lane *ln) {
+    char p[1200]; snprintf(p, sizeof p, "%s/hits_%s.jsonl", G_RUNDIR, ln->name);
+    FILE *f = fopen(p, "r");
+    if (!f) return 0;
+    int n = 0, c;
+    while ((c = fgetc(f)) != EOF) if (c == '\n') n++;
+    fclose(f);
+    return n;
+}
+
+/* rebuild G_NHITS/G_HITS from the log: the in-memory counter starts at zero on every process */
+static void restore_hits(const Lane *ln) {
+    char p[1200]; snprintf(p, sizeof p, "%s/hits_%s.jsonl", G_RUNDIR, ln->name);
+    FILE *f = fopen(p, "r");
+    if (!f) return;
+    char line[512];
+    int seen = 0;
+    while (fgets(line, sizeof line, f)) {
+        unsigned long long seed = 0; double pmax = 0.0;
+        const char *sp = strstr(line, "\"seed\":");
+        const char *pp = strstr(line, "\"pmax\":");
+        if (!sp || !pp) continue;
+        seed = strtoull(sp + 7, NULL, 10);
+        pmax = strtod(pp + 7, NULL);
+        seen++;
+        if (G_NHITS < MAX_HITS) { G_HITS[G_NHITS].seed = seed; G_HITS[G_NHITS].pmax = pmax; G_NHITS++; }
+    }
+    fclose(f);
+    if (seen) printf("restored %d claim-bar hit(s) from hits_%s.jsonl (memory counter was 0)\n", seen, ln->name);
+}
+
 static void write_status(const Lane *ln, int final) {
     char p[1200]; snprintf(p, sizeof p, "%s/STATUS.json", G_RUNDIR);
     char tp[1220]; snprintf(tp, sizeof tp, "%s.tmp", p);
@@ -777,6 +825,7 @@ static void write_status(const Lane *ln, int final) {
     if (!f) return;
     uint64_t done = 0, cov = 0, cand = 0;
     double best = -1e30; uint64_t bw = 0;
+    int nhits_disk = count_hit_lines(ln);          /* the log is the source of truth, not G_NHITS */
     for (int i = 0; i < G_NW; i++) {
         done += G_W[i].seeds_done;
         cov  += G_W[i].cursor - G_W[i].band_start;
@@ -812,10 +861,11 @@ static void write_status(const Lane *ln, int final) {
     fprintf(f, " ],\n \"aggregate\": {\"seeds_done\": %llu,"
                " \"lane_words_covered\": %llu, \"lane_coverage_fraction\": %.9f,"
                " \"best_pmax\": %.17g, \"best_word\": %llu, \"n_candidates\": %llu,"
-               " \"n_claim_bar_hits\": %d, \"throughput_seeds_per_s\": %.1f},\n",
+               " \"n_claim_bar_hits\": %d, \"n_claim_bar_hits_memory\": %d,"
+               " \"throughput_seeds_per_s\": %.1f},\n",
             (unsigned long long)done, (unsigned long long)cov,
             (double)cov / (double)(ln->to - ln->from), best, (unsigned long long)bw,
-            (unsigned long long)cand, G_NHITS, thr);
+            (unsigned long long)cand, nhits_disk, G_NHITS, thr);
     fprintf(f, " \"final_flush\": %s, \"updated_unix\": %ld\n}\n",
             final ? "true" : "false", (long)time(NULL));
     fclose(f);
@@ -918,6 +968,7 @@ static int run_lane(const Lane *ln, double seconds) {
     memset(G_HIST, 0, sizeof(uint64_t) * (size_t)G_NW * HIST_BINS);
     G_NTOP = 0; G_NHITS = 0;
     load_lane_state(ln);
+    restore_hits(ln);
 
     uint64_t pre_done = 0;
     for (int i = 0; i < G_NW; i++) pre_done += G_W[i].seeds_done;
@@ -982,6 +1033,7 @@ static int run_lane(const Lane *ln, double seconds) {
                     W->n_cand++;
                     if (o.pmax >= ln->claim_bar && G_NHITS < MAX_HITS) {
                         G_HITS[G_NHITS].seed = w; G_HITS[G_NHITS].pmax = o.pmax; G_NHITS++;
+                        append_hit_line(ln, w, o.pmax);
                         write_hits_file(ln);
                         printf("*** claim-bar candidate (KEEP SWEEPING): lane %s seed %llu "
                                "pmax %.9f >= %.9f -- FLAGGED-FOR-ORACLE pending Python "
