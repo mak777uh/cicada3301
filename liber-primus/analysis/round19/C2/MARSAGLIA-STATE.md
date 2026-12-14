@@ -75,14 +75,17 @@ count from a memory-capped three to twelve, and later to fifteen.
 
 Two inefficiencies were then measured rather than assumed, and both were fixed mid-flight:
 
-- **Idle capacity.** Twelve workers on a sixteen-core host left a quarter of the machine unused, while memory sat at ~4.3 GB available
-  because every pad unit is 10 MB and the 634 MB image is shared through the page cache. Fifteen workers now run, and the per-unit cost
-  (~126 CPU-s, measured from the log: 10 units in 101 s, 29 in 290 s, 79 in 926 s at twelve workers) puts the remaining 461 pad units at
-  roughly 1.1 h of wall clock instead of 1.4 h.
+- **The worker count, corrected twice.** Twelve workers on what `nproc` reports as sixteen CPUs left memory at ~4.3 GB available, so the
+  count was raised to fifteen — and that was wrong for a reason worth recording: the host is an i7-10700 with **eight physical cores and
+  sixteen threads**, not sixteen cores. Measured throughput settles it: 0.099–0.100 units per second at twelve workers and 0.100 at fifteen
+  (15 units in 150 s) — no gain, because the ceiling is the eight physical cores. Twelve is therefore the right setting: same throughput, and
+  three threads stay free, which is what lets the gates and the next lane run while the sweep runs instead of pausing it. Per-unit cost is
+  ~126 CPU-seconds, measured from the log (10 units in 101 s, 29 in 290 s, 79 in 926 s at twelve workers), so the remaining 430 pad units are
+  about 1.2 h of wall clock.
 - **The ISO tail.** The twelve image units cost about 1.8 CPU-hours each (the lane's own estimate: 42.8 CPU-hours with the image against
   21.33 for the pads alone), so four of them — 7.2 CPU-hours — outweighed two thirds of the remaining pad work and would have delayed the
   clean statement "63 pads × 6 builders × 2 byte-orders complete" by a third of the run. They are now a separate pass, started with the
-  restart at fifteen workers using `--no-iso`; the primary space finishes first and the image is swept afterwards as its own line.
+  restart using `--no-iso`; the primary space finishes first and the image is swept afterwards as its own line.
 
 Neither change touches the arithmetic of coverage: the unit set is unchanged, only the order and the parallelism. The cost of each restart
 is at most one unit per worker, which is about two minutes of wall clock.
