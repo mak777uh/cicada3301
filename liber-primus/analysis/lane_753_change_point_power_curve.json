@@ -1,0 +1,71 @@
+{
+ "base_runes": 12956,
+ "base_doublets": 87,
+ "p_global": 0.19379905198539124,
+ "sections": [
+  [
+   0.0,
+   0.06
+  ],
+  [
+   0.2,
+   0.34
+  ],
+  [
+   0.4,
+   0.1
+  ],
+  [
+   0.6,
+   0.4
+  ],
+  [
+   0.8,
+   0.16
+  ]
+ ],
+ "note": "exact O(1) rejection transition; bars are 95th pct of max LLR on constant-rate chains",
+ "table": [
+  {
+   "mult": 1,
+   "runes": 12956,
+   "doublets": 86,
+   "bar": 5.297924508947176,
+   "power": 0.31666666666666665,
+   "power_sd": 0.2576604138956718,
+   "invented": 1.8166666666666667,
+   "chains": 60
+  },
+  {
+   "mult": 2,
+   "runes": 25912,
+   "doublets": 172,
+   "bar": 5.290033047600446,
+   "power": 0.61875,
+   "power_sd": 0.32590019561209227,
+   "invented": 3.35,
+   "chains": 40
+  },
+  {
+   "mult": 4,
+   "runes": 51824,
+   "doublets": 344,
+   "bar": 5.1958288208072645,
+   "power": 0.9375,
+   "power_sd": 0.1301041249666333,
+   "invented": 4.416666666666667,
+   "chains": 24
+  },
+  {
+   "mult": 8,
+   "runes": 103648,
+   "doublets": 688,
+   "bar": 4.42699078629812,
+   "power": 1.0,
+   "power_sd": 0.0,
+   "invented": 5.357142857142857,
+   "chains": 14
+  }
+ ],
+ "power_80_needs": "344 doublets"
+}

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 544 claims, 441 experiments.
+Records: 547 claims, 444 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3949,6 +3949,28 @@ a recorded claim
 - reproduces: `analysis/lane_205_corpus_segmentation.py`
 - boundary: audited every .py under analysis/ for rune sets of eight or more symbols: lane_172, lane_175, lane_178, lane_183, round20/N1/control and structure_analysis omit U+16A3. None is cited in the ledger, so no recorded verdict depends on them -- but a rerun of any of them would repeat the defect, and the crib lanes among them produced negatives that were once believed informally. New lanes take the alphabet from lp.gematria only.
 
+**K-INST-306** · `established`
+
+Regime segmentation by doublet density is not decidable on LP2 at its current data volume. A
+Poisson change-point detector calibrated against constant-rate chains recovers 32 % of four
+implanted boundaries at 86 doublets and invents 1.8 boundaries per chain, so neither the
+presence nor the absence of a boundary in the corpus means anything; 80 % power needs about 344
+doublets, roughly 51 800 runes, where LP2 holds 87 and the whole book holds about 98.
+
+- reproduces: `analysis/lane_750_doublet_change_points.py`, `analysis/lane_750_doublet_change_points.json`, `analysis/lane_753_change_point_power_curve.py`, `analysis/lane_753_change_point_power_curve.json`
+- boundary: This is a measured property of the instrument, not a result about the cipher, which is why it is filed as established: it says what our own tests can and cannot see. The power curve is 0.32 / 0.62 / 0.94 / 1.00 at 12 956 / 25 912 / 51 824 / 103 648 runes, with invented boundaries per constant-rate chain rising 1.8 / 3.4 / 4.4 / 5.4 - so at 4x the detector detects but does not localise. Consequence for the record: any future statement that the doublet rate has or lacks a regime boundary in these 12 956 runes is uninformative by measurement, and the 2026-12 impact note's proposed decisive experiment is closed on this corpus rather than pending. The bar and the plant contrast are in the artifact, so a future lane with more data can rerun the same calibration instead of re-deriving it.
+
+**K-INST-307** · `bounded`
+
+F-rune density does not co-vary with the local doublet rate in LP2 (Poisson score z = +0.39 over
+51 windows of 250 runes, p = 0.35), and the test has power 1.00 against a strong co-modulation
+(F weight 6.0 %/2.0 % with p_keep 0.34/0.10) while reaching only 0.28 and 0.04 at medium and
+weak contrasts - so a strong structure of that kind is excluded and weaker ones are below this
+corpus's resolution.
+
+- reproduces: `analysis/lane_754_doublet_F_covariate.py`, `analysis/lane_754_doublet_F_covariate.json`
+- boundary: Why this is the right form of the question. Free-form segmentation of the doublet rate is uninformative at 86 doublets(EXP-657: 32 % power, 1.8 false boundaries per chain), but a fixed predictor costs a single degree of freedom and 86 events can pay for one. The F-rune is the predictor worth paying for because it is the plaintext's word boundary: if the suppression comes from key or text structure rather than one global coin, dense-F regions are where the rate should move, and that is a prediction fixed before the data speak. The answer is a zero with a measured ceiling: strong co-modulation excluded at power 1.00, medium at 0.28, weak at 0.04. Not covered: modulation by a predictor other than F density, coupling weaker than the medium plant, and any structure that moves the doublet rate without moving F density. Reopens if a longer stream or a sharper predictor arrives; the plant contrasts and the bar are in the artifact so the same calibration can be reused.
+
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
 **K-AUD-01** · `established`
@@ -3985,6 +4007,18 @@ a recorded claim
 
 - reproduces: `analysis/audit_pass2.json`
 - boundary: not established either way — they are simply unmeasured by us (K-OPEN-07) · [promoted unverified -> bounded 2026-12-11] split verdict. The code table is *not* obviously arbitrary: its first field is 60/58/65/56/17, chi-square 29.4 on 4 df, p about 6e-6, which is hard to get from a decorative list (K-COR-23). The 5 x 5 square on page 16 remains unmeasured by us, so 'decorative' is unsupported for the table and undecided for the square; both stay under K-OPEN-07
+
+**K-INST-305** · `bounded`
+
+Doublet gaps in LP2 are serially ordered beyond a constant rejection coin (Pearson ac1 +0.384,
+Spearman +0.270; z = +3.97 against 300 constant-coin chains, 0 reach, p = 0.0033), but the
+ordering residue is not established: winsorising the gaps and fitting the null per page rather
+than per 10-block section leave 1.9-2.4 sigma, the model-free ordinal test is not significant
+(49 of 84 pairs against 41.5 expected, permutation p = 0.063), and the excess sits in the first
+half (z = +3.82) rather than the second (z = +1.36).
+
+- reproduces: `analysis/lane_751_doublet_ordering_controls.py`, `analysis/lane_751_doublet_ordering_controls.json`, `analysis/lane_752_doublet_ordering_robustness.json`, `analysis/lane_750_doublet_change_points.json`
+- boundary: What is new here and what is not. Not new: that a single global coin is excluded as a complete mechanism - K-INST-142 measured per-block doublet rates from 0.232 % to 1.004 % with chi-square 301 on 9 df, which states the same fact directly and more strongly, so the 2026-12 impact note's headline is a second statistic on an established fact, not a new exclusion. New: the ordering of the gaps, measured against four nested nulls (global coin, 10-block coin, page-fitted coin, in-place permutation) with outlier-robust and model-free statistics. What that measurement supports: a residual that is suggestive at 2.4-3.1 sigma depending on the null and disappears under the combination of honest page heterogeneity and capping, plus a first-half concentration that is more consistent with one dense region than with a book-wide regime. Not covered: rejection strength varying within a page, modulation by key or plaintext structure, and regional transcription quality. In particular the note's inference that this 'leans towards key structure rather than an output filter' is not supported by anything measured here: a page-level rate difference is equally consistent with pages carrying different content. Reopens to established if a longer stream of the same statistics is available (EXP-657 puts the requirement at about 344 doublets) or if a fixed covariate predicts the local rate with one degree of freedom.
 
 ## 9. Instruments and discipline
 

@@ -781,5 +781,11 @@ truth's -2.876, by declaring short fragments words wherever the letters happened
   → Empty the same way
 - **EXP-650-FORK-DEFAULT-BRANCH-CURRENT** — Does this fork's default branch really sit at an old snapshot, as the third audit reports?
   → Not any more
+- **EXP-657-DOUBLET-CHANGE-POINT-POWER** — Can a change-point detector see a doublet-density regime at all in a 12 956-rune stream with 86 doublets, and
+how much data would it take before a null result on the corpus means anything?
+  → The test cannot decide
+- **EXP-658-DOUBLET-F-COVARIATE-TEST** — Does the local density of the F-rune - the rune that marks word boundaries - predict the local doublet rate,
+as a key-or-plaintext modulation would require, and what coupling strength can 86 doublets actually detect?
+  → No coupling, with power behind the zero
 
-Total: 219 eliminated or failed.
+Total: 221 eliminated or failed.

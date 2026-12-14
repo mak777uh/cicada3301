@@ -1,0 +1,65 @@
+The doublet ordering reproduces, the two inferences from it do not, and the proposed decisive test cannot decide
+
+The December impact note reports that the gaps between LP2's doublets are serially autocorrelated and concludes that a
+constant global rejection coin is excluded as a complete mechanism, that the signal leans towards key structure rather
+than an output filter, and that the decisive next step is change-point segmentation with plant-calibrated power. All
+three parts were recomputed here from this tree's corpus. The headline reproduces; the two inferences do not; and the
+note's own discipline - plant-calibrated power before believing a boundary - is what closes its proposal.
+
+What reproduces, from 12 956 runes and 86 doublets:
+  ac1 Pearson  +0.384 against global coin -0.014 +- 0.100 -> z = +3.97, 0/300 chains, p = 0.0033
+  ac1 Spearman +0.270                                       z = +2.71, 2/400
+  gaps mean/var 150.8 / 20 291  (null 150.6 / 22 738);  doublet-rune chi2 23.0 on 28 df;  triples 0;  0 doublets
+  straddling a page boundary. The note's +3.86 with 0/600 is the same measurement, different Monte-Carlo noise.
+
+What is not new: excluding a single global coin is already on record as K-INST-142 - per-block doublet rates from
+0.232 % to 1.004 %, chi-square 301 on 9 df - which states the same fact directly and more strongly. The note's
+headline is a second statistic on an established fact. What is new is the ORDERING, and that is where it thins out.
+
+Four controls, each adding freedom the note's null does not have (lane_751, lane_752):
+  A  one global coin                                   Pearson z +3.97   Spearman z +2.71
+  B  one coin per 10-block section, fitted             +2.50             +1.94
+  C  one coin per page (57 pages), fitted               +3.14             +1.81
+  A, gaps winsorised at the 95th pct (400 runes)        +3.11             -
+  A, gaps capped at 300 runes                           +2.69             -
+  C, gaps capped at 300 runes                           +1.94             -
+  D  in-place permutation of the observed gaps          p = 0.00035
+Two more facts point the same way. The model-free ordinal test is NOT significant: 49 of 84 consecutive gap pairs on
+the same side of the median against 41.5 expected, permutation p = 0.063 - it needs no generative model at all. And
+the excess is not book-wide: first half ac1 +0.514 (z = +3.82 global, +2.85 page-fitted), second half +0.173
+(z = +1.36, +0.99). One dense region, not a regime. Filed K-INST-305 bounded: suggestive, not established. The note's
+inference that this 'leans towards key structure rather than an output filter' is not supported by anything measured
+here - a page-level rate difference is equally consistent with pages carrying different content.
+
+The proposed decisive test, measured (lane_750, lane_753). Poisson binary segmentation, bar at the 95th percentile of
+the largest LLR on constant-rate chains, planted contrast 0.06/0.34/0.10/0.40/0.16 rejection strength across five
+sections:
+  12 956 runes  86 doublets  bar 5.3  power 0.32  invented boundaries per chain 1.8
+  25 912        172         5.3       0.62        3.4
+  51 824        344         5.2       0.94        4.4
+  103 648       688         4.4       1.00        5.4
+At LP2's event count the detector misses two-thirds of even a five-fold contrast and invents nearly two boundaries per
+constant-rate chain, so the corpus result - 0 boundaries at the same bar - carries no information, and neither would a
+positive one. Eighty percent power needs about 344 doublets, roughly 51 800 runes; LP2 holds 87 and the whole book with
+the solved pages holds about 98. Regime segmentation by doublet density is therefore CLOSED for this corpus, not
+queued: K-INST-306 established as a property of the instrument.
+
+The one degree of freedom 86 events can pay for, and its answer (lane_754). A fixed predictor costs one parameter, so
+the F-rune - the plaintext's word boundary - was tested against the doublet rate: Poisson score over 51 windows of 250
+runes, doublet count on standardised F density of the same window. Corpus z = +0.39 (p = 0.348). Power, measured on
+chains where one latent section label drives both the F weight and the rejection strength, the alternative the test is
+aimed at: strong (F weight 6.0/2.0 %, p_keep 0.34/0.10) mean z +4.73, detection 1.00; medium (4.5/2.8 %, 0.24/0.15)
++1.15, 0.28; weak (4.0/3.2 %, 0.20/0.17) +0.26, 0.04. So a strong co-modulation of word-boundary density and repeat
+tolerance is excluded at power 1.00 and the weaker versions are below this corpus's resolution - the honest shape of
+the answer is 'no structure of this kind stronger than the medium contrast', not 'no structure'. K-INST-307 bounded.
+
+One discarded design, recorded because it wasted a run: the first plant coupled the rate to an independent reference
+chain's F density and produced zero response even at k = 20, because the covariate measured in the generated chain was
+independent of the plant by construction. The covariate must be measured on the same chain it predicts.
+
+Runtime, per the standing rule. The power curve over 1x/2x/4x/8x first overran a 290 s budget; replacing the rejection
+sampler's inner loop with its exact O(1) transition (P(next=prev) in closed form, the rest uniform over the other 28)
+and prefix-summing events took the whole curve to 7.7 s. The plant experiments then run in about 6 s each.
+
+Registry: 991 records (547 claims, 444 experiments), citations 0 unknown, PREFLIGHT_GREEN 15 checks.
+analysis/DOUBLET-ORDERING-2026-12.md carries the tables and the reproduction commands.
