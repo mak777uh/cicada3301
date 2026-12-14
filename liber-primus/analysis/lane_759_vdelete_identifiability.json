@@ -1,0 +1,159 @@
+{
+ "depths": [
+  60,
+  120
+ ],
+ "plants": 6,
+ "beam_w": 8000,
+ "hide_max": 2,
+ "delete_rates": [
+  0.1,
+  0.187,
+  0.3
+ ],
+ "widths": [
+  200,
+  1000,
+  4000,
+  16000
+ ],
+ "battery": [
+  {
+   "depth": 60,
+   "delete_rate": 0.1,
+   "decoder": "drift",
+   "beam_w": 8000,
+   "recovery": 0.824346216156242,
+   "recovery_sd": 0.17709572519258457,
+   "score_norm": -4.20218052966864
+  },
+  {
+   "depth": 60,
+   "delete_rate": 0.1,
+   "decoder": "rigid",
+   "beam_w": 8000,
+   "recovery": 0.028216446034611035,
+   "recovery_sd": 0.018669592408792825,
+   "score_norm": -7.450778490823602
+  },
+  {
+   "depth": 60,
+   "delete_rate": 0.187,
+   "decoder": "drift",
+   "beam_w": 8000,
+   "recovery": 0.6795611768069927,
+   "recovery_sd": 0.2650496992392207,
+   "score_norm": -4.431252012755886
+  },
+  {
+   "depth": 60,
+   "delete_rate": 0.187,
+   "decoder": "rigid",
+   "beam_w": 8000,
+   "recovery": 0.04576078400554988,
+   "recovery_sd": 0.025631039235066398,
+   "score_norm": -7.545579754191396
+  },
+  {
+   "depth": 60,
+   "delete_rate": 0.3,
+   "decoder": "drift",
+   "beam_w": 8000,
+   "recovery": 0.7068044788975022,
+   "recovery_sd": 0.09550728406303621,
+   "score_norm": -4.299893789873486
+  },
+  {
+   "depth": 60,
+   "delete_rate": 0.3,
+   "decoder": "rigid",
+   "beam_w": 8000,
+   "recovery": 0.029570413436692505,
+   "recovery_sd": 0.01955659556350428,
+   "score_norm": -7.739930259693344
+  },
+  {
+   "depth": 120,
+   "delete_rate": 0.1,
+   "decoder": "drift",
+   "beam_w": 8000,
+   "recovery": 0.6585636773136773,
+   "recovery_sd": 0.28217408197417726,
+   "score_norm": -4.404702830763597
+  },
+  {
+   "depth": 120,
+   "delete_rate": 0.1,
+   "decoder": "rigid",
+   "beam_w": 8000,
+   "recovery": 0.02584240084240084,
+   "recovery_sd": 0.015297400926426724,
+   "score_norm": -7.456434026368149
+  },
+  {
+   "depth": 120,
+   "delete_rate": 0.187,
+   "decoder": "drift",
+   "beam_w": 8000,
+   "recovery": 0.49846310501204005,
+   "recovery_sd": 0.24047945718460928,
+   "score_norm": -4.410741198527219
+  },
+  {
+   "depth": 120,
+   "delete_rate": 0.187,
+   "decoder": "rigid",
+   "beam_w": 8000,
+   "recovery": 0.03976596129292063,
+   "recovery_sd": 0.010976498143834437,
+   "score_norm": -7.40175664487832
+  },
+  {
+   "depth": 120,
+   "delete_rate": 0.3,
+   "decoder": "drift",
+   "beam_w": 8000,
+   "recovery": 0.30774311661611914,
+   "recovery_sd": 0.15690205871671817,
+   "score_norm": -4.482554513857264
+  },
+  {
+   "depth": 120,
+   "delete_rate": 0.3,
+   "decoder": "rigid",
+   "beam_w": 8000,
+   "recovery": 0.04120207542200814,
+   "recovery_sd": 0.028039248913835368,
+   "score_norm": -7.466425384551316
+  }
+ ],
+ "width_law": [
+  {
+   "beam_w": 200,
+   "recovery": 0.5111427435422139,
+   "score_norm": -4.4125158916744045,
+   "seconds_per_plant": 0.337571382522583
+  },
+  {
+   "beam_w": 1000,
+   "recovery": 0.6361427435422139,
+   "score_norm": -4.39496305102854,
+   "seconds_per_plant": 1.368513544400533
+  },
+  {
+   "beam_w": 4000,
+   "recovery": 0.6795611768069927,
+   "score_norm": -4.431252012755886,
+   "seconds_per_plant": 5.155613303184509
+  },
+  {
+   "beam_w": 16000,
+   "recovery": 0.6795611768069927,
+   "score_norm": -4.431252012755886,
+   "seconds_per_plant": 19.861724774042766
+  }
+ ],
+ "fixture_closes": true,
+ "plant_max_drift": 2,
+ "verdict": "drift is identifiable given the key: 0.680 recovery at the fitted rate with a beam of 8000, against 0.046 for the rigid decoder that every shipped decoder assumes; width 4000 recovers 0.680 at 5.2 s per plant. EXP-614's 2 % is therefore under-search, not lost information - and the cost of the search is the whole of the eight hours"
+}

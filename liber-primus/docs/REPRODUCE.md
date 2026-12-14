@@ -5,7 +5,7 @@ Generated from `analysis/map-ledger.jsonl` by `analysis/build_reproduce.py`. Do 
 Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c` checks them in place), the lane script the row names when it names one, and the claims that rest on it. A row marked **no script named** is not missing its artifact - the file is there and hashable - it simply does not tell the reader what produced it; those are listed in `docs/VERIFICATION-DEBT.md`.
 ---
 
-454 experiments: 164 name an existing script (36 %), 52 more pin one as an artifact (48 % together), 238 carry neither.
+456 experiments: 164 name an existing script (36 %), 52 more pin one as an artifact (47 % together), 240 carry neither.
 
 ## EXP-205-SEGMENTATION
 
@@ -1450,7 +1450,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 443
 - run: `python3 analysis/amend_055.py`
 - artifacts:
-    - `analysis/map-ledger.jsonl` — sha256 `e261810c00e4cacc…`
+    - `analysis/map-ledger.jsonl` — sha256 `ef7960756aaee793…`
 
 ## EXP-444-ALPHABET-COLLAPSE
 
@@ -3201,6 +3201,20 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - run: **no script in this row or among its artifacts**
 - artifacts:
     - `docs/OPTIMIZATIONS.md` — sha256 `b80bde6db49447e082b89d446369af60874148c5087d9fe4c91ac7543d870685`
+
+## EXP-669-VDELETE-IDENTIFIABILITY
+
+- verdict: **pass**  ·  lane 759
+- run: **no script in this row or among its artifacts**
+- artifacts:
+    - `analysis/lane_759_vdelete_identifiability.json` — sha256 `367bc6caf1a31fc73a2c16ece84245fa057f1224ec376437ed5bbf41aeca4d92`
+
+## EXP-670-DELETION-DOUBLETS
+
+- verdict: **pass**  ·  lane 760
+- run: **no script in this row or among its artifacts**
+- artifacts:
+    - `analysis/lane_760_deletion_doublets.json` — sha256 `77285de1b4c95a0b1884450ddf5f0302d00aa7b299b4bd628f51d1c488210522`
 
 ## EXP-AUDIT-1
 

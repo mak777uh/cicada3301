@@ -53,7 +53,6 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P4-CLOCK` | 5.0 h | Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
-| `P1-DECODER` | 8.0 h | Run the shipped beam on a V-DELETE plant at three deletion rates and read the recovery. If recovery is at chance, the decoder is the entire problem and the lane is worth its hours; if it recovers, the reason the sweeps came back null is elsewhere. 15 min. |
 
 Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|retired --note "<what it measured>"`.
 `retired` removes the row from this file: an item whose probe made it unnecessary is not pending work, it is done.
@@ -113,7 +112,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Cost.** 8.0 h — estimate: scaffold from the existing beam plus drift DP, plant lane at three planted deletion rates, one adjudication; no from-scratch work
 
-**The probe that decides it** (pending). Run the shipped beam on a V-DELETE plant at three deletion rates and read the recovery. If recovery is at chance, the decoder is the entire problem and the lane is worth its hours; if it recovers, the reason the sweeps came back null is elsewhere. 15 min.
+**The probe that decides it** (done). Run the shipped beam on a V-DELETE plant at three deletion rates and read the recovery. If recovery is at chance, the decoder is the entire problem and the lane is worth its hours; if it recovers, the reason the sweeps came back null is elsewhere. 15 min.
 
 **How it gets cheaper.**
 - plant first: build the plant at the exact skip pattern and measure recovery before any corpus reading, so the lane cannot end in an uninterpretable number

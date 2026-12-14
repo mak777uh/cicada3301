@@ -1,0 +1,74 @@
+{
+ "plants": 200,
+ "length": 12000,
+ "rates": [
+  0.0,
+  0.05,
+  0.1,
+  0.187,
+  0.3,
+  0.5
+ ],
+ "hide_max": 2,
+ "corpus_doublet_rate": 0.00663836356619066,
+ "rows": [
+  {
+   "delete_rate": 0.0,
+   "printed_mean": 12000,
+   "doublet_rate": 0.0,
+   "doublet_rate_sd": 0.0,
+   "doublets_per_12955": 0.0
+  },
+  {
+   "delete_rate": 0.05,
+   "printed_mean": 11399.675,
+   "doublet_rate": 0.0020294012348402125,
+   "doublet_rate_sd": 0.0003882683380589626,
+   "doublets_per_12955": 26.290892997354952
+  },
+  {
+   "delete_rate": 0.1,
+   "printed_mean": 10809.39,
+   "doublet_rate": 0.003935553873245159,
+   "doublet_rate_sd": 0.0005467487823162229,
+   "doublets_per_12955": 50.985100427891034
+  },
+  {
+   "delete_rate": 0.187,
+   "printed_mean": 9816.405,
+   "doublet_rate": 0.00758001577455988,
+   "doublet_rate_sd": 0.0008675615399841662,
+   "doublets_per_12955": 98.19910435942325
+  },
+  {
+   "delete_rate": 0.3,
+   "printed_mean": 8630.015,
+   "doublet_rate": 0.012129674104296473,
+   "doublet_rate_sd": 0.0010476011494636615,
+   "doublets_per_12955": 157.1399280211608
+  },
+  {
+   "delete_rate": 0.5,
+   "printed_mean": 6849.86,
+   "doublet_rate": 0.02040381874293217,
+   "doublet_rate_sd": 0.0015962190774565254,
+   "doublets_per_12955": 264.33147181468627
+  }
+ ],
+ "fixture": {
+  "plaintext_is_strict": true,
+  "control_doublets": 0,
+  "control_matches_plaintext": true
+ },
+ "fitted_187": {
+  "delete_rate": 0.187,
+  "printed_mean": 9816.405,
+  "doublet_rate": 0.00758001577455988,
+  "doublet_rate_sd": 0.0008675615399841662,
+  "doublets_per_12955": 98.19910435942325
+ },
+ "ratio_to_observed": 1.141850050690968,
+ "rate_that_would_match_corpus": 0.1,
+ "monotone": true,
+ "verdict": "deletion works against the deficit: a strict-filtered plaintext with deletion at the fitted 0.187 prints 0.758 % doublets, 1.1 times the corpus's 0.664 %, so the constructions that survive do so despite the corpus's only anomaly and cannot be its explanation. The deficit must come from the filter or from the ciphertext's own numbers, and a deletion decoder inherits the excess rather than being validated by the deficit."
+}

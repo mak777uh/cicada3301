@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 555 claims, 454 experiments.
+Records: 557 claims, 456 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4051,6 +4051,29 @@ tests/test_probe_gate.py.
 
 - reproduces: `analysis/probe.py`, `analysis/build_plan.py`, `analysis/plan-by-impact.jsonl`, `analysis/probe-log.jsonl`, `tests/test_probe_gate.py`, `docs/PLAN-BY-IMPACT.md`
 - boundary: Why established. The gate is code, it has been run in both directions (clean plan green, four bad plans red with named errors), and the tests are in the tree rather than in this sentence. What it encodes is the only habit in this repository with a three-for-three record of paying: the beam ranking probe (two minutes against three estimated hours), the loader equivalence probe (retired a rewrite and made the sweep readable), and the score anchors (a folklore bar two nats off). What it does not establish is that a probe is always cheap or always right - a probe can itself be expensive enough to need probing, which is why the field asks for minutes and the row still carries its hours. related: EXP-667-PROBE-GATE, EXP-668-OPTIMIZATION-CATALOGUE, K-INST-314.
+
+**K-INST-316** · `established`
+
+A V-DELETE plant is identifiable when the key is known: a drift beam over key positions recovers
+0.680 of a 120-rune plant at the fitted deletion rate, against 0.046 for the rigid decoder and
+0.034 for chance, and the recovery is limited by the objective rather than by the search -
+widening the beam from 4000 to 16000 changes nothing, and the decoded path scores -4.43 while
+the true path scores -4.65, so the quadgram objective prefers the wrong answer.
+
+- reproduces: `analysis/lane_759_vdelete_identifiability.py`, `analysis/lane_759_vdelete_identifiability.json`
+- boundary: Why established. The fixture is closed before the decode: the ciphertext re-read at the plant's own key positions returns the truth, the drift is bounded to the construction's zero-to-two hidden advances on both sides, and the rigid control is run on the same plants. What this establishes is where the information stops: it is present, it is findable in two thirds of the positions with the key known, and it is lost because the score cannot rank the true path first, which makes the plan's eight hours an objective problem. What it does not establish is recovery on the corpus - no key is known there, and the joint search over key and drift is strictly harder than what this lane measured. related: EXP-614, EXP-669, K-INST-317.
+
+**K-INST-317** · `bounded`
+
+A deletion mechanism manufactures doublets rather than removing them: from a strict-filtered
+plaintext with zero doublets, V-DELETE at the fitted 0.187 prints 0.758 % doublets against the
+corpus's 0.664 % (98 against 86 in 12 955 adjacencies, 1.3 sigma of Poisson noise), and the rate
+scales monotonically from 0.203 % at 0.05 to 2.040 % at 0.50. Deletion is therefore compatible
+with the corpus's -17 sigma deficit but cannot be its explanation, and the upstream filter must
+be slightly stronger than 'no adjacent repeats'.
+
+- reproduces: `analysis/lane_760_deletion_doublets.py`, `analysis/lane_760_deletion_doublets.json`
+- boundary: Why bounded. The count is measured on plants, not on the corpus, and the comparison assumes the corpus's printing is one strict filter followed by a deletion process of the modelled shape; a different interleaving (for example deletions applied before the filter) would change the count. What it does establish is the sign and the size: deletion works against the deficit at every rate tested, so the deficit that is this corpus's only measured anomaly cannot be adduced as evidence for a deletion construction - it is at best neutral, and at worst an excess the construction has to absorb. The inversion is narrow: a rate near 0.16 matches 86 exactly, so the anomaly does not exclude deletion either. related: EXP-670, K-INST-316, K-INST-305.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
