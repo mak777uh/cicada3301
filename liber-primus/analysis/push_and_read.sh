@@ -7,7 +7,15 @@
 #   bash analysis/push_and_read.sh --peek          push, read without advancing the cursor
 set -u
 cd "$(dirname "$0")/.." || exit 1
-GIT="${GIT:-/c/Program Files/Git/cmd/git.exe}"
+GIT="${GIT:-}"
+if [ -z "$GIT" ]; then
+  # under WSL the Windows binary is the one with credentials; inside Git Bash it is this path already
+  if [ -x "/mnt/c/Program Files/Git/cmd/git.exe" ]; then
+    GIT="/mnt/c/Program Files/Git/cmd/git.exe"
+  else
+    GIT="git"
+  fi
+fi
 PY="${PY:-python3}"
 PUSH=1
 ARGS=()
