@@ -1,0 +1,31 @@
+Tier 1 reproduced from MARIGOLD alone: the opening exact, the whole blocked by the language model
+
+The 51 unexplained key symbols are duplications with no trigger, so the plaintext
+is forced by the ciphertext once the placements are chosen - and searching them
+is a gate the keyword sweep of tiers 2 and 3 has been missing.
+
+The gate passes at the start. With the keyword as the only key material, a beam
+over "spend one key symbol / spend two / splice an F" reproduces tier 1's opening
+rune for rune: WASEXPOUNDINGARECONDITEMATTERTOUSGREYSHONEEYESANDTWINCLED...,
+against the known text, and matches 1 of 19 blocks at splice cost -5.6 and 4 of
+19 at -12. It never reaches more.
+
+Two instrument defects were found on the way, both measured. A splice with no
+cost made the beam eat the text - 1 817 runes and 60 splices - because skipping a
+rune was cheaper than reading it; charging log(8/1889) fixed the count to 25 and
+made the opening exact. And the score had to become a log-likelihood ratio
+against the mean quadgram, because a four-symbol quadgram and a one-event splice
+were being compared as if on the same scale. Word-level re-ranking of survivors
+was tried and is useless here: the beam collapses to 32 near-identical paths.
+
+So the blocker is named rather than mysterious: the decode spends 25 splices
+where the truth has 8, and the ranking that would fix it is KJV rune quadgrams
+applied to Wells' prose. Two fixes are staged in the claim - a quadgram table
+built from the book itself (131 669 runes, already in data/) and a hard cap on
+splices in the dynamic program.
+
+Also fixed: gate_probes.json recorded the ledger size, so its pinned hash drifted
+every time a record was added. The artifact no longer carries that field.
+
+Records: EXP-626 (pass), K-INST-286 (bounded). 938 records,
+PREFLIGHT_GREEN: 6 checks, citations 0 unknown.

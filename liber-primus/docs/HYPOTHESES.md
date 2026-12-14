@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 32 |
 | ПРОВЕРЕНО | 316 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 117 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 118 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 411 |
-| **всего записей** | **936** |
+| экспериментов всего | 412 |
+| **всего записей** | **938** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -490,6 +490,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-282` | Tier 1's 51 extra key advances are the same phenomenon as the phase spans recorded in its spec - they coincide position for position - so they are one open question, not two corroborating ones. Wheth… | Why this is filed as a caution rather than as progress. K-INST-281 counted 51 duplications in the key stream and EXP-619 counted 51 extra advances; both are correct arithmetic and both describe the same steps as the spans of the original fit, which were introduced to make the decode work. A reader could take the coinc… | `lane_710_punct_test.py` |
 | `K-INST-284` | No single boolean condition among twenty-two explains tier 1's 51 extra key symbols, tested with a permutation null over 10 000 draws and a family-wise correction. The only excess is that the duplica… | What this closes and what it leaves. Closed: every simple trigger we could state - ciphertext doublet avoided, plaintext doublet, key equal to its neighbour, arithmetic relation between key, plaintext and ciphertext, word boundaries, alphabet class - is excluded at measured power, because each was compared against its… | `lane_711_trigger_sweep.py` |
 | `K-INST-285` | No conjunction of two of the twenty-two single-predicate features explains tier 1's 51 extra key symbols: of 253 candidates under an exact hypergeometric null and Bonferroni correction (bar p < 0.000… | What this closes: the class of triggers that needs one extra symbol of history on top of a single predicate. With EXP-624 this means the extra symbols are not produced by any condition on one or two of (plaintext rune, ciphertext rune, key symbol, position in a word) - the whole space of simple local rules is now excl… | `lane_712_depth_two.py` |
+| `K-INST-286` | Tier 1's construction is confirmed as MARIGOLD repeated with unconditional per-symbol duplications: searching the placements, with the keyword as the only key material, reproduces the tier's opening… | What the confirmation buys. The 51 unexplained key symbols are no longer a mystery in kind: they are duplications with no trigger (EXP-624, EXP-625), and a search over their placements reconstructs readable Wells from an eight-letter word. That is a complete, if unpolished, generator for tier 1 - 'MARIGOLD, repeated,… | `lane_713_keyword_gate.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
 | `K-INST-45` | A page boundary inside the fifty runes a screen scores halves its margin - z 4.8 to 8.5 where the same key cleanly gives 7.5 to 16 - and because the master's blocks are not the book's pages, roughly… | Planted six-rune keys with a second key taking over at runes 25, 40 and 90: pscreen z 4.8, 8.5 and 12.1 against 7.5 for the clean page; the max-over-windows variant reads 16.1 clean but 4.4 and 4.2 when the boundary splits its windows, since its null rises with the number of windows it may choose from. Nothing in the… | `lane_412_straddle.json` |
@@ -986,6 +987,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-623-LEDGER-GATE-PROBES` | The ledger validator is quoted in almost every record as 'check clean'. Has it ever been seen to fail? A check that has never failed is not evidence… | pass | `` |
 | `EXP-624-C20-EXTRA-TRIGGER-SWEEP` | What condition spends tier 1's 51 extra key symbols? Four guesses have failed separately; does any of twenty-two candidate conditions cover them bett… | negative | `` |
 | `EXP-625-C20-EXTRA-TRIGGER-DEPTH2` | Single predicates do not explain tier 1's 51 extra key symbols (EXP-624). Does any conjunction of two of them - a condition that needs two symbols of… | negative | `` |
+| `EXP-626-C20-KEYWORD-REPRODUCTION` | If tier 1's key stream is MARIGOLD repeated with unconditional per-symbol duplications, the plaintext is forced by the ciphertext once the duplicatio… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

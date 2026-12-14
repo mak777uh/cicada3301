@@ -159,7 +159,8 @@ def main():
     rc_lax_dup, _ = run_check(mod, mutations(records)[0][1], strict=False)
     print("\nexit-code probe: duplicate id with plain `check` exits %d (0 means a routine run cannot fail)" % rc_lax_dup)
 
-    out = {"records": len(records), "baseline_strict": rc_clean_strict, "baseline_plain": rc_clean_lax,
+    # the ledger size is deliberately not recorded: a pinned artifact must not drift every time a record is added
+    out = {"baseline_strict": rc_clean_strict, "baseline_plain": rc_clean_lax,
            "probes": [{"mutation": n, "caught": c, "last_line": l} for n, c, l in rows],
            "holes": holes, "plain_check_on_broken_ledger": rc_lax_dup}
     write_if_changed(os.path.join(HERE, "gate_probes.json"), out)

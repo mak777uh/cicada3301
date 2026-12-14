@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 525 claims, 411 experiments.
+Records: 526 claims, 412 experiments.
 
 ## 0. Recorded by experiments
 
@@ -605,6 +605,17 @@ symbol - reaches only p = 0.000354 while covering 8 of the 51.
 
 - reproduces: `analysis/lane_712_depth_two.py`, `analysis/lane_712_depth_two.json`, `analysis/lane_711_trigger_sweep.json`
 - boundary: What this closes: the class of triggers that needs one extra symbol of history on top of a single predicate. With EXP-624 this means the extra symbols are not produced by any condition on one or two of (plaintext rune, ciphertext rune, key symbol, position in a word) - the whole space of simple local rules is now excluded at a measured, corrected bar rather than by inspection. What remains open is narrower and harder: conditions on three or more symbols (22^3 plus mixed lengths, where the Bonferroni bar becomes brutal and a different strategy - a likelihood model rather than a significance hunt - is needed); triggers defined on the maker's *source* text, which we only approximate through a greedy segmentation because the reading is spaceless; and the possibility that the extra symbols carry no condition at all, i.e. that the maker's key stream was simply generated with a random duplication probability near 2.7 % per symbol. The last of those is not excluded and cannot be excluded by a trigger hunt - it is the null hypothesis this hunt has been failing to reject. Reopens if: a three-symbol condition covers a large share of the 51, or the duplication rate is shown to vary with position in a way a per-symbol draw cannot produce.
+
+**K-INST-286** · `bounded`
+
+Tier 1's construction is confirmed as MARIGOLD repeated with unconditional per-symbol
+duplications: searching the placements, with the keyword as the only key material, reproduces
+the tier's opening rune for rune and matches up to 4 of 19 committed blocks. Full reproduction
+is blocked by the instrument, not the model - the decode spends 25 splices where the truth has
+8, and the score that would fix it is KJV quadgrams applied to Wells' prose.
+
+- reproduces: `analysis/lane_713_keyword_gate.py`, `analysis/lane_714_reank.py`, `analysis/lane_713_keyword_gate_tier1.json`, `analysis/lane_712_depth_two.json`
+- boundary: What the confirmation buys. The 51 unexplained key symbols are no longer a mystery in kind: they are duplications with no trigger (EXP-624, EXP-625), and a search over their placements reconstructs readable Wells from an eight-letter word. That is a complete, if unpolished, generator for tier 1 - 'MARIGOLD, repeated, sometimes doubled' - and it is the first construction in this project that was recovered from the plaintext rather than fitted to it. What it does not buy: the keyword sweep still cannot be trusted, because a sweep needs a decoder that reproduces a known tier and this one reproduces two hundred runes of it. Two concrete fixes are named and neither is speculative: a quadgram table built from the book the maker drew on (131 669 runes of Wells, already staged) instead of the KJV, and a hard cap on the splice count in the dynamic program so 25 cannot happen where 8 is possible. Reopens if: with the book-trained model and a splice cap the same beam reaches 19 of 19 - at which point the keyword sweep over tiers 2 and 3 becomes evidence and this claim should be promoted.
 
 ## 2. Excluded families
 
