@@ -1450,7 +1450,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 443
 - run: `python3 analysis/amend_055.py`
 - artifacts:
-    - `analysis/map-ledger.jsonl` — sha256 `ce4af22977153382…`
+    - `analysis/map-ledger.jsonl` — sha256 `f6b53b9922c09744…`
 
 ## EXP-444-ALPHABET-COLLAPSE
 
@@ -3109,7 +3109,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **inconclusive**  ·  lane 750
 - run: **no script in this row or among its artifacts**
 - artifacts:
-    - `analysis/round19/C2/MARSAGLIA-STATE.md` — sha256 `2741ffabf2737a00a88ae2a0dae92f97b2da1bfc16f97fe9b8888dfdd0f28b2c`
+    - `analysis/round19/C2/MARSAGLIA-STATE.md` — sha256 `2a954c48168e9791ac0f3a4e7b6d791f91d0974547b1d2c1ec0b9406dede0c7a`
 
 ## EXP-656-DOUBLET-ORDERING-ROBUSTNESS
 

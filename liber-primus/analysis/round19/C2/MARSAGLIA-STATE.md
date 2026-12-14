@@ -50,3 +50,20 @@ checkpoints are committed (692 KB by the audit's measurement) or the coverage st
 2. Point every row that describes this lane at this page, so the 679/756/63 reading cannot recur.
 3. The 19.5 CPU-hours themselves are a separate, ordinary decision: the lane is the cheapest open one in the registry, and nothing
    about the bookkeeping changes its cost.
+
+## Runtime budget and the constraint that is not CPU
+
+Measured from the lane's own summary (`out_marsaglia_space.json`), not estimated here: `observed_wall_s_per_unit` 33.86 at
+`observed_nproc` 3, so `cpu_s_per_unit` 101.58, and `est_cpu_hours_pads_only` 21.33 for the 756 pad units. The remaining 679 units are
+therefore **19.16 CPU-hours** — the December note's "19.5" is the same arithmetic and is right. Finishing from a clone with no
+checkpoints means recomputing the 77 done units too: **21.33 CPU-hours**.
+
+Wall clock is not set by cores. The sweep loads each 634 MB pad whole (`np.fromfile` in `_unit`), so every worker holds its own copy: at
+`--nproc 12` that is 7.6 GB against a host with 7 GB total and about 3 GB free, which swaps or dies. The honest ceiling on this box is
+`--nproc 3` (about 6.4 h wall), or `--nproc 4` if nothing else is resident.
+
+The optimisation that lifts it is one line, not a rewrite: load through `np.memmap(..., mode='r')` instead of `np.fromfile`, so the pages
+of one pad are shared through the page cache across processes rather than copied per worker. The scan path treats the array read-only, so
+a memmap is a drop-in — but it must be verified against the current loader on one unit before it is trusted, because the lane's nulls
+depend on the scan seeing identical bytes. Until that verification exists, the lane runs at `--nproc 3`.
+
