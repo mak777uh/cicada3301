@@ -1,0 +1,290 @@
+{
+ "rows": [
+  {
+   "word": "marigold",
+   "score": -2.3186115543035717,
+   "rank": 1
+  },
+  {
+   "word": "MARIGOLD",
+   "score": -2.3186115543035717,
+   "rank": 2
+  },
+  {
+   "word": "GOLDEN",
+   "score": -4.0036285887259435,
+   "rank": 3
+  },
+  {
+   "word": "MARINERS",
+   "score": -4.024743478295919,
+   "rank": 4
+  },
+  {
+   "word": "ERGOGRAM",
+   "score": -4.025615552893079,
+   "rank": 5
+  },
+  {
+   "word": "TURNICINE",
+   "score": -4.063396193534122,
+   "rank": 6
+  },
+  {
+   "word": "rosemary",
+   "score": -4.071988885507377,
+   "rank": 7
+  },
+  {
+   "word": "UNCASTLED",
+   "score": -4.093815972105105,
+   "rank": 8
+  },
+  {
+   "word": "mandrake",
+   "score": -4.114167846328333,
+   "rank": 9
+  },
+  {
+   "word": "OXIDABLE",
+   "score": -4.118809210564362,
+   "rank": 10
+  },
+  {
+   "word": "foxglove",
+   "score": -4.130759044231036,
+   "rank": 11
+  },
+  {
+   "word": "primrose",
+   "score": -4.135705999003591,
+   "rank": 12
+  },
+  {
+   "word": "lavender",
+   "score": -4.135907670746948,
+   "rank": 13
+  },
+  {
+   "word": "ENDOMIXIS",
+   "score": -4.139347178811556,
+   "rank": 14
+  },
+  {
+   "word": "REWEIGH",
+   "score": -4.141110471733501,
+   "rank": 15
+  },
+  {
+   "word": "DIURETICS",
+   "score": -4.1436060249076165,
+   "rank": 16
+  },
+  {
+   "word": "orpiment",
+   "score": -4.151046292834171,
+   "rank": 17
+  },
+  {
+   "word": "FIBROGLIA",
+   "score": -4.160202498787411,
+   "rank": 18
+  },
+  {
+   "word": "CLAMORERS",
+   "score": -4.1790389049172,
+   "rank": 19
+  },
+  {
+   "word": "NANOGRAMS",
+   "score": -4.197164993576506,
+   "rank": 20
+  },
+  {
+   "word": "BOWRALITE",
+   "score": -4.202610804923405,
+   "rank": 21
+  },
+  {
+   "word": "amethyst",
+   "score": -4.204269386865018,
+   "rank": 22
+  },
+  {
+   "word": "QUAKERY",
+   "score": -4.213673360883791,
+   "rank": 23
+  },
+  {
+   "word": "FLYINGLY",
+   "score": -4.214054165057625,
+   "rank": 24
+  },
+  {
+   "word": "WINKERED",
+   "score": -4.229219819337395,
+   "rank": 25
+  },
+  {
+   "word": "ZARATITE",
+   "score": -4.236461877332652,
+   "rank": 26
+  },
+  {
+   "word": "sardonyx",
+   "score": -4.2401366411763455,
+   "rank": 27
+  },
+  {
+   "word": "stibnite",
+   "score": -4.252304874010696,
+   "rank": 28
+  },
+  {
+   "word": "RECOLLET",
+   "score": -4.254277927469784,
+   "rank": 29
+  },
+  {
+   "word": "PULWAR",
+   "score": -4.274306736393442,
+   "rank": 30
+  },
+  {
+   "word": "obsidian",
+   "score": -4.277165184453747,
+   "rank": 31
+  },
+  {
+   "word": "OMOPHORIA",
+   "score": -4.277297409837324,
+   "rank": 32
+  },
+  {
+   "word": "cinnabar",
+   "score": -4.277905562230483,
+   "rank": 33
+  },
+  {
+   "word": "INEXTANT",
+   "score": -4.285732014855967,
+   "rank": 34
+  },
+  {
+   "word": "GYNECCIA",
+   "score": -4.285932798396997,
+   "rank": 35
+  },
+  {
+   "word": "OBTEMPER",
+   "score": -4.289225126744038,
+   "rank": 36
+  },
+  {
+   "word": "PREPENIAL",
+   "score": -4.293709557952311,
+   "rank": 37
+  },
+  {
+   "word": "PAPYREAN",
+   "score": -4.29386523977968,
+   "rank": 38
+  },
+  {
+   "word": "hawthorn",
+   "score": -4.299047530581183,
+   "rank": 39
+  },
+  {
+   "word": "FERRIED",
+   "score": -4.3017595352765285,
+   "rank": 40
+  },
+  {
+   "word": "DESTROYED",
+   "score": -4.303313121879907,
+   "rank": 41
+  },
+  {
+   "word": "snowdrop",
+   "score": -4.313530808772852,
+   "rank": 42
+  },
+  {
+   "word": "PERTURBS",
+   "score": -4.318297194732749,
+   "rank": 43
+  },
+  {
+   "word": "OVERKEEN",
+   "score": -4.324565748970297,
+   "rank": 44
+  },
+  {
+   "word": "BEESTING",
+   "score": -4.339390583897562,
+   "rank": 45
+  },
+  {
+   "word": "PLUMELESS",
+   "score": -4.358318461588465,
+   "rank": 46
+  },
+  {
+   "word": "sunstone",
+   "score": -4.360062677305447,
+   "rank": 47
+  },
+  {
+   "word": "SESTUOR",
+   "score": -4.381746580539505,
+   "rank": 48
+  },
+  {
+   "word": "EFFULGING",
+   "score": -4.383633740382431,
+   "rank": 49
+  },
+  {
+   "word": "CIRRHOUS",
+   "score": -4.419657194050219,
+   "rank": 50
+  },
+  {
+   "word": "BESOTS",
+   "score": -4.431713322889462,
+   "rank": 51
+  },
+  {
+   "word": "ULLAGE",
+   "score": -4.444974356008031,
+   "rank": 52
+  },
+  {
+   "word": "TWISTLESS",
+   "score": -4.4623531904545,
+   "rank": 53
+  },
+  {
+   "word": "VULTURISM",
+   "score": -4.474031414841736,
+   "rank": 54
+  },
+  {
+   "word": "THALLI",
+   "score": -4.50203867617283,
+   "rank": 55
+  },
+  {
+   "word": "BANNAT",
+   "score": -4.530532745013981,
+   "rank": 56
+  },
+  {
+   "word": "bluebell",
+   "score": -19.485376806178056,
+   "rank": 57
+  }
+ ],
+ "marigold_rank": 2
+}

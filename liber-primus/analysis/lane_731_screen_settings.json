@@ -1,0 +1,38 @@
+{
+ "w4_l300": {
+  "rank": 1,
+  "top": "MARIGOLD",
+  "top_score": -10.056905205831015,
+  "second": "WINKERED",
+  "second_score": -15.174960231070326,
+  "gap": 5.118055025239311,
+  "seconds_per_candidate": 0.17188385128974915
+ },
+ "w6_l400": {
+  "rank": 1,
+  "top": "MARIGOLD",
+  "top_score": -1.9537711765917276,
+  "second": "TURNICINE",
+  "second_score": -7.065405252026617,
+  "gap": 5.111634075434889,
+  "seconds_per_candidate": 0.009795329400471278
+ },
+ "w8_l500": {
+  "rank": 1,
+  "top": "MARIGOLD",
+  "top_score": -2.103766873104518,
+  "second": "ORPIMENT",
+  "second_score": -4.197550724279677,
+  "gap": 2.093783851175159,
+  "seconds_per_candidate": 0.018741901431764876
+ },
+ "w10_l700": {
+  "rank": 1,
+  "top": "MARIGOLD",
+  "top_score": -2.166042544090006,
+  "second": "GOLDEN",
+  "second_score": -4.107205305332273,
+  "gap": 1.9411627612422668,
+  "seconds_per_candidate": 0.03100508451461792
+ }
+}

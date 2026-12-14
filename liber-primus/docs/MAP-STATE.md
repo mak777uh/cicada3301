@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **531** — bounded 120, established 317, open 34, superseded 55, unverified 5
+claims: **532** — bounded 120, established 318, open 34, superseded 55, unverified 5
 
-experiments: **420**
+experiments: **422**
 
 ## Frontier
 
@@ -703,6 +703,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-291** [bounded]: The sharp per-letter reward for this ciphertext is the count on a node of the word trie together with a probability of ending the word. On that reward a beam reproduces tier 1's exact shape - 1 889 printed runes to 1 881 letters with 8 interrupters - and its first 156 runes letter for letter, but reaches only 4 of 19 committed blocks, because the placement of an interrupter is still decided wrongly at rune 156.
   * What holds and what does not. Holds: the gap between the true reading (-2.876 nats per rune) and a phase that has lost a duplication (-6.128) is 3.2 nats, measured, so the reward is sharp where the bigram was blind; and the decoder reproduces the reference counts exactly, which no earlier instrument did. Does not hold: the text. Four blocks against 13 for quadgrams alone and 5 for the two added together, with the divergence localised at rune 156 where an interrupter is placed one rune early. The residual is therefore not the model family and not the search but the placements - the same wall t…
   * evidence: `analysis/lane_724_prefix_separation.json`*, `analysis/lane_727_word_end_paths.json`*, `analysis/lane_727_tier1_read.txt`*, `analysis/lane_728_combined.json`*
+* **K-INST-292** [established]: Under the prefix-count word model a candidate keyword is ranked by its best-path score with a separation of 5.1 nats per rune at sweep speed and 1.7 nats at full width, on the one tier whose key is known. The instrument that the earlier withheld keyword sweep lacked now exists: it recovers MARIGOLD from a list of 57 English words, first, at every setting tried.
+  * Why this matters for the withheld tiers and what it does not claim. It does not claim any key for tiers 2 or 3 - it claims that a null over them will mean something, which the quadgram sweep's null did not (that sweep could not recover tier 1 from a list containing MARIGOLD, so it measured itself). The separation also fixes the budget: at width 6 over 400 printed runes a candidate costs 0.010 s, so the full 313 000-word lexicon can be screened in about an hour a tier, and the survivors re-scored at full width. Reopens if: the sweep over tiers 2 and 3 returns a top-ranked word whose decryption…
+  * evidence: `analysis/lane_729_keyword_screen.py`*, `analysis/lane_729_keyword_screen.json`*, `analysis/lane_731_screen_settings.json`*
 
 ### 2. Excluded families
 
@@ -3795,6 +3798,14 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: The lane 727 decoder with a weighted quadgram term from the book-trained table of lane_715, weights 0.5, 1, 2 and 4, everything else unchanged, tier 1's blocks the judge.
   * result: No. 4, 5, 1 and 1 blocks of 19 for weights 0.5, 1, 2, 4, against 13 for quadgrams alone (EXP-627) and 4 for the word model alone (EXP-633). The head stays exactly right at every weight, so the two models agree on the opening and disagree about the placements.
   * artifacts: `analysis/lane_728_combined.json`
+* **EXP-635-C20-KEYWORD-SCREEN-SEPARATION** [pass] Does the prefix-count word model rank a candidate keyword by its best-path score sharply enough to pick the true key out of a list of English words?
+  * method: Tier 1's ciphertext was decoded under the word model for 57 candidate keywords - MARIGOLD, the themed eight-letter nouns of its class (obsidian, cinnabar, hawthorn, snowdrop, ...), and 40 words of length 6-9 sampled from the lexicon with a fixed seed - at width 32, duplicates free, interrupters at log(8/1889), and the mean best-path score per printed rune compared.
+  * result: Yes, with a wide margin: MARIGOLD scores -2.319 and the next candidate -4.004; every impostor falls between -4.00 and -19.49 (bluebell, at the bottom, for reasons of its letter set). The separation is 1.7 nats per rune, and the score is a ranking statistic that a sweep can use rather than a threshold that has to be guessed.
+  * artifacts: `analysis/lane_729_keyword_screen.json`
+* **EXP-636-C20-SCREEN-CHEAP-SETTINGS** [pass] How cheap can that screen be made before the separation dies, and therefore what does a sweep of 313 000 candidates cost?
+  * method: The same 57 candidates scored at four settings of beam width and ciphertext prefix - (4, 300), (6, 400), (8, 500), (10, 700) - with the rank of MARIGOLD, the gap to the second candidate and the wall time per candidate recorded.
+  * result: MARIGOLD ranks first at every setting. Gaps and costs: (4, 300) +5.118 at 0.172 s, (6, 400) +5.112 at 0.010 s, (8, 500) +2.094 at 0.019 s, (10, 700) +1.941 at 0.031 s. Width 6 over 400 runes is the setting that makes a two-stage sweep of 313 000 words cost about an hour a tier instead of six, with the largest gap on the board.
+  * artifacts: `analysis/lane_731_screen_settings.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

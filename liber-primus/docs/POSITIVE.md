@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 531 claims, 420 experiments.
+Records: 532 claims, 422 experiments.
 
 ## 0. Recorded by experiments
 
@@ -650,6 +650,16 @@ still decided wrongly at rune 156.
 
 - reproduces: `analysis/lane_724_prefix_separation.json`, `analysis/lane_727_word_end_paths.json`, `analysis/lane_727_tier1_read.txt`, `analysis/lane_728_combined.json`
 - boundary: What holds and what does not. Holds: the gap between the true reading (-2.876 nats per rune) and a phase that has lost a duplication (-6.128) is 3.2 nats, measured, so the reward is sharp where the bigram was blind; and the decoder reproduces the reference counts exactly, which no earlier instrument did. Does not hold: the text. Four blocks against 13 for quadgrams alone and 5 for the two added together, with the divergence localised at rune 156 where an interrupter is placed one rune early. The residual is therefore not the model family and not the search but the placements - the same wall the quadgram decoder hit at rune 806 (EXP-628), now ten blocks earlier in the text and for a different reason. Reopens if: an instrument that decides interrupter placement lifts either decoder above 13 blocks, or 19 of 19 is reached.
+
+**K-INST-292** · `established`
+
+Under the prefix-count word model a candidate keyword is ranked by its best-path score with a
+separation of 5.1 nats per rune at sweep speed and 1.7 nats at full width, on the one tier whose
+key is known. The instrument that the earlier withheld keyword sweep lacked now exists: it
+recovers MARIGOLD from a list of 57 English words, first, at every setting tried.
+
+- reproduces: `analysis/lane_729_keyword_screen.py`, `analysis/lane_729_keyword_screen.json`, `analysis/lane_731_screen_settings.json`
+- boundary: Why this matters for the withheld tiers and what it does not claim. It does not claim any key for tiers 2 or 3 - it claims that a null over them will mean something, which the quadgram sweep's null did not (that sweep could not recover tier 1 from a list containing MARIGOLD, so it measured itself). The separation also fixes the budget: at width 6 over 400 printed runes a candidate costs 0.010 s, so the full 313 000-word lexicon can be screened in about an hour a tier, and the survivors re-scored at full width. Reopens if: the sweep over tiers 2 and 3 returns a top-ranked word whose decryption does not hash to the committed blocks, which would mean the screen ranks decoys.
 
 ## 2. Excluded families
 
