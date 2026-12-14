@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 23 |
 | ПРОВЕРЕНО | 293 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 102 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 104 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 366 |
-| **всего записей** | **843** |
+| экспериментов всего | 368 |
+| **всего записей** | **847** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -442,6 +442,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-235` | Lengths 6, 8 and 12 of the periodic ladder are null under the book's own convention - the interrupters stripped and the 96.4 % core decoded - with 162 cells, zero hits and closest gaps of 1.4590, 1.2… | Bounded, and the bound is the point: K-INST-234 showed all the ladder's nulls over 6 to 18 were read in the wrong convention, and this closes three of those twelve lengths under the right one. Lengths 10, 11 and 13 to 18 are still read only in the consuming convention and must be marked as such until they are re-read… | `lane_577_ladder_fskip.py` |
 | `K-INST-236` | Lengths 6, 8, 11 and 12 of the periodic ladder are null under the book's own convention with length-matched, certified bars: 6 gives closest gap 1.5611 over 54 blocks, 8 gives 1.6013 over 54, 11 give… | Four bar-certification failures stand between the first version of this lane and this number, and all four are worth naming because they are the same defect in different clothes: a plant built from a generator stream while the climb searches for a periodic key; a single bar at the median core length judging a 117-rune… | `lane_578_ladder_fskip.json` |
 | `K-INST-237` | The library running key is null in both conventions. Read the book's way - interrupters stripped on both sides - 54 blocks give zero hits, the closest at 1.6566 nats below a plant of its own kind (pa… | The two legs are not redundant, because the convention changes the object rather than the score: an instrument that assumes the interrupter consumes a keystream reads a body built the book's way at 0.178 (K-INST-215), and the ladder's nulls were exactly this artefact until they were re-read (K-INST-234 to K-INST-236).… | `lane_553_library_skip.json` |
+| `K-INST-238` | Lengths 13, 14 and 15 of the periodic ladder are null under the book's convention with certified bars: 130 measured cells, zero hits, closest gap 1.2135 at length 13 (median 1.8314), 1.5262 at length… | The distinction this claim is built to preserve is the one the map has been careless about: an unmeasured cell is not a negative. Read at one budget, the ladder appears to close six to eighteen; read with bars that certify themselves, 194 of its 324 cells in this range are simply outside the climb's reach, and the rea… | `lane_579_ladder_fskip.json` |
+| `K-INST-239` | Lengths 19 and 20 of the periodic ladder are null on the blocks long enough to be judged: 62 measured cells, zero hits, closest gaps 1.6121 and 1.5545 against bars that certify at 1.0000. They are me… | This is the first periodic read past eighteen that is not blind, and it is worth stating what it does not say. It does not say a 19- or 20-rune keyword is excluded for the book: it says it is excluded on the 31 longest blocks, with a bar certified on a plant of the same kind, and that the shorter 23 blocks cannot be j… | `lane_580_ladder_fskip_19_22.json` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
@@ -893,6 +895,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-577-LADDER-FSKIP` | K-INST-234 measured that the periodic ladder recovers a plant built the book's way at 0.069 against 1.0000 for the consuming convention, so its nulls… | negative | `` |
 | `EXP-578-LADDER-FSKIP-WIDE` | K-INST-235 closed lengths 6, 8 and 12 under the book's convention but its bars were single plants at one core length, so a 117-rune block was judged… | negative | `` |
 | `EXP-579-LIBRARY-FSKIP` | K-INST-226 closed the library running key as null under the convention where the interrupter consumes keystream, and K-INST-215 then showed that the… | negative | `` |
+| `EXP-580-LADDER-13-18` | K-INST-236 read lengths 6 to 12 with length-bucketed, self-certifying bars. The ladder's own map claimed six to eighteen. What do 13 to 18 return at… | negative | `` |
+| `EXP-581-LADDER-19-22` | The ladder was never read past eighteen. A keyword can be a phrase rather than a word. Do lengths 19 to 22 return anything on the blocks whose bars c… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

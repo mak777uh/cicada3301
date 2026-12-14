@@ -1,0 +1,8 @@
+L=25 core 75  restarts 128  score   -829.38 recovery 0.1200 not recovered (7s)
+L=25 core 75  restarts 512  score   -808.72 recovery 0.0400 not recovered (27s)
+L=25 core 75  restarts 2048 score   -802.23 recovery 0.0533 not recovered (111s)
+L=25 core 175 restarts 128  score  -2164.19 recovery 0.0629 not recovered (11s)
+L=25 core 175 restarts 512  score  -2164.19 recovery 0.0629 not recovered (43s)
+L=25 core 175 restarts 2048 score  -2141.85 recovery 0.0571 not recovered (174s)
+L=25 core 233 restarts 128  score  -2953.80 recovery 0.0644 not recovered (12s)
+L=25 core 233 restarts 512  score  -2942.27 recovery 0.0773 not recovered (44s)

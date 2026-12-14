@@ -1,0 +1,20 @@
+L=19 core 75  restarts 128  score   -856.41 recovery 0.0800 not recovered (5s)
+L=19 core 75  restarts 512  score   -850.94 recovery 0.0267 not recovered (20s)
+L=19 core 75  restarts 2048 score   -840.40 recovery 0.5333 not recovered (82s)
+L=19 core 175 restarts 128  score  -2201.09 recovery 0.0800 not recovered (8s)
+L=19 core 175 restarts 512  score  -2194.34 recovery 0.0629 not recovered (31s)
+L=19 core 175 restarts 2048 score  -1996.39 recovery 1.0000 RECOVERED (123s)
+L=19 core 233 restarts 128  score  -2994.11 recovery 0.0515 not recovered (9s)
+L=19 core 233 restarts 512  score  -2637.05 recovery 1.0000 RECOVERED (36s)
+L=19 core 233 restarts 2048 score  -2637.05 recovery 1.0000 RECOVERED (151s)
+L=19 core 275 restarts 128  score  -3569.70 recovery 0.0545 not recovered (10s)
+L=19 core 275 restarts 512  score  -3096.57 recovery 0.9927 not recovered (41s)
+L=19 core 275 restarts 2048 score  -3096.57 recovery 0.9927 not recovered (167s)
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_581_reach.py", line 80, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_581_reach.py", line 70, in main
+    out["reach"] = {str(r): min(n for (ll, n, rr) in [tuple(map(int, k.split("/"))) for k in cells]
+                                                      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'L19'

@@ -32,3 +32,133 @@ arm B  L13 page 35 core 259 per window -13.2293 gap +1.8295
 arm B  L13 page 36 core 262 per window -13.2397 gap +1.8399
 arm B  L13 page 37 core 265 per window -13.3125 gap +1.9127
 arm B  L13 page 38 core 125 per window -12.8178 gap +1.8141
+arm B  L13 page 39 core 206 per window -13.1324 gap +1.6824
+arm B  L13 page 40 core 258 per window -13.2947 gap +1.8949
+arm B  L13 page 41 core 264 per window -13.2573 gap +1.8575
+arm B  L13 page 42 core 256 per window -13.2330 gap +1.8332
+arm B  L13 page 43 core 223 per window -13.1582 gap +1.7082
+arm B  L13 page 44 core 257 per window -13.2273 gap +1.8275
+arm B  L13 page 45 core 269 per window -13.2770 gap +1.8772
+arm B  L13 page 46 core 255 per window -13.2371 gap +1.8373
+arm B  L13 page 47 core 260 per window -13.2702 gap +1.8704
+arm B  L13 page 48 core 117 per window -12.6839 gap +1.6802
+arm B  L13 page 49 core 205 per window -13.1659 gap +1.7159
+arm B  L13 page 50 core 255 per window -13.2428 gap +1.8430
+arm B  L13 page 51 core 267 per window -13.2919 gap +1.8921
+arm B  L13 page 52 core 230 per window -13.2449 gap +1.7949
+arm B  L13 page 53 core 222 per window -13.1625 gap +1.7125
+arm B  L13 page 54 core 225 per window -13.2656 gap +1.8156
+arm B  L13 page 55 core 236 per window -13.1056 gap +1.6556
+arm B  L13 page 56 core 221 per window -13.2049 gap +1.7549
+arm B  L13 page 57 core 262 per window -13.3224 gap +1.9226
+arm B  L13 page 58 core 258 per window -13.3174 gap +1.9176
+arm B  L13 page 59 core 257 per window -13.2031 gap +1.8033
+arm B  L13 page 60 core 261 per window -13.2225 gap +1.8227
+arm B  L13 page 61 core 262 per window -13.2889 gap +1.8891
+arm B  L13 page 62 core 261 per window -13.2992 gap +1.8994
+arm B  L13 page 63 core 265 per window -13.3149 gap +1.9151
+arm B  L13 page 64 core 257 per window -13.2879 gap +1.8881
+arm B  L13 page 67 core 88  per window -12.4971 gap +1.4934
+arm B  L13 page 68 core 253 per window -13.2341 gap +1.8343
+arm B  L13 page 69 core 174 per window -13.0534 gap +1.4465
+arm B  L13 page 70 core 229 per window -13.2744 gap +1.8244
+arm B  L13 page 72 core 80  per window -12.2172 gap +1.2135
+arm B  bar L=14 bucket 0_150    core 75 score   -861.31 plant recovery 0.5067 (4s)
+arm B  bar L=14 bucket 150_200  core 175 score  -2137.60 plant recovery 0.4171 (6s)
+arm B  bar L=14 bucket 200_250  core 225 score  -2541.89 plant recovery 1.0000 (7s)
+arm B  bar L=14 bucket 250_300  core 275 score  -3100.76 plant recovery 1.0000 (7s)
+arm B  L14 page 16 core 248 per window -13.2281 gap +1.7781
+arm B  L14 page 17 core 253 per window -13.1854 gap +1.7856
+arm B  L14 page 19 core 210 per window -13.1490 gap +1.6990
+arm B  L14 page 20 core 254 per window -13.2498 gap +1.8500
+arm B  L14 page 21 core 255 per window -13.1518 gap +1.7520
+arm B  L14 page 23 core 207 per window -13.0163 gap +1.5663
+arm B  L14 page 24 core 247 per window -13.2730 gap +1.8230
+arm B  L14 page 25 core 257 per window -13.1654 gap +1.7656
+arm B  L14 page 26 core 256 per window -13.2417 gap +1.8419
+arm B  L14 page 27 core 259 per window -13.2375 gap +1.8377
+arm B  L14 page 28 core 249 per window -13.2644 gap +1.8144
+arm B  L14 page 29 core 260 per window -13.2757 gap +1.8759
+arm B  L14 page 32 core 257 per window -13.1288 gap +1.7290
+arm B  L14 page 33 core 261 per window -13.2602 gap +1.8604
+arm B  L14 page 34 core 250 per window -13.2392 gap +1.8394
+arm B  L14 page 35 core 259 per window -13.2837 gap +1.8839
+arm B  L14 page 36 core 262 per window -13.2592 gap +1.8594
+arm B  L14 page 37 core 265 per window -13.2473 gap +1.8475
+arm B  L14 page 39 core 206 per window -13.0426 gap +1.5926
+arm B  L14 page 40 core 258 per window -13.0700 gap +1.6702
+arm B  L14 page 41 core 264 per window -13.1766 gap +1.7768
+arm B  L14 page 42 core 256 per window -13.2279 gap +1.8281
+arm B  L14 page 43 core 223 per window -13.1605 gap +1.7105
+arm B  L14 page 44 core 257 per window -13.2122 gap +1.8124
+arm B  L14 page 45 core 269 per window -13.2467 gap +1.8469
+arm B  L14 page 46 core 255 per window -13.1578 gap +1.7580
+arm B  L14 page 47 core 260 per window -13.2336 gap +1.8338
+arm B  L14 page 49 core 205 per window -13.1145 gap +1.6645
+arm B  L14 page 50 core 255 per window -13.2030 gap +1.8032
+arm B  L14 page 51 core 267 per window -13.2455 gap +1.8457
+arm B  L14 page 52 core 230 per window -13.1653 gap +1.7153
+arm B  L14 page 53 core 222 per window -13.1888 gap +1.7388
+arm B  L14 page 54 core 225 per window -13.1964 gap +1.7464
+arm B  L14 page 55 core 236 per window -13.1603 gap +1.7103
+arm B  L14 page 56 core 221 per window -12.9762 gap +1.5262
+arm B  L14 page 57 core 262 per window -13.2424 gap +1.8426
+arm B  L14 page 58 core 258 per window -13.2286 gap +1.8288
+arm B  L14 page 59 core 257 per window -13.1996 gap +1.7998
+arm B  L14 page 60 core 261 per window -13.2848 gap +1.8850
+arm B  L14 page 61 core 262 per window -13.2596 gap +1.8598
+arm B  L14 page 62 core 261 per window -13.2381 gap +1.8383
+arm B  L14 page 63 core 265 per window -13.2336 gap +1.8338
+arm B  L14 page 64 core 257 per window -13.2717 gap +1.8719
+arm B  L14 page 68 core 253 per window -13.2722 gap +1.8724
+arm B  L14 page 70 core 229 per window -13.1391 gap +1.6891
+arm B  bar L=15 bucket 0_150    core 75 score   -873.60 plant recovery 0.2667 (4s)
+arm B  bar L=15 bucket 150_200  core 175 score  -2227.02 plant recovery 0.0514 (7s)
+arm B  bar L=15 bucket 200_250  core 225 score  -2907.71 plant recovery 0.1111 (8s)
+arm B  bar L=15 bucket 250_300  core 275 score  -3100.76 plant recovery 1.0000 (7s)
+arm B  L15 page 17 core 253 per window -13.2048 gap +1.8050
+arm B  L15 page 20 core 254 per window -13.2194 gap +1.8196
+arm B  L15 page 21 core 255 per window -13.2041 gap +1.8043
+arm B  L15 page 25 core 257 per window -13.1858 gap +1.7860
+arm B  L15 page 26 core 256 per window -13.1474 gap +1.7476
+arm B  L15 page 27 core 259 per window -13.1567 gap +1.7569
+arm B  L15 page 29 core 260 per window -13.1528 gap +1.7530
+arm B  L15 page 32 core 257 per window -13.2294 gap +1.8296
+arm B  L15 page 33 core 261 per window -13.2079 gap +1.8081
+arm B  L15 page 34 core 250 per window -13.1950 gap +1.7952
+arm B  L15 page 35 core 259 per window -13.1961 gap +1.7963
+arm B  L15 page 36 core 262 per window -13.2501 gap +1.8503
+arm B  L15 page 37 core 265 per window -13.2235 gap +1.8237
+arm B  L15 page 40 core 258 per window -13.1747 gap +1.7749
+arm B  L15 page 41 core 264 per window -13.2617 gap +1.8619
+arm B  L15 page 42 core 256 per window -13.2499 gap +1.8501
+arm B  L15 page 44 core 257 per window -13.1202 gap +1.7204
+arm B  L15 page 45 core 269 per window -13.2573 gap +1.8575
+arm B  L15 page 46 core 255 per window -13.2254 gap +1.8256
+arm B  L15 page 47 core 260 per window -13.2751 gap +1.8753
+arm B  L15 page 50 core 255 per window -13.2574 gap +1.8576
+arm B  L15 page 51 core 267 per window -13.1703 gap +1.7705
+arm B  L15 page 57 core 262 per window -13.2191 gap +1.8193
+arm B  L15 page 58 core 258 per window -13.2278 gap +1.8280
+arm B  L15 page 59 core 257 per window -13.2243 gap +1.8245
+arm B  L15 page 60 core 261 per window -13.2151 gap +1.8153
+arm B  L15 page 61 core 262 per window -13.1761 gap +1.7763
+arm B  L15 page 62 core 261 per window -13.2017 gap +1.8019
+arm B  L15 page 63 core 265 per window -13.2344 gap +1.8346
+arm B  L15 page 64 core 257 per window -13.2116 gap +1.8118
+arm B  L15 page 68 core 253 per window -13.2309 gap +1.8311
+arm B  bar L=16 bucket 0_150    core 75 score   -850.70 plant recovery 0.4800 (5s)
+arm B  bar L=16 bucket 150_200  core 175 score  -1995.21 plant recovery 0.9943 (7s)
+arm B  bar L=16 bucket 200_250  core 225 score  -2540.72 plant recovery 0.9956 (8s)
+arm B  bar L=16 bucket 250_300  core 275 score  -3099.18 plant recovery 0.9891 (8s)
+arm B  bar L=17 bucket 0_150    core 75 score   -855.75 plant recovery 0.4800 (5s)
+arm B  bar L=17 bucket 150_200  core 175 score  -2212.94 plant recovery 0.0400 (7s)
+arm B  bar L=17 bucket 200_250  core 225 score  -2895.74 plant recovery 0.0711 (7s)
+arm B  bar L=17 bucket 250_300  core 275 score  -3554.14 plant recovery 0.1673 (9s)
+arm B  bar L=18 bucket 0_150    core 75 score   -840.98 plant recovery 0.0933 (5s)
+arm B  bar L=18 bucket 150_200  core 175 score  -2042.93 plant recovery 0.8857 (7s)
+arm B  bar L=18 bucket 200_250  core 225 score  -2540.72 plant recovery 0.9956 (8s)
+arm B  bar L=18 bucket 250_300  core 275 score  -3308.31 plant recovery 0.7164 (9s)
+
+324 cells, 0 hits, gap min 1.2135 median 1.8228
+the ladder re-read under the book's convention: stripped-core recipe recovers plants at 0.9742, and the corpus reads 324 cells with 0 hits and a closest gap of 1.2135
