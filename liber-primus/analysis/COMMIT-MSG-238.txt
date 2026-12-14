@@ -1,0 +1,35 @@
+C20 tiers 2 and 3: a calibrated negative, and the instrument that makes it one
+
+Tier 1 is read; tiers 2 and 3 are not, and the difference between "not yet" and
+"not by this tool" is measurement. Three steps here.
+
+Calibration first (lane_694). Tier 1's read plaintext re-enciphered under the
+strict doublet filter with a fresh period-8 key gives a plant whose answer is
+known, and the same climb that misses tier 2 finds that key to 97.4 % / 98.7 % of
+plaintext agreement at -11.00 / -10.94, against -14.95 for raw ciphertext. So the
+search works when a key exists in its class; every negative below is measured
+against that bar.
+
+The sweep (lane_695): periods 12, 16, 24 on both tiers, each with its own plant.
+Plant climbs reach -11.626, -12.795, -13.297 as the key space grows; tier 2 sits
+at -14.587, -14.526, -14.448 and tier 3 at -14.563, -14.538, -14.467, gaps 2.96,
+1.73, 1.15 nats, no block matched. The gap shrinks with the period because the
+climb does, so the claim is stated with that envelope rather than without it.
+
+The drift decoder for V-DELETE and V-SILENT (lane_696/697) is withdrawn as
+evidence: its own plants recover 2 % and 4 % of the plaintext while scoring at or
+above real English. Two or three free phase choices per printed rune give ~3^1897
+trajectories and a quadgram will find English in one of them. That is a result
+about the instrument, not the tiers.
+
+Which pointed at the missing constraint. Wordhood (lane_698/699): a KJV word
+list transliterated greedily to runes, a stream scored by its best segmentation,
+-3.34 per rune for real English against -8.38 for noise. A climb over word score
+plus quadgrams returns the plant's key at exactly the true score (-15.689) with
+85.9 % agreement; on tiers 2 and 3 it lands 3.5 nats per rune short in the word
+channel with no block matched. That is the strongest form the negative has taken
+here, and the same instrument is what the hidden-symbol variants need next.
+
+Records: EXP-612, EXP-613, EXP-614, EXP-615; claims K-INST-274 (bounded),
+K-INST-275 (open), K-INST-276 (established). 917 records, check clean,
+citations 0 unknown.
