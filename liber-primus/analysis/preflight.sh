@@ -42,6 +42,8 @@ run "status consistency"               python3 analysis/check_status_consistency
 run "evidence paths resolve"           python3 analysis/check_evidence_paths.py
 run "lean core re-checked"             python3 analysis/lane_756_lean_axioms.py
 run "audit findings register"          python3 analysis/check_audit_findings.py
+run "generated indexes current"        python3 analysis/build_indexes.py --check
+run "impact plan current"              python3 analysis/build_plan.py --check
 
 rm -f "$log"
 if [ "$fail" -eq 0 ]; then

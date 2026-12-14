@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 551 claims, 448 experiments.
+Records: 552 claims, 450 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3993,7 +3993,7 @@ reason, 1 by-policy - and analysis/check_audit_findings.py fails preflight on a 
 without evidence, an open row without a plan or a duplicate id, so a finding cannot be forgotten
 by being left in prose.
 
-- reproduces: `analysis/audit-findings.jsonl`, `analysis/check_audit_findings.py`, `analysis/build_audit_findings.py`, `docs/AUDIT-FINDINGS.md`, `PROTOCOL.md`, `AGENTS.md`
+- reproduces: `analysis/audit-findings.jsonl`, `analysis/check_audit_findings.py`, `analysis/build_audit_findings.py`, `docs/AUDIT-FINDINGS.md`, `PROTOCOL.md`, `../AGENTS.md`
 - boundary: Why a register rather than diligence. The project's characteristic failure is generation outrunning verification: a critical import bug (A1-F1) sat unfixed while commit messages said PREFLIGHT_GREEN, because the finding existed in a chat message and in no file the build touched. The register makes the finding a build input. The four statuses are chosen so that each has a checkable obligation: fixed needs evidence that resolves, open needs a next step and a cost, rejected needs the reason it is not a defect, by-policy needs the policy. What stays open and why is the plan: the beam length confound (measure before changing a ranking every pinned artifact depends on), the grind27 counter patch (apply at resume; a patch that never ran is not a fix), the six rounds without a SYNTHESIS and the round index, the 922 unmentioned scripts, and the Marsaglia coverage statement. Not covered: whether the register is complete - it contains every finding the audits reported, and one the audits did not report would still be invisible, which is why each external audit's findings must be transcribed on arrival rather than summarised.
 
 **K-INST-311** · `established`
@@ -4005,6 +4005,18 @@ unsolved corpus sits 0.07 nats per quadgram above random.
 
 - reproduces: `src/lp/score.py`
 - boundary: Why it matters beyond hygiene. A calibration constant that is 1.9 nats off is not cosmetic: every bar expressed in 'nats above English' inherits the error, and a reader comparing our numbers to a textbook would conclude the instrument was broken or the corpus was half- English. The random anchor is the sharper fact - the distance between the unsolved corpus and uniform noise is 0.07 nats per quadgram, which is the flat-cipher verdict stated as one measurement rather than as an argument. Not covered: the anchors are for this model (KJV- weighted, data/english_quadgrams.txt) and do not transfer to other quadgram tables, whose absolute scales differ; comparisons are meaningful within this instrument, which is the only way the project has ever used them.
+
+**K-INST-312** · `bounded`
+
+The remaining work is ranked by impact per hour in analysis/plan-by-impact.jsonl: seven items
+with a weight, a duration labelled measured or estimated, and the optimisation that makes each
+cheaper. By cost-efficiency the leader is the running Marsaglia sweep (1.00 per hour, hours
+measured); by the interpretability tie-break the decoder for the surviving constructions leads
+the sweeps, because a sweep's negative only means something if the decoder can see what it
+swept.
+
+- reproduces: `analysis/plan-by-impact.jsonl`, `analysis/build_plan.py`, `docs/PLAN-BY-IMPACT.md`, `docs/ROUNDS.md`, `docs/SCRIPTS.md`
+- boundary: Why bounded and not established. The ranking is exact arithmetic on the weights and hours it is given, and the hours are measured for exactly one item (Marsaglia: 19.16 CPU-hours over twelve workers); the others are estimates whose basis is printed beside them. The weights are a judgement, stated in the file so a reader can re-weight and re-rank rather than argue with the prose - which is the only honest form for a priority list. The substantive claim that survives is narrower: decoder power is upstream of every sweep, and the measurement that says so (2 % and 4 % plant recovery, EXP-614) is ours. Not covered: whether any of these items can actually read LP2 - none of them is expected to by itself, and the plan says so rather than promising a result.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

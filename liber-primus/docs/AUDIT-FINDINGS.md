@@ -6,8 +6,8 @@ The rule: **an audit is finished when each of its findings is a row here with a 
 
 | status | n |
 |---|---|
-| fixed | 18 |
-| open | 5 |
+| fixed | 19 |
+| open | 4 |
 | rejected | 1 |
 | by-policy | 1 |
 
@@ -36,7 +36,7 @@ The rule: **an audit is finished when each of its findings is a row here with a 
 | `A2-BADGE` | medium | The root README's CI badge pointed at the upstream repository's workflow, so the fork displayed someone else's build status while its own argument is 'do not trust, check'. | **fixed** |
 | `A2-GNHITS` | medium | The hit counter can diverge from the hits file across a restart, so the same contradiction will reappear the next time the lane is resumed. | **open** |
 | `A2-LEDGER` | medium | README's 'start with these four files' sent a newcomer to liber-primus/LEDGER.json, a 172-record snapshot the project's own AGENTS.md calls stale. | **fixed** |
-| `A2-SCRIPTS` | medium | 46.7 % of the tree's 1 973 Python files (922) are named nowhere else, so no reader can find them and no gate notices them. | **open** |
+| `A2-SCRIPTS` | medium | 46.7 % of the tree's 1 973 Python files (922) are named nowhere else, so no reader can find them and no gate notices them. | **fixed** |
 | `A2-STATUS` | medium | llms.txt and AGENTS.md said nothing was running with an October date while AUDIT-PLAN called the corpus reads 'running'; one of the two was wrong and nothing could tell which. | **fixed** |
 | `A2-SYNTH` | medium | Six round directories carry no SYNTHESIS.md (round10b, 12, 13, 14, 15, 19), including round19 which holds carrying negatives, so a reader cannot enter those rounds. | **open** |
 
@@ -66,21 +66,13 @@ The rule: **an audit is finished when each of its findings is a row here with a 
 
 **Why it is still open.** A patch exists (analysis/lane_743_hits_persistence.py) that makes hits append-only per lane and derives the counter from the file; it compiles, and preflight proves that much. It is not applied to the engine, because the engine's data paths are not in this image and a patch that has never run is not a fix.
 
-### `A2-SCRIPTS` — medium
-
-**Next step.** Generate docs/SCRIPTS.md from the tree and the ledger: path, first docstring line, and which claims or experiments cite it - an index, not a summary - and add the file to REPRODUCE.md's header so the reader path is continuous.
-
-**Cost.** 1 h
-
-**Why it is still open.** Measured: analysis/lane_755_integration_debt.py. The proportion grew as lanes accumulated rather than because anything was deleted.
-
 ### `A2-SYNTH` — medium
 
-**Next step.** Generate docs/ROUNDS.md as an index (round, files, artifacts, the claims it carries) and write the two SYNTHESIS files that actually carry negatives (round19 first). An auto-generated index is not a synthesis and must say so.
+**Next step.** Write SYNTHESIS.md for round19 (carrying negatives), then for the remaining five from the artifacts the index points at.
 
-**Cost.** 2-3 h
+**Cost.** 2 h
 
-**Why it is still open.** Measured, not estimated: analysis/lane_755_integration_debt.py counts them from the tree on every run.
+**Why it is still open.** Half closed: docs/ROUNDS.md now indexes all 22 round directories (files, artifacts, which rounds have an entry document, which registry rows pin artifacts inside each), so a reader can enter a round by listing rather than by guessing. What is still missing is the prose that says what a round closed - round19 first, because other lanes lean on its negatives.
 
 ### `A3-MARS` — medium
 

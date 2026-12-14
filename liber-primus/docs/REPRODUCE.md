@@ -5,7 +5,7 @@ Generated from `analysis/map-ledger.jsonl` by `analysis/build_reproduce.py`. Do 
 Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c` checks them in place), the lane script the row names when it names one, and the claims that rest on it. A row marked **no script named** is not missing its artifact - the file is there and hashable - it simply does not tell the reader what produced it; those are listed in `docs/VERIFICATION-DEBT.md`.
 ---
 
-448 experiments: 161 name an existing script (36 %), 52 more pin one as an artifact (48 % together), 235 carry neither.
+450 experiments: 162 name an existing script (36 %), 52 more pin one as an artifact (48 % together), 236 carry neither.
 
 ## EXP-205-SEGMENTATION
 
@@ -1450,7 +1450,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 443
 - run: `python3 analysis/amend_055.py`
 - artifacts:
-    - `analysis/map-ledger.jsonl` — sha256 `3c4ceff706195b3f…`
+    - `analysis/map-ledger.jsonl` — sha256 `b58eea3ae69ee500…`
 
 ## EXP-444-ALPHABET-COLLAPSE
 
@@ -3032,7 +3032,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 735
 - run: `python3 analysis/run_bench.py`
 - artifacts:
-    - `analysis/preflight.sh` — sha256 `4556d6020675e25df28c80148937809e229ab9d3f625b343707bc3408fec2bf5`
+    - `analysis/preflight.sh` — sha256 `f7d427f0de9102d72a591fb613d56e2461af6e87b960a732cc6e76c6bb62c3f6`
 
 ## EXP-645-C20-FORK-DELTA
 
@@ -3151,7 +3151,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 757
 - run: `python3 analysis/check_audit_findings.py`
 - artifacts:
-    - `analysis/audit-findings.jsonl` — sha256 `14ac98655fc1db86e202b4ac890ab05c5898d767e8a003e7b0c1e4707de7c19a`
+    - `analysis/audit-findings.jsonl` — sha256 `477cd8aec14a2788774cfb0763f443972151bf49f7fa43d9bc286603b94a7098`
 
 ## EXP-662-SCORE-ANCHORS
 
@@ -3159,6 +3159,20 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - run: `python3 src/lp/score.py` (pinned as an artifact, not named in the text)
 - artifacts:
     - `src/lp/score.py` — sha256 `7a258bd96cd2e1fa0d14ad34abd3b433d21b8b2d431b47642e9d3b005cfbd31e`
+
+## EXP-663-PLAN-BY-IMPACT
+
+- verdict: **pass**  ·  lane 758
+- run: **no script in this row or among its artifacts**
+- artifacts:
+    - `analysis/plan-by-impact.jsonl` — sha256 `22bf6dcced8574ea4365cf509f5d2e949ab34dec8f9b6349cf2f5de0f4942942`
+
+## EXP-664-TREE-INDEXES
+
+- verdict: **pass**  ·  lane 758
+- run: `python3 analysis/build_indexes.py`
+- artifacts:
+    - `docs/ROUNDS.md` — sha256 `95cc0682e44e4004be946f3073170122d27fcf081684f5bb7d1babf6971ceff9`
 
 ## EXP-AUDIT-1
 

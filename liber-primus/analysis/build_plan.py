@@ -1,0 +1,135 @@
+"""docs/PLAN-BY-IMPACT.md: the queue ranked by what a unit of time buys, with the hours measured where they can be.
+
+The audits produced five open findings, the registry carries a handful of open lanes, and the natural response is to work them in the order
+they were written down - which is the order of the audits, not the order of value. This generator ranks the same work by impact per hour,
+and states its own weights so a reader who disagrees can re-rank the files rather than argue with the prose.
+
+How the ranking works, explicitly:
+
+    score = weight / hours
+
+    weight 3  the item can yield a reading, and its failure mode is 'our instrument cannot see it'
+    weight 2  the item removes a named exception, or improves every decoder downstream of it
+    weight 1  the item produces something external: a citable artifact, or a check on someone else's result
+  weight 0.5  the item only improves a reader's access to work that is already done
+
+Hours are measured where a measurement exists and are labelled an estimate otherwise, with the basis attached: the Marsaglia figure is
+19.16 CPU-hours divided by twelve workers; the rest are estimated from the shape of the lane. The distinction is printed in the table,
+because a plan that hides which numbers were measured is the failure this project writes against.
+
+The optimisation column is the second half of the question - how each item gets cheaper - and every technique listed there has already been
+executed somewhere in this repository: the rejection sampler replaced by its exact O(1) transition (290 s to 7.7 s on the power curve),
+memmap instead of a per-worker copy of a 634 MB pad (nproc 3 to 12), a standard-library ISO9660 reader where 7z was absent and unstallable.
+
+    python3 analysis/build_plan.py            # regenerate docs/PLAN-BY-IMPACT.md
+    python3 analysis/build_plan.py --check    # fail if the committed copy is stale
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+REPO = os.path.dirname(ROOT)
+SRC = os.path.join(HERE, "plan-by-impact.jsonl")
+OUT = os.path.join(ROOT, "docs", "PLAN-BY-IMPACT.md")
+WEIGHTS = {3: "can yield a reading", 2: "removes an exception or lifts every decoder", 1: "external artifact or external check",
+           0.5: "reader access only"}
+
+
+def load():
+    out = []
+    with open(SRC, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                out.append(json.loads(line))
+    return out
+
+
+def resolve(path):
+    for cand in (os.path.join(ROOT, path), os.path.join(REPO, path), os.path.join(HERE, path)):
+        if os.path.exists(cand):
+            return cand
+    return None
+
+
+def render(items):
+    blocked = [r for r in items if not r.get("hours")]
+    items = [r for r in items if r.get("hours")]
+    for it in items:
+        it["score"] = it["weight"] / it["hours"]
+    items = sorted(items, key=lambda r: (-r["score"], r["id"]))
+    lines = ["# The plan, ranked by impact per hour", "",
+             "Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do not edit by hand.", "",
+             "`score = weight / hours`, with the weights printed below so the ranking can be argued with by re-weighting the file rather "
+             "than by re-writing the prose. `hours` says **measured** where a measurement exists (with its source) and **estimate** "
+             "otherwise, and the difference is not smoothed over.", "",
+             "| # | item | hours | score | can it read? | hours measured? |", "|---|---|---|---|---|---|"]
+    for i, it in enumerate(items, 1):
+        basis = "measured" if it["hours_basis"].startswith("measured") else "estimate"
+        lines.append("| %d | `%s` | %.1f | %.2f | %s | %s |" % (i, it["id"], it["hours"], it["score"],
+                                                               it["yields_reading"], basis))
+    lines += ["", "Weights: " + "; ".join("**%s** — %s" % (k, v) for k, v in sorted(WEIGHTS.items(), reverse=True)), ""]
+    reading = [it for it in items if it["yields_reading"] != "no"]
+    lines += ["## The same list, restricted to items that could produce a reading", "",
+              "Cost-efficiency and strategy disagree, and the disagreement is the useful part: the cheapest item overall is a closure that is",
+              " nearly finished, while the cheapest item that could put plaintext on the page is not the cheapest item overall.", "",
+              "| item | hours | score |", "|---|---|---|"]
+    for it in sorted(reading, key=lambda r: (-r["score"], r["id"])):
+        lines.append("| `%s` | %.1f | %.2f |" % (it["id"], it["hours"], it["score"]))
+    lines += ["", "**The tie-break is interpretability, not cost.** A clock-space or pad sweep returns a negative that only means something if ",
+              "the decoder can see the construction it swept; today it cannot - the drift decoders recover 2 % and 4 % of a plant ",
+              "(EXP-614). So `P1-DECODER` is worked before the sweeps below it, even though it costs more hours per point of weight: it is the ",
+              "item that makes the others' negatives readable. Everything else keeps the cost order above.", ""]
+    if blocked:
+        lines += ["## Recorded but blocked on input", ""]
+        for b in blocked:
+            lines.append("- `%s` — %s. **Cost basis.** %s" % (b["id"], b["buys"].rstrip("."), b["hours_basis"]))
+        lines.append("")
+    for i, it in enumerate(items, 1):
+        lines.append("## %d. %s" % (i, it["title"]))
+        lines.append("")
+        lines.append("**What it buys.** %s" % it["buys"])
+        lines.append("")
+        lines.append("**Cost.** %.1f h — %s" % (it["hours"], it["hours_basis"]))
+        lines.append("")
+        lines.append("**How it gets cheaper.**")
+        for o in it["optimization"]:
+            lines.append("- %s" % o)
+        lines.append("")
+        if it.get("evidence"):
+            lines.append("**Evidence it rests on.** " + ", ".join("`%s`" % e for e in it["evidence"]))
+            lines.append("")
+    lines += ["## Why this order, in one paragraph", "",
+              "The project's own history decides the order more than any theory does: every new fact in the last three audits came from "
+              "auditing a closure, an instrument or a front door, and no sweep produced one. So the top item is not the cheapest one - it is "
+              "the one whose failure mode is blindness rather than emptiness, because a blind decoder makes every negative above it "
+              "uninterpretable and every sweep below it pointless. The sweeps that remain are kept because a named exception that is never "
+              "closed is a hole a reader cannot see the shape of, but they are ranked below the instrument work they depend on.", ""]
+    return "\n".join(lines) + "\n", items
+
+
+def main():
+    items = load()
+    text, ranked = render(items)
+    if "--check" in sys.argv:
+        old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
+        if old != text:
+            print("  RED  docs/PLAN-BY-IMPACT.md is stale (run analysis/build_plan.py)")
+            return 1
+        print("plan: %d items, top %s at %.2f per hour" % (len(ranked), ranked[0]["id"], ranked[0]["score"]))
+        return 0
+    for it in items:
+        for e in it.get("evidence") or []:
+            if not resolve(e):
+                print("  RED  %s pins an evidence path that does not resolve: %s" % (it["id"], e))
+                return 1
+    open(OUT, "w", encoding="utf-8").write(text)
+    print("wrote docs/PLAN-BY-IMPACT.md: %d items, top %s at %.2f per hour"
+          % (len(ranked), ranked[0]["id"], ranked[0]["score"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
