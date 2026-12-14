@@ -1,0 +1,17 @@
+n240/L6/no_filter      r128   recovery 1.0000 (1.0000-1.0000) per window -11.5499 doublets 6
+n240/L6/no_filter      r1024  recovery 1.0000 (1.0000-1.0000) per window -11.5499 doublets 6
+n240/L6/filtered_082   r128   recovery 0.9861 (0.9667-1.0000) per window -11.6278 doublets 1
+n240/L6/filtered_082   r1024  recovery 0.9861 (0.9667-1.0000) per window -11.6278 doublets 1
+n240/L6/filtered_082_with_F r128   recovery 0.9889 (0.9792-0.9958) per window -11.6491 doublets 0
+n240/L6/filtered_082_with_F r1024  recovery 0.9889 (0.9792-0.9958) per window -11.6491 doublets 0
+n240/L12/no_filter     r128   recovery 0.9972 (0.9958-1.0000) per window -11.5430 doublets 8
+n240/L12/no_filter     r1024  recovery 0.9972 (0.9958-1.0000) per window -11.5430 doublets 8
+n240/L12/filtered_082  r128   recovery 0.4931 (0.1708-0.9833) per window -12.4789 doublets 1
+n240/L12/filtered_082  r1024  recovery 0.9778 (0.9667-0.9833) per window -11.6071 doublets 1
+n240/L12/filtered_082_with_F r128   recovery 0.9806 (0.9708-0.9875) per window -11.6201 doublets 3
+n240/L12/filtered_082_with_F r1024  recovery 0.9806 (0.9708-0.9875) per window -11.6201 doublets 3
+n1800/L6/no_filter     r128   recovery 0.6980 (0.1078-0.9978) per window -12.3575 doublets 56
+n1800/L6/no_filter     r1024  recovery 0.9931 (0.9883-0.9978) per window -11.7749 doublets 56
+n1800/L6/filtered_082  r128   recovery 0.6819 (0.0661-0.9911) per window -12.3889 doublets 6
+n1800/L6/filtered_082  r1024  recovery 0.9844 (0.9739-0.9911) per window -11.8454 doublets 6
+n1800/L6/filtered_082_with_F r128   recovery 0.4596 (0.1528-0.9856) per window -12.9820 doublets 8

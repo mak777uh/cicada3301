@@ -1,0 +1,122 @@
+{
+  "cells": {
+    "L2": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        4,
+        24
+      ],
+      "length": 2,
+      "per_window": -13.5917
+    },
+    "L3": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        4,
+        10,
+        6
+      ],
+      "length": 3,
+      "per_window": -13.504
+    },
+    "L4": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        24,
+        4,
+        10,
+        6
+      ],
+      "length": 4,
+      "per_window": -13.2773
+    },
+    "L5": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        9,
+        10,
+        6,
+        18,
+        3
+      ],
+      "length": 5,
+      "per_window": -13.5853
+    },
+    "L6": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        0,
+        24,
+        4,
+        26,
+        4,
+        5
+      ],
+      "length": 6,
+      "per_window": -13.5884
+    },
+    "L7": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        4,
+        10,
+        6,
+        3,
+        7,
+        25,
+        13
+      ],
+      "length": 7,
+      "per_window": -13.4865
+    },
+    "L8": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        20,
+        23,
+        19,
+        24,
+        4,
+        10,
+        6,
+        3
+      ],
+      "length": 8,
+      "per_window": -11.5835
+    },
+    "L9": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        1,
+        24,
+        4,
+        10,
+        12,
+        27,
+        6,
+        25,
+        17
+      ],
+      "length": 9,
+      "per_window": -13.5625
+    }
+  },
+  "committed_sha256": "f972650977c47049dd478842d11af41fc87c4fd3e958319313dfdcffc68789b4",
+  "core_doubles": 22,
+  "core_doublet_rate": 0.01216,
+  "core_runes": 1810,
+  "f_interrupters": 79,
+  "file_sha256": "f972650977c47049dd478842d11af41fc87c4fd3e958319313dfdcffc68789b4",
+  "integrity": true,
+  "parsed_runes": 1889,
+  "printed_runes": 1889,
+  "tier": "1"
+}

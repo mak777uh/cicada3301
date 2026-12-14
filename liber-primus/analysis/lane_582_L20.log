@@ -19,3 +19,22 @@ arm B  L20 page 36 core 262 per window -12.9853 gap +1.5855
 arm B  L20 page 37 core 265 per window -13.0294 gap +1.6296
 arm B  L20 page 40 core 258 per window -13.0265 gap +1.6267
 arm B  L20 page 41 core 264 per window -12.8738 gap +1.4740
+arm B  L20 page 42 core 256 per window -12.9475 gap +1.5477
+arm B  L20 page 44 core 257 per window -12.9643 gap +1.5645
+arm B  L20 page 45 core 269 per window -13.0513 gap +1.6515
+arm B  L20 page 46 core 255 per window -13.0110 gap +1.6112
+arm B  L20 page 47 core 260 per window -12.9928 gap +1.5930
+arm B  L20 page 50 core 255 per window -12.9543 gap +1.5545
+arm B  L20 page 51 core 267 per window -12.9974 gap +1.5976
+arm B  L20 page 57 core 262 per window -12.9738 gap +1.5740
+arm B  L20 page 58 core 258 per window -13.0134 gap +1.6136
+arm B  L20 page 59 core 257 per window -12.9887 gap +1.5889
+arm B  L20 page 60 core 261 per window -12.9945 gap +1.5947
+arm B  L20 page 61 core 262 per window -13.0124 gap +1.6126
+arm B  L20 page 62 core 261 per window -13.0224 gap +1.6226
+arm B  L20 page 63 core 265 per window -13.0442 gap +1.6444
+arm B  L20 page 64 core 257 per window -12.9611 gap +1.5613
+arm B  L20 page 68 core 253 per window -12.9898 gap +1.5900
+
+54 cells, 0 hits, gap min 1.4740 median 1.5922
+the ladder re-read under the book's convention: stripped-core recipe recovers plants at 0.9957, and the corpus reads 54 cells with 0 hits and a closest gap of 1.4740

@@ -1,0 +1,5 @@
+tier 1: sha f972650977c47049 committed f972650977c47049 -> match
+resuming with 39 cells already measured
+parsed 1889 runes, 79 F interrupters, core 1810, doublets 22 (1.2160 %)
+tier 1 read at lengths 2-40: best per window -13.1906 at length 36, committed blocks matched 0, whole plaintext not matched
+power: plant at length 6 -> found length 36 (true length per window -13.5918, recovery 0.0444, rank 38)
