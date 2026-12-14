@@ -1,0 +1,54 @@
+{
+ "records": 932,
+ "baseline_strict": 0,
+ "baseline_plain": 0,
+ "probes": [
+  {
+   "mutation": "duplicate id",
+   "caught": true,
+   "last_line": "  1 problem(s)"
+  },
+  {
+   "mutation": "bad epistemic level",
+   "caught": true,
+   "last_line": "  1 problem(s)"
+  },
+  {
+   "mutation": "established claim with no evidence",
+   "caught": true,
+   "last_line": "  1 problem(s)"
+  },
+  {
+   "mutation": "bad verdict",
+   "caught": true,
+   "last_line": "  1 problem(s)"
+  },
+  {
+   "mutation": "unknown kind",
+   "caught": true,
+   "last_line": "  1 problem(s)"
+  },
+  {
+   "mutation": "evidence file that does not exist",
+   "caught": true,
+   "last_line": "  1 problem(s)"
+  },
+  {
+   "mutation": "evidence changed since the claim was pinned",
+   "caught": true,
+   "last_line": "  1 problem(s)"
+  },
+  {
+   "mutation": "claim citing a superseded claim",
+   "caught": true,
+   "last_line": "  1 problem(s)"
+  },
+  {
+   "mutation": "evidence entry in the old string shape",
+   "caught": true,
+   "last_line": "  1 problem(s)"
+  }
+ ],
+ "holes": [],
+ "plain_check_on_broken_ledger": 0
+}

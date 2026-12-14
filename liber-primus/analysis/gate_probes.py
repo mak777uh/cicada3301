@@ -1,0 +1,146 @@
+"""Can our own ledger check fail? Planted defects, one per rule it claims to enforce.
+
+Adopted from marfagenez's `gate_probes`: a check that has never been seen red is not a check, it is a printed sentence. The ledger
+validator claims to enforce unique ids, valid epistemic levels, evidence on established claims, valid verdicts, known kinds, and
+no citations of superseded claims - so each of those gets a planted defect here, applied to a copy of the real ledger, and the
+probe records whether the validator went red. A probe that stays green is a hole, and holes are printed as such.
+
+The first probe is not a mutation at all but the exit code: `check` returns non-zero only under `--strict`, so a routine run is
+green whatever it prints. That is measured here rather than assumed.
+"""
+import copy
+import importlib.util
+import io
+import json
+import os
+import sys
+import tempfile
+from contextlib import redirect_stdout
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LEDGER = os.path.join(HERE, "map-ledger.jsonl")
+
+
+def load_validator():
+    spec = importlib.util.spec_from_file_location("map_ledger", os.path.join(HERE, "map_ledger.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def run_check(mod, records, strict):
+    """write the records to a temporary ledger and run the validator on it"""
+    fd, path = tempfile.mkstemp(suffix=".jsonl")
+    os.close(fd)
+    try:
+        with open(path, "w", encoding="utf-8") as fh:
+            for r in records:
+                fh.write(json.dumps(r) + "\n")
+        buf = io.StringIO()
+        try:
+            with redirect_stdout(buf):
+                rc = mod.check(path, strict=strict)
+        except SystemExit as exc:                     # an unreadable line is a legitimate refusal
+            return 1, "SystemExit: %s" % exc
+        return rc, buf.getvalue().strip().split("\n")[-1] if buf.getvalue().strip() else ""
+    finally:
+        os.unlink(path)
+
+
+def first(records, **want):
+    for r in records:
+        if all(r.get(k) == v for k, v in want.items()):
+            return r
+    return None
+
+
+def mutations(records):
+    """(name, mutated records) - each one breaks exactly one rule the validator claims to enforce"""
+    out = []
+
+    dup = copy.deepcopy(records)
+    dup.append(copy.deepcopy(dup[0]))
+    out.append(("duplicate id", dup))
+
+    bad_ep = copy.deepcopy(records)
+    c = first(bad_ep, kind="claim")
+    c["epistemic"] = "probably-true"
+    out.append(("bad epistemic level", bad_ep))
+
+    no_ev = copy.deepcopy(records)
+    c = first(no_ev, kind="claim", epistemic="established")
+    if c is not None:
+        c["evidence"] = []
+    out.append(("established claim with no evidence", no_ev))
+
+    bad_v = copy.deepcopy(records)
+    e = first(bad_v, kind="experiment")
+    e["verdict"] = "looks-good"
+    out.append(("bad verdict", bad_v))
+
+    bad_kind = copy.deepcopy(records)
+    bad_kind[0]["kind"] = "rumour"
+    out.append(("unknown kind", bad_kind))
+
+    missing_ev = copy.deepcopy(records)
+    c = first(missing_ev, kind="claim", epistemic="established")
+    if c is not None:
+        c["evidence"] = [{"kind": "file", "source": "analysis/this-file-does-not-exist.py", "sha256": "0" * 64}]
+    out.append(("evidence file that does not exist", missing_ev))
+
+    changed_ev = copy.deepcopy(records)
+    c = first(changed_ev, kind="claim", epistemic="established")
+    if c is not None and c.get("evidence") and isinstance(c["evidence"][0], dict):
+        c["evidence"][0]["sha256"] = "0" * 64
+    out.append(("evidence changed since the claim was pinned", changed_ev))
+
+    cite_sup = copy.deepcopy(records)
+    sup = first(cite_sup, kind="claim", epistemic="superseded")
+    if sup is not None:
+        victim = first(cite_sup, kind="claim", epistemic="established")
+        victim["relations"] = victim.get("relations", []) + [{"target": sup["id"], "type": "supports"}]
+    out.append(("claim citing a superseded claim", cite_sup))
+
+    malformed = copy.deepcopy(records)
+    c = first(malformed, kind="claim", epistemic="established")
+    if c is not None:
+        c["evidence"] = ["analysis/some-file.py"]           # the old string shape: should be a clean refusal, not a crash
+    out.append(("evidence entry in the old string shape", malformed))
+
+    return out
+
+
+def main():
+    mod = load_validator()
+    with open(LEDGER, encoding="utf-8") as fh:
+        records = [json.loads(line) for line in fh if line.strip()]
+    print("ledger: %d records" % len(records))
+
+    rc_clean_strict, _ = run_check(mod, records, strict=True)
+    rc_clean_lax, msg = run_check(mod, records, strict=False)
+    print("baseline, unmutated: --strict exit %d, plain exit %d  %s" % (rc_clean_strict, rc_clean_lax, msg[:60]))
+    if rc_clean_strict != 0:
+        print("  the ledger itself has problems; probes below cannot be interpreted")
+        return
+
+    rows, holes = [], []
+    for name, mutated in mutations(records):
+        rc, last = run_check(mod, mutated, strict=True)
+        caught = rc != 0
+        rows.append((name, caught, last))
+        print("  %-38s %s" % (name, "RED (caught)" if caught else "GREEN (MISSED)  <- hole"))
+        if not caught:
+            holes.append(name)
+
+    rc_lax_dup, _ = run_check(mod, mutations(records)[0][1], strict=False)
+    print("\nexit-code probe: duplicate id with plain `check` exits %d (0 means a routine run cannot fail)" % rc_lax_dup)
+
+    out = {"records": len(records), "baseline_strict": rc_clean_strict, "baseline_plain": rc_clean_lax,
+           "probes": [{"mutation": n, "caught": c, "last_line": l} for n, c, l in rows],
+           "holes": holes, "plain_check_on_broken_ledger": rc_lax_dup}
+    json.dump(out, open(os.path.join(HERE, "gate_probes.json"), "w"), indent=1)
+    print("\n%d of %d probes caught; %d hole(s); wrote gate_probes.json" % (len(rows) - len(holes), len(rows), len(holes)))
+
+
+if __name__ == "__main__":
+    main()

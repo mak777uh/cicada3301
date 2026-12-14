@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **522** — bounded 115, established 315, open 32, superseded 55, unverified 5
+claims: **523** — bounded 115, established 316, open 32, superseded 55, unverified 5
 
-experiments: **408**
+experiments: **409**
 
 ## Frontier
 
@@ -1767,6 +1767,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * **0 %** · —
 * **K-GEN-09** [unverified]: Generator streams in the aggregate (upstream R48-M1)
   * ≈ 8.2 × 10¹¹ streams walked, 0 hits, 60 near-misses ≤ 11 runes · — · [promoted bounded -> unverified 2026-12-12] aggregate upstream figure (R48-M1) with no artifact at all: 8.2e11 streams and 60 near-misses cannot be reproduced from anything in this tree
+
+### 6. Instruments and apparatus
+
+* **K-INST-283** [established]: The ledger validator now has planted-defect probes and catches 9 of 9 of them. Its first run found two holes that had been invisible in every 'check clean' quoted in this project: a malformed evidence entry crashed the validator instead of being reported, and a routine (non-strict) run exited 0 on a broken ledger. Both are fixed - non-dict evidence is reported as a problem, and strict exit semantics are now the default with --lax for the old behaviour.
+  * Why the earlier 'check clean' lines still mean what they say, and what they never meant. The runs of rec_575 to rec_583 printed no problem lines, so the ledger was in fact clean at those moments; the second hole only means the gate could not have told us otherwise. The first hole mattered more: a single malformed record would have aborted validation of all 930, and the abort would have looked like a tooling accident rather than a bad record. What this does not cover: the probes test the rules the validator claims, not the rules it should claim - there is still no check that a negative experim…
+  * evidence: `analysis/gate_probes.py`*, `analysis/gate_probes.json`*, `analysis/map_ledger.py`*, `analysis/control_gate.py`*
 
 ### 6. The Parable
 
@@ -3703,6 +3709,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: The book's rune stream was re-derived while remembering, for every rune, which punctuation mark (if any) precedes it in the source. Tier 1's plaintext was then aligned to the book by a greedy walk that follows exact matches and skips up to 40 book runes at a time, and each of the 51 extra advances was asked whether a full stop, comma or other mark sits at the corresponding point of the source. Base rates were counted the same way over the whole text.
   * result: Inconclusive, and the alignment is the reason: only 220 of 1 881 plaintext runes (11.7 %) could be placed, because the maker swapped and dropped words and the greedy walk lost the thread. Within that sliver no extra advance sat at any mark (0 of 51 for every mark, with base rates of 6 full stops and 12 commas among the 220 placed runes), which neither supports nor contradicts the hypothesis. The second finding is a correction to our own record: the extras cluster exactly at the phase spans of the tier-1 spec (205, 207, 208 against [202, 205] and [206, 208]; 347 against [347, 350]; 428 against…
   * artifacts: `analysis/lane_710_punct_test.json`
+* **EXP-623-LEDGER-GATE-PROBES** [pass] The ledger validator is quoted in almost every record as 'check clean'. Has it ever been seen to fail? A check that has never failed is not evidence that the ledger is sound.
+  * method: Nine defects were planted one at a time in a copy of analysis/map-ledger.jsonl and the validator was run on each with strict semantics: duplicate id; an invalid epistemic level; an established claim with its evidence emptied; an invalid verdict; an unknown record kind; an evidence source that does not exist; a pinned sha256 that no longer matches its file; a claim citing a superseded claim through a non-supersede relation; and an evidence entry in the old bare-string shape. The unmutated ledger is the baseline, and the exit code of a routine (non-strict) run on a broken ledger was measured se…
+  * result: The first run caught six of nine and crashed on the seventh: a bare-string evidence entry raised AttributeError inside frontier() instead of being reported, so a malformed record aborted the whole check. It also confirmed that a routine run exits 0 on a broken ledger - only --strict failed. Both holes were fixed (non-dict evidence is now a reported problem; strict is the default, --lax restores the old behaviour) and the suite now catches 9 of 9 with zero holes. The baseline unmutated ledger passes, and the real ledger is never touched: every probe runs on a temporary copy.
+  * artifacts: `analysis/gate_probes.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

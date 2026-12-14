@@ -1,0 +1,26 @@
+Our ledger check now has planted defects - and the first run found two holes
+
+A check nobody has seen fail is a printed sentence, not a gate. Nine defects
+were planted one at a time in a copy of the ledger, one per rule the validator
+claims to enforce. The first run caught six, crashed on the seventh, and
+revealed a second hole in the exit code.
+
+Hole one: an evidence entry in the old bare-string shape did not become a
+problem - it raised AttributeError inside frontier(), aborting validation of all
+930 records and looking like a tooling accident rather than a bad record. Fixed:
+a non-dict entry is now reported and the rest of the ledger is still checked.
+
+Hole two: `check` exited 0 whatever it found; only --strict failed. Every
+routine run in this project, including the ones in rec_575..rec_583, printed
+"check clean" and exited 0 no matter what. Those runs did print no problems, so
+their conclusions stand - but the gate could not have told us otherwise. Fixed:
+strict is the default, --lax restores the old behaviour.
+
+Now 9 of 9 are caught with zero holes, the unmutated ledger passes, and the real
+ledger is never touched: every probe runs on a temporary copy. The gate then
+caught its own drift within a minute - gate_probes.json changed after the claim
+was pinned and `check` exited 1 - which is the first time in this project a green
+gate went red on real evidence rather than on a planted defect.
+
+Records: EXP-623 (pass), K-INST-283 (established). 932 records, check clean at
+strict, citations 0 unknown.

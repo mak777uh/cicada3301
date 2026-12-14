@@ -308,6 +308,10 @@ def frontier(records=None):
     drifted = []
     for claim in claims:
         for item in claim.get("evidence", []):
+            if not isinstance(item, dict):
+                # a malformed entry used to crash the whole check; a bad record must be a problem, not an outage
+                drifted.append((claim["id"], repr(item)[:60], "malformed, not a {source, sha256} entry"))
+                continue
             source = item.get("source")
             pinned = item.get("sha256")
             if not source or not pinned:
@@ -580,7 +584,7 @@ def main(argv=None):
     pro.add_argument("--reason", required=True)
     pro.add_argument("--evidence", action="append", default=[])
     chk = sub.add_parser("check", help="validate the ledger")
-    chk.add_argument("--strict", action="store_true", help="exit non-zero on any problem, for CI")
+    chk.add_argument("--lax", action="store_true", help="exit 0 even when problems are found (the old behaviour)")
     sub.add_parser("frontier", help="claims without evidence / drifted / cited after refutation")
     sub.add_parser("repeat", help="rejected or bounded: do not redo")
     sub.add_parser("open", help="still open")
@@ -614,7 +618,7 @@ def main(argv=None):
         print("wrote %s from %d records" % (out, count))
         return 0
     if args.command == "check":
-        return check(strict=args.strict)
+        return check(strict=not args.lax)
     if args.command == "frontier":
         state = frontier()
         print("claims %d, experiments %d" % (state["claims"], state["experiments"]))

@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 32 |
-| ПРОВЕРЕНО | 315 |
+| ПРОВЕРЕНО | 316 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 115 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 408 |
-| **всего записей** | **930** |
+| экспериментов всего | 409 |
+| **всего записей** | **932** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -279,6 +279,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-28` | Seven-rune keys are searchable at about three hours a page, not 12.4: a coarse two-window quadgram pass keeps the key (control at rank 1) and runs at 1.6 million keys per second, and only its survivo… | 29^7 = 1.7e10 keys. Coarse pass: two windows, best of shifts 0/1, pool of 100 000 of the whole space, 1.6e6 keys/s measured on the control. Fine pass: three windows on the survivors, then dp_key on 300; the quadgram channel margin (18-25 sd against the 5.4 sd bar for a keep of 300 out of 1.7e10) makes that sound. The… | `lane_376_seven_keys.py` |
 | `K-INST-280` | C20 tier 1 is a periodic additive cipher with 51 free key advances and no doublet filter: 1 829 steps of one, 51 of two, 8 interrupters, 1 932 key symbols for 1 881 plaintext runes, every plaintext r… | Why this matters beyond the benchmark. The project's central statistical observation - LP2 has about a fifth of the expected adjacent repeats - has been read as a local filter acting on the ciphertext, and three of the four constructions in C17's space are filters of exactly that kind. Tier 1 shows a cipher with no fi… | `lane_707_step_rule.py` |
 | `K-INST-281` | C20 tier 1's key stream is the keyword MARIGOLD in runes, repeated: 1 932 symbols for 1 881 plaintext runes, in which 51 single duplications of one keyword letter appear (all eight letters, no triple… | What this gives and what it withholds. Given: the maker's key convention, which is the single most transferable fact about all three tiers, and the reason a dictionary sweep of tiers 2 and 3 is the right shape of attack rather than a search over 29^p keys. Withheld: the rule that inserts the 51 duplications, and witho… | `lane_708_key_stream.py` |
+| `K-INST-283` | The ledger validator now has planted-defect probes and catches 9 of 9 of them. Its first run found two holes that had been invisible in every 'check clean' quoted in this project: a malformed evidenc… | Why the earlier 'check clean' lines still mean what they say, and what they never meant. The runs of rec_575 to rec_583 printed no problem lines, so the ledger was in fact clean at those moments; the second hole only means the gate could not have told us otherwise. The first hole mattered more: a single malformed reco… | `gate_probes.py` |
 | `K-INST-29` | A screen change must be verified by identical ranking against the reference on a sample, because speed measurements hide correctness bugs: an int16 reformulation looked 1.6x faster and scored at corr… | Eight-bit decode, small-intermediate arithmetic and sum-instead-of-mean variants were compared: none beat the reference by more than 1.6x, and the one that did was wrong until the 29^3 multiplication was moved into int32 (28 * 24389 exceeds int16's range). The failure is silent - no exception, plausible scores - so th… | `lane_377_screen_speed.py` |
 | `K-INST-30` | A first-stage pool wider than one batch silently becomes the whole key space: with a pool of two million and a batch of 252 000, stage one kept every key it saw, and the campaign would have accumulat… | Found within minutes of the change, on the running shards' own log line (pool grew 252 000 per batch with no trimming), and stopped before memory ran out. The repair is a running pool: carry the best sixty-fourth of each batch - thirty-seven times more generous than the global ratio the pool is meant to hold - and tri… | `lane_340_six_keys.py` |
 | `K-INST-31` | The periodic-key screens are bounded by memory bandwidth, not by cores: seven shards give 1.9 million keys per second in total and fourteen give 1.8, at half the per-process rate. | Each batch materialises a 52 MB key tile (252 000 keys x 103 columns, int16), and that traffic is the ceiling; adding processes divides it rather than multiplying it. Recorded so a later run does not spend a restart to find this out again, and because it is the third instance of the same lesson - the campaign is limit… | `lane_340_six_keys.py` |
@@ -980,6 +981,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-620-C20-TIER1-KEY-MARIGOLD` | K-INST-280 left the 51 extra key symbols unexplained: they are free of any ciphertext condition, so they belong to the maker's key stream. What is th… | pass | `` |
 | `EXP-621-C20-KEYWORD-SWEEP-TIER23` | The maker uses keyword keys - MARIGOLD for tier 1. Do tiers 2 and 3 also use a single English word, and does a dictionary sweep over every word in th… | negative | `` |
 | `EXP-622-C20-EXTRA-ADVANCE-SOURCE` | What spends the 51 extra key symbols? The extras are free of any ciphertext condition and their mean gap is 39 runes, about a sentence, so punctuatio… | fail | `` |
+| `EXP-623-LEDGER-GATE-PROBES` | The ledger validator is quoted in almost every record as 'check clean'. Has it ever been seen to fail? A check that has never failed is not evidence… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
