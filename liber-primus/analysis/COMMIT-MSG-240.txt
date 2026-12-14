@@ -1,0 +1,31 @@
+Crib-drag against the maker's own book: why it cannot be a search, measured on tier 1
+
+Tier 1's plaintext is The Time Machine, so the natural next move on tier 2 is
+a crib: sixty printed runes, the same book, and the key falls out at every
+phase with no language score. The commitment would decide. That reasoning is
+correct for a plain periodic cipher and false here, and tier 1 measures the
+distance in one number.
+
+At tier 1's own offset with period 8, the per-phase majority from a 60-rune
+crib returns [19, 24, 10, 6, 3, 20, 23, 19] against the known
+[20, 23, 19, 24, 4, 10, 6, 3]: ten residues in sixty disagree, and the key is
+the truth rotated by two and corrupted. The cause is the filter itself - the
+first doublet, at printed position 2, spends an extra key symbol and shifts
+every later phase. Whether a printed rune consumes one or two key symbols
+depends on the key, so the crib cannot determine the key it is supposed to
+determine.
+
+The gate is the point. A drag that cannot recover the key from the plaintext
+it already knows has no silence worth reading on a tier whose plaintext it
+does not. So no offset of the book was searched, and the instrument is filed as
+failed rather than as a negative about tier 2 or 3. Both drags and the book
+(Gutenberg #35, data/wells_time_machine.txt, 131 669 runes transliterated) stay
+in the tree as the ground a skip-aware version starts from.
+
+Also here: the gap-penalty sweep behind EXP-616 (lane_703) - skipping a rune
+was priced at -9.0, cheaper than reading a word, so every key degenerated to
+"skip a third of the runes"; at -26 the true key ranks first but by +0.02,
+which is why EXP-616's conclusion stands rather than being a tuning artifact.
+
+Records: EXP-617 (fail), K-INST-278 (bounded). 921 records, check clean,
+citations 0 unknown.
