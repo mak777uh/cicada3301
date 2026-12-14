@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `a
 |---|---:|
 | ОТКРЫТО | 34 |
 | ПРОВЕРЕНО | 333 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 129 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 130 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 6 |
-| экспериментов всего | 456 |
-| **всего записей** | **1013** |
+| экспериментов всего | 457 |
+| **всего записей** | **1015** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -521,6 +521,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `a
 | `K-INST-312` | The remaining work is ranked by impact per hour in analysis/plan-by-impact.jsonl: seven items with a weight, a duration labelled measured or estimated, and the optimisation that makes each cheaper. B… | Why bounded and not established. The ranking is exact arithmetic on the weights and hours it is given, and the hours are measured for exactly one item (Marsaglia: 19.16 CPU-hours over twelve workers); the others are estimates whose basis is printed beside them. The weights are a judgement, stated in the file so a read… | `plan-by-impact.jsonl` |
 | `K-INST-314` | The beam decoder's cumulative ranking is length-neutral in practice: a variant that divides the running quadgram sum by the number of completed quadgrams recovers exactly the same plaintext (0.997 /… | Why bounded. The measurement covers the regime the project uses - a correct keystream, English plaintext, and a beam wide enough to keep the true path. It does not show that no plant could be built where ordering decides: the plants this lane can construct are all won by the true path on score, which is why the two ra… | `lane_757_beam_ranking.py` |
 | `K-INST-317` | A deletion mechanism manufactures doublets rather than removing them: from a strict-filtered plaintext with zero doublets, V-DELETE at the fitted 0.187 prints 0.758 % doublets against the corpus's 0.… | Why bounded. The count is measured on plants, not on the corpus, and the comparison assumes the corpus's printing is one strict filter followed by a deletion process of the modelled shape; a different interleaving (for example deletions applied before the filter) would change the count. What it does establish is the s… | `lane_760_deletion_doublets.py` |
+| `K-INST-318` | Device choice in this project is decided per task and starts from a measurement on the host: of six tasks, four are CPU wins, one is still owed a measurement and one (SHA-256, 323 MB/s measured again… | Why bounded. The GPU side is a published anchor scaled to a card nobody here has run, so it prices a decision rather than describing this machine - there is no GPU measurement in this repository and the page says so. The CPU side is measured and reproducible. What the row establishes is the part that survives a rented… | `device_matrix.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
 | `K-INST-45` | A page boundary inside the fifty runes a screen scores halves its margin - z 4.8 to 8.5 where the same key cleanly gives 7.5 to 16 - and because the master's blocks are not the book's pages, roughly… | Planted six-rune keys with a second key taking over at runes 25, 40 and 90: pscreen z 4.8, 8.5 and 12.1 against 7.5 for the clean page; the max-over-windows variant reads 16.1 clean but 4.4 and 4.2 when the boundary splits its windows, since its null rises with the number of windows it may choose from. Nothing in the… | `lane_412_straddle.json` |
@@ -1063,6 +1064,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `a
 | `EXP-668-OPTIMIZATION-CATALOGUE` | Which speed-ups have actually paid on this host, and which reported techniques are still unpriced hypotheses about our own runs? | pass | `` |
 | `EXP-669-VDELETE-IDENTIFIABILITY` | Is a V-DELETE plant identifiable at all, or does the drift freedom destroy the plaintext's structure the way EXP-614's 2 % recovery suggests - and is… | pass | `` |
 | `EXP-670-DELETION-DOUBLETS` | Does a deletion mechanism produce the corpus's doublet deficit, leave it untouched, or work against it? | pass | `` |
+| `EXP-671-DEVICE-MATRIX` | Which device wins each of this project's tasks - not in general, but per task - and what does the winner have to do to get faster? | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

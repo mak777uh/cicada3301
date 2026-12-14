@@ -4,19 +4,23 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **557** — bounded 129, established 333, open 34, superseded 55, unverified 6
+claims: **558** — bounded 130, established 333, open 34, superseded 55, unverified 6
 
-experiments: **456**
+experiments: **457**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-294 — analysis/preflight.sh (changed)
+* K-INST-316 — analysis/lane_759_vdelete_identifiability.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -338,6 +342,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * Why bounded. The measurement covers the regime the project uses - a correct keystream, English plaintext, and a beam wide enough to keep the true path. It does not show that no plant could be built where ordering decides: the plants this lane can construct are all won by the true path on score, which is why the two rankings agree to three decimals. What it does establish is the practical question that mattered: whether a decoder change was owed, and whether the pinned beam artifacts had to be re-derived. Neither was, and the row that asked is closed by measurement rather than by estimate - tw…
 * **K-INST-317** — bounded negative: A deletion mechanism manufactures doublets rather than removing them: from a strict-filtered plaintext with zero doublets, V-DELETE at the fitted 0.187 prints 0.758 % doublets against the corpus's 0.664 % (98 against 86 in 12 955 adjacencies, 1.3 sigma of Poisson noise), and the rate scales monotonically from 0.203 % at 0.05 to 2.040 % at 0.50. Deletion is therefore compatible with the corpus's -17 sigma deficit but cannot be its explanation, and the upstream filter must be slightly stronger than 'no adjacent repeats'.
   * Why bounded. The count is measured on plants, not on the corpus, and the comparison assumes the corpus's printing is one strict filter followed by a deletion process of the modelled shape; a different interleaving (for example deletions applied before the filter) would change the count. What it does establish is the sign and the size: deletion works against the deficit at every rate tested, so the deficit that is this corpus's only measured anomaly cannot be adduced as evidence for a deletion construction - it is at best neutral, and at worst an excess the construction has to absorb. The inve…
+* **K-INST-318** — bounded negative: Device choice in this project is decided per task and starts from a measurement on the host: of six tasks, four are CPU wins, one is still owed a measurement and one (SHA-256, 323 MB/s measured against about 22 GH/s published, 68x) is a GPU win blocked on hardware. The keystream screen and the doublet null cannot both move: the screen is pinned to MT19937, a sequential recurrence whose published GPU implementations trail the CPU, while the null needs only statistical equivalence and can use a counter-based generator on any device.
+  * Why bounded. The GPU side is a published anchor scaled to a card nobody here has run, so it prices a decision rather than describing this machine - there is no GPU measurement in this repository and the page says so. The CPU side is measured and reproducible. What the row establishes is the part that survives a rented card: which tasks may move at all, because MT19937's recurrence and MTGP's existence are facts about algorithms rather than about hardware, and the fidelity column is what turns 'would be faster' into 'may be used'. related: EXP-671-DEVICE-MATRIX, K-INST-316, docs/OPTIMIZATIONS.…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -1963,6 +1969,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-317** [bounded]: A deletion mechanism manufactures doublets rather than removing them: from a strict-filtered plaintext with zero doublets, V-DELETE at the fitted 0.187 prints 0.758 % doublets against the corpus's 0.664 % (98 against 86 in 12 955 adjacencies, 1.3 sigma of Poisson noise), and the rate scales monotonically from 0.203 % at 0.05 to 2.040 % at 0.50. Deletion is therefore compatible with the corpus's -17 sigma deficit but cannot be its explanation, and the upstream filter must be slightly stronger than 'no adjacent repeats'.
   * Why bounded. The count is measured on plants, not on the corpus, and the comparison assumes the corpus's printing is one strict filter followed by a deletion process of the modelled shape; a different interleaving (for example deletions applied before the filter) would change the count. What it does establish is the sign and the size: deletion works against the deficit at every rate tested, so the deficit that is this corpus's only measured anomaly cannot be adduced as evidence for a deletion construction - it is at best neutral, and at worst an excess the construction has to absorb. The inve…
   * evidence: `analysis/lane_760_deletion_doublets.py`*, `analysis/lane_760_deletion_doublets.json`*
+* **K-INST-318** [bounded]: Device choice in this project is decided per task and starts from a measurement on the host: of six tasks, four are CPU wins, one is still owed a measurement and one (SHA-256, 323 MB/s measured against about 22 GH/s published, 68x) is a GPU win blocked on hardware. The keystream screen and the doublet null cannot both move: the screen is pinned to MT19937, a sequential recurrence whose published GPU implementations trail the CPU, while the null needs only statistical equivalence and can use a counter-based generator on any device.
+  * Why bounded. The GPU side is a published anchor scaled to a card nobody here has run, so it prices a decision rather than describing this machine - there is no GPU measurement in this repository and the page says so. The CPU side is measured and reproducible. What the row establishes is the part that survives a rented card: which tasks may move at all, because MT19937's recurrence and MTGP's existence are facts about algorithms rather than about hardware, and the fidelity column is what turns 'would be faster' into 'may be used'. related: EXP-671-DEVICE-MATRIX, K-INST-316, docs/OPTIMIZATIONS.…
+  * evidence: `analysis/device_matrix.py`*, `analysis/device-matrix.jsonl`*, `docs/DEVICE-MATRIX.md`*, `docs/OPTIMIZATIONS.md`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4041,6 +4050,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Strict-filtered plaintexts of 12 000 runes (no adjacent repeats, which is what the filter guarantees before encryption) were passed through V-DELETE at rates 0, 0.05, 0.10, 0.187, 0.30 and 0.50 with the construction's bound of two hidden advances, 200 plants per rate, and the doublet rate of the printed stream measured. The control - rate zero - must print exactly zero doublets and reproduce the plaintext, and the corpus rate 86/12 955 is the comparison. The fitted rate is inverted to the rate that would print exactly the corpus's count.
   * result: Deletion manufactures doublets, and at the fitted rate it lands close to the corpus: 0.000 % at rate zero, 0.203 % at 0.05, 0.394 % at 0.10, 0.758 % at the fitted 0.187, 1.213 % at 0.30, 2.040 % at 0.50. Against the corpus's 0.664 % (86 in 12 955) the fitted rate predicts 98, an excess of 12 and 1.3 sigma of Poisson noise, so deletion is compatible with the deficit but cannot be its cause: it works in the opposite direction, and a rate near 0.16 would match the count exactly. Consequence for the mechanism: whatever the corpus's filter does, it is slightly stronger than 'no adjacent repeats', …
   * artifacts: `analysis/lane_760_deletion_doublets.json`
+* **EXP-671-DEVICE-MATRIX** [pass] Which device wins each of this project's tasks - not in general, but per task - and what does the winner have to do to get faster?
+  * method: Six tasks were listed and each was timed on the host that runs the work: MT19937 keystream construction, quadgram scoring, beam decoding, doublet-null chain generation, SHA-256 hashing and corpus pair scans. Each row carries the fidelity the task requires (bit-exact against a pinned construction, or statistical equivalence only), a published GPU anchor with its source, a decision and the optimisations for the winning device. The generator refuses a row without a measurement, an anchor or an optimisation, and refuses a bit-exact task moved to another device unless the row says why the function…
+  * result: Measured: 54 275 028 keystream runes/s, 6 327 585 quadgram chars/s, 289.6 beam decodes/s (120 runes, width 200), 1 285 doublet-null chains/s (2000 runes), 323 MB/s SHA-256, 31 688 pair scans/s. Decisions: four tasks stay on the CPU, one is a measurement still owed (quadgram scoring, whose 2.8 MB table may fit in cache), and one - SHA-256 - is a GPU win blocked on hardware rather than code, at 68x against the published rate for a consumer card. The load-bearing finding is negative and cheap: the keystream screen cannot move to a GPU at all, because MT19937 is a sequential recurrence and the pu…
+  * artifacts: `docs/DEVICE-MATRIX.md`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 557 claims, 456 experiments.
+Records: 558 claims, 457 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4074,6 +4074,18 @@ be slightly stronger than 'no adjacent repeats'.
 
 - reproduces: `analysis/lane_760_deletion_doublets.py`, `analysis/lane_760_deletion_doublets.json`
 - boundary: Why bounded. The count is measured on plants, not on the corpus, and the comparison assumes the corpus's printing is one strict filter followed by a deletion process of the modelled shape; a different interleaving (for example deletions applied before the filter) would change the count. What it does establish is the sign and the size: deletion works against the deficit at every rate tested, so the deficit that is this corpus's only measured anomaly cannot be adduced as evidence for a deletion construction - it is at best neutral, and at worst an excess the construction has to absorb. The inversion is narrow: a rate near 0.16 matches 86 exactly, so the anomaly does not exclude deletion either. related: EXP-670, K-INST-316, K-INST-305.
+
+**K-INST-318** · `bounded`
+
+Device choice in this project is decided per task and starts from a measurement on the host: of
+six tasks, four are CPU wins, one is still owed a measurement and one (SHA-256, 323 MB/s
+measured against about 22 GH/s published, 68x) is a GPU win blocked on hardware. The keystream
+screen and the doublet null cannot both move: the screen is pinned to MT19937, a sequential
+recurrence whose published GPU implementations trail the CPU, while the null needs only
+statistical equivalence and can use a counter-based generator on any device.
+
+- reproduces: `analysis/device_matrix.py`, `analysis/device-matrix.jsonl`, `docs/DEVICE-MATRIX.md`, `docs/OPTIMIZATIONS.md`
+- boundary: Why bounded. The GPU side is a published anchor scaled to a card nobody here has run, so it prices a decision rather than describing this machine - there is no GPU measurement in this repository and the page says so. The CPU side is measured and reproducible. What the row establishes is the part that survives a rented card: which tasks may move at all, because MT19937's recurrence and MTGP's existence are facts about algorithms rather than about hardware, and the fidelity column is what turns 'would be faster' into 'may be used'. related: EXP-671-DEVICE-MATRIX, K-INST-316, docs/OPTIMIZATIONS.md.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

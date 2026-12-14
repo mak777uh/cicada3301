@@ -45,6 +45,7 @@ run "audit findings register"          python3 analysis/check_audit_findings.py
 run "generated indexes current"        python3 analysis/build_indexes.py --check
 run "impact plan current"              python3 analysis/build_plan.py --check
 run "probe gate fails closed"          python3 tests/test_probe_gate.py
+run "device matrix current"          python3 analysis/device_matrix.py --check
 
 rm -f "$log"
 if [ "$fail" -eq 0 ]; then
