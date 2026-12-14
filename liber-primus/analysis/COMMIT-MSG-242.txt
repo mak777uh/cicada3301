@@ -1,0 +1,26 @@
+Tier 1 read directly: 51 free key advances, no doublet filter, and 16 doublets printed
+
+The step rule is now a measurement rather than a fit. With plaintext, ciphertext
+and key in hand, every printed position yields its phase - (c - p) mod 29 must be
+a key value, and its index in the cycle is the phase - so the step between
+positions is read off, not inferred.
+
+The accounting is exact and leaves nothing over: 1 881 plaintext runes, 1 829
+steps of one, 51 steps of two, no other step, 8 spliced interrupters, 1 932 key
+symbols consumed, zero positions outside the key cycle.
+
+What the 51 are not is the filter. In all 51 the discarded symbol's output did
+not repeat the previous cipher rune, so nothing was being avoided; and at the 16
+positions where a single step would have printed a doublet, all 16 printed it.
+Tier 1 therefore sits at 0.85 % doublets - the top of LP2's band - with no
+doublet-triggered rule anywhere in it.
+
+That bears on the project's central statistic. A periodic key fixes which bigram
+differences can produce a doublet, and English makes those differences rare, so
+suppression follows from key structure alone. The doublet deficit is evidence of
+a structured key, not of a local filter - which is a weaker and more testable
+claim, and it matters because three of C17's four constructions are filters of
+exactly the kind tier 1 does without.
+
+Records: EXP-619 (pass), K-INST-280 (established). 925 records, check clean,
+citations 0 unknown.

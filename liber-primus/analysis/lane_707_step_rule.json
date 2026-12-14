@@ -1,0 +1,14 @@
+{
+ "steps": {
+  "1": 1829,
+  "2": 51,
+  "other": 0
+ },
+ "strict_redraws": 0,
+ "free_redraws": 51,
+ "would_be_doublets": 16,
+ "doublets_printed": 16,
+ "filter_probability": 0.0,
+ "start_phase": 2,
+ "key_symbols_used": 1933
+}

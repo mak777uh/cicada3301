@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 32 |
-| ПРОВЕРЕНО | 313 |
+| ПРОВЕРЕНО | 314 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 114 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 404 |
-| **всего записей** | **923** |
+| экспериментов всего | 405 |
+| **всего записей** | **925** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -277,6 +277,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-276` | A word-level scorer built from the rig's KJV vocabulary separates English from noise by 5 nats per rune (-3.34 against -8.38) - a wider margin than rune quadgrams give - and a climb that maximises wo… | Why this is stronger than the quadgram negative (K-INST-274) and what is still open. The word model rejects strings rather than shading them, so it is the first instrument here that could police a decoder with drift state, which K-INST-275 identified as the gap. It also widens the margin at short periods: the quadgram… | `lane_698_wordscore.py` |
 | `K-INST-279` | Tier 1's plaintext is Wells' The Time Machine and begins at book offset 408 of the Gutenberg text (twenty runes identical). The tier is not a strict-filter cipher: with its known key in hand, the str… | Why this changes how our own results should be read. EXP-613 and EXP-615 report that tiers 2 and 3 are not periodic-key additive ciphers through the strict doublet filter at periods 8-24; that wording is exact and stands. What does not stand is any implication that the strict filter is what tier 1 used, or that a mech… | `lane_706_skip_aware_drag.py` |
 | `K-INST-28` | Seven-rune keys are searchable at about three hours a page, not 12.4: a coarse two-window quadgram pass keeps the key (control at rank 1) and runs at 1.6 million keys per second, and only its survivo… | 29^7 = 1.7e10 keys. Coarse pass: two windows, best of shifts 0/1, pool of 100 000 of the whole space, 1.6e6 keys/s measured on the control. Fine pass: three windows on the survivors, then dp_key on 300; the quadgram channel margin (18-25 sd against the 5.4 sd bar for a keep of 300 out of 1.7e10) makes that sound. The… | `lane_376_seven_keys.py` |
+| `K-INST-280` | C20 tier 1 is a periodic additive cipher with 51 free key advances and no doublet filter: 1 829 steps of one, 51 of two, 8 interrupters, 1 932 key symbols for 1 881 plaintext runes, every plaintext r… | Why this matters beyond the benchmark. The project's central statistical observation - LP2 has about a fifth of the expected adjacent repeats - has been read as a local filter acting on the ciphertext, and three of the four constructions in C17's space are filters of exactly that kind. Tier 1 shows a cipher with no fi… | `lane_707_step_rule.py` |
 | `K-INST-29` | A screen change must be verified by identical ranking against the reference on a sample, because speed measurements hide correctness bugs: an int16 reformulation looked 1.6x faster and scored at corr… | Eight-bit decode, small-intermediate arithmetic and sum-instead-of-mean variants were compared: none beat the reference by more than 1.6x, and the one that did was wrong until the 29^3 multiplication was moved into int32 (28 * 24389 exceeds int16's range). The failure is silent - no exception, plausible scores - so th… | `lane_377_screen_speed.py` |
 | `K-INST-30` | A first-stage pool wider than one batch silently becomes the whole key space: with a pool of two million and a batch of 252 000, stage one kept every key it saw, and the campaign would have accumulat… | Found within minutes of the change, on the running shards' own log line (pool grew 252 000 per batch with no trimming), and stopped before memory ran out. The repair is a running pool: carry the best sixty-fourth of each batch - thirty-seven times more generous than the global ratio the pool is meant to hold - and tri… | `lane_340_six_keys.py` |
 | `K-INST-31` | The periodic-key screens are bounded by memory bandwidth, not by cores: seven shards give 1.9 million keys per second in total and fourteen give 1.8, at half the per-process rate. | Each batch materialises a 52 MB key tile (252 000 keys x 103 columns, int16), and that traffic is the ceiling; adding processes divides it rather than multiplying it. Recorded so a later run does not spend a restart to find this out again, and because it is the third instance of the same lesson - the campaign is limit… | `lane_340_six_keys.py` |
@@ -973,6 +974,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-616-C20-TRIE-DRIFT-POWER` | Wordhood is the constraint quadgrams lack (K-INST-275/276). Does a dictionary trie, walked under the hidden advances V-DELETE and V-SILENT require, s… | negative | `` |
 | `EXP-617-C20-CRIB-DRAG-FILTER` | Tier 1's plaintext is The Time Machine, so a crib-drag against the same book would fix tier 2's key at every phase without any language search. Does… | fail | `` |
 | `EXP-618-C20-BOOK-ANCHOR-STRICT-LIMIT` | K-INST-278 said the crib drag failed because the per-phase majority cannot survive a skip, and proposed a skip-aware walk that treats a skip as an eq… | fail | `` |
+| `EXP-619-C20-TIER1-STEP-RULE` | K-INST-279 showed tier 1 is not generated by the strict doublet filter. Then what does generate it? With the plaintext, the ciphertext and the key al… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
