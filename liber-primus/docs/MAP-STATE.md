@@ -4,19 +4,22 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **487** — bounded 108, established 297, open 23, superseded 54, unverified 5
+claims: **488** — bounded 108, established 298, open 23, superseded 54, unverified 5
 
-experiments: **375**
+experiments: **376**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 1 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-246 — analysis/lane_593_filtered_plant.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1185,10 +1188,13 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * evidence: `analysis/lane_591_continuity_pair.json`*, `analysis/lane_591_continuity_pair.py`*
 * **K-INST-246** [established]: A plant's spliced interrupters must be removed by position, never by value: a ciphertext rune can itself be index 0, so stripping every zero from a printed stream deletes real ciphertext and desynchronises the plant by one rune per deletion. Measured both ways on the same plants: by value gives 0.1574 and 0.1404 recovery where by position gives 1.0000 and 0.9889, and 65 of 1 810 runes went missing in the larger plant.
   * This is the same defect as the map's other plant errors - a plant that is not of the kind the search looks for measures nothing - but it is worse than them in one way: it fails silently and it fails downward, so an instrument that works looks blind. It also propagates, because the corpus's own convention is to treat every F as an interrupter and strip it; that convention is right for the corpus, where the encipherer reserves F as the word mark, and wrong for a synthetic plant where F is generated, and the difference has to be carried explicitly as a mask. Found while reading an external seale…
-  * evidence: `analysis/lane_593_filtered_plant.json`*, `analysis/lane_593_filtered_plant.py`*, `analysis/diag_phase_align.py`*
+  * evidence: `analysis/lane_593_filtered_plant.json`*
 * **K-INST-247** [bounded]: The sealed C20 tier 1 - periodic keyword, LP2 doublet filter, F interrupters, 1 889 printed runes - is not read by the ladder at 128 restarts: all 39 lengths swept, zero of 19 committed blocks matched, whole-text hash never matched, best per-window -13.1906 at length 36. Bounded rather than negative, because at the tier's own size the same instrument recovers only 0.6819 to 0.6980 of a plant of that shape at 128 restarts.
   * What makes this worth recording before it is decisive is the shape of the test rather than the number: it is the first time this map has been pointed at a target whose answer it does not hold, and the verdict arrives as a hash rather than as a score, so nothing here can be tuned towards it. The disclosure is generous enough to make the class exactly ours, which is also the warning: if the 1 024-restart sweep returns nothing either, then the ladder's negative results rest on an instrument that cannot read a known-construction target of LP2's size, and that is a statement about every closure fr…
   * evidence: `analysis/lane_592_c20_tier1.json`*, `analysis/lane_592_c20_tier1.py`*, `analysis/c20/COMMITMENTS.json`*
+* **K-INST-248** [established]: The periodic climb's reach is set by period *and* block size *and* budget, and it shrinks with block size: at 240 runes periods 6 and 12 both recover at 0.98 to 1.00, while at 1 800 runes period 6 needs 1 024 restarts to reach 0.98-0.99 and period 12 does not reach 0.99 at any budget tested (0.4243 filtered, 0.6850 unfiltered). A null taken with this climb on a 1 800-rune target therefore excludes short periods only.
+  * Two consequences, both of them about claims already in the map. First, every periodic null recorded at block scale - K-INST-235, K-INST-236, K-INST-238, K-INST-239 - was certified on 233 to 277 rune cores where this lane measures recovery at 0.98 and above, so those closures are inside the instrument's validated regime and are not touched by this. Second, the whole-body reads are: K-INST-244 stalled at period 4 on 12 441 runes, and this lane shows why that is not a surprise but the same curve continued - three times the block size, four times less period. It also puts a floor under the sealed…
+  * evidence: `analysis/lane_593_filtered_plant.json`*, `analysis/lane_593_filtered_plant.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -3429,6 +3435,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: The public tier file is vendored into analysis/c20/ and checked against its committed sha256 before it is read. Runes are parsed, F interrupters stripped, and lengths 2 to 40 swept with the batched climb at 128 restarts. Every candidate is checked against the published commitments using the checker's own normalisation - rune indices as two ASCII digits, sha256 of the whole string and of each 100-rune block - so a hit is a verdict independent of any bar of ours.
   * result: The file matches its commitment (f9726509). 1 889 printed runes, 79 F interrupters, core 1 810, 22 doublets (1.216 %). All 39 lengths were read: zero of the 19 committed blocks matched at any length and the whole-text hash never matched; the best per-window score is -13.1906 at length 36, which is noise. The read is underpowered rather than decisive: at this size the same climb recovers 0.6819 to 0.6980 of a tier-shaped plant at 128 restarts and 0.9844 to 0.9931 at 1 024 (K-INST-246's lane), so the 1 024-restart sweep is the real test and is running.
   * artifacts: `analysis/lane_592_c20_tier1.json`
+* **EXP-590-CLIMB-REACH** [negative] The sealed tier is 1 810 runes and the ladder's plants are 240. Does the climb read a plant of the tier's own shape at the tier's own size, with and without the retry filter and with spliced interrupters, at 128 and 1 024 restarts?
+  * method: A 3 x 2 x 3 x 2 design on plants of the target's own kind: clear text from a transliterated KJV, a periodic key, the retry filter at 0.82 on or off, spliced F runes at 3.6 % on or off, cores of 240 and 1 800 runes, lengths 6 and 12, restarts 128 and 1 024, three seeds per cell. Interrupters are removed by position. Certification is positional recovery of the plaintext through the decoder's own phase path, searched over every rotation of the climbed key.
+  * result: At 240 runes everything reads: 1.0000 unfiltered at length 6, 0.9861 filtered, 0.9889 filtered with interrupters, 0.9972 unfiltered at length 12 and 0.9778 filtered at length 12 with 1 024 restarts. At 1 800 runes the picture inverts: length 6 reads 0.6980 unfiltered and 0.6819 filtered at 128 restarts, rising to 0.9931 and 0.9844 at 1 024; length 12 reads 0.0769 unfiltered and 0.3569 filtered at 128, and only 0.6850 and 0.4243 at 1 024, with spliced interrupters 0.0752 and 0.4233. So at the sealed tier's size only a short period is inside the instrument's reach.
+  * artifacts: `analysis/lane_593_filtered_plant.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

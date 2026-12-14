@@ -1,5 +1,83 @@
 {
   "cells": {
+    "n1800/L12/filtered_082/r1024": {
+      "L": 12,
+      "doublets": 16,
+      "n": 1800,
+      "per_window": -12.9563,
+      "recovery_max": 0.9883,
+      "recovery_mean": 0.4243,
+      "recovery_min": 0.0678,
+      "restarts": 1024,
+      "runes": 1800,
+      "seeds": 3,
+      "tag": "filtered_082"
+    },
+    "n1800/L12/filtered_082/r128": {
+      "L": 12,
+      "doublets": 16,
+      "n": 1800,
+      "per_window": -13.001,
+      "recovery_max": 0.9883,
+      "recovery_mean": 0.3569,
+      "recovery_min": 0.0156,
+      "restarts": 128,
+      "runes": 1800,
+      "seeds": 3,
+      "tag": "filtered_082"
+    },
+    "n1800/L12/filtered_082_with_F/r1024": {
+      "L": 12,
+      "doublets": 11,
+      "n": 1800,
+      "per_window": -12.9534,
+      "recovery_max": 0.9906,
+      "recovery_mean": 0.4233,
+      "recovery_min": 0.0678,
+      "restarts": 1024,
+      "runes": 1800,
+      "seeds": 3,
+      "tag": "filtered_082_with_F"
+    },
+    "n1800/L12/filtered_082_with_F/r128": {
+      "L": 12,
+      "doublets": 11,
+      "n": 1800,
+      "per_window": -13.5634,
+      "recovery_max": 0.0817,
+      "recovery_mean": 0.0752,
+      "recovery_min": 0.065,
+      "restarts": 128,
+      "runes": 1800,
+      "seeds": 3,
+      "tag": "filtered_082_with_F"
+    },
+    "n1800/L12/no_filter/r1024": {
+      "L": 12,
+      "doublets": 62,
+      "n": 1800,
+      "per_window": -12.3634,
+      "recovery_max": 0.9978,
+      "recovery_mean": 0.685,
+      "recovery_min": 0.0622,
+      "restarts": 1024,
+      "runes": 1800,
+      "seeds": 3,
+      "tag": "no_filter"
+    },
+    "n1800/L12/no_filter/r128": {
+      "L": 12,
+      "doublets": 62,
+      "n": 1800,
+      "per_window": -13.5809,
+      "recovery_max": 0.0856,
+      "recovery_mean": 0.0769,
+      "recovery_min": 0.0711,
+      "restarts": 128,
+      "runes": 1800,
+      "seeds": 3,
+      "tag": "no_filter"
+    },
     "n1800/L6/filtered_082/r1024": {
       "L": 6,
       "doublets": 6,
@@ -234,5 +312,6 @@
       "seeds": 3,
       "tag": "no_filter"
     }
-  }
+  },
+  "verdict": "at the tier's size the climb reads a filtered plant at [(240, 6, 'filtered_082', 128), (240, 6, 'filtered_082', 1024), (240, 6, 'filtered_082_with_F', 128)] and an unfiltered one at [(240, 6, 'no_filter', 128), (240, 6, 'no_filter', 1024), (240, 12, 'no_filter', 128)]"
 }

@@ -15,3 +15,11 @@ n1800/L6/no_filter     r1024  recovery 0.9931 (0.9883-0.9978) per window -11.774
 n1800/L6/filtered_082  r128   recovery 0.6819 (0.0661-0.9911) per window -12.3889 doublets 6
 n1800/L6/filtered_082  r1024  recovery 0.9844 (0.9739-0.9911) per window -11.8454 doublets 6
 n1800/L6/filtered_082_with_F r128   recovery 0.4596 (0.1528-0.9856) per window -12.9820 doublets 8
+n1800/L6/filtered_082_with_F r1024  recovery 0.9811 (0.9639-0.9939) per window -11.8429 doublets 8
+n1800/L12/no_filter    r128   recovery 0.0769 (0.0711-0.0856) per window -13.5809 doublets 62
+n1800/L12/no_filter    r1024  recovery 0.6850 (0.0622-0.9978) per window -12.3634 doublets 62
+n1800/L12/filtered_082 r128   recovery 0.3569 (0.0156-0.9883) per window -13.0010 doublets 16
+n1800/L12/filtered_082 r1024  recovery 0.4243 (0.0678-0.9883) per window -12.9563 doublets 16
+n1800/L12/filtered_082_with_F r128   recovery 0.0752 (0.0650-0.0817) per window -13.5634 doublets 11
+n1800/L12/filtered_082_with_F r1024  recovery 0.4233 (0.0678-0.9906) per window -12.9534 doublets 11
+at the tier's size the climb reads a filtered plant at [(240, 6, 'filtered_082', 128), (240, 6, 'filtered_082', 1024), (240, 6, 'filtered_082_with_F', 128)] and an unfiltered one at [(240, 6, 'no_filter', 128), (240, 6, 'no_filter', 1024), (240, 12, 'no_filter', 128)]

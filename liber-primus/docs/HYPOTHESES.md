@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 23 |
-| ПРОВЕРЕНО | 297 |
+| ПРОВЕРЕНО | 298 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 108 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 375 |
-| **всего записей** | **862** |
+| экспериментов всего | 376 |
+| **всего записей** | **864** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -249,6 +249,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-242` | A lag statistic computed on a concatenation of blocks must be nulled by shuffling each block within itself. A single continuous independent-key plant has no block marginals and therefore no cross-blo… | This is the fifth member of one family the map now holds: the pooled bar (K-INST-236), the selection bias of fitting unshuffled and scoring shuffled (the 46-of-56 effect), the wrong-kind plant (a generator stream judging a periodic search), the absent null for a maximum over many statistics, and now the null that igno… | `lane_588_shuffle_null.json` |
 | `K-INST-243` | The periodic ladder's certification envelope is measured, and it is per (period, block length, budget) rather than a single number. Period 19 certifies a 233-rune block at 512 restarts and a 175-rune… | This is the number that decides where future periodic work goes, and it is non-monotonic in block length, which is the part worth flagging: the 275-rune plants are harder than the 233-rune ones at both 19 and 22 (0.9927 and 0.7273 against 1.0000), so a longer block is not automatically a better-measured one and the bu… | `lane_581_reach_L19.json` |
 | `K-INST-246` | A plant's spliced interrupters must be removed by position, never by value: a ciphertext rune can itself be index 0, so stripping every zero from a printed stream deletes real ciphertext and desynchr… | This is the same defect as the map's other plant errors - a plant that is not of the kind the search looks for measures nothing - but it is worse than them in one way: it fails silently and it fails downward, so an instrument that works looks blind. It also propagates, because the corpus's own convention is to treat e… | `lane_593_filtered_plant.json` |
+| `K-INST-248` | The periodic climb's reach is set by period *and* block size *and* budget, and it shrinks with block size: at 240 runes periods 6 and 12 both recover at 0.98 to 1.00, while at 1 800 runes period 6 ne… | Two consequences, both of them about claims already in the map. First, every periodic null recorded at block scale - K-INST-235, K-INST-236, K-INST-238, K-INST-239 - was certified on 233 to 277 rune cores where this lane measures recovery at 0.98 and above, so those closures are inside the instrument's validated regim… | `lane_593_filtered_plant.json` |
 | `K-INST-26` | A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key b… | The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviatio… | `qscreen.py` |
 | `K-INST-27` | Seven completed pages of the six-rune sweep are not evidence: they were screened with a pool of 300 chosen by bigrams alone, which is marginal at exactly the level a true key occupies, so they were b… | The checkpoints held one page per shard (blocks 2, 3, 13, 14, 16, 17, 18) with a best score around -3.5 to -3.9 and zero dictionary pairs. Those values are what the screen was expected to produce; they are not a negative on those pages, because the pool could have excluded the key before decoding. The backups are lane… | `rebased_340.py` |
 | `K-INST-28` | Seven-rune keys are searchable at about three hours a page, not 12.4: a coarse two-window quadgram pass keeps the key (control at rank 1) and runs at 1.6 million keys per second, and only its survivo… | 29^7 = 1.7e10 keys. Coarse pass: two windows, best of shifts 0/1, pool of 100 000 of the whole space, 1.6e6 keys/s measured on the control. Fine pass: three windows on the survivors, then dp_key on 300; the quadgram channel margin (18-25 sd against the 5.4 sd bar for a keep of 300 out of 1.7e10) makes that sound. The… | `lane_376_seven_keys.py` |
@@ -912,6 +913,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-586-CONTINUITY-PAIR` | K-STAT-19 concluded the stream runs continuously across the body, which makes every index-0 read in this map the wrong slice for every block but the… | negative | `` |
 | `EXP-588-INTERRUPTER-POSITION` | A plant for a periodic search has to carry the same spliced interrupters a real target carries. How are they removed, and does the removal method mat… | negative | `` |
 | `EXP-589-C20-TIER1` | C20 tier 1 is an external sealed benchmark: a periodic-keyword Vigenere through an LP2 doublet filter with F interrupters, 1 889 printed runes, plain… | negative | `` |
+| `EXP-590-CLIMB-REACH` | The sealed tier is 1 810 runes and the ladder's plants are 240. Does the climb read a plant of the tier's own shape at the tier's own size, with and… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
