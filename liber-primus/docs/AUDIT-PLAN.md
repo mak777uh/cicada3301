@@ -648,3 +648,25 @@ correspondence — block 0, which hashes, shares 36. A handful of runes per bloc
 them, and a hash cannot be inverted.
 
 That is the honest frontier: a block-level oracle that says *whether* a reading is right and never *where* it is wrong.
+
+### 2026-12-13 — the exhaustive exclusion, and what the residue must be
+
+The four unmatched blocks are now excluded for every class a decoder can enumerate (`K-INST-262`, `EXP-598`), and the counts
+are the point:
+
+| class | coverage | result |
+|---|---|---|
+| phase paths, key steps 0–3, word-trie beam 30 000 paths, all hashed | 4 blocks | nothing |
+| the same with the **zero key step** (key standing still — the family the F runes belong to) | 320 000 paths | nothing |
+| single-rune value errors | 2 900 per block, 11 600 | all excluded |
+| two-rune value errors | 3 880 800 in block 2 (7 s) | excluded |
+| interrupter flips, transpositions, page restarts | already filed | nothing |
+| word-level book alignment (phase forced at 81 % of positions, path agrees at **99 of 100**) + every single/pair value at the disagreement positions | 1.5 M hash tests | nothing |
+
+The last row is the one to sit with. A phase path that reproduces the book at 99 of 100 runes exists inside *every* failing
+block, and neither it nor its near-optimal relatives hashes even after correcting one or two of the positions where it cannot
+agree with the book. Two language models and the source text all call that reading right; the hash says otherwise.
+
+So the residue is not an error in the text — it is a **convention**: how the plaintext is written down at the interrupters,
+what happens at the two doublets inside those spans, or a rune whose transcription is not the value the generator used.
+Those are the benchmark's hidden choices, and 15 of 19 blocks is where a decoder that does not know them stops.
