@@ -787,5 +787,9 @@ how much data would it take before a null result on the corpus means anything?
 - **EXP-658-DOUBLET-F-COVARIATE-TEST** — Does the local density of the F-rune - the rune that marks word boundaries - predict the local doublet rate,
 as a key-or-plaintext modulation would require, and what coupling strength can 86 doublets actually detect?
   → No coupling, with power behind the zero
+- **EXP-666-BEAM-RANKING-MEASURED** — Does the beam decoder's cumulative scored ranking actually lose heads to the transliteration's variable
+length, enough to justify changing a ranking that every pinned beam artifact depends on?
+  → No measurable difference: recovery 0.997 / 1.000 / 0.997 for both rankings at depths 12 / 20 / 30, with
+identical average scores
 
-Total: 221 eliminated or failed.
+Total: 222 eliminated or failed.

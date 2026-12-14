@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `a
 |---|---:|
 | ОТКРЫТО | 34 |
 | ПРОВЕРЕНО | 331 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 127 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 128 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 6 |
-| экспериментов всего | 451 |
-| **всего записей** | **1004** |
+| экспериментов всего | 452 |
+| **всего записей** | **1006** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -517,6 +517,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `a
 | `K-INST-307` | F-rune density does not co-vary with the local doublet rate in LP2 (Poisson score z = +0.39 over 51 windows of 250 runes, p = 0.35), and the test has power 1.00 against a strong co-modulation (F weig… | Why this is the right form of the question. Free-form segmentation of the doublet rate is uninformative at 86 doublets(EXP-657: 32 % power, 1.8 false boundaries per chain), but a fixed predictor costs a single degree of freedom and 86 events can pay for one. The F-rune is the predictor worth paying for because it is t… | `lane_754_doublet_F_covariate.py` |
 | `K-INST-308` | The integration debt of this tree is measured, not estimated: 160 of 444 experiment rows (36 %) name an existing script and 51 more pin one as an artifact, so 48 % carry a runnable command while 100… | Why this is bounded and not established. The counts are exact for this tree on 2026-12-14 and the gate analysis/check_evidence_paths.py now enforces the two classes that can be enforced (literal, existing, non-directory paths, and at least one artifact per experiment), so those numbers cannot silently come back. What… | `lane_755_integration_debt.py` |
 | `K-INST-312` | The remaining work is ranked by impact per hour in analysis/plan-by-impact.jsonl: seven items with a weight, a duration labelled measured or estimated, and the optimisation that makes each cheaper. B… | Why bounded and not established. The ranking is exact arithmetic on the weights and hours it is given, and the hours are measured for exactly one item (Marsaglia: 19.16 CPU-hours over twelve workers); the others are estimates whose basis is printed beside them. The weights are a judgement, stated in the file so a read… | `plan-by-impact.jsonl` |
+| `K-INST-314` | The beam decoder's cumulative ranking is length-neutral in practice: a variant that divides the running quadgram sum by the number of completed quadgrams recovers exactly the same plaintext (0.997 /… | Why bounded. The measurement covers the regime the project uses - a correct keystream, English plaintext, and a beam wide enough to keep the true path. It does not show that no plant could be built where ordering decides: the plants this lane can construct are all won by the true path on score, which is why the two ra… | `lane_757_beam_ranking.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
 | `K-INST-45` | A page boundary inside the fifty runes a screen scores halves its margin - z 4.8 to 8.5 where the same key cleanly gives 7.5 to 16 - and because the master's blocks are not the book's pages, roughly… | Planted six-rune keys with a second key taking over at runes 25, 40 and 90: pscreen z 4.8, 8.5 and 12.1 against 7.5 for the clean page; the max-over-windows variant reads 16.1 clean but 4.4 and 4.2 when the boundary splits its windows, since its null rises with the number of windows it may choose from. Nothing in the… | `lane_412_straddle.json` |
@@ -1054,6 +1055,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `a
 | `EXP-663-PLAN-BY-IMPACT` | In what order should the remaining work be done so that a unit of time buys the most, and can that order be stated in a form that can be re-ranked ra… | pass | `` |
 | `EXP-664-TREE-INDEXES` | Can a reader find the 1 557 scripts that no registry row cites and the six rounds that have no SYNTHESIS.md, without reading the tree directory by di… | pass | `` |
 | `EXP-665-PLAN-FUNNEL` | Does the impact-first ordering survive contact with a finding or a task that did not exist when the plan was written - or does it degrade into the or… | pass | `` |
+| `EXP-666-BEAM-RANKING-MEASURED` | Does the beam decoder's cumulative scored ranking actually lose heads to the transliteration's variable length, enough to justify changing a ranking… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

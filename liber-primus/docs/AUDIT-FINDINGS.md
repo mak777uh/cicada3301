@@ -7,8 +7,8 @@ The rule: **an audit is finished when each of its findings is a row here with a 
 | status | n |
 |---|---|
 | fixed | 19 |
-| open | 4 |
-| rejected | 1 |
+| open | 3 |
+| rejected | 2 |
 | by-policy | 1 |
 
 ## pass 1 — code audit (2026-12-14)
@@ -21,7 +21,7 @@ The rule: **an audit is finished when each of its findings is a row here with a 
 | `A1-F4` | high | The oracle executed a submitted key module inside its own process via exec_module, which turns every submission into a remote-code-execution request. | **fixed** |
 | `A1-F5` | medium | Preflight certified the fork's own ledger and tier-1 reader but not the inherited rig, so a green fork preflight did not mean the inherited decoders and oracle were green. | **fixed** |
 | `A1-F6` | medium | Generated front doors were stale (README/PROBLEM/KNOWLEDGE byte-identical to upstream) and the fork declared no dated divergence, against its own PROVENANCE rule. | **fixed** |
-| `A1-F7` | low | beam_decode ranks paths by cumulative quadgram sum over a transliteration of variable length (7 symbol runes are digraphs), so at equal cipher depth a digraph-rich path is penalised. | **open** |
+| `A1-F7` | low | beam_decode ranks paths by cumulative quadgram sum over a transliteration of variable length (7 symbol runes are digraphs), so at equal cipher depth a digraph-rich path is penalised. | **rejected** |
 | `A1-F8a` | low | score.py advertised '~ -2.2 per quadgram = solid English', a folklore constant that is 1.9 nats away from what this model actually produces, and it said nothing about the scale the project's decoders actually run on (... | **fixed** |
 | `A1-F8b` | low | gematria.indices_to_runes wrote `i % N`, so an out-of-range index from a decoder printed a plausible rune and the bug showed up only as a strange score. | **fixed** |
 | `A1-F8c` | low | keyword_to_indices parses digraphs greedily, so alternative parses of the same keyword are not covered. | **rejected** |
@@ -81,12 +81,4 @@ The rule: **an audit is finished when each of its findings is a row here with a 
 **Cost.** minutes after the sweep finishes
 
 **Why it is still open.** Partly closed while being measured. The pad itself is now in place and verified (ISO 634 124 288 B, md5 and sha1 matching archive.org, 110/110 inner files matching the CDROM's published SHA-256s, 63 pads hash-verified), the budget is confirmed from the lane's own artifact (19.16 CPU-hours remaining, 21.33 from scratch), and the loader was switched to a byte-invisible memmap so the sweep runs at nproc 12 instead of a memory-capped 3. The sweep is running and checkpoints are being produced; the coverage statement stays open until a manifest of those checkpoints is committed.
-
-### `A1-F7` — low
-
-**Next step.** Measure it: rank plants by cumulative score versus per-quadgram average at three tail lengths, and report which one recovers more true heads at equal power. Change the ranking only if the measurement says so, because every pinned beam artifact would have to be re-derived in the same commit.
-
-**Cost.** 2-3 h, one lane plus re-pinning
-
-**Why it is still open.** Scoped, not dismissed: the audit's own estimate puts the penalty about an order of magnitude below the true-versus-wrong gap in strong-signal regimes, so no gate is at risk - but the magnitude was estimated, not measured, and short or marginal heads are exactly where the project spends its time.
 

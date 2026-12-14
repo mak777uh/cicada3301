@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 553 claims, 451 experiments.
+Records: 554 claims, 452 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4028,6 +4028,17 @@ that writes either kind.
 
 - reproduces: `analysis/intake.py`, `analysis/check_audit_findings.py`, `analysis/build_plan.py`, `analysis/audit-findings.jsonl`, `analysis/plan-by-impact.jsonl`, `docs/PLAN-BY-IMPACT.md`
 - boundary: Why this shape. The failure being prevented is not dishonesty but drift: an audit arrives as prose, its findings are worked in whichever order they are remembered in, and a finding that nobody costed never gets scheduled - which is exactly what happened to the critical import bug (A1-F1) while commit messages reported green. Making the link a foreign key means a new finding cannot exist unscheduled, and making 'unscored' a failing state means a deferral has to be written as one. What this does not do: it cannot judge whether a weight or an hours figure is honest, only that one is present and on the scale; the weights are therefore printed in the generated page so a reader can re-rank by re-weighting the file. Not covered: tasks that never enter intake at all - the funnel binds what passes through it, and nothing can bind what is never written down.
+
+**K-INST-314** · `bounded`
+
+The beam decoder's cumulative ranking is length-neutral in practice: a variant that divides the
+running quadgram sum by the number of completed quadgrams recovers exactly the same plaintext
+(0.997 / 1.000 / 0.997 at depths 12 / 20 / 30 runes, 24 plants, beam width 20, skip budget 8),
+so the variable-length confound the audit raised does not decide any head in this instrument's
+operating regime and no ranking change is warranted.
+
+- reproduces: `analysis/lane_757_beam_ranking.py`, `analysis/lane_757_beam_ranking.json`, `analysis/campaign18_skip/skipdecode.py`, `analysis/audit-findings.jsonl`
+- boundary: Why bounded. The measurement covers the regime the project uses - a correct keystream, English plaintext, and a beam wide enough to keep the true path. It does not show that no plant could be built where ordering decides: the plants this lane can construct are all won by the true path on score, which is why the two rankings agree to three decimals. What it does establish is the practical question that mattered: whether a decoder change was owed, and whether the pinned beam artifacts had to be re-derived. Neither was, and the row that asked is closed by measurement rather than by estimate - two minutes of work replacing three estimated hours, which is the plan's own optimisation rule applied to the plan.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

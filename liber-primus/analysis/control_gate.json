@@ -1,7 +1,7 @@
 {
- "experiments": 451,
- "negatives": 221,
- "with_control": 139,
+ "experiments": 452,
+ "negatives": 222,
+ "with_control": 140,
  "without_control": [
   "EXP-209-WORD-STATS",
   "EXP-211-PHP-SWEEP",
@@ -164,6 +164,7 @@
   "EXP-617-C20-CRIB-DRAG-FILTER",
   "EXP-618-C20-BOOK-ANCHOR-STRICT-LIMIT",
   "EXP-625-C20-EXTRA-TRIGGER-DEPTH2",
-  "EXP-637-C20-TIER2-KEYWORD-SWEEP"
+  "EXP-637-C20-TIER2-KEYWORD-SWEEP",
+  "EXP-666-BEAM-RANKING-MEASURED"
  ]
 }

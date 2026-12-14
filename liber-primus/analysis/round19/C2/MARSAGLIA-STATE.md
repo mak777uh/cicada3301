@@ -67,3 +67,23 @@ of one pad are shared through the page cache across processes rather than copied
 a memmap is a drop-in — but it must be verified against the current loader on one unit before it is trusted, because the lane's nulls
 depend on the scan seeing identical bytes. Until that verification exists, the lane runs at `--nproc 3`.
 
+## What the run actually cost, and the two configuration changes it forced
+
+The memmap was verified byte-invisible before it was used (`scripts/check_load_equivalence.py`: identical hit lists on 8 MiB slices for two
+builders and both signs, and an identical whole unit — same 19 999 952 offsets, same best score −6.875352943741529). That lifted the worker
+count from a memory-capped three to twelve, and later to fifteen.
+
+Two inefficiencies were then measured rather than assumed, and both were fixed mid-flight:
+
+- **Idle capacity.** Twelve workers on a sixteen-core host left a quarter of the machine unused, while memory sat at ~4.3 GB available
+  because every pad unit is 10 MB and the 634 MB image is shared through the page cache. Fifteen workers now run, and the per-unit cost
+  (~126 CPU-s, measured from the log: 10 units in 101 s, 29 in 290 s, 79 in 926 s at twelve workers) puts the remaining 461 pad units at
+  roughly 1.1 h of wall clock instead of 1.4 h.
+- **The ISO tail.** The twelve image units cost about 1.8 CPU-hours each (the lane's own estimate: 42.8 CPU-hours with the image against
+  21.33 for the pads alone), so four of them — 7.2 CPU-hours — outweighed two thirds of the remaining pad work and would have delayed the
+  clean statement "63 pads × 6 builders × 2 byte-orders complete" by a third of the run. They are now a separate pass, started with the
+  restart at fifteen workers using `--no-iso`; the primary space finishes first and the image is swept afterwards as its own line.
+
+Neither change touches the arithmetic of coverage: the unit set is unchanged, only the order and the parallelism. The cost of each restart
+is at most one unit per worker, which is about two minutes of wall clock.
+

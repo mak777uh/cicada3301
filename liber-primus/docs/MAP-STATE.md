@@ -4,19 +4,26 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **553** — bounded 127, established 331, open 34, superseded 55, unverified 6
+claims: **554** — bounded 128, established 331, open 34, superseded 55, unverified 6
 
-experiments: **451**
+experiments: **452**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-304 — analysis/round19/C2/MARSAGLIA-STATE.md (changed)
+* K-INST-310 — analysis/audit-findings.jsonl (changed)
+* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-313 — analysis/audit-findings.jsonl (changed)
+* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -334,6 +341,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * Why this is bounded and not established. The counts are exact for this tree on 2026-12-14 and the gate analysis/check_evidence_paths.py now enforces the two classes that can be enforced (literal, existing, non-directory paths, and at least one artifact per experiment), so those numbers cannot silently come back. What is NOT closed: five lanes (415, 439, 663, 667, 677) have no committed output because their scripts print to stdout or cost hours to run - 71 million hashes in lane 677, a GPU DP in lane_gpu_twooffset - so their claims are demoted to unverified where the missing artifact was the o…
 * **K-INST-312** — bounded negative: The remaining work is ranked by impact per hour in analysis/plan-by-impact.jsonl: seven items with a weight, a duration labelled measured or estimated, and the optimisation that makes each cheaper. By cost-efficiency the leader is the running Marsaglia sweep (1.00 per hour, hours measured); by the interpretability tie-break the decoder for the surviving constructions leads the sweeps, because a sweep's negative only means something if the decoder can see what it swept.
   * Why bounded and not established. The ranking is exact arithmetic on the weights and hours it is given, and the hours are measured for exactly one item (Marsaglia: 19.16 CPU-hours over twelve workers); the others are estimates whose basis is printed beside them. The weights are a judgement, stated in the file so a reader can re-weight and re-rank rather than argue with the prose - which is the only honest form for a priority list. The substantive claim that survives is narrower: decoder power is upstream of every sweep, and the measurement that says so (2 % and 4 % plant recovery, EXP-614) is …
+* **K-INST-314** — bounded negative: The beam decoder's cumulative ranking is length-neutral in practice: a variant that divides the running quadgram sum by the number of completed quadgrams recovers exactly the same plaintext (0.997 / 1.000 / 0.997 at depths 12 / 20 / 30 runes, 24 plants, beam width 20, skip budget 8), so the variable-length confound the audit raised does not decide any head in this instrument's operating regime and no ranking change is warranted.
+  * Why bounded. The measurement covers the regime the project uses - a correct keystream, English plaintext, and a beam wide enough to keep the true path. It does not show that no plant could be built where ordering decides: the plants this lane can construct are all won by the true path on score, which is why the two rankings agree to three decimals. What it does establish is the practical question that mattered: whether a decoder change was owed, and whether the pinned beam artifacts had to be re-derived. Neither was, and the row that asked is closed by measurement rather than by estimate - tw…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -1947,6 +1956,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-313** [established]: Scheduling is enforced, not remembered: an open audit finding must name a plan_id that exists in analysis/plan-by-impact.jsonl, and a plan row must carry a weight on the fixed scale, at least one optimisation, resolving evidence, and either hours or a basis beginning 'blocked'. Both rules were seen red on deliberately malformed rows, and analysis/intake.py is the single door that writes either kind.
   * Why this shape. The failure being prevented is not dishonesty but drift: an audit arrives as prose, its findings are worked in whichever order they are remembered in, and a finding that nobody costed never gets scheduled - which is exactly what happened to the critical import bug (A1-F1) while commit messages reported green. Making the link a foreign key means a new finding cannot exist unscheduled, and making 'unscored' a failing state means a deferral has to be written as one. What this does not do: it cannot judge whether a weight or an hours figure is honest, only that one is present and …
   * evidence: `analysis/intake.py`*, `analysis/check_audit_findings.py`*, `analysis/build_plan.py`*, `analysis/audit-findings.jsonl`*, `analysis/plan-by-impact.jsonl`*, `docs/PLAN-BY-IMPACT.md`*
+* **K-INST-314** [bounded]: The beam decoder's cumulative ranking is length-neutral in practice: a variant that divides the running quadgram sum by the number of completed quadgrams recovers exactly the same plaintext (0.997 / 1.000 / 0.997 at depths 12 / 20 / 30 runes, 24 plants, beam width 20, skip budget 8), so the variable-length confound the audit raised does not decide any head in this instrument's operating regime and no ranking change is warranted.
+  * Why bounded. The measurement covers the regime the project uses - a correct keystream, English plaintext, and a beam wide enough to keep the true path. It does not show that no plant could be built where ordering decides: the plants this lane can construct are all won by the true path on score, which is why the two rankings agree to three decimals. What it does establish is the practical question that mattered: whether a decoder change was owed, and whether the pinned beam artifacts had to be re-derived. Neither was, and the row that asked is closed by measurement rather than by estimate - tw…
+  * evidence: `analysis/lane_757_beam_ranking.py`*, `analysis/lane_757_beam_ranking.json`*, `analysis/campaign18_skip/skipdecode.py`*, `analysis/audit-findings.jsonl`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4005,6 +4017,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Two mechanical rules were added and each was exercised on a deliberately bad row before being trusted: an open finding with no plan_id, and a plan row with no hours whose basis does not say blocked. Both were appended to the real files, the gates run, and the rows removed afterwards. analysis/intake.py was then written as the single entry point for either kind of item and exercised the same way, creating a finding and its unscored plan skeleton, confirming the plan gate fired, and rolling back.
   * result: Both rules fire and both were seen failing. A finding appended with status open and no plan_id produces 'open but not scheduled (no plan_id)'; a plan row with hours null and an 'unscored' basis produces 'unscored (no hours, and the basis does not say blocked)'. Intake creates the pair with one command, and the second row is deliberately unscored so the next run names the gap instead of accepting the item. After rollback both gates are green again. The four open findings are linked to rows, and the newly costed round-27 counter patch (0.75 h) enters at the top of the queue at 2.67 per hour.
   * artifacts: `analysis/intake.py`
+* **EXP-666-BEAM-RANKING-MEASURED** [negative] Does the beam decoder's cumulative scored ranking actually lose heads to the transliteration's variable length, enough to justify changing a ranking that every pinned beam artifact depends on?
+  * method: A length-neutral variant of the shipped beam was written with an identical search and a different pruning key (running sum divided by completed quadgrams). Both were run on 24 plants at cipher depths 12, 20 and 30 runes, with the beam narrowed to 20 and the skip budget widened to 8 so the ranking would be contested if it ever is. Recovery is the fraction of plaintext runes the beam returns correctly, compared against the plant's known answer.
+  * result: No measurable difference: recovery 0.997 / 1.000 / 0.997 for both rankings at depths 12 / 20 / 30, with identical average scores. The true path wins regardless of ordering, because the signal gap between the true and a wrong path dwarfs the length penalty - the audit's estimate, now measured. The finding closes as rejected-by-measurement rather than fixed-by-rewrite, the plan row P3-BEAM is retired, and the pinned beam artifacts do not need re-deriving. Honest limit: this establishes immateriality in the operating regime (correct keystream, English plaintext, beam width 20 or more), not that …
+  * artifacts: `analysis/lane_757_beam_ranking.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
