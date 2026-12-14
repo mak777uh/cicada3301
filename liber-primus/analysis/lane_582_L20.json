@@ -1,0 +1,82 @@
+{
+  "arm_a": {
+    "L20": {
+      "core": 233,
+      "recovery_rigid": 1.0,
+      "recovery_stripped": 0.9957
+    }
+  },
+  "arm_a_min": 0.9957,
+  "arm_b": {
+    "L20/16": {
+      "bar_key_recovery": 0.8533,
+      "core": 248,
+      "length": 20,
+      "measured": false,
+      "page": 16
+    },
+    "L20/17": {
+      "core": 253,
+      "gap": 1.6025,
+      "hit": false,
+      "length": 20,
+      "page": 17,
+      "per_window": -13.0023,
+      "score": -3250.58,
+      "seconds": 146.4
+    },
+    "L20/18": {
+      "bar_key_recovery": 0.4057,
+      "core": 194,
+      "length": 20,
+      "measured": false,
+      "page": 18
+    },
+    "L20/19": {
+      "bar_key_recovery": 0.8533,
+      "core": 210,
+      "length": 20,
+      "measured": false,
+      "page": 19
+    },
+    "L20/20": {
+      "core": 254,
+      "gap": 1.5056,
+      "hit": false,
+      "length": 20,
+      "page": 20,
+      "per_window": -12.9054,
+      "score": -3239.25,
+      "seconds": 148.9
+    },
+    "bar/L20/0_150": {
+      "core": 75,
+      "key_recovery": 0.0933,
+      "per_window": -11.4821,
+      "score": -826.71,
+      "seconds": 349.1
+    },
+    "bar/L20/150_200": {
+      "core": 175,
+      "key_recovery": 0.4057,
+      "per_window": -12.4332,
+      "score": -2138.51,
+      "seconds": 253.0
+    },
+    "bar/L20/200_250": {
+      "core": 225,
+      "key_recovery": 0.8533,
+      "per_window": -11.7095,
+      "score": -2599.5,
+      "seconds": 192.6
+    },
+    "bar/L20/250_300": {
+      "core": 275,
+      "key_recovery": 1.0,
+      "per_window": -11.3998,
+      "score": -3100.76,
+      "seconds": 286.5
+    }
+  },
+  "arm_b_required": true
+}

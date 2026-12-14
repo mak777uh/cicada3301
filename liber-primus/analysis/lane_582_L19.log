@@ -1,0 +1,7 @@
+arm A  L=19 stripped core recovery 0.9914 | rigid control 1.0000
+arm A minimum 0.9914 -> arm B runs
+arm B  bar L=19 bucket 0_150    core 75 score   -827.19 plant recovery 0.5200 (327s)
+arm B  bar L=19 bucket 150_200  core 175 score  -1996.39 plant recovery 1.0000 (250s)
+arm B  bar L=19 bucket 200_250  core 225 score  -2541.89 plant recovery 1.0000 (191s)
+arm B  bar L=19 bucket 250_300  core 275 score  -3100.76 plant recovery 1.0000 (251s)
+arm B  L19 page 16 core 248 per window -12.9188 gap +1.4688

@@ -6,3 +6,8 @@ L=25 core 175 restarts 512  score  -2164.19 recovery 0.0629 not recovered (43s)
 L=25 core 175 restarts 2048 score  -2141.85 recovery 0.0571 not recovered (174s)
 L=25 core 233 restarts 128  score  -2953.80 recovery 0.0644 not recovered (12s)
 L=25 core 233 restarts 512  score  -2942.27 recovery 0.0773 not recovered (44s)
+L=25 core 233 restarts 2048 score  -2930.35 recovery 0.0258 not recovered (399s)
+L=25 core 275 restarts 128  score  -3552.15 recovery 0.0618 not recovered (62s)
+L=25 core 275 restarts 512  score  -3435.44 recovery 0.4109 not recovered (120s)
+L=25 core 275 restarts 2048 score  -3310.69 recovery 0.5745 not recovered (321s)
+length 25 reach (shortest core recovered) by restarts: {}

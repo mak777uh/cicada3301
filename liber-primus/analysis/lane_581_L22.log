@@ -7,3 +7,14 @@ L=22 core 175 restarts 2048 score  -2142.40 recovery 0.6000 not recovered (152s)
 L=22 core 233 restarts 128  score  -2969.99 recovery 0.0386 not recovered (11s)
 L=22 core 233 restarts 512  score  -2969.99 recovery 0.0386 not recovered (42s)
 L=22 core 233 restarts 2048 score  -2637.05 recovery 1.0000 RECOVERED (181s)
+L=22 core 275 restarts 128  score  -3281.46 recovery 0.7273 not recovered (44s)
+L=22 core 275 restarts 512  score  -3281.46 recovery 0.7273 not recovered (164s)
+L=22 core 275 restarts 2048 score  -3281.46 recovery 0.7273 not recovered (429s)
+Traceback (most recent call last):
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_581_reach.py", line 80, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/lane_581_reach.py", line 70, in main
+    out["reach"] = {str(r): min(n for (ll, n, rr) in [tuple(map(int, k.split("/"))) for k in cells]
+                                                      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'L22'

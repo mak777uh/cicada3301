@@ -1,0 +1,61 @@
+{
+  "arm_a": {
+    "L19": {
+      "core": 233,
+      "recovery_rigid": 1.0,
+      "recovery_stripped": 0.9914
+    }
+  },
+  "arm_a_min": 0.9914,
+  "arm_b": {
+    "L19/16": {
+      "core": 248,
+      "gap": 1.4688,
+      "hit": false,
+      "length": 19,
+      "page": 16,
+      "per_window": -12.9188,
+      "score": -3165.11,
+      "seconds": 170.8
+    },
+    "L19/17": {
+      "core": 253,
+      "gap": 1.6055,
+      "hit": false,
+      "length": 19,
+      "page": 17,
+      "per_window": -13.0053,
+      "score": -3251.32,
+      "seconds": 140.5
+    },
+    "bar/L19/0_150": {
+      "core": 75,
+      "key_recovery": 0.52,
+      "per_window": -11.4887,
+      "score": -827.19,
+      "seconds": 327.4
+    },
+    "bar/L19/150_200": {
+      "core": 175,
+      "key_recovery": 1.0,
+      "per_window": -11.6069,
+      "score": -1996.39,
+      "seconds": 250.1
+    },
+    "bar/L19/200_250": {
+      "core": 225,
+      "key_recovery": 1.0,
+      "per_window": -11.45,
+      "score": -2541.89,
+      "seconds": 191.5
+    },
+    "bar/L19/250_300": {
+      "core": 275,
+      "key_recovery": 1.0,
+      "per_window": -11.3998,
+      "score": -3100.76,
+      "seconds": 250.6
+    }
+  },
+  "arm_b_required": true
+}
