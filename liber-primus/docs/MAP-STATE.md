@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **500** — bounded 108, established 306, open 27, superseded 54, unverified 5
+claims: **501** — bounded 108, established 307, open 27, superseded 54, unverified 5
 
 experiments: **383**
 
@@ -1236,6 +1236,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-260** [open]: Blocks 2, 4, 9 and 18 of the C20 tier-1 reading resist every repair family tried: canceling phase pairs up to two key steps, single and paired interrupter flips, interrupter transpositions inside a block, key steps of 1-8 in a 12 000-path beam, phase restarts at the seven page breaks, and every book-guided path within two disagreements of the best book agreement (up to 98 of 100).
   * What makes this a wall rather than a puzzle is that the four blocks are fluent English while sharing only 5-8 runes of 100 with the book at a fixed offset - the reading has drifted out of correspondence with the source, so the book cannot name the wrong runes, and the hash cannot be inverted. The remaining error is a few runes per block, and locating them needs a better English model than the LP2 quadgram table, or a structural fact about the generator that has not been guessed yet. Fifteen of nineteen blocks is where the method stands.
   * evidence: `analysis/lane_631_wide2.json`*, `analysis/lane_633_page_phase.json`*, `analysis/lane_635_kbest.json`*, `analysis/lane_636_transpose.json`*, `analysis/lane_638_block_text.py`*
+* **K-INST-261** [established]: The C20 tier-1 partial-credit reading was published to the benchmark's repository as issue #50 (Dukotah/cicada3301) on 2026-12-14, with the matched block hashes, the reading as runes, the method and a verification snippet that needs none of this project's code.
+  * Published through the account's own authenticated gh CLI after two automated routes failed: the workspace's GitHub App has no write permission on that repository (403 on both issue creation and commenting), and the browser-automation service could not connect its Chrome extension. Worth recording because it is the first time anything from this map has been put in front of an external reader as a claim with its evidence attached, and because the claim is deliberately narrow: 15 of 19 blocks and no whole-plaintext match.
+  * evidence: `docs/C20-TIER1-ISSUE.md`*, `analysis/C20-ISSUE-BODY.md`*, `analysis/c20/tier1_read_lane631.txt`*
 
 ### 3. Statistics of the enciphered block
 

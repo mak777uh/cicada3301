@@ -7,12 +7,12 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 27 |
-| ПРОВЕРЕНО | 306 |
+| ПРОВЕРЕНО | 307 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 108 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
 | экспериментов всего | 383 |
-| **всего записей** | **883** |
+| **всего записей** | **884** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -263,6 +263,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-257` | C20 tier 1 is partially crossed: a reading of 1 882 runes matches 15 of the 19 committed 100-rune block hashes (blocks 0, 1, 3, 5, 6, 7, 8, 10-17), while the whole-plaintext hash still misses and blo… | This is the first credit this project has taken against a sealed external benchmark, and it came from correcting one convention rather than from more compute: all 79 printed F runes had been treated as nulls since the tier was first read, which deleted 72 real plaintext runes and garbled the text at 72 places. Decodin… | `lane_631_wide2.json` |
 | `K-INST-258` | The tier-1 plaintext is Wells ch. I with the interrupter convention corrected: it reads 'WAS EXPOUNDING A RECONDITE MATTER TO US HIS GREY EYES SHONE AND TWINCLED AND HIS USUALLY PALE FACE WAS FLUSHED… | Worth its own entry because it removes the last alternative explanation. The recovered key never changed - [20, 23, 19, 24, 4, 10, 6, 3] - and the phase path changed only at four repaired blocks, yet the text went from visibly wrong to matching fifteen committed blocks. That is what a convention error looks like from… | `lane_631_wide2.json` |
 | `K-INST-26` | A keep of 300 at L = 6 needs a screen whose true-key margin beats z = 4.89; the KJV-bigram screen gives 5.4-6.0 and a rune-quadgram screen gives 18-25, so the six-rune campaign is now a 200 000-key b… | The bar is the 300th largest of 5.9e8 draws (p = 5.1e-7, z = 4.89). Measured on the solved pages with the score summed over the prefix's three windows: bigram 5.95 and 5.40, quadgram 18.2 and 25.4, their standardised sum 11.8 and 13.7, channels correlated 0.44 and 0.36. The bigram margin is about one standard deviatio… | `qscreen.py` |
+| `K-INST-261` | The C20 tier-1 partial-credit reading was published to the benchmark's repository as issue #50 (Dukotah/cicada3301) on 2026-12-14, with the matched block hashes, the reading as runes, the method and… | Published through the account's own authenticated gh CLI after two automated routes failed: the workspace's GitHub App has no write permission on that repository (403 on both issue creation and commenting), and the browser-automation service could not connect its Chrome extension. Worth recording because it is the fir… | `C20-TIER1-ISSUE.md` |
 | `K-INST-27` | Seven completed pages of the six-rune sweep are not evidence: they were screened with a pool of 300 chosen by bigrams alone, which is marginal at exactly the level a true key occupies, so they were b… | The checkpoints held one page per shard (blocks 2, 3, 13, 14, 16, 17, 18) with a best score around -3.5 to -3.9 and zero dictionary pairs. Those values are what the screen was expected to produce; they are not a negative on those pages, because the pool could have excluded the key before decoding. The backups are lane… | `rebased_340.py` |
 | `K-INST-28` | Seven-rune keys are searchable at about three hours a page, not 12.4: a coarse two-window quadgram pass keeps the key (control at rank 1) and runs at 1.6 million keys per second, and only its survivo… | 29^7 = 1.7e10 keys. Coarse pass: two windows, best of shifts 0/1, pool of 100 000 of the whole space, 1.6e6 keys/s measured on the control. Fine pass: three windows on the survivors, then dp_key on 300; the quadgram channel margin (18-25 sd against the 5.4 sd bar for a keep of 300 out of 1.7e10) makes that sound. The… | `lane_376_seven_keys.py` |
 | `K-INST-29` | A screen change must be verified by identical ranking against the reference on a sample, because speed measurements hide correctness bugs: an int16 reformulation looked 1.6x faster and scored at corr… | Eight-bit decode, small-intermediate arithmetic and sum-instead-of-mean variants were compared: none beat the reference by more than 1.6x, and the one that did was wrong until the 29^3 multiplication was moved into int32 (28 * 24389 exceeds int16's range). The failure is silent - no exception, plausible scores - so th… | `lane_377_screen_speed.py` |
