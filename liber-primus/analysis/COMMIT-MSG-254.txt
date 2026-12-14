@@ -1,0 +1,30 @@
+The divergence priced, and both ranking repairs measured as failures
+
+With the book-trained model the decode from MARIGOLD alone reaches 13 of 19
+blocks and then leaves the text. This turn locates the parting and prices it: at
+plaintext 806 the truth scores +2.589 under the model and the decode's choice
++2.435. So the local term prefers the truth and the total prefers the error - a
+global ranking failure, not a path the search never saw.
+
+Both repairs named last turn were then run rather than assumed.
+
+Wordhood ranking of the 120 surviving final states, which are genuinely distinct
+because the state carries the key index: it selects 11- and 12-splice paths of
+1 877-1 878 runes matching 1 block, against the 7-splice path that matches 13.
+The cause is a metric flaw worth recording - the segmentation score is a per-rune
+average, so deleting awkward runes is flattered, and five extra splices bought a
+fake +34 nats. Charging each splice -8 nats removes the bias and the winner is
+still an 11-splice, 1-block path.
+
+By quadgram the ranking returns the same 13-block decode. So the residual stands
+as a language-model failure in the strict sense: the model that would keep the
+true path at rune 806 is not the one we have, and a re-ranking cannot supply it
+because it only chooses among paths the quadgram model already kept. The honest
+consequence is unchanged and stated in the claim: 13 of 19 is not a match, and the
+keyword sweep over tiers 2 and 3 stays withheld.
+
+Next lever, named and unrun: carry the trie state inside the search alongside the
+key index, so wordhood constrains rather than re-ranks.
+
+Records: EXP-628 (negative), K-INST-288 (open). 942 records,
+PREFLIGHT_GREEN: 6 checks, citations 0 unknown.

@@ -758,5 +758,9 @@ accounted for?
 - a condition that needs two symbols of history rather than one - cover them better than chance, under an
 exact null and a correction for the size of the search?
   → Nothing passes
+- **EXP-628-C20-RANKING-REPAIRS** — The tier-1 decode from MARIGOLD alone reaches 13 of 19 blocks and diverges at rune 806, where the truth scores
+higher locally than the decode's choice. Two levers were named: rank survivors by wordhood, and constrain the
+length. Do either of them recover the tier?
+  → Neither lever helps, and the numbers say why
 
-Total: 211 eliminated or failed.
+Total: 212 eliminated or failed.

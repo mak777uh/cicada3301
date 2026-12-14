@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 32 |
+| ОТКРЫТО | 33 |
 | ПРОВЕРЕНО | 316 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 119 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 413 |
-| **всего записей** | **940** |
+| экспериментов всего | 414 |
+| **всего записей** | **942** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -34,6 +34,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-267` | The last C20 tier-1 block is excluded for every class the mechanism has produced so far: no phase profile of up to three segments at any offset up to seven in any sign combination, no value substitut… | Three hundred and eighty-six million hash tests against a 256-bit target make this an exclusion rather than a search that stopped. Two things are settled on the way: the plaintext does not end before eighty-two runes, because no prefix hashes at any length, and the disagreement is not about the last block's length, be… | `lane_670_tail_keysteps.json` |
 | `K-INST-270` | The tail's remaining error is not expressed by the tier key, by a beam under an in-domain language model, or by any of the substitution classes now swept: singles and pairs are excluded, triples with… | The value of this entry is the shape of what is left. The plaintext length is fixed at eighty-two by the block rule and the interrupter count; deletions, insertions, alternate lengths and every span profile are excluded; so the difference is substitutions and nothing else. Since the text reads as English outside two c… | `lane_672_tail_triples_all.json` |
 | `K-INST-275` | The drift decoders built for C20's hidden-symbol variants (V-DELETE, V-SILENT) are blind: on plants with known answers they recover 2 % and 4 % of the plaintext while scoring at or above real English… | What this closes and what it opens. Closed: the claim that tiers 2 and 3 are not V-DELETE or V-SILENT is not available from a beam; the instrument's freedom, not the tier, explains the score. Open: the constraint that would police such a decoder is wordhood, not quadgrams - a wrong drift breaks words within a few rune… | `lane_696_drift.py` |
+| `K-INST-288` | Tier 1's remaining failure from MARIGOLD alone is a global ranking failure of the language model, not a missed path: at the divergence (rune 806) the true rune scores +2.589 and the chosen one +2.435… | What the diagnosis buys, stated as a limit rather than a plan. The construction is confirmed (K-INST-286/287) and the decode is right for 800 runes; what is missing is a model whose total, over 1 881 runes, prefers the true path. A per-rune language model built from the same 131 669 runes can do that only if it is rig… | `lane_718_divergence.py` |
 | `K-OPEN-01` | A pad or key stream generated from something outside the book (external object, event stream, physical source) | no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01) | — |
 | `K-OPEN-02` | A decoder-blind construction: the true key exists but every beam scores it as noise | upstream R47: with the **correct** key, beam recovery is 0/40 under deletion / silent / two-layer variants, while keyskip is 40/40 · rebuild the decoder around the construction (V-BACK / C11 / C13) | — |
 | `K-OPEN-03` | Running key over texts the ~200-text sweep did not contain | R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus | — |
@@ -990,6 +991,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-625-C20-EXTRA-TRIGGER-DEPTH2` | Single predicates do not explain tier 1's 51 extra key symbols (EXP-624). Does any conjunction of two of them - a condition that needs two symbols of… | negative | `` |
 | `EXP-626-C20-KEYWORD-REPRODUCTION` | If tier 1's key stream is MARIGOLD repeated with unconditional per-symbol duplications, the plaintext is forced by the ciphertext once the duplicatio… | pass | `` |
 | `EXP-627-C20-BOOK-MODEL-TAIL` | K-INST-286 blocked the reproduction of tier 1 on two named defects: KJV quadgrams applied to Wells' prose, and a splice count the score could trade a… | pass | `` |
+| `EXP-628-C20-RANKING-REPAIRS` | The tier-1 decode from MARIGOLD alone reaches 13 of 19 blocks and diverges at rune 806, where the truth scores higher locally than the decode's choic… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
