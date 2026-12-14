@@ -52,9 +52,24 @@ def load():
     return out
 
 
-def problems(recs):
+def plan_ids():
+    """the ids in the impact plan, so an open finding can be required to have a row there"""
+    path = os.path.join(HERE, "plan-by-impact.jsonl")
+    if not os.path.exists(path):
+        return set()
+    out = set()
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                out.add(json.loads(line)["id"])
+    return out
+
+
+def problems(recs, plan=None):
     bad = []
     seen = set()
+    known_plan = plan_ids() if plan is None else plan
     for r in recs:
         rid = r.get("id")
         if not rid:
@@ -81,6 +96,13 @@ def problems(recs):
             for k in ("next_step", "cost"):
                 if not r.get(k):
                     bad.append("%s: open without %s" % (rid, k))
+            # an open finding that is not in the impact plan is a finding nobody has scheduled, which is the failure this
+            # whole register exists to prevent - so the link is required, not encouraged
+            pid = r.get("plan_id")
+            if not pid:
+                bad.append("%s: open but not scheduled (no plan_id)" % rid)
+            elif known_plan and pid not in known_plan:
+                bad.append("%s: plan_id %r is not a row in plan-by-impact.jsonl" % (rid, pid))
     return bad
 
 

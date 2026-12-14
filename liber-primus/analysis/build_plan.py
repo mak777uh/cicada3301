@@ -54,6 +54,29 @@ def resolve(path):
     return None
 
 
+def validate(items):
+    """every plan row must be schedulable: a weight on the scale, hours or a blocked reason, an optimisation, resolving evidence."""
+    bad = []
+    for it in items:
+        rid = it.get("id") or "(no id)"
+        if not it.get("id") or not it.get("title") or not it.get("buys"):
+            bad.append("%s: needs id, title and buys" % rid)
+        if it.get("weight") not in (3, 2, 1, 0.5):
+            bad.append("%s: weight %r not on the scale" % (rid, it.get("weight")))
+        basis = str(it.get("hours_basis") or "")
+        if not it.get("hours") and not basis.startswith("blocked"):
+            bad.append("%s: unscored (no hours, and the basis does not say blocked)" % rid)
+        if not it.get("optimization"):
+            bad.append("%s: no optimisation listed" % rid)
+        ev = it.get("evidence") or []
+        if not ev:
+            bad.append("%s: no evidence" % rid)
+        for e in ev:
+            if not resolve(e):
+                bad.append("%s: evidence does not resolve: %s" % (rid, e))
+    return bad
+
+
 def render(items):
     blocked = [r for r in items if not r.get("hours")]
     items = [r for r in items if r.get("hours")]
@@ -112,6 +135,11 @@ def render(items):
 
 def main():
     items = load()
+    bad = validate(items)
+    for b in bad:
+        print("  RED  %s" % b)
+    if bad:
+        return 1
     text, ranked = render(items)
     if "--check" in sys.argv:
         old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""

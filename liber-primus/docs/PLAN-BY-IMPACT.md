@@ -6,13 +6,14 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
-| 1 | `P2-MARSAGLIA` | 2.0 | 1.00 | maybe | measured |
-| 2 | `P3-BEAM` | 3.0 | 0.67 | no | estimate |
-| 3 | `P4-CLOCK` | 5.0 | 0.40 | maybe | estimate |
-| 4 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
-| 5 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 6 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 7 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 1 | `P9-GNHITS` | 0.8 | 2.67 | no | estimate |
+| 2 | `P2-MARSAGLIA` | 2.0 | 1.00 | maybe | measured |
+| 3 | `P3-BEAM` | 3.0 | 0.67 | no | estimate |
+| 4 | `P4-CLOCK` | 5.0 | 0.40 | maybe | estimate |
+| 5 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
+| 6 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 7 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 8 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -36,7 +37,19 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 - `P8-MEDIA` — Nothing yet, because there is no video: measured on 2026-12-15, this tree and the operator's download folder hold no LP source video, and the host has neither ffmpeg nor OpenCV. Recorded as a conditional item so the idea is not lost and so nobody re-proposes it as if it were ready. **Cost basis.** blocked on input: needs the video's path and its properties (duration, fps, resolution), which decide whether frame extraction is a 20-minute job or a 12-hour one
 
-## 1. Finish the Marsaglia public-pad sweep (running now)
+## 1. Make the round-27 hit counter persistent, so a resume cannot manufacture a contradiction
+
+**What it buys.** Removes the class of defect that produced round 27's unresolved conflict: a hit file that survives a restart next to a counter that does not, so the two files on disk disagree and nobody can tell which is right. The resolution document explains the mechanism; this makes it impossible.
+
+**Cost.** 0.8 h — estimate: the patch exists and compiles (analysis/lane_743_hits_persistence.py, proven by preflight's compile check); the work is applying it at the next resume and asserting counter equals line count before and after a deliberate restart
+
+**How it gets cheaper.**
+- apply at resume rather than in a standalone run: the assertion needs a real restart to be evidence
+- derive the counter from the append-only file instead of restoring memory state, which removes the class rather than the instance
+
+**Evidence it rests on.** `analysis/lane_743_hits_persistence.py`, `analysis/lane_745_grind_compile.py`, `analysis/round27/ROUND27-S2-FLAG-RESOLUTION.md`
+
+## 2. Finish the Marsaglia public-pad sweep (running now)
 
 **What it buys.** Closes the last named open lane in the registry: either a plaintext or a hard, complete negative on 17.6e9 offsets of published physical randomness from 1995. Nothing else in the tree can say 'we looked everywhere in this space'.
 
@@ -49,7 +62,7 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 **Evidence it rests on.** `analysis/round19/C2/out_marsaglia_space.json`, `analysis/round18/L6-offset-marsaglia/scripts/check_load_equivalence.py`
 
-## 2. Measure and fix the beam decoder's length confound (register A1-F7)
+## 3. Measure and fix the beam decoder's length confound (register A1-F7)
 
 **What it buys.** Every decoder in the project ranks paths by a cumulative quadgram sum over a transliteration whose length varies with the skip pattern, so a digraph-rich path is penalised at equal cipher depth. Fixing it makes every other decoder's ranking honest, which is upstream of P1.
 
@@ -62,7 +75,7 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 **Evidence it rests on.** `analysis/audit-findings.jsonl`
 
-## 3. Sweep the remaining clock space under a repair-tolerant screen, and settle the glibc state convention (K-GEN-02)
+## 4. Sweep the remaining clock space under a repair-tolerant screen, and settle the glibc state convention (K-GEN-02)
 
 **What it buys.** A named bounded space that has never been read end to end with the current instrument; either a hit or a closure with measured power.
 
@@ -75,7 +88,7 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 4. Decoder power under the constructions the Lean core leaves standing (V-DELETE / V-SILENT / V-TWOLAYER)
+## 5. Decoder power under the constructions the Lean core leaves standing (V-DELETE / V-SILENT / V-TWOLAYER)
 
 **What it buys.** The only item here whose failure mode is 'our instrument cannot see it' rather than 'the space is empty'. strict-keyskip is excluded by theorem, so the answer lives in these constructions or in no construction; the drift decoders built for them recover 2 % and 4 % of a plant while scoring at or above real English (EXP-614), which is a blind instrument, not a negative result.
 
@@ -90,7 +103,7 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 **Evidence it rests on.** `analysis/lane_748_solved_control.json`, `lean/lp2/AXIOMS.txt`
 
-## 5. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 6. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -101,7 +114,7 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 6. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 7. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -112,7 +125,7 @@ item that makes the others' negatives readable. Everything else keeps the cost o
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 7. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 8. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **552** — bounded 127, established 330, open 34, superseded 55, unverified 6
+claims: **553** — bounded 127, established 331, open 34, superseded 55, unverified 6
 
-experiments: **450**
+experiments: **451**
 
 ## Frontier
 
@@ -1944,6 +1944,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-312** [bounded]: The remaining work is ranked by impact per hour in analysis/plan-by-impact.jsonl: seven items with a weight, a duration labelled measured or estimated, and the optimisation that makes each cheaper. By cost-efficiency the leader is the running Marsaglia sweep (1.00 per hour, hours measured); by the interpretability tie-break the decoder for the surviving constructions leads the sweeps, because a sweep's negative only means something if the decoder can see what it swept.
   * Why bounded and not established. The ranking is exact arithmetic on the weights and hours it is given, and the hours are measured for exactly one item (Marsaglia: 19.16 CPU-hours over twelve workers); the others are estimates whose basis is printed beside them. The weights are a judgement, stated in the file so a reader can re-weight and re-rank rather than argue with the prose - which is the only honest form for a priority list. The substantive claim that survives is narrower: decoder power is upstream of every sweep, and the measurement that says so (2 % and 4 % plant recovery, EXP-614) is …
   * evidence: `analysis/plan-by-impact.jsonl`*, `analysis/build_plan.py`*, `docs/PLAN-BY-IMPACT.md`*, `docs/ROUNDS.md`*, `docs/SCRIPTS.md`*
+* **K-INST-313** [established]: Scheduling is enforced, not remembered: an open audit finding must name a plan_id that exists in analysis/plan-by-impact.jsonl, and a plan row must carry a weight on the fixed scale, at least one optimisation, resolving evidence, and either hours or a basis beginning 'blocked'. Both rules were seen red on deliberately malformed rows, and analysis/intake.py is the single door that writes either kind.
+  * Why this shape. The failure being prevented is not dishonesty but drift: an audit arrives as prose, its findings are worked in whichever order they are remembered in, and a finding that nobody costed never gets scheduled - which is exactly what happened to the critical import bug (A1-F1) while commit messages reported green. Making the link a foreign key means a new finding cannot exist unscheduled, and making 'unscored' a failing state means a deferral has to be written as one. What this does not do: it cannot judge whether a weight or an hours figure is honest, only that one is present and …
+  * evidence: `analysis/intake.py`*, `analysis/check_audit_findings.py`*, `analysis/build_plan.py`*, `analysis/audit-findings.jsonl`*, `analysis/plan-by-impact.jsonl`*, `docs/PLAN-BY-IMPACT.md`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -3998,6 +4001,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: analysis/build_indexes.py walks the tree and the ledger and generates two pages: docs/SCRIPTS.md (every Python file, the first line of its docstring, and the number of registry rows citing it, from pinned paths and from row text) and docs/ROUNDS.md(every round directory with file and artifact counts, whether an entry document exists, and how many registry rows pin artifacts inside it). Both are checked for staleness in preflight.
   * result: The tree is now enumerable: 1 984 scripts with their stated purpose, 1 557 of them cited by no row - a countable property of an archive rather than an invisible third of it - and 22 round directories of which six lack an entry document (round10b, 12, 13, 14, 15, 19). The index also shows which rounds the registry still leans on through pinned artifacts, which is the input for writing the missing SYNTHESIS documents in priority order rather than alphabetically.
   * artifacts: `docs/ROUNDS.md`
+* **EXP-665-PLAN-FUNNEL** [pass] Does the impact-first ordering survive contact with a finding or a task that did not exist when the plan was written - or does it degrade into the order things happened to be noticed in?
+  * method: Two mechanical rules were added and each was exercised on a deliberately bad row before being trusted: an open finding with no plan_id, and a plan row with no hours whose basis does not say blocked. Both were appended to the real files, the gates run, and the rows removed afterwards. analysis/intake.py was then written as the single entry point for either kind of item and exercised the same way, creating a finding and its unscored plan skeleton, confirming the plan gate fired, and rolling back.
+  * result: Both rules fire and both were seen failing. A finding appended with status open and no plan_id produces 'open but not scheduled (no plan_id)'; a plan row with hours null and an 'unscored' basis produces 'unscored (no hours, and the basis does not say blocked)'. Intake creates the pair with one command, and the second row is deliberately unscored so the next run names the gap instead of accepting the item. After rollback both gates are green again. The four open findings are linked to rows, and the newly costed round-27 counter patch (0.75 h) enters at the top of the queue at 2.67 per hour.
+  * artifacts: `analysis/intake.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

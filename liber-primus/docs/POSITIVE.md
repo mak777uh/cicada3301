@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 552 claims, 450 experiments.
+Records: 553 claims, 451 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4017,6 +4017,17 @@ swept.
 
 - reproduces: `analysis/plan-by-impact.jsonl`, `analysis/build_plan.py`, `docs/PLAN-BY-IMPACT.md`, `docs/ROUNDS.md`, `docs/SCRIPTS.md`
 - boundary: Why bounded and not established. The ranking is exact arithmetic on the weights and hours it is given, and the hours are measured for exactly one item (Marsaglia: 19.16 CPU-hours over twelve workers); the others are estimates whose basis is printed beside them. The weights are a judgement, stated in the file so a reader can re-weight and re-rank rather than argue with the prose - which is the only honest form for a priority list. The substantive claim that survives is narrower: decoder power is upstream of every sweep, and the measurement that says so (2 % and 4 % plant recovery, EXP-614) is ours. Not covered: whether any of these items can actually read LP2 - none of them is expected to by itself, and the plan says so rather than promising a result.
+
+**K-INST-313** · `established`
+
+Scheduling is enforced, not remembered: an open audit finding must name a plan_id that exists in
+analysis/plan-by-impact.jsonl, and a plan row must carry a weight on the fixed scale, at least
+one optimisation, resolving evidence, and either hours or a basis beginning 'blocked'. Both
+rules were seen red on deliberately malformed rows, and analysis/intake.py is the single door
+that writes either kind.
+
+- reproduces: `analysis/intake.py`, `analysis/check_audit_findings.py`, `analysis/build_plan.py`, `analysis/audit-findings.jsonl`, `analysis/plan-by-impact.jsonl`, `docs/PLAN-BY-IMPACT.md`
+- boundary: Why this shape. The failure being prevented is not dishonesty but drift: an audit arrives as prose, its findings are worked in whichever order they are remembered in, and a finding that nobody costed never gets scheduled - which is exactly what happened to the critical import bug (A1-F1) while commit messages reported green. Making the link a foreign key means a new finding cannot exist unscheduled, and making 'unscored' a failing state means a deferral has to be written as one. What this does not do: it cannot judge whether a weight or an hours figure is honest, only that one is present and on the scale; the weights are therefore printed in the generated page so a reader can re-rank by re-weighting the file. Not covered: tasks that never enter intake at all - the funnel binds what passes through it, and nothing can bind what is never written down.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

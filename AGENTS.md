@@ -167,7 +167,10 @@ Two further integrity checks:
 `liber-primus/docs/AUDIT-FINDINGS.md` is generated from it. The rule: **a finding is not addressed until it is a row there** — `fixed`
 with evidence that resolves, `open` with a next step and a cost, `rejected` with a reason, or `by-policy` with the policy named.
 `analysis/check_audit_findings.py` runs in preflight and enforces exactly that, so a finding left in a chat message, a commit note or a
-review comment will not survive the next green run.
+review comment will not survive the next green run. Scheduling is enforced too: an `open` finding must name a `plan_id` that exists in
+`analysis/plan-by-impact.jsonl`, and a plan row with no hours is allowed only when its basis says `blocked` — anything else is an unscored
+item, which fails preflight. Use `python3 liber-primus/analysis/intake.py finding …` or `… intake.py task …` to enter either kind; it
+creates the rows and refuses the states that are really deferrals.
 
 This exists because of a specific failure: a critical import bug sat unfixed while commit messages reported a green preflight, because
 the audit's findings lived in prose and nobody owned them. The register is the fix, and the open rows in it are the current plan.
