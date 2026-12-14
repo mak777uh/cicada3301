@@ -5,3 +5,14 @@ arm B  bar L=19 bucket 150_200  core 175 score  -1996.39 plant recovery 1.0000 (
 arm B  bar L=19 bucket 200_250  core 225 score  -2541.89 plant recovery 1.0000 (191s)
 arm B  bar L=19 bucket 250_300  core 275 score  -3100.76 plant recovery 1.0000 (251s)
 arm B  L19 page 16 core 248 per window -12.9188 gap +1.4688
+arm B  L19 page 17 core 253 per window -13.0053 gap +1.6055
+arm B  L19 page 18 core 194 per window -12.8358 gap +1.2289
+arm B  L19 page 19 core 210 per window -12.9019 gap +1.4519
+arm B  L19 page 20 core 254 per window -13.0056 gap +1.6058
+arm B  L19 page 21 core 255 per window -13.0026 gap +1.6028
+arm B  L19 page 22 core 193 per window -12.8376 gap +1.2307
+arm B  L19 page 23 core 207 per window -12.8440 gap +1.3940
+arm B  L19 page 24 core 247 per window -12.9630 gap +1.5130
+arm B  L19 page 25 core 257 per window -13.0206 gap +1.6208
+arm B  L19 page 26 core 256 per window -13.0167 gap +1.6169
+arm B  L19 page 27 core 259 per window -12.9534 gap +1.5536

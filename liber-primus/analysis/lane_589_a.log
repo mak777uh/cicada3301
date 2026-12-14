@@ -1,1 +1,4 @@
 body core 12441 runes as one stream, 128 restarts
+L=2  bar -10.9968 (recovery 0.9846) null -13.8271 body -13.8036 gap +2.8067 (227s)
+L=3  bar -11.0492 (recovery 0.9826) null -13.7669 body -13.7583 gap +2.7091 (453s)
+L=4  bar -13.6354 (recovery 0.1739) null -13.7461 body -13.7364 UNMEASURED - the climb could not separate its plant from the null (0.11 nats) (851s)

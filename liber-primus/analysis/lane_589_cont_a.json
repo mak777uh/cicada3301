@@ -1,0 +1,48 @@
+{
+  "cells": {
+    "L2": {
+      "bar_minus_null": 2.8303,
+      "bar_per_window": -10.9968,
+      "bar_recovery": 0.9846,
+      "body_per_window": -13.8036,
+      "gap": 2.8067,
+      "hit": false,
+      "length": 2,
+      "measured": true,
+      "null_per_window": -13.8271,
+      "restarts": 128,
+      "runes": 12441,
+      "seconds": 227.4
+    },
+    "L3": {
+      "bar_minus_null": 2.7177,
+      "bar_per_window": -11.0492,
+      "bar_recovery": 0.9826,
+      "body_per_window": -13.7583,
+      "gap": 2.7091,
+      "hit": false,
+      "length": 3,
+      "measured": true,
+      "null_per_window": -13.7669,
+      "restarts": 128,
+      "runes": 12441,
+      "seconds": 453.4
+    },
+    "L4": {
+      "bar_minus_null": 0.1107,
+      "bar_per_window": -13.6354,
+      "bar_recovery": 0.1739,
+      "body_per_window": -13.7364,
+      "gap": null,
+      "hit": false,
+      "length": 4,
+      "measured": false,
+      "null_per_window": -13.7461,
+      "restarts": 128,
+      "runes": 12441,
+      "seconds": 851.2
+    }
+  },
+  "restarts": 128,
+  "runes": 12441
+}

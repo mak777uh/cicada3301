@@ -49,6 +49,138 @@
       "score": -3239.25,
       "seconds": 148.9
     },
+    "L20/21": {
+      "core": 255,
+      "gap": 1.5759,
+      "hit": false,
+      "length": 20,
+      "page": 21,
+      "per_window": -12.9757,
+      "score": -3269.87,
+      "seconds": 152.4
+    },
+    "L20/22": {
+      "bar_key_recovery": 0.4057,
+      "core": 193,
+      "length": 20,
+      "measured": false,
+      "page": 22
+    },
+    "L20/23": {
+      "bar_key_recovery": 0.8533,
+      "core": 207,
+      "length": 20,
+      "measured": false,
+      "page": 23
+    },
+    "L20/24": {
+      "bar_key_recovery": 0.8533,
+      "core": 247,
+      "length": 20,
+      "measured": false,
+      "page": 24
+    },
+    "L20/25": {
+      "core": 257,
+      "gap": 1.5922,
+      "hit": false,
+      "length": 20,
+      "page": 25,
+      "per_window": -12.992,
+      "score": -3299.98,
+      "seconds": 162.7
+    },
+    "L20/26": {
+      "core": 256,
+      "gap": 1.5437,
+      "hit": false,
+      "length": 20,
+      "page": 26,
+      "per_window": -12.9435,
+      "score": -3274.7,
+      "seconds": 162.1
+    },
+    "L20/27": {
+      "core": 259,
+      "gap": 1.5972,
+      "hit": false,
+      "length": 20,
+      "page": 27,
+      "per_window": -12.997,
+      "score": -3327.23,
+      "seconds": 156.1
+    },
+    "L20/28": {
+      "bar_key_recovery": 0.8533,
+      "core": 249,
+      "length": 20,
+      "measured": false,
+      "page": 28
+    },
+    "L20/29": {
+      "core": 260,
+      "gap": 1.6469,
+      "hit": false,
+      "length": 20,
+      "page": 29,
+      "per_window": -13.0467,
+      "score": -3353.0,
+      "seconds": 161.6
+    },
+    "L20/30": {
+      "bar_key_recovery": 0.0933,
+      "core": 135,
+      "length": 20,
+      "measured": false,
+      "page": 30
+    },
+    "L20/31": {
+      "bar_key_recovery": 0.4057,
+      "core": 152,
+      "length": 20,
+      "measured": false,
+      "page": 31
+    },
+    "L20/32": {
+      "core": 257,
+      "gap": 1.5313,
+      "hit": false,
+      "length": 20,
+      "page": 32,
+      "per_window": -12.9311,
+      "score": -3284.51,
+      "seconds": 160.9
+    },
+    "L20/33": {
+      "core": 261,
+      "gap": 1.6503,
+      "hit": false,
+      "length": 20,
+      "page": 33,
+      "per_window": -13.0501,
+      "score": -3366.92,
+      "seconds": 159.5
+    },
+    "L20/34": {
+      "core": 250,
+      "gap": 1.5554,
+      "hit": false,
+      "length": 20,
+      "page": 34,
+      "per_window": -12.9552,
+      "score": -3199.93,
+      "seconds": 291.6
+    },
+    "L20/35": {
+      "core": 259,
+      "gap": 1.5606,
+      "hit": false,
+      "length": 20,
+      "page": 35,
+      "per_window": -12.9604,
+      "score": -3317.87,
+      "seconds": 326.0
+    },
     "bar/L20/0_150": {
       "core": 75,
       "key_recovery": 0.0933,

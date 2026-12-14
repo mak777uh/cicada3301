@@ -28,6 +28,106 @@
       "score": -3251.32,
       "seconds": 140.5
     },
+    "L19/18": {
+      "core": 194,
+      "gap": 1.2289,
+      "hit": false,
+      "length": 19,
+      "page": 18,
+      "per_window": -12.8358,
+      "score": -2451.63,
+      "seconds": 124.6
+    },
+    "L19/19": {
+      "core": 210,
+      "gap": 1.4519,
+      "hit": false,
+      "length": 19,
+      "page": 19,
+      "per_window": -12.9019,
+      "score": -2670.69,
+      "seconds": 137.9
+    },
+    "L19/20": {
+      "core": 254,
+      "gap": 1.6058,
+      "hit": false,
+      "length": 19,
+      "page": 20,
+      "per_window": -13.0056,
+      "score": -3264.41,
+      "seconds": 151.0
+    },
+    "L19/21": {
+      "core": 255,
+      "gap": 1.6028,
+      "hit": false,
+      "length": 19,
+      "page": 21,
+      "per_window": -13.0026,
+      "score": -3276.65,
+      "seconds": 150.7
+    },
+    "L19/22": {
+      "core": 193,
+      "gap": 1.2307,
+      "hit": false,
+      "length": 19,
+      "page": 22,
+      "per_window": -12.8376,
+      "score": -2439.15,
+      "seconds": 131.4
+    },
+    "L19/23": {
+      "core": 207,
+      "gap": 1.394,
+      "hit": false,
+      "length": 19,
+      "page": 23,
+      "per_window": -12.844,
+      "score": -2620.18,
+      "seconds": 136.8
+    },
+    "L19/24": {
+      "core": 247,
+      "gap": 1.513,
+      "hit": false,
+      "length": 19,
+      "page": 24,
+      "per_window": -12.963,
+      "score": -3162.97,
+      "seconds": 148.0
+    },
+    "L19/25": {
+      "core": 257,
+      "gap": 1.6208,
+      "hit": false,
+      "length": 19,
+      "page": 25,
+      "per_window": -13.0206,
+      "score": -3307.23,
+      "seconds": 148.7
+    },
+    "L19/26": {
+      "core": 256,
+      "gap": 1.6169,
+      "hit": false,
+      "length": 19,
+      "page": 26,
+      "per_window": -13.0167,
+      "score": -3293.22,
+      "seconds": 230.3
+    },
+    "L19/27": {
+      "core": 259,
+      "gap": 1.5536,
+      "hit": false,
+      "length": 19,
+      "page": 27,
+      "per_window": -12.9534,
+      "score": -3316.07,
+      "seconds": 338.9
+    },
     "bar/L19/0_150": {
       "core": 75,
       "key_recovery": 0.52,

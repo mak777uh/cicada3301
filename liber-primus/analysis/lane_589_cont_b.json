@@ -1,0 +1,34 @@
+{
+  "cells": {
+    "L21": {
+      "bar_minus_null": 0.0204,
+      "bar_per_window": -13.6135,
+      "bar_recovery": 0.0539,
+      "body_per_window": -13.6388,
+      "gap": null,
+      "hit": false,
+      "length": 21,
+      "measured": false,
+      "null_per_window": -13.6339,
+      "restarts": 128,
+      "runes": 12441,
+      "seconds": 294.6
+    },
+    "L22": {
+      "bar_minus_null": 0.0199,
+      "bar_per_window": -13.6138,
+      "bar_recovery": 0.0573,
+      "body_per_window": -13.6303,
+      "gap": null,
+      "hit": false,
+      "length": 22,
+      "measured": false,
+      "null_per_window": -13.6337,
+      "restarts": 128,
+      "runes": 12441,
+      "seconds": 861.1
+    }
+  },
+  "restarts": 128,
+  "runes": 12441
+}
