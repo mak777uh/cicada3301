@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 26 |
+| ОТКРЫТО | 27 |
 | ПРОВЕРЕНО | 306 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 108 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 382 |
-| **всего записей** | **881** |
+| экспериментов всего | 383 |
+| **всего записей** | **883** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -28,6 +28,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-249` | The sealed C20 tier 1 is readable but not yet exact. The 1 024-restart climb returns a plaintext that is continuous English at -11.5835 nats per window (length 8) and the same text at -11.7088 from l… | This is the first time this project has read anything outside its own corpus, and the shape of the result is worth more than the wording: a key recovered blind from a ciphertext whose construction was disclosed but whose keyword was not, producing prose about an incandescent light and silvery bubbles. What it is not i… | `lane_592_c20_tier1_r1024.json` |
 | `K-INST-252` | Against a known plaintext the decode is 92% exact, and the remaining 8% is a mechanism gap, not a key gap: a validated exact-fit search explains only 15-17% of the tier under a fixed book cursor, the… | The exact-fit DP is the first instrument in this project to be gated on a planted control before use: it recovers 800 of 800 planted runes, exactly 21 of 21 planted key-skips and the planted cursor offset, and still explains only a sixth of the real ciphertext - which says the drift is not a search failure. Two readin… | `lane_609_gate.json` |
 | `K-INST-259` | Four blocks of the tier-1 reading (2, 4, 9, 18) survive every repair in the family that fixed the other four: no canceling phase pair up to two key steps, no single or paired interrupter flip, no pol… | The negative is sharp because the other four blocks were repaired by exactly these moves - (47,+1),(50,-1) in block 3, (20,+1),(21,-1) in block 11, (40,+1),(41,-1) in 15, (37,+1),(40,-1) in 16 - so the family is right for four errors and wrong for four. What remains uncovered: an error that is not a displaced skip (a… | `lane_628_two_repairs.json` |
+| `K-INST-260` | Blocks 2, 4, 9 and 18 of the C20 tier-1 reading resist every repair family tried: canceling phase pairs up to two key steps, single and paired interrupter flips, interrupter transpositions inside a b… | What makes this a wall rather than a puzzle is that the four blocks are fluent English while sharing only 5-8 runes of 100 with the book at a fixed offset - the reading has drifted out of correspondence with the source, so the book cannot name the wrong runes, and the hash cannot be inverted. The remaining error is a… | `lane_631_wide2.json` |
 | `K-OPEN-01` | A pad or key stream generated from something outside the book (external object, event stream, physical source) | no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01) | — |
 | `K-OPEN-02` | A decoder-blind construction: the true key exists but every beam scores it as noise | upstream R47: with the **correct** key, beam recovery is 0/40 under deletion / silent / two-layer variants, while keyskip is 40/40 · rebuild the decoder around the construction (V-BACK / C11 / C13) | — |
 | `K-OPEN-03` | Running key over texts the ~200-text sweep did not contain | R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus | — |
@@ -931,6 +932,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-594-C20-TIERS-ALL` | Tier 1 was readable and tiers 2-3 were never run. Does the same instrument read them, and is the readable tier 1 a property of the corpus or of one l… | inconclusive | `` |
 | `EXP-595-C20-STRICT-FILTER` | Their tier-1 filter is secret; ours treats a repair as a statistical decision, which leaves ~8% of runes wrong. If the filter were instead the strict… | negative | `` |
 | `EXP-596-C20-BLOCK-CREDIT` | The tier-1 read is English and the whole-text hash misses, so which runes are wrong? Since a committed block hash is a hard oracle - 100 runes either… | pass | `` |
+| `EXP-597-C20-FOUR-BLOCKS` | Fifteen of nineteen committed blocks match; four (2, 4, 9, 18) do not. Their content is English, so the phase is nearly right. Which error class rema… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

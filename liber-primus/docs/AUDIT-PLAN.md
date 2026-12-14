@@ -618,3 +618,33 @@ artefact, or a three-shift pattern.
 Verification is deliberately cheap for a stranger: the plaintext is written out as runes
 (`analysis/c20/tier1_read_lane631.txt`), and the block hashes are recomputed from that file alone, with no model and no
 phase path.
+
+### 2026-12-13 — the four blocks that will not move, and six families that tried
+
+Fifteen of nineteen committed blocks match; blocks 2, 4, 9 and 18 do not, and six independent attacks have now failed on all
+four (`K-INST-260`, `EXP-597`):
+
+| attack | result |
+|---|---|
+| canceling phase pairs inside the block, shifts up to two key steps | fixed four *other* blocks, nothing here |
+| single and paired interrupter flips | no block count change |
+| interrupter transpositions in a block (one F back to a rune, another to a null) | no change |
+| key steps 1–8, beam of 12 000 quadgram paths | nothing hashes |
+| phase restart at each of the seven page breaks | best 13 of 15, i.e. a loss |
+| phase read off the book, all paths within two disagreements of the best (96–98 of 100) | nothing hashes |
+
+The last one is the informative failure. The book forces the phase at 82–87 of every failing block's 100 positions, a
+monotone path satisfies 96–98 of them, and none of the 300–480 near-optimal paths is the plaintext. So the residual is *not*
+"the benchmark's light edits" — those would be absorbed by the path search. Reading the blocks settles why the book cannot
+point at the error: they are fluent English
+
+```
+block 2  IN OUR GLASSES OUR CHAIRS BEING HIS PATENTS EMBRACED AND CARESSED US RATHER THAN SUBMITTED TO BE SAT UPON
+book     ... IN OUR GLASSES OUR CHAIRS BEING HIS PATENTS EMBRACED AND CARESSED US RATHER THAN SUBMITTED TO BE SAT UPON ...
+```
+
+while sharing 5–8 runes of 100 with the book at a fixed offset, because the reading's own drift has moved it out of
+correspondence — block 0, which hashes, shares 36. A handful of runes per block are wrong, the book is too displaced to name
+them, and a hash cannot be inverted.
+
+That is the honest frontier: a block-level oracle that says *whether* a reading is right and never *where* it is wrong.
