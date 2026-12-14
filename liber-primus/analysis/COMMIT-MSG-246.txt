@@ -1,0 +1,23 @@
+Two working principles taken from marfagenez: a standing list of non-claims, and a control gate
+
+marfagenez (mak777uh's research stand) runs on written discipline rather than on
+luck: GOAL / PROTOCOL / LESSONS / POSITIVE / ELIMINATED / NOT-CLAIMED / REPRODUCE,
+and a preflight gate in which every check has a planted defect proving it can
+fail. Three of its rules map onto failures we have made in this repository within
+the last few days, so they are adopted here.
+
+1. NOT-CLAIMED.md - a standing list of what we have not established. We crossed a
+   benchmark tier and immediately had three weak nulls in the ledger; that is
+   exactly when a project starts claiming more than it measured. The file names
+   the non-claims for C20, for tier 1, for the real book and for our instruments,
+   and it wins against any other document that implies otherwise.
+
+2. analysis/control_gate.py - a control must fire where the effect is present,
+   stay silent where it is absent, and be specific; a control that cannot fail is
+   fake. The tool classifies every negative in the ledger by whether its own
+   write-up shows control evidence and prints the ones that do not. Today: 408
+   experiments, 209 negative or failed, 135 with control evidence, 74 without.
+   Those 74 are to be read as bounded, not as evidence, and the list is now a
+   reading queue rather than a hidden debt.
+
+Records: none; these are apparatus, not results. 930 records, check clean.
