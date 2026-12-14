@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 32 |
 | ПРОВЕРЕНО | 312 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 112 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 113 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 401 |
-| **всего записей** | **917** |
+| экспериментов всего | 402 |
+| **всего записей** | **919** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -481,6 +481,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-271` | The maker's editing of the source novel is not periodic: over the eighteen verified blocks it consists of 38 deletion spans and 66 insertion spans with irregular gaps and lengths from one to sixteen… | Filed as bounded rather than established because the alignment itself carries the uncertainty: the passage offset was located by a sixty-rune window that matches 40 of 60, so individual edit positions could be off by a rune or two. The negative does not depend on that precision - a schedule would show up as a spike in… | `lane_684_edit_script.json` |
 | `K-INST-272` | Tiers 2 and 3 of the C20 benchmark are not readable with a periodic additive key of period 8, 16, 32 or 64 found by language-score descent: the best fits sit three to four nats per quadgram below ver… | The calibration is the point of the entry. A climb's score is only meaningful against the score of text known to be right, which is -10.879 here; without that number, -14.5 looks like a near miss when it is noise. Bounded rather than established because the search space is enormous - a non-periodic stream, a period be… | `lane_686_tier_climb.json` |
 | `K-INST-274` | C20 tiers 2 and 3 are not periodic-key additive ciphers through the LP2 strict doublet filter at periods 8, 12, 16 and 24. The instrument used is calibrated on plants built from tier 1's read plainte… | Power envelope, stated as the condition the negative dies under. The gap that decides the claim is the plant gap, and it shrinks with the period: 2.96 nats at period 12, 1.73 at 16, 1.15 at 24, because coordinate descent finds a longer key less reliably. So this is a statement about periods whose plants the search can… | `lane_694_calibrate.py` |
+| `K-INST-277` | A dictionary-trie decoder with word and drift penalties does not separate a true V-DELETE key from a wrong one: on a plant built from tier 1's known plaintext the true period-8 key scores -3.280 and… | What this rules out and what it leaves. Ruled out: that a stronger language model alone makes V-DELETE and V-SILENT decodable - three variants of the scorer (no word penalty, word penalty 9.0, drift charged at log 0.187) all failed the plant the same way, with the search scoring above the truth at 5-11 % agreement. Th… | `wordscorer.py` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
 | `K-INST-45` | A page boundary inside the fifty runes a screen scores halves its margin - z 4.8 to 8.5 where the same key cleanly gives 7.5 to 16 - and because the master's blocks are not the book's pages, roughly… | Planted six-rune keys with a second key taking over at runes 25, 40 and 90: pscreen z 4.8, 8.5 and 12.1 against 7.5 for the clean page; the max-over-windows variant reads 16.1 clean but 4.4 and 4.2 when the boundary splits its windows, since its null rises with the number of windows it may choose from. Nothing in the… | `lane_412_straddle.json` |
@@ -967,6 +968,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-613-C20-TIER23-PERIODIC-KEYSKIP` | Are tiers 2 and 3 periodic-key additive ciphers through the LP2 strict doublet filter - the construction family the maker names for tier 2 (C17's KEY… | negative | `` |
 | `EXP-614-DRIFT-DECODER-POWER` | V-DELETE and V-SILENT move the key on without printing anything, so their decoders need a drift state: 0 to 2 hidden key advances may precede each pr… | fail | `` |
 | `EXP-615-C20-WORD-LEVEL-CLIMB` | Rune quadgrams cannot police a decoder with free phase choices (K-INST-275), and the quadgram climb misses tier 2 by two to three nats. Does wordhood… | negative | `` |
+| `EXP-616-C20-TRIE-DRIFT-POWER` | Wordhood is the constraint quadgrams lack (K-INST-275/276). Does a dictionary trie, walked under the hidden advances V-DELETE and V-SILENT require, s… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

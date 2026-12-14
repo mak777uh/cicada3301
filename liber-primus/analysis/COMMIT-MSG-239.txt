@@ -1,0 +1,29 @@
+Wordhood as a state: the trie decoder, and the reason it does not rescue C20's hidden-advance variants
+
+K-INST-275 said the gap was that quadgrams cannot police a decoder with
+free phase choices, and named wordhood as the missing constraint. That was
+right about the diagnosis and wrong about the cure, and the plant gate says
+so in one number.
+
+Built and gated in three steps. A strict trie walk over the KJV lexicon dies
+at 5 % of a V-DELETE plant under the true key - it tested the vocabulary, not
+the key. A 292 514-word lexicon (KJV + a ranked 10k list + a 50k frequency
+list, now shipped under data/ from the FrequencyWords and english-words
+repositories) separates real English at -2.25 per rune from random runes at
+-6.73, which is the strongest word-level separation this project has. Walked
+as a trie with gap penalties, word-boundary penalties and drift charged
+log(0.187) per hidden advance, it scores the plant's true key at -3.280 -
+and thirty random keys span -3.434 to -3.246 with median -3.297, putting the
+truth tenth of thirty-one. The climb that maximises the score returns -3.206,
+above the truth, at 5 % agreement. Panels without the word penalty and
+without the drift charge were worse in the same way, at 8 % and 11 %.
+
+So the reason V-DELETE and V-SILENT tiers stay untested is not the language
+model: at ~19 % hidden advances the decoder may choose among ~9 moves per
+rune, and at that freedom any key yields words somewhere. What is missing is
+a joint inference over the deletion schedule, where a deletion is a discrete
+event carrying a plaintext rune and a key symbol with it - estimating a
+hidden state rather than permitting one.
+
+Records: EXP-616 (negative), K-INST-277 (bounded). 919 records, check clean,
+citations 0 unknown.
