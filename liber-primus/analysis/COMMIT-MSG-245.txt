@@ -1,0 +1,18 @@
+The 51 extra advances are the fitted spans, not a second finding
+
+Two records. The punctuation hypothesis for the extra key symbols could not
+be tested: the plaintext aligns to the book over only 220 of 1 881 runes
+(11.7 %) because the maker scrambled words, and a greedy walk loses the
+thread. Inside that sliver no extra advance sits at any mark, which neither
+supports nor refutes it.
+
+The second record is a caution about our own bookkeeping. The extra advances
+cluster exactly at the phase spans of the tier-1 spec - 205, 207, 208 against
+[202, 205] and [206, 208]; 347 against [347, 350]; 428 against [428, 429] - so
+"51 duplications in the key stream" (K-INST-281), "51 extra advances"
+(EXP-619) and "the fitted spans" are one phenomenon described three ways, not
+three corroborating observations. Why the maker's stream takes 51 more symbols
+than the plaintext has runes is still open.
+
+Records: EXP-622 (fail), K-INST-282 (bounded). 930 records, check clean,
+citations 0 unknown.
