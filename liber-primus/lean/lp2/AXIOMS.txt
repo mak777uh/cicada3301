@@ -1,0 +1,8 @@
+LP2.any_plaintext_fits_corpus : Classical.choice, Quot.sound, corpus_all_lt._native.native_decide.ax_1_1, corpus_len._native.native_decide.ax_1_1, propext
+LP2.coincidences_map : Classical.choice, Quot.sound, propext
+LP2.dec_of_enc : Quot.sound, propext
+LP2.diff_shift_invariant : Quot.sound, propext
+LP2.enc_key_unique : Quot.sound, propext
+LP2.keyDiff_shift_invariant : Quot.sound, propext
+LP2.skipVal_shift_29 : skipVal_shift_29._native.native_decide.ax_1_1
+LP2.strict_keyskip_cannot_print_corpus : Classical.choice, Quot.sound, corpus_has_doublet._native.native_decide.ax_1_1, propext

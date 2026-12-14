@@ -1,18 +1,18 @@
 # Реестр гипотез — что проверено, а что нет
 
-_Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `analysis/map-ledger.jsonl`. Не редактировать руками: правьте реестр командой `map_ledger.py claim|experiment`, потом пересоберите._
+_Сгенерировано `analysis/hypothesis_register.py` 2026-12-15 из `analysis/map-ledger.jsonl`. Не редактировать руками: правьте реестр командой `map_ledger.py claim|experiment`, потом пересоберите._
 
 Карта (`LP2-KNOWN-MAP.md`) рассказывает по темам, реестр (`map-ledger.jsonl`) хранит истину, а этот файл отвечает на вопрос, с которого начинается рабочий день: **эта идея уже мертва, и если нет — чем её убить?**
 
 | раздел | записей |
 |---|---:|
 | ОТКРЫТО | 34 |
-| ПРОВЕРЕНО | 327 |
+| ПРОВЕРЕНО | 328 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 126 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 6 |
-| экспериментов всего | 445 |
-| **всего записей** | **993** |
+| экспериментов всего | 446 |
+| **всего записей** | **995** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -295,6 +295,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-302` | The doublet channel is at its power ceiling, measured on this corpus: the pooled one-sided test the verdict uses needs an excess of +30 doublets to reach 0.8 power at alpha=0.01 - 0.232 % of the corp… | Why this is worth a claim rather than a sentence. It converts 'the doublet channel is exhausted' from an opinion into a number attached to the instrument that is actually in use, and it makes the boundary explicit: upstream's per-page stationarity statistic reports a sharper floor (R44/C5, k~4.3) which is NOT what thi… | `lane_747_doublet_mde.json` |
 | `K-INST-303` | The doublet deficit of LP2 is a property of the ciphertext, not of the book: the pages solved by a pure shift - same hand, same font, same transcription - carry 2.41 % [1.65, 3.50] adjacent repeats a… | What this settles and what it bounds. Settles: the alternative that the deficit comes from the author's habit, the font or the transcription, which every page shares - the 2026-12 impact note's contribution, recomputed here from this tree's corpus rather than taken on trust. Bounds: the data identify suppression of at… | `lane_748_solved_control.json` |
 | `K-INST-306` | Regime segmentation by doublet density is not decidable on LP2 at its current data volume. A Poisson change-point detector calibrated against constant-rate chains recovers 32 % of four implanted boun… | This is a measured property of the instrument, not a result about the cipher, which is why it is filed as established: it says what our own tests can and cannot see. The power curve is 0.32 / 0.62 / 0.94 / 1.00 at 12 956 / 25 912 / 51 824 / 103 648 runes, with invented boundaries per constant-rate chain rising 1.8 / 3… | `lane_750_doublet_change_points.py` |
+| `K-INST-309` | The Lean core is machine-checked, not merely reported: `lake build` with the toolchain its lean-toolchain names succeeds in 2.5 s, its 8 theorems carry 21 axioms in total - propext, Classical.choice,… | Why it matters more than another negative. The project's two strongest statements are exclusions by proof rather than by search: a strict-filter keyskip cipher cannot print the corpus at all, and with a free key every plaintext of the right length is compatible with it. Until this lane, both were valid only if a reade… | `AXIOMS.txt` |
 | `K-INST-31` | The periodic-key screens are bounded by memory bandwidth, not by cores: seven shards give 1.9 million keys per second in total and fourteen give 1.8, at half the per-process rate. | Each batch materialises a 52 MB key tile (252 000 keys x 103 columns, int16), and that traffic is the ceiling; adding processes divides it rather than multiplying it. Recorded so a later run does not spend a restart to find this out again, and because it is the third instance of the same lesson - the campaign is limit… | `lane_340_six_keys.py` |
 | `K-INST-33` | A screen that lets each window pick its own key phase beats the rigid one by about a third at a hundred-rune prefix and fourfold over a whole page, and it is the right instrument wherever a page carr… | Both solved pages, true key against 2 000 random keys of the same length: prefix 100 gives z 16.8 (rigid, shift 0) against 21.2 (phase free over all eight rotations) on 03.jpg, and 16.5 against 22.8 on 14.jpg; the whole page gives 8.4 against 36.2 and 9.0 against 45.5. The true key is rank 1 of 2 001 in every cell, so… | `lane_394_drift_screen.json` |
 | `K-INST-36` | The forward marginal at quadgram order is the strongest ranker found so far: over a whole page it separates a true key by z 35.2 and 46.8 where the rigid quadgram manages 9.0 and 9.3, and at a hundre… | Same automaton and prior as K-INST-35 (honest move advances one key step, repair advances two, Q = 0.002) with the plaintext model raised to rune quadgrams and a beam over the 29^3 state space; B = 300 and B = 1200 give the same score, so the beam is not truncating. 03.jpg: z 17.3 at prefix 100 and 35.2 over 394 runes… | `lane_400_quad_forward.json` |
@@ -1043,6 +1044,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-657-DOUBLET-CHANGE-POINT-POWER` | Can a change-point detector see a doublet-density regime at all in a 12 956-rune stream with 86 doublets, and how much data would it take before a nu… | negative | `` |
 | `EXP-658-DOUBLET-F-COVARIATE-TEST` | Does the local density of the F-rune - the rune that marks word boundaries - predict the local doublet rate, as a key-or-plaintext modulation would r… | negative | `` |
 | `EXP-659-INTEGRATION-DEBT-MEASURED` | Do the strategic note's seven process counts - unmentioned scripts, rounds without a synthesis, front-door lag, reproduce-command coverage, dangling… | pass | `` |
+| `EXP-660-LEAN-CORE-RECHECK` | Does the formal core still build with the toolchain it names, and does each theorem still depend only on the axioms the registry claims - or was 'no… | pass | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

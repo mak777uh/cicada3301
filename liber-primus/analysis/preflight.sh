@@ -40,6 +40,7 @@ run "panel pin (round 27)"             python3 analysis/lane_744_panel_pin.py
 run "grind27 patch compiles"           python3 analysis/lane_745_grind_compile.py
 run "status consistency"               python3 analysis/check_status_consistency.py
 run "evidence paths resolve"           python3 analysis/check_evidence_paths.py
+run "lean core re-checked"             python3 analysis/lane_756_lean_axioms.py
 
 rm -f "$log"
 if [ "$fail" -eq 0 ]; then

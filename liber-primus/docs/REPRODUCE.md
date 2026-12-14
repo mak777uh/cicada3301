@@ -5,7 +5,7 @@ Generated from `analysis/map-ledger.jsonl` by `analysis/build_reproduce.py`. Do 
 Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c` checks them in place), the lane script the row names when it names one, and the claims that rest on it. A row marked **no script named** is not missing its artifact - the file is there and hashable - it simply does not tell the reader what produced it; those are listed in `docs/VERIFICATION-DEBT.md`.
 ---
 
-445 experiments: 160 name an existing script (36 %), 51 more pin one as an artifact (47 % together), 234 carry neither.
+446 experiments: 160 name an existing script (36 %), 51 more pin one as an artifact (47 % together), 235 carry neither.
 
 ## EXP-205-SEGMENTATION
 
@@ -1450,7 +1450,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 443
 - run: `python3 analysis/amend_055.py`
 - artifacts:
-    - `analysis/map-ledger.jsonl` — sha256 `f6b53b9922c09744…`
+    - `analysis/map-ledger.jsonl` — sha256 `cdc1f616176dc764…`
 
 ## EXP-444-ALPHABET-COLLAPSE
 
@@ -3032,7 +3032,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 735
 - run: `python3 analysis/run_bench.py`
 - artifacts:
-    - `analysis/preflight.sh` — sha256 `da4e226851a3600285d86b1616fa370076fa112bd6d0c05bc5526cf255fbdfbc`
+    - `analysis/preflight.sh` — sha256 `a3fa00ee75906197a48e844f5cd6f8db7a3d5b242706b5bb0892138e91effb10`
 
 ## EXP-645-C20-FORK-DELTA
 
@@ -3138,6 +3138,13 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - run: **no script in this row or among its artifacts**
 - artifacts:
     - `analysis/lane_755_integration_debt.json` — sha256 `3ac44fea9a688b77b321dd9cdb0821b2bb283fd155eb4172c0b40ed2f498fd35`
+
+## EXP-660-LEAN-CORE-RECHECK
+
+- verdict: **pass**  ·  lane 756
+- run: **no script in this row or among its artifacts**
+- artifacts:
+    - `lean/lp2/AXIOMS.txt` — sha256 `8397cbbd74f55bc4af9fc56d45bbc42680bd6c756bf9e2270719ab1e27450054`
 
 ## EXP-AUDIT-1
 

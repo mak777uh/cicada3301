@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 548 claims, 445 experiments.
+Records: 549 claims, 446 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3975,6 +3975,16 @@ here (lag 0; one bounded row).
 - reproduces: `analysis/lane_755_integration_debt.py`, `analysis/lane_755_integration_debt.json`, `analysis/check_evidence_paths.py`, `docs/VERIFICATION-DEBT.md`, `docs/REPRODUCE.md`, `analysis/build_reproduce.py`
 - boundary: Why this is bounded and not established. The counts are exact for this tree on 2026-12-14 and the gate analysis/check_evidence_paths.py now enforces the two classes that can be enforced (literal, existing, non-directory paths, and at least one artifact per experiment), so those numbers cannot silently come back. What is NOT closed: five lanes (415, 439, 663, 667, 677) have no committed output because their scripts print to stdout or cost hours to run - 71 million hashes in lane 677, a GPU DP in lane_gpu_twooffset - so their claims are demoted to unverified where the missing artifact was the only evidence, and recorded with a cost estimate in docs/VERIFICATION-DEBT.md. The 36 % command coverage is not hand-edited: docs/REPRODUCE.md is generated from the ledger and lists every experiment with its artifacts, their sha256 and the command that re-pins them, so a reader can check a pin without a command being written into 233 rows that carry neither. Not covered: whether an experiment's method text is itself sufficient to reproduce the result, which no mechanical check can decide.
 
+**K-INST-309** · `established`
+
+The Lean core is machine-checked, not merely reported: `lake build` with the toolchain its lean-
+toolchain names succeeds in 2.5 s, its 8 theorems carry 21 axioms in total - propext,
+Classical.choice, Quot.sound and four native_decide auxiliaries - with no sorry or admit
+anywhere, and the footprint is pinned in lean/lp2/AXIOMS.txt so any drift fails preflight.
+
+- reproduces: `lean/lp2/AXIOMS.txt`, `analysis/lane_756_lean_axioms.py`, `lean/lp2/lean-toolchain`
+- boundary: Why it matters more than another negative. The project's two strongest statements are exclusions by proof rather than by search: a strict-filter keyskip cipher cannot print the corpus at all, and with a free key every plaintext of the right length is compatible with it. Until this lane, both were valid only if a reader trusted a sentence. Now the build, the axiom names and the absence of sorry are checked in 2.5 s by analysis/lane_756_lean_axioms.py, which was seen RED on an injected sorry before it was trusted - the project's own rule for gates. The limit is named at the artifact and not hidden: four native_decide auxiliaries stand for closed computations over the corpus, so the headline theorems hold conditional on those computations, which is what the registry always meant by 'corpus facts by native_decide'. Not covered: whether the *encodings* of the mechanisms in Lean match the Python decoders' behaviour - a formal model can be internally perfect and describe the wrong cipher, and no build can tell us that.
+
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
 **K-AUD-01** · `established`
@@ -4034,7 +4044,7 @@ preflight was green. The code was nevertheless in two files, referenced two modu
 imported, and would have raised NameError under 3.13 or on any call. Both copies are removed and
 every gate is now checked for names it never binds.
 
-- reproduces: `analysis/check_imports.py`, `analysis/lane_739_contamination_probe.json`, `analysis/preflight.sh`, `analysis/check_evidence_paths.py`
+- reproduces: `analysis/check_imports.py`, `analysis/lane_739_contamination_probe.json`, `analysis/preflight.sh`, `analysis/check_evidence_paths.py`, `analysis/lane_756_lean_axioms.py`
 - boundary: What changed in the tree, and what it cost the audit's credibility. Changed: check_imports.py (a name-resolution pass over eight gate scripts), a preflight section that runs it, and a planted-defect proof that the probe goes red on exactly the pattern that was there (analysis/lane_739_contamination_probe.py). Cost: a finding that reported a red gate was itself unverified on the interpreter it was reported against - the second time in this collaboration that a failure to measure the instrument produced a confident wrong conclusion, which is why LESSONS 2 applies to auditors as much as to us. Reopens if: a gate script gains a name it does not bind, which the probe now catches.
 
 **K-INST-295** · `established`
