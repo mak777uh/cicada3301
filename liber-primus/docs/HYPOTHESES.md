@@ -6,13 +6,13 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 
 | раздел | записей |
 |---|---:|
-| ОТКРЫТО | 23 |
+| ОТКРЫТО | 24 |
 | ПРОВЕРЕНО | 298 |
 | ЗАКРЫТО С ГРАНИЦЕЙ | 108 |
 | ОПРОВЕРГНУТО | 54 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 376 |
-| **всего записей** | **864** |
+| экспериментов всего | 377 |
+| **всего записей** | **866** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -25,6 +25,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-EXT-06` | Cicada's own signed messages (key `7A35090F`) | the only channel through which a true external pad could be published | — |
 | `K-GEN-02` | glibc, other state-generation conventions | 0 % · — | — |
 | `K-GEN-08` | Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails) | **0 %** · — | — |
+| `K-INST-249` | The sealed C20 tier 1 is readable but not yet exact. The 1 024-restart climb returns a plaintext that is continuous English at -11.5835 nats per window (length 8) and the same text at -11.7088 from l… | This is the first time this project has read anything outside its own corpus, and the shape of the result is worth more than the wording: a key recovered blind from a ciphertext whose construction was disclosed but whose keyword was not, producing prose about an incandescent light and silvery bubbles. What it is not i… | `lane_592_c20_tier1_r1024.json` |
 | `K-OPEN-01` | A pad or key stream generated from something outside the book (external object, event stream, physical source) | no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01) | — |
 | `K-OPEN-02` | A decoder-blind construction: the true key exists but every beam scores it as noise | upstream R47: with the **correct** key, beam recovery is 0/40 under deletion / silent / two-layer variants, while keyskip is 40/40 · rebuild the decoder around the construction (V-BACK / C11 / C13) | — |
 | `K-OPEN-03` | Running key over texts the ~200-text sweep did not contain | R26-B never covered all pages, some texts were 404s, `R12-C2` never ran · re-run with a verified keytext corpus | — |
@@ -914,6 +915,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-588-INTERRUPTER-POSITION` | A plant for a periodic search has to carry the same spliced interrupters a real target carries. How are they removed, and does the removal method mat… | negative | `` |
 | `EXP-589-C20-TIER1` | C20 tier 1 is an external sealed benchmark: a periodic-keyword Vigenere through an LP2 doublet filter with F interrupters, 1 889 printed runes, plain… | negative | `` |
 | `EXP-590-CLIMB-REACH` | The sealed tier is 1 810 runes and the ladder's plants are 240. Does the climb read a plant of the tier's own shape at the tier's own size, with and… | negative | `` |
+| `EXP-591-C20-TIER1-READ` | The 1 024-restart sweep of the sealed C20 tier 1 changed the answer: one cell read at -11.58 nats per window, which is plaintext level, while the 128… | inconclusive | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |

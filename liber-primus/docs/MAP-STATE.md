@@ -4,22 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **488** — bounded 108, established 298, open 23, superseded 54, unverified 5
+claims: **489** — bounded 108, established 298, open 24, superseded 54, unverified 5
 
-experiments: **376**
+experiments: **377**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 1 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-246 — analysis/lane_593_filtered_plant.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -360,6 +357,8 @@ Drifted:
   * 0 % · —
 * **K-GEN-08**: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
   * **0 %** · —
+* **K-INST-249**: The sealed C20 tier 1 is readable but not yet exact. The 1 024-restart climb returns a plaintext that is continuous English at -11.5835 nats per window (length 8) and the same text at -11.7088 from length 25, yet 0 of 19 published 100-rune blocks match and the whole-text hash does not, across 20 prior settings, every key rotation and both commitment conventions. The text is therefore right in substance and wrong in at least one rune per hundred-rune block.
+  * This is the first time this project has read anything outside its own corpus, and the shape of the result is worth more than the wording: a key recovered blind from a ciphertext whose construction was disclosed but whose keyword was not, producing prose about an incandescent light and silvery bubbles. What it is not is a crossing - the benchmark's finish line is the full hash, and a block needs all hundred runes - so the entry is open, not established, and the failure mode is specific: isolated wrong runes, most plausibly wrong repair decisions, since the phase path is what carries a repair a…
 * **K-OPEN-01**: A pad or key stream generated from something outside the book (external object, event stream, physical source)
   * no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01)
 * **K-OPEN-02**: A decoder-blind construction: the true key exists but every beam scores it as noise
@@ -1195,6 +1194,9 @@ Drifted:
 * **K-INST-248** [established]: The periodic climb's reach is set by period *and* block size *and* budget, and it shrinks with block size: at 240 runes periods 6 and 12 both recover at 0.98 to 1.00, while at 1 800 runes period 6 needs 1 024 restarts to reach 0.98-0.99 and period 12 does not reach 0.99 at any budget tested (0.4243 filtered, 0.6850 unfiltered). A null taken with this climb on a 1 800-rune target therefore excludes short periods only.
   * Two consequences, both of them about claims already in the map. First, every periodic null recorded at block scale - K-INST-235, K-INST-236, K-INST-238, K-INST-239 - was certified on 233 to 277 rune cores where this lane measures recovery at 0.98 and above, so those closures are inside the instrument's validated regime and are not touched by this. Second, the whole-body reads are: K-INST-244 stalled at period 4 on 12 441 runes, and this lane shows why that is not a surprise but the same curve continued - three times the block size, four times less period. It also puts a floor under the sealed…
   * evidence: `analysis/lane_593_filtered_plant.json`*, `analysis/lane_593_filtered_plant.py`*
+* **K-INST-249** [open]: The sealed C20 tier 1 is readable but not yet exact. The 1 024-restart climb returns a plaintext that is continuous English at -11.5835 nats per window (length 8) and the same text at -11.7088 from length 25, yet 0 of 19 published 100-rune blocks match and the whole-text hash does not, across 20 prior settings, every key rotation and both commitment conventions. The text is therefore right in substance and wrong in at least one rune per hundred-rune block.
+  * This is the first time this project has read anything outside its own corpus, and the shape of the result is worth more than the wording: a key recovered blind from a ciphertext whose construction was disclosed but whose keyword was not, producing prose about an incandescent light and silvery bubbles. What it is not is a crossing - the benchmark's finish line is the full hash, and a block needs all hundred runes - so the entry is open, not established, and the failure mode is specific: isolated wrong runes, most plausibly wrong repair decisions, since the phase path is what carries a repair a…
+  * evidence: `analysis/lane_592_c20_tier1_r1024.json`*, `analysis/lane_594_c20_refine.json`*, `analysis/lane_592_c20_tier1.py`*, `analysis/c20/COMMITMENTS.json`*
 
 ### 3. Statistics of the enciphered block
 
@@ -3439,6 +3441,10 @@ Drifted:
   * method: A 3 x 2 x 3 x 2 design on plants of the target's own kind: clear text from a transliterated KJV, a periodic key, the retry filter at 0.82 on or off, spliced F runes at 3.6 % on or off, cores of 240 and 1 800 runes, lengths 6 and 12, restarts 128 and 1 024, three seeds per cell. Interrupters are removed by position. Certification is positional recovery of the plaintext through the decoder's own phase path, searched over every rotation of the climbed key.
   * result: At 240 runes everything reads: 1.0000 unfiltered at length 6, 0.9861 filtered, 0.9889 filtered with interrupters, 0.9972 unfiltered at length 12 and 0.9778 filtered at length 12 with 1 024 restarts. At 1 800 runes the picture inverts: length 6 reads 0.6980 unfiltered and 0.6819 filtered at 128 restarts, rising to 0.9931 and 0.9844 at 1 024; length 12 reads 0.0769 unfiltered and 0.3569 filtered at 128, and only 0.6850 and 0.4243 at 1 024, with spliced interrupters 0.0752 and 0.4233. So at the sealed tier's size only a short period is inside the instrument's reach.
   * artifacts: `analysis/lane_593_filtered_plant.json`
+* **EXP-591-C20-TIER1-READ** [inconclusive] The 1 024-restart sweep of the sealed C20 tier 1 changed the answer: one cell read at -11.58 nats per window, which is plaintext level, while the 128-restart sweep had read noise. What does that cell contain, and does the published commitment confirm it?
+  * method: The climbed key of every cell at 1 024 restarts was applied through the decoder's own phase path and the result transliterated for reading. Every variant was then hashed the checker's way - rune indices as two ASCII digits, sha256 of the whole string and of each 100-rune block - against the published 30-slot block set, in both commitment conventions (interrupters stripped, and interleaved back at their recorded positions). Finally the decoder's two priors were swept over 20 combinations and every key rotation, and the decoded string was polished position by position on quadgrams, hashing each…
+  * result: The cell reads as continuous English: 'WAS EXPOUNDING A ... MATTER TO US ... PALE FACE WAS FLUSHED AND BURNT FIRE BRIGHTLY AND THE SOFT RADIANCE OF THE INCANDESCENT ... SILVER CAUGHT THE BUBBLES THAT FLASHED AND PASSED OUR ... CHANCES BEING PATENT ...'. Length 8 at -11.5835 and length 25 at -11.7088 converge on the same text, which is the signature of a correct key rather than a lucky score. No committed block matched in any variant: 0 of 19 blocks, whole-text hash never equal, across 3 cells x 20 prior settings x every rotation x both conventions. The 8 192-restart sweep of lengths 2-8 is ru…
+  * artifacts: `analysis/lane_592_c20_tier1_r1024.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

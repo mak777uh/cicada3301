@@ -1,3 +1,5 @@
 tier 1: sha f972650977c47049 committed f972650977c47049 -> match
 parsed 1889 runes, 79 F interrupters, core 1810, doublets 22 (1.2160 %)
 L=2  per window -13.5917  blocks matched 0/19 (437s)
+L=3  per window -13.5040  blocks matched 0/19 (783s)
+L=4  per window -13.2773  blocks matched 0/19 (1141s)
