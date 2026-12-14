@@ -1,0 +1,130 @@
+[
+ {
+  "page": 1,
+  "core_start": 0,
+  "len": 219,
+  "top": [
+   137,
+   134,
+   123
+  ],
+  "votes": [
+   35,
+   33,
+   20
+  ],
+  "expected_if_continuous": 116
+ },
+ {
+  "page": 2,
+  "core_start": 219,
+  "len": 260,
+  "top": [
+   362,
+   360,
+   365
+  ],
+  "votes": [
+   32,
+   21,
+   15
+  ],
+  "expected_if_continuous": 335
+ },
+ {
+  "page": 3,
+  "core_start": 479,
+  "len": 207,
+  "top": [
+   656,
+   642,
+   655
+  ],
+  "votes": [
+   28,
+   25,
+   21
+  ],
+  "expected_if_continuous": 595
+ },
+ {
+  "page": 4,
+  "core_start": 686,
+  "len": 231,
+  "top": [
+   872,
+   7934,
+   904
+  ],
+  "votes": [
+   32,
+   8,
+   7
+  ],
+  "expected_if_continuous": 802
+ },
+ {
+  "page": 5,
+  "core_start": 917,
+  "len": 253,
+  "top": [
+   1155,
+   1146,
+   1162
+  ],
+  "votes": [
+   31,
+   16,
+   13
+  ],
+  "expected_if_continuous": 1033
+ },
+ {
+  "page": 6,
+  "core_start": 1170,
+  "len": 219,
+  "top": [
+   1450,
+   1446,
+   1445
+  ],
+  "votes": [
+   43,
+   24,
+   23
+  ],
+  "expected_if_continuous": 1286
+ },
+ {
+  "page": 7,
+  "core_start": 1389,
+  "len": 213,
+  "top": [
+   1676,
+   1713,
+   1680
+  ],
+  "votes": [
+   16,
+   14,
+   11
+  ],
+  "expected_if_continuous": 1505
+ },
+ {
+  "page": 8,
+  "core_start": 1602,
+  "len": 208,
+  "top": [
+   1949,
+   1934,
+   1936
+  ],
+  "votes": [
+   61,
+   14,
+   11
+  ],
+  "expected_if_continuous": 1718
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "real_dpen8": {
+  "frac": 0.7779005524861878,
+  "matches": 1408,
+  "skips": 108,
+  "shifts": 233,
+  "drift_at": {
+   "0": 0,
+   "200": 23,
+   "400": 39,
+   "800": 87,
+   "1200": 156,
+   "1600": 209,
+   "1809": 231
+  }
+ },
+ "real_dpen20": {
+  "frac": 0.7767955801104972,
+  "matches": 1406,
+  "skips": 108,
+  "shifts": 231
+ },
+ "shift6000_dpen8": {
+  "frac": 0.269060773480663,
+  "matches": 487,
+  "skips": 148,
+  "shifts": 158
+ },
+ "shift6000_dpen20": {
+  "frac": 0.1850828729281768,
+  "matches": 335,
+  "skips": 159,
+  "shifts": 21
+ },
+ "permute_dpen8": {
+  "frac": 0.25248618784530386,
+  "matches": 457,
+  "skips": 142,
+  "shifts": 133
+ },
+ "permute_dpen20": {
+  "frac": 0.17900552486187846,
+  "matches": 324,
+  "skips": 145,
+  "shifts": 26
+ }
+}

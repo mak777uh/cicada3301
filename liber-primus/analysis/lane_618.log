@@ -1,0 +1,46 @@
+=== tier 1 start 14:51:20 ===
+tier 1: sha f972650977c47049 committed f972650977c47049 -> match
+parsed 1889 runes, 79 F interrupters, core 1810, doublets 22 (1.2160 %)
+L=2  per window -13.5917  blocks matched 0/19 (63s)
+L=3  per window -13.5040  blocks matched 0/19 (113s)
+L=4  per window -13.2773  blocks matched 0/19 (164s)
+L=5  per window -13.5853  blocks matched 0/19 (213s)
+L=6  per window -13.5884  blocks matched 0/19 (266s)
+L=7  per window -13.4865  blocks matched 0/19 (319s)
+L=8  per window -11.5835  blocks matched 0/19 (455s)
+L=9  per window -13.5625  blocks matched 0/19 (520s)
+L=10 per window -13.5674  blocks matched 0/19 (579s)
+tier 1 read at lengths 2-10: best per window -11.5835 at length 8, committed blocks matched 0, whole plaintext not matched
+power arm skipped
+=== tier 1 done 15:00:59 exit 0 ===
+=== tier 2 start 15:00:59 ===
+tier 2: sha a79fc6bced071dd4 committed a79fc6bced071dd4 -> match
+parsed 1897 runes, 49 F interrupters, core 1848, doublets 11 (0.5960 %)
+L=2  per window -13.7186  blocks matched 0/19 (61s)
+L=3  per window -13.6831  blocks matched 0/19 (107s)
+L=4  per window -13.6519  blocks matched 0/19 (154s)
+L=5  per window -13.6159  blocks matched 0/19 (205s)
+L=6  per window -13.6172  blocks matched 0/19 (271s)
+L=7  per window -13.5937  blocks matched 0/19 (349s)
+L=8  per window -13.6020  blocks matched 0/19 (407s)
+L=9  per window -13.5799  blocks matched 0/19 (466s)
+L=10 per window -13.5814  blocks matched 0/19 (526s)
+tier 2 read at lengths 2-10: best per window -13.5799 at length 9, committed blocks matched 0, whole plaintext not matched
+power arm skipped
+=== tier 2 done 15:09:46 exit 0 ===
+=== tier 3 start 15:09:46 ===
+tier 3: sha 25f010b76bde8cf1 committed 25f010b76bde8cf1 -> match
+parsed 1555 runes, 65 F interrupters, core 1490, doublets 7 (0.4700 %)
+L=2  per window -13.7491  blocks matched 0/15 (46s)
+L=3  per window -13.7065  blocks matched 0/15 (83s)
+L=4  per window -13.6673  blocks matched 0/15 (122s)
+L=5  per window -13.6418  blocks matched 0/15 (161s)
+L=6  per window -13.6248  blocks matched 0/15 (204s)
+L=7  per window -13.6214  blocks matched 0/15 (249s)
+L=8  per window -13.6068  blocks matched 0/15 (295s)
+L=9  per window -13.5870  blocks matched 0/15 (343s)
+L=10 per window -13.5960  blocks matched 0/15 (393s)
+tier 3 read at lengths 2-10: best per window -13.5870 at length 9, committed blocks matched 0, whole plaintext not matched
+power arm skipped
+=== tier 3 done 15:16:19 exit 0 ===
+ALLDONE

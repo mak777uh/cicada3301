@@ -556,3 +556,36 @@ so the interrupter reading survives unchanged. Two readings remain and the book 
 the benchmark's own edits, or the construction moves the plaintext cursor in a way the repair model does not express.
 
 | C20 tiers 2-3 | **not attempted, and now for a measured reason.** Tier 1's plaintext is a public book with unknown private edits, so the tier cannot be crossed by recognition, only by exact recovery — and exact recovery of the 92 %-readable tier 1 is the open item `K-INST-252` measures. Attacking tiers 2 and 3 before that mechanism gap is closed would produce three readable texts and three misses |
+
+### 2026-12-13 — all three tiers under one instrument, and two variants closed
+
+The sealed book has three tiers and this map had only ever run the first. All three now ran under one instrument, one
+budget and one prior (`lane_618`, lengths 2–10, 1 024 restarts, power arm off so the numbers compare):
+
+| tier | printed | interrupters | doublets | best cell | blocks |
+|---|---|---|---|---|---|
+| 1 | 1 889 | 79 | 22 (1.22 %) | **−11.5835 at length 8** | 0/19 |
+| 2 | 1 897 | 49 | 11 (0.60 %) | −13.5799 at length 9 | 0/19 |
+| 3 | 1 555 | 65 | 7 (0.47 %) | −13.5870 at length 9 | 0/19 |
+
+Two nats per window separate tier 1 from the other two, and the benchmark's own tier list says why: tier 1 is the one built
+from a published family (periodic-keyword Vigenère through their doublet filter), tiers 2–3 are not. An instrument that
+lights up on one of three identically shaped files and nowhere else has to explain itself, and the explanation is the
+construction, not luck (`K-INST-254`). What it also means is that our readable tier-1 text is not a general "C20 is weak"
+result: it is exactly the family they warned us about, and the other two carry no key we can reach by climbing.
+
+Two variants died this turn, both worth the record:
+
+**The strict filter** (`K-INST-255`, `EXP-595`). If the doublet filter were deterministic — advance the key while the
+candidate output would repeat the previous output — then decryption would have no free choices: the ciphertext itself says
+where every skip happened, and the plaintext follows. It decodes at −6.95 `score_norm`, noise against a −4.0 English, at
+all eight rotations and both signs, and it is self-inconsistent at the corpus's own doublets: a deterministic rule would
+have to fire at every doublet, and it fires at a minority. The filter is random with a secret probability, which is why no
+path-fitting can recover the plaintext exactly.
+
+**The book as an oracle** (`K-INST-256`). Using Wells to choose the path looked like the strongest instrument available,
+and it was a trap: "ciphertext − book is one of the eight key runes" is true by chance at 28 % of positions, so a cursor-free
+alignment reaches 84.6 % explained on the real passage against 18–27 % on nulls — and only **3 of its 36 long runs follow
+the key's cyclic order**. An explained fraction is evidence of a plaintext only if the cycle is followed inside the runs.
+This is the fifth self-referential reference value in this map, and the first where the null was measured and the number
+still misled.

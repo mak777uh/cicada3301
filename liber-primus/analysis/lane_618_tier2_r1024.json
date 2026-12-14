@@ -1,0 +1,158 @@
+{
+  "best": {
+    "blocks_matched": 0,
+    "key": [
+      11,
+      16,
+      23,
+      2,
+      22,
+      18,
+      24,
+      23,
+      9
+    ],
+    "length": 9,
+    "per_window": -13.5799,
+    "whole": false
+  },
+  "cells": {
+    "L10": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        9,
+        4,
+        16,
+        4,
+        15,
+        9,
+        23,
+        10,
+        6,
+        18
+      ],
+      "length": 10,
+      "per_window": -13.5814
+    },
+    "L2": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        2,
+        24
+      ],
+      "length": 2,
+      "per_window": -13.7186
+    },
+    "L3": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        8,
+        10,
+        18
+      ],
+      "length": 3,
+      "per_window": -13.6831
+    },
+    "L4": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        15,
+        16,
+        19,
+        23
+      ],
+      "length": 4,
+      "per_window": -13.6519
+    },
+    "L5": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        23,
+        16,
+        24,
+        12,
+        3
+      ],
+      "length": 5,
+      "per_window": -13.6159
+    },
+    "L6": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        24,
+        1,
+        17,
+        6,
+        23,
+        3
+      ],
+      "length": 6,
+      "per_window": -13.6172
+    },
+    "L7": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        10,
+        18,
+        15,
+        12,
+        10,
+        8,
+        18
+      ],
+      "length": 7,
+      "per_window": -13.5937
+    },
+    "L8": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        4,
+        22,
+        24,
+        9,
+        2,
+        24,
+        8,
+        4
+      ],
+      "length": 8,
+      "per_window": -13.602
+    },
+    "L9": {
+      "blocks_matched": 0,
+      "committed_whole": false,
+      "key": [
+        11,
+        16,
+        23,
+        2,
+        22,
+        18,
+        24,
+        23,
+        9
+      ],
+      "length": 9,
+      "per_window": -13.5799
+    }
+  },
+  "committed_sha256": "a79fc6bced071dd40fade7e5e2811d848533ca9a252739a5228f721967c0f06c",
+  "core_doubles": 11,
+  "core_doublet_rate": 0.00596,
+  "core_runes": 1848,
+  "f_interrupters": 49,
+  "file_sha256": "a79fc6bced071dd40fade7e5e2811d848533ca9a252739a5228f721967c0f06c",
+  "integrity": true,
+  "parsed_runes": 1897,
+  "printed_runes": 1897,
+  "tier": "2",
+  "verdict": "tier 2 read at lengths 2-10: best per window -13.5799 at length 9, committed blocks matched 0, whole plaintext not matched"
+}
