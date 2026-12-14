@@ -1,0 +1,26 @@
+Tier 1 is not a strict-filter cipher: the book anchor, and the correction this forces on our own instrument
+
+Two facts, one of which changes how our recent negatives should be read.
+
+The book is confirmed. Tier 1's read plaintext matches The Time Machine over
+its first twenty runes exactly, at book offset 408. So the maker used that
+text, our reading is the maker's string, and the edit rate is now a measurable
+quantity rather than an assumption.
+
+The correction is that the strict doublet rule does not generate tier 1. With
+the known key [20, 23, 19, 24, 4, 10, 6, 3] in hand, the strict-filter beam
+decodes 1 889 runes and matches 0 of 19 committed blocks - the same 0 that
+lane_689's full-tier strict inversion returned from the other direction. A
+skip-aware crib walk, written to K-INST-278's specification with skips as
+equations in the key, therefore finds no key on tier 1's own crib: the walk is
+sound, the model is not tier 1's.
+
+What this means for the ledger: EXP-613 and EXP-615 say tiers 2 and 3 are not
+periodic-key ciphers through the strict filter at periods 8-24, and that wording
+stands as written. What does not stand is any implication that the strict
+filter is the maker's mechanism, or that anything outside it is excluded -
+tier 1 is outside it and tier 1 is solved. Our instrument covers one member of
+the construction space; the maker's tier sits elsewhere.
+
+Records: EXP-618 (fail), K-INST-279 (established). 923 records, check clean,
+citations 0 unknown.
