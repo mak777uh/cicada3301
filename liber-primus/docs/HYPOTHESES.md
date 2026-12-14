@@ -8,11 +8,11 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 |---|---:|
 | ОТКРЫТО | 31 |
 | ПРОВЕРЕНО | 310 |
-| ЗАКРЫТО С ГРАНИЦЕЙ | 109 |
+| ЗАКРЫТО С ГРАНИЦЕЙ | 110 |
 | ОПРОВЕРГНУТО | 55 |
 | НЕ ПРОВЕРЕНО | 5 |
-| экспериментов всего | 393 |
-| **всего записей** | **903** |
+| экспериментов всего | 395 |
+| **всего записей** | **906** |
 
 ## ОТКРЫТО — гипотезы, которые ещё живы
 
@@ -475,6 +475,7 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `K-INST-247` | The sealed C20 tier 1 - periodic keyword, LP2 doublet filter, F interrupters, 1 889 printed runes - is not read by the ladder at 128 restarts: all 39 lengths swept, zero of 19 committed blocks matche… | What makes this worth recording before it is decisive is the shape of the test rather than the number: it is the first time this map has been pointed at a target whose answer it does not hold, and the verdict arrives as a hash rather than as a score, so nothing here can be tuned towards it. The disclosure is generous… | `lane_592_c20_tier1.json` |
 | `K-INST-25` | The bigram score is a mean over adjacent pairs and is therefore not comparable across decodes of different length: restoring a page's seven true F runes changes it by -0.0136 while seven wrong runes… | 03.jpg: bare -2.8145, F restored -2.8281, wrong runes -2.8643. 14.jpg: -2.7294, -2.7315, -2.7390. The table is KJV transliterated (m264.bigram_table over data/kjv.txt), so F is present at its English rate and nothing is wrong with the table; the point is the normalisation. Any comparison between candidate decodes must… | `lane_369_restore_f.py` |
 | `K-INST-269` | The C20 tier-1 tail is not the book's sentence minus two runes, and it is not a subsequence of that sentence under the eight plaintext runes the key can supply at each position: the cheapest such mat… | Three exhaustive searches: all pairs of deletions, all pairs of deletions with one substitution, and the subsequence match. The negative is bounded rather than established because the passage boundary is our own choice - the sentence was taken from the word WHAT to the word IT - so a plaintext that ends elsewhere is o… | `lane_674_tail_drops_anchored.json` |
+| `K-INST-271` | The maker's editing of the source novel is not periodic: over the eighteen verified blocks it consists of 38 deletion spans and 66 insertion spans with irregular gaps and lengths from one to sixteen… | Filed as bounded rather than established because the alignment itself carries the uncertainty: the passage offset was located by a sixty-rune window that matches 40 of 60, so individual edit positions could be off by a rune or two. The negative does not depend on that precision - a schedule would show up as a spike in… | `lane_684_edit_script.json` |
 | `K-INST-32` | A screen that holds the key phase rigid across a block cannot see past the first interrupter, and a two-window hundred-rune prefix is exactly the regime where 03.jpg's first interrupter sits. | Block 2 of the master text decodes correctly for sixty-five runes with a fixed phase and then garbles at position 65, where its first interrupter has already cost the phase a step. But EXP-394-DRIFT measures what that costs a screen, and the answer is less than it looks: on both solved pages the true key still ranks 1… | `lane_388_interrupters.json` |
 | `K-INST-38` | Mixing the book's own plaintext distribution into the plaintext model raises a true key's separation by 25 to 40 per cent at weights a quarter to a half, while a pure book model gives an enormous z o… | 3 485 runes of the book's own prose (cleartext blocks plus six solved pages' documented plaintext), 29^4 quadgrams with alpha = 0.5, mixed into the KJV table. qforward on both solved pages against 60 random keys: lambda 0 gives z 36.2 and 47.2 with null sd 0.086; 0.25 gives 45.7 and 66.1 (sd 0.056); 0.5 gives 52.7 and… | `lane_402_register.json` |
 | `K-INST-45` | A page boundary inside the fifty runes a screen scores halves its margin - z 4.8 to 8.5 where the same key cleanly gives 7.5 to 16 - and because the master's blocks are not the book's pages, roughly… | Planted six-rune keys with a second key taking over at runes 25, 40 and 90: pscreen z 4.8, 8.5 and 12.1 against 7.5 for the clean page; the max-over-windows variant reads 16.1 clean but 4.4 and 4.2 when the boundary splits its windows, since its null rises with the number of windows it may choose from. Nothing in the… | `lane_412_straddle.json` |
@@ -953,6 +954,8 @@ _Сгенерировано `analysis/hypothesis_register.py` 2026-12-14 из `a
 | `EXP-605-C20-TAIL-BOOK` | If the plaintext is the book's sentence with word drops, the tail should be recoverable from the book without any phase reasoning at all. Is it? | negative | `` |
 | `EXP-606-C20-TIER-KEY` | Tier 1's key is period eight. Do tiers 2 and 3 reuse it, with or without a different starting phase, so that their block hashes fall out for free? | negative | `` |
 | `EXP-607-C20-TAIL-BEAM` | With 1 800 runes of verified plaintext, a language model can be trained on this exact text rather than on the book or on the corpus. Does a phase-spa… | inconclusive | `` |
+| `EXP-608-C20-CLUSTER-QUADS` | Three corrections anywhere are being swept; what about four, restricted to the two places where the tail stops being English? | negative | `` |
+| `EXP-609-C20-EDIT-SCRIPT` | If the maker edited the book on a schedule - every nth word dropped - the schedule would be measurable in the eighteen verified blocks and could be a… | negative | `` |
 | `EXP-AUDIT-1` | Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold? | pass | `` |
 | `EXP-AUDIT-2` | Do the corpus-comparison and word-level claims survive recomputation? | pass | `` |
 | `EXP-AUDIT-3` | Does the book-length scorer calibrate as claimed, and can the word-validity claim be rechecked at all? | pass | `` |
