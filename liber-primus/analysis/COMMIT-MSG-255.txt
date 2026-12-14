@@ -1,0 +1,23 @@
+Wordhood inside the search fails harder, and the reason is delayed reward
+
+K-INST-288 named the lever: carry the trie in the state so wordhood constrains
+rather than re-ranks. Built - state (key index, splices used, trie node), word log
+frequencies summed with a per-boundary penalty, gaps and splices charged, sums
+not per-rune averages because EXP-628 showed how an average flatters deletion.
+
+On tier 1 from MARIGOLD alone it gives 1 877 runes of gibberish and 0 of 19
+blocks, against the quadgram decoder's 13. The lexicon is not the problem - it
+covers 98 % of the true text. The accounting is: a letter inside a word is free
+and its price arrives only when the word completes, while a gap costs 9
+immediately. A beam that prunes on accumulated score therefore deletes the true
+path, which carries deferred cost, and keeps paths that pay as they go. The
+output shows exactly that - words abandoned mid-way, fragments chained.
+
+So the missing piece is not where wordhood is applied but when it is charged. A
+within-word per-letter model, bigrams or trigrams counted inside the 292 514-word
+lexicon, would make the reward immediate and the pruning sound. It does not exist
+in this repository yet, and it is now the single named piece between 13 blocks
+and a tier reproduced from an eight-letter word.
+
+Records: EXP-629 (negative), K-INST-289 (open). 944 records,
+PREFLIGHT_GREEN: 6 checks, citations 0 unknown.

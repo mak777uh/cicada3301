@@ -762,5 +762,10 @@ exact null and a correction for the size of the search?
 higher locally than the decode's choice. Two levers were named: rank survivors by wordhood, and constrain the
 length. Do either of them recover the tier?
   → Neither lever helps, and the numbers say why
+- **EXP-629-C20-TRIE-STATE-SEARCH** — A re-ranking cannot repair tier 1's residual because it only chooses among paths the quadgram model kept. Does
+carrying the dictionary trie inside the search - wordhood as a constraint rather than a score - reach 19 of 19
+blocks from MARIGOLD alone?
+  → Worse than the quadgram decoder, and instructively so: 1 877 plaintext runes, 0 of 19 blocks, and an opening
+of 'THSSEXITHIURAEBEOWXIOPYOE...' against the known 'WASEXPOUNDING...'
 
-Total: 212 eliminated or failed.
+Total: 213 eliminated or failed.

@@ -4,22 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **528** — bounded 119, established 316, open 33, superseded 55, unverified 5
+claims: **529** — bounded 119, established 316, open 34, superseded 55, unverified 5
 
-experiments: **414**
+experiments: **415**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 1 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-283 — analysis/gate_probes.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -404,6 +401,8 @@ Drifted:
   * What this closes and what it opens. Closed: the claim that tiers 2 and 3 are not V-DELETE or V-SILENT is not available from a beam; the instrument's freedom, not the tier, explains the score. Open: the constraint that would police such a decoder is wordhood, not quadgrams - a wrong drift breaks words within a few runes, while a wrong rune-quadgram trajectory still looks plausible. A decoder that walks a dictionary trie instead of a rune table is the natural instrument, and it applies with equal force to real LP2, where the same freedom exists. Reopens if: a word-level decoder recovers its pla…
 * **K-INST-288**: Tier 1's remaining failure from MARIGOLD alone is a global ranking failure of the language model, not a missed path: at the divergence (rune 806) the true rune scores +2.589 and the chosen one +2.435, so the local term prefers the truth while the total prefers the error. Neither named repair works - wordhood ranking prefers 11-12 splice paths matching 1 block over the 7-splice path matching 13, and charging splices at -8 nats does not change that.
   * What the diagnosis buys, stated as a limit rather than a plan. The construction is confirmed (K-INST-286/287) and the decode is right for 800 runes; what is missing is a model whose total, over 1 881 runes, prefers the true path. A per-rune language model built from the same 131 669 runes can do that only if it is right about long stretches, and rune quadgrams top out below that. Two things follow. First, the word-level channel must be used as a constraint inside the search - a trie state carried alongside the key index - rather than as a re-ranking afterwards, because a re-ranking only choos…
+* **K-INST-289**: Putting the dictionary trie inside the search does not repair tier 1: from MARIGOLD alone it yields 0 of 19 committed blocks against the quadgram decoder's 13. The failure is delayed reward, not vocabulary - letters inside a word are free and the price arrives at the word boundary while a gap is charged immediately, so a beam pruning on accumulated score prefers paths that pay as they go and abandons the true one.
+  * What this rules out and what it points at. Ruled out: that the residual is a matter of where wordhood is applied - re-ranking it afterwards failed (EXP-628), and constraining with it inside fails harder here, for a reason that is structural rather than a matter of tuning. Pointed at: the scoring must be per emitted letter, not per completed word. A within-word letter model - bigrams or trigrams counted inside the 292 514-word lexicon, so that 'TH' scores better than 'TX' the moment the second letter is emitted - would make the reward immediate and the beam's pruning sound. That model does not…
 * **K-OPEN-01**: A pad or key stream generated from something outside the book (external object, event stream, physical source)
   * no sweep can reach it; the OTP bound (K-EX-01) does not exclude it · source-artifact hunt for the PDF/TeX/PS original (K-EXT-01)
 * **K-OPEN-02**: A decoder-blind construction: the true key exists but every beam scores it as noise
@@ -693,6 +692,9 @@ Drifted:
 * **K-INST-288** [open]: Tier 1's remaining failure from MARIGOLD alone is a global ranking failure of the language model, not a missed path: at the divergence (rune 806) the true rune scores +2.589 and the chosen one +2.435, so the local term prefers the truth while the total prefers the error. Neither named repair works - wordhood ranking prefers 11-12 splice paths matching 1 block over the 7-splice path matching 13, and charging splices at -8 nats does not change that.
   * What the diagnosis buys, stated as a limit rather than a plan. The construction is confirmed (K-INST-286/287) and the decode is right for 800 runes; what is missing is a model whose total, over 1 881 runes, prefers the true path. A per-rune language model built from the same 131 669 runes can do that only if it is right about long stretches, and rune quadgrams top out below that. Two things follow. First, the word-level channel must be used as a constraint inside the search - a trie state carried alongside the key index - rather than as a re-ranking afterwards, because a re-ranking only choos…
   * evidence: `analysis/lane_718_divergence.py`*, `analysis/lane_719_word_rank.py`*, `analysis/lane_718_divergence.json`*, `analysis/lane_719_word_rank.json`*
+* **K-INST-289** [open]: Putting the dictionary trie inside the search does not repair tier 1: from MARIGOLD alone it yields 0 of 19 committed blocks against the quadgram decoder's 13. The failure is delayed reward, not vocabulary - letters inside a word are free and the price arrives at the word boundary while a gap is charged immediately, so a beam pruning on accumulated score prefers paths that pay as they go and abandons the true one.
+  * What this rules out and what it points at. Ruled out: that the residual is a matter of where wordhood is applied - re-ranking it afterwards failed (EXP-628), and constraining with it inside fails harder here, for a reason that is structural rather than a matter of tuning. Pointed at: the scoring must be per emitted letter, not per completed word. A within-word letter model - bigrams or trigrams counted inside the 292 514-word lexicon, so that 'TH' scores better than 'TX' the moment the second letter is emitted - would make the reward immediate and the beam's pruning sound. That model does not…
+  * evidence: `analysis/lane_720_trie_state.py`*, `analysis/lane_720_trie_state.json`*, `analysis/lane_719_word_rank.json`*
 
 ### 2. Excluded families
 
@@ -3761,6 +3763,10 @@ Drifted:
   * method: The divergence was located by replaying the decode against the known plaintext of tier 1 and pricing the options the beam had at that rune under the book-trained model. Then the exact dynamic program's best path to every surviving final state (120 of them, distinct because the state carries the key index) was collected and ranked two ways: by quadgram score, and by the word-level segmentation score of K-INST-276, first as a per-rune average and then as a total with each splice charged 8 nats, because a per-rune average flatters a path that deletes awkward runes. Every ranking was hashed again…
   * result: Neither lever helps, and the numbers say why. At the divergence the truth scores +2.589 and the chosen rune +2.435, so the local term prefers the truth and the total does not - a global ranking failure, not a missed path. Ranking the 120 survivors by wordhood selects 11- and 12-splice paths of 1 877-1 878 runes matching 1 block, against the 7-splice path that matches 13; charging splices at -8 nats each removes the bias and the winner is still an 11-splice, 1-block path. By quadgram the ranking returns the same 13-block decode as before. The residual is a language-model failure that neither r…
   * artifacts: `analysis/lane_719_word_rank.json`
+* **EXP-629-C20-TRIE-STATE-SEARCH** [negative] A re-ranking cannot repair tier 1's residual because it only chooses among paths the quadgram model kept. Does carrying the dictionary trie inside the search - wordhood as a constraint rather than a score - reach 19 of 19 blocks from MARIGOLD alone?
+  * method: The beam state became (key index, splices used, trie node). At each printed rune the decoder may spend one key symbol, spend two, or splice an F; the emitted plaintext rune must extend the current word, start a new one at a root child, or be declared a gap. The score is a sum: the log frequency of each completed word, minus 9 per word boundary so a path of two-rune fragments cannot outscore real words, minus 9 per gap rune, minus 8 per splice. Sums rather than per-rune averages, because EXP-628 measured how an average flatters a path that deletes awkward runes. Width 400, and tier 1's committ…
+  * result: Worse than the quadgram decoder, and instructively so: 1 877 plaintext runes, 0 of 19 blocks, and an opening of 'THSSEXITHIURAEBEOWXIOPYOE...' against the known 'WASEXPOUNDING...'. The lexicon is not the problem - it covers 98 % of the true text - the accounting is: a letter inside a word is free and its price arrives only at the word boundary, while a gap is charged immediately, so under pruning on accumulated score the true path carries deferred cost and looks worse than paths that pay as they go. The decoder therefore abandons words mid-way and chains fragments.
+  * artifacts: `analysis/lane_720_trie_state.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

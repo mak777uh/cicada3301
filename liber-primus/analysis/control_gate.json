@@ -1,6 +1,6 @@
 {
- "experiments": 414,
- "negatives": 212,
+ "experiments": 415,
+ "negatives": 213,
  "with_control": 136,
  "without_control": [
   "EXP-209-WORD-STATS",
@@ -78,7 +78,8 @@
   "EXP-609-C20-EDIT-SCRIPT",
   "EXP-622-C20-EXTRA-ADVANCE-SOURCE",
   "EXP-624-C20-EXTRA-TRIGGER-SWEEP",
-  "EXP-628-C20-RANKING-REPAIRS"
+  "EXP-628-C20-RANKING-REPAIRS",
+  "EXP-629-C20-TRIE-STATE-SEARCH"
  ],
  "single_keyword": [
   "EXP-206-FLAG-DECODE",
