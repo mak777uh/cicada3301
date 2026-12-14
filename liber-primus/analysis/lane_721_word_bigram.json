@@ -1,0 +1,46 @@
+{
+ "tier1_bigram": {
+  "runes": 1889,
+  "blocks": [],
+  "splices": 0,
+  "score": -3.3350107847590156,
+  "whole": false
+ },
+ "tier2_bigram": {
+  "runes": 1897,
+  "blocks": [],
+  "splices": 0,
+  "score": -3.345988723495788,
+  "whole": false
+ },
+ "tier3_bigram": {
+  "runes": 1555,
+  "blocks": [],
+  "splices": 0,
+  "score": -3.3474051905353526,
+  "whole": false
+ },
+ "tier1_both": {
+  "runes": 1876,
+  "blocks": [
+   0
+  ],
+  "splices": 13,
+  "score": 3.090127946143139,
+  "whole": false
+ },
+ "tier2_both": {
+  "runes": 1887,
+  "blocks": [],
+  "splices": 10,
+  "score": -1.1674072876120793,
+  "whole": false
+ },
+ "tier3_both": {
+  "runes": 1546,
+  "blocks": [],
+  "splices": 9,
+  "score": -1.288700613680079,
+  "whole": false
+ }
+}

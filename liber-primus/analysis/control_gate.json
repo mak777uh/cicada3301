@@ -1,6 +1,6 @@
 {
- "experiments": 415,
- "negatives": 213,
+ "experiments": 420,
+ "negatives": 216,
  "with_control": 136,
  "without_control": [
   "EXP-209-WORD-STATS",
@@ -79,7 +79,10 @@
   "EXP-622-C20-EXTRA-ADVANCE-SOURCE",
   "EXP-624-C20-EXTRA-TRIGGER-SWEEP",
   "EXP-628-C20-RANKING-REPAIRS",
-  "EXP-629-C20-TRIE-STATE-SEARCH"
+  "EXP-629-C20-TRIE-STATE-SEARCH",
+  "EXP-630-C20-WITHIN-WORD-BIGRAM-BLIND",
+  "EXP-632-C20-PREFIX-BEAM-FRAGMENT-EXPLOIT",
+  "EXP-634-C20-COMBINED-REWARDS"
  ],
  "single_keyword": [
   "EXP-206-FLAG-DECODE",

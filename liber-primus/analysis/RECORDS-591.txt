@@ -1,0 +1,10 @@
+Three instrument facts, recorded because they cost time:
+
+1. A transition that consumes no ciphertext rune must not be charged as a step. The first word-end decoder ended a word by
+   creating a state for the next rune, which ate one printed rune per word boundary: 1 889 runes in, 1 447 letters out, and a
+   score that beat the truth because it had deleted a quarter of the text. The assertion that would have caught it - letters out
+   plus interrupters equals printed runes in - is now in the decoder.
+2. A word boundary is a decision taken after a letter, not instead of one. Both errors are the same error: a no-consumption move
+   treated as a consumption.
+3. Measure the separation of a reward before writing a decoder around it. EXP-630 took ten minutes and would have saved two
+   decoders: the bigram it was meant to justify separates at AUC 0.5.

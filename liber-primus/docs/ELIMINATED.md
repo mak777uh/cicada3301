@@ -767,5 +767,13 @@ carrying the dictionary trie inside the search - wordhood as a constraint rather
 blocks from MARIGOLD alone?
   → Worse than the quadgram decoder, and instructively so: 1 877 plaintext runes, 0 of 19 blocks, and an opening
 of 'THSSEXITHIURAEBEOWXIOPYOE...' against the known 'WASEXPOUNDING...'
+- **EXP-630-C20-WITHIN-WORD-BIGRAM-BLIND** — Does a within-word letter bigram, the model K-INST-289 pointed at, actually distinguish tier 1's true phase
+from a phase that has lost a duplication?
+  → Blind
+- **EXP-632-C20-PREFIX-BEAM-FRAGMENT-EXPLOIT** — If the reward is sharp per letter, does the beam reproduce tier 1 from MARIGOLD alone?
+  → No, and for a reason worth recording: the beam produced a reading scoring -2.500 per rune, *better* than the
+truth's -2.876, by declaring short fragments words wherever the letters happened to fit ('MOUNPTYPOWHEAE')
+- **EXP-634-C20-COMBINED-REWARDS** — Does the word model plus the book quadgrams beat either alone?
+  → No
 
-Total: 213 eliminated or failed.
+Total: 216 eliminated or failed.

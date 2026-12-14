@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 529 claims, 415 experiments.
+Records: 531 claims, 420 experiments.
 
 ## 0. Recorded by experiments
 
@@ -628,6 +628,28 @@ left.
 
 - reproduces: `analysis/lane_715_book_model.py`, `analysis/lane_716_splice_count.py`, `analysis/lane_717_tail_from_state.py`, `analysis/lane_716_splice_count.json`, `analysis/lane_717_tail_from_state.json`
 - boundary: What this establishes about the construction, and what it does not. Established: the generator is real and now nearly reproduces a tier it was never fitted to - a word, repeated, occasionally doubled, with 8 spliced interrupters - and the decode is driven by hashed evidence for its first 800 runes. Not established: the tier itself, because 13 of 19 is not a match and the words 'nearly reproduced' must not be read as 'reproduced'. The two remaining levers are named and cheap: rank the survivors by wordhood inside the tail search instead of after it (K-INST-276 measured that channel separating English from noise by five nats, and word-level re-ranking failed earlier only because the beam had collapsed to near- identical paths), and constrain the search to the true length once the splice count is fixed, since ciphertext length minus splices is known exactly. Neither has been run. Reopens if: either lever reaches 19 of 19, at which point the keyword sweep over tiers 2 and 3 becomes evidence.
+
+**K-INST-290** · `established`
+
+A within-word letter bigram does not make the per-letter reward sharp, so it cannot repair tier
+1's residual: on the solved tier it separates the true phase from a lost duplication at AUC
+0.42-0.52 and by 0.02 nats per rune. The prescription in K-INST-289 stands in its diagnosis and
+fails in its model - the reward has to be per letter, but a bigram does not carry enough
+information to be one.
+
+- reproduces: `analysis/lane_723_separation.py`, `analysis/lane_723_separation.json`, `analysis/lane_721_word_bigram.json`
+- boundary: What this settles. Two decoders failed on this family (lane_720 with the trie inside the state, lane_721 with the bigram reward) and the separation test explains both without appealing to beam width or lexicon coverage: the statistic they optimised is a coin flip at exactly the decision that matters. It also retires a line of work - within-word bigrams and, by extension, models that condition only on the immediately preceding letter - and points at the count on a trie node, which EXP-631 measures at a 3.2-nat gap. Reopens if: a within-word model conditioned on the preceding letter alone is shown to separate the phase, or another lane reaches 19 of 19.
+
+**K-INST-291** · `bounded`
+
+The sharp per-letter reward for this ciphertext is the count on a node of the word trie together
+with a probability of ending the word. On that reward a beam reproduces tier 1's exact shape - 1
+889 printed runes to 1 881 letters with 8 interrupters - and its first 156 runes letter for
+letter, but reaches only 4 of 19 committed blocks, because the placement of an interrupter is
+still decided wrongly at rune 156.
+
+- reproduces: `analysis/lane_724_prefix_separation.json`, `analysis/lane_727_word_end_paths.json`, `analysis/lane_727_tier1_read.txt`, `analysis/lane_728_combined.json`
+- boundary: What holds and what does not. Holds: the gap between the true reading (-2.876 nats per rune) and a phase that has lost a duplication (-6.128) is 3.2 nats, measured, so the reward is sharp where the bigram was blind; and the decoder reproduces the reference counts exactly, which no earlier instrument did. Does not hold: the text. Four blocks against 13 for quadgrams alone and 5 for the two added together, with the divergence localised at rune 156 where an interrupter is placed one rune early. The residual is therefore not the model family and not the search but the placements - the same wall the quadgram decoder hit at rune 806 (EXP-628), now ten blocks earlier in the text and for a different reason. Reopens if: an instrument that decides interrupter placement lifts either decoder above 13 blocks, or 19 of 19 is reached.
 
 ## 2. Excluded families
 

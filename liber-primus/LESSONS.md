@@ -73,3 +73,23 @@ Python on the Windows side of this machine is broken; every run here is `wsl -e 
 "worked" on the host and silently differs in the container is a run that measured a different program.
 
 **Rule.** One environment, named in `REPRODUCE.md`, and no results from anywhere else.
+
+## 9. Measure the separation of a reward before writing a decoder around it
+
+The within-word bigram was written because a diagnosis said a per-letter model was the missing piece. On the
+solved tier it separates the true phase from a lost duplication at AUC 0.42-0.52 - a coin - so two decoders
+built on it were built on noise, and their failure read as a property of the search. The same measurement on
+the prefix count gave 3.2 nats per rune, and the decoder that followed reproduced the reading's exact shape
+first time.
+
+**Rule.** Before a search is built, score the true answer and a perturbed one with the reward it will optimise
+and report the gap. A reward with no gap cannot be searched, whatever the width.
+
+## 10. A move that consumes no ciphertext is not a step
+
+The word-end decoder first charged a word boundary by creating a state for the next rune, which ate one printed
+rune per boundary: 1 889 in, 1 447 letters out, and a score above the truth's because it had deleted a quarter
+of the text. The same class of error hides in any no-consumption transition - a boundary, a repair, a resync.
+
+**Rule.** Assert the count: letters out plus interrupters equals printed runes in. An instrument that cannot
+account for its input is measuring itself.
