@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**56 claims from 5 audits.** confirmed 42, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 41 closed, 15 open.
+**61 claims from 5 audits.** confirmed 46, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 46 closed, 15 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -90,6 +90,11 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A5-07 | the tail: the boundary lies inside the 180 runes, the direct transliteration reads the known ending, and plaintext in runes has a 1.676 % adjacent-repeat rate and IoC 1.224 | **partly** | K-EXT-29: the convention agrees with K-COR-88, but the rate disagrees with K-STAT-31 (3.19 %) and the IoC with K-STAT-76 (1.75-1.78 on the solved pages); 90 readable runes cannot estimate a 3 % rate | anchor taken from the solved pages, not the tail |
 | A5-08 | shifts x atbash x 55 segments, 24 keyword Vigenere keys, periods 1-24, word/line-boundary doublets: all at the calibrated null | **confirmed** | consistent with this tree's own screens (K-COR-69, K-STAT-42, K-STAT-13) and adds an independent null calibration | no action; recorded as corroboration |
 | A5-09 | doublets avoid the first 20 runes of a segment (3 against 7.3 expected) and prefer the last 20 (9 against 7.3); 7 of 10 'deserts' are 54-92 runes after a boundary | **open** | a position-in-segment statistic with its own null has not been run here; the audit reports low power and says so | probe: bin doublets by position in segment with a page-local permutation null |
+| A5-10 | E63's 'periods up to 4000' is page-local and effectively covers only 276; the zone 277..4000 was never measured | **confirmed, and it undermines the audit's own replacement** | K-STAT-77: the hole is real (lane_845's pairs are inside pages, longest page 277), and the concatenated sweep 2..6000 reads 3.55/4.72/5.24 against a null of 3.95/4.68/5.36 - but the audit's powered plants (z 564/516) are streams with no plaintext, and with a plaintext the same keystream gives z 1.8 | E63 superseded by K-STAT-77: the family is open at every period |
+| A5-11 | their F4 (hyper-flat) retraction: lane_845 prints max of signed z, not /z/, and effective lags were 276 | **confirmed** | K-STAT-70 refuted the claim numerically (p 0.79); the audit supplies the mechanism - 0.40 was lag 2 while max/z/ is 1.32 - and the same coverage hole | both explanations now sit in the register; no anomaly exists |
+| A5-12 | the filter does not restart at word, line or page boundaries (word-initial 0.784 % against 3.45 % if it did) | **confirmed** | K-STAT-78: 25 of 3 179 word openings, 4 of 594 line openings, 0 of 54 page boundaries, against 1/29 = 3.45 % for a restart | recorded as the stronger form of K-STAT-71 |
+| A5-13 | 169 named derivations x 3 combination rules on page 1, plant -2.97 against a null of -3.61, everything at the null | **cannot verify, but consistent** | their instrument is alphabet-correct, and their plant margin 0.65 nats per rune is the same order as this tree's 1.86 on a matched model; page 1 is 262 runes, so the test is a screen rather than a family exclusion | recorded as external; the same families are covered here by E81 with 72 variants and 0 reads |
+| A5-14 | the corpus is exactly the first 55 pages, so no page is cut in half | **confirmed** | K-COR-89: sum of the first 55 page lengths is 12 956 to the rune; `corpus_canonical`'s note corrected | fixed in the loader |
 
 ## What the register is for
 

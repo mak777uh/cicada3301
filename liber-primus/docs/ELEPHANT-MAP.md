@@ -95,6 +95,8 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E82 | the parable's sentence sums recomputed from the canonical runes, then 15 documented integers x 6 derivations as keystreams through the repaired decoder | title 761 (17 runes), label 449, sentences 1259 / 1031 / 1229, product 1 595 277 641 - all five sums prime; read: best screen -4.6532, full -4.7237, 0 of 90 streams read | each stream's own plant must recover real plaintext at rank 1 of 20 before its negative counts (all 90 did); bars from lane_858: genuine read -2.89, noise -4.41 | statistics | 761, 1259, 1031, 1229, their sum, their product and its reversal as PRNG seeds, decimal digits, base-29 digits or cumulated steps |
 | E83 | the pass rate of the p < 26 gate for a true key, on English-in-runes plants, as a function of passage length | 0 whole passes at 600 runes; 0.278 reaching 48; median death at rune 23; 46.2 % dead by rune 20; length sweep 0.277 (38) / 0.280 (48) / 0.087 (100) / 0.000 (300, 600). Latin control 200 of 200 | the same protocol with a Latin-alphabet plant, which the gate cannot fire on, and the auditor's independent run (70/1000 whole, 317/1000 to 48) | instrument | treating any negative from a p < 26 screen as evidence about a key, for any passage longer than about a hundred runes |
 | E84 | the rune marginal of English under both conventions, its circular convolution, and the monogram chi-square the convolution predicts at n = 12956 | plaintext marginal IoC x29 1.754 (digraph) / 2.027 (letters) / 1.777 +- 0.252 (solved pages); convolution 1.054; predicted chi2 704 / 797 / 974 against the corpus's 26.36; the audit's 422-439 is the flattest convention | none needed: the prediction is arithmetic from the alphabet, and the corpus's own chi-square is the comparison | statistics | any natural-language key against a natural-language plaintext, at 53 sigma at the flattest convention |
+| E85 | the 29x29xlag pair tensor over the concatenated stream (lags 1..6000) for step equal-match, symbol slope-1 and the 812 affine maps; the same statistics on plants with and without a plaintext; layout-reset counts | corpus 3.55 / 4.72 / 5.24 against nulls 3.95 +- 0.29 / 4.68 +- 0.31 / 5.36 +- 0.26; a periodic step key of period 500 gives slope-1 z 1.79 with a plaintext and 590.6 without; word openings 25/3179 doublet, line 4/594, page 0/54 | 120 filtered-iid streams of the same length through the identical statistics, and three plaintexts for the plant (author's runes, filtered iid, none) | statistics | the claim that periodic step keystreams are excluded at any period; a filter restart at a word, line or page boundary |
+| E86 | the power of the slope-1 and step equal-match statistics at the signal's own lag, as a function of what sits under the keystream | period 500: 1.79 (author's runes), 1.99 (filtered iid), 590.6 (no plaintext); period 3000: 1.63, 1.85, 528.0 | the same statistics on 120 filtered-iid streams: maximum 3.95-5.36 | instrument | any claim that a lag statistic has power against a periodic step keystream under a natural plaintext |
 
 ## The surviving families, and which rows bear on each
 
@@ -193,14 +195,16 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E82** (statistics): re-read the thirteen arithmetic sequences of E42 with the repaired decoder (P19), since they share the voided gate
 - **E83** (instrument): carry the length-dependent pass rate in the brief, so no future reader quotes 'power 0' as if the screen were noise
 - **E84** (statistics): quote the range and the anchor rather than a single chi-square, and take the plaintext marginal from the solved pages
+- **E85** (statistics): no further lag sweep of this family: P18's decoder is the instrument, and a screen cannot do it
+- **E86** (instrument): the same plant construction applies to every future screen: a plant without a plaintext measures the keystream, not the cipher
 
 ## Rows that are about the instruments, not the cipher
 
-Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-43), E32 (K-STAT-43), E33 (K-INST-371), E34 (K-INST-378), E37 (-), E40 (K-INST-377), E41 (K-INST-378), E54 (K-INST-385), E55 (K-INST-386), E56 (K-INST-387), E58 (K-INST-388), E60 (K-INST-389), E61 (K-INST-390), E79 (K-STAT-68), E83 (K-STAT-75).
+Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-43), E32 (K-STAT-43), E33 (K-INST-371), E34 (K-INST-378), E37 (-), E40 (K-INST-377), E41 (K-INST-378), E54 (K-INST-385), E55 (K-INST-386), E56 (K-INST-387), E58 (K-INST-388), E60 (K-INST-389), E61 (K-INST-390), E79 (K-STAT-68), E83 (K-STAT-75), E86 (K-STAT-77).
 
 ## Debt: experiments recorded since 2026-12-15 with no row
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 83 observations, 96 claims cited, 21 instruments, 28 experiments exempt with a written reason.
+Rows: 85 observations, 99 claims cited, 22 instruments, 28 experiments exempt with a written reason.
 

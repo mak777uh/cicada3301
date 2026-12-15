@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 693 claims, 574 experiments.
+Records: 696 claims, 575 experiments.
 
 ## 0. Recorded by experiments
 
@@ -468,6 +468,14 @@ pinned on real plaintext, and the cipher/plain boundary lies inside the tail rat
 
 - reproduces: `analysis/lane_856_audit2.py`, `analysis/lane_856_audit2.json`
 - boundary: Checked here directly (analysis/lane_855_tail_groundtruth.py): data/krisyotam_runes.txt holds 13 136 runes, the canonical loader keeps 12 956, and Gematria Primus transliteration of the remainder reproduces the book's known ending. Two uses: it is the only real plaintext statistics available for building plants (rather than a Latin Bible), and it is a fixed anchor for reconciling the three corpus conventions (12 956 / 13 039 / 15 933) that the audit lists as unfinished. related: K-COR-01, K-COR-02, K-COR-87.
+
+**K-COR-89** · `established`
+
+The canonical block is exactly the first 55 pages: no page is cut in half, contrary to what the
+loader said
+
+- reproduces: `analysis/lane_865_long_lag_coverage.json`, `analysis/corpus_canonical.py`
+- boundary: 12 956 is the sum of the first 55 page lengths in `data/krisyotam_runes.txt` to the rune (the file holds 57 slots: 55 enciphered pages of 66 to 277 runes, then AN END at 85 and the PARABLE at 95). `corpus_canonical`'s docstring said the truncation 'cuts the last page in half', which is wrong and was noticed independently by a fifth external audit; its note is corrected. The correction matters because any per-page statistic that trusted the old sentence would have treated the final page as partial and dropped or down-weighted its 66 runes.
 
 **K-EXT-08** · `established`
 
@@ -1087,21 +1095,6 @@ change is the object a screen must search.
 - reproduces: `analysis/lane_842_step_model.py`, `analysis/lane_842_step_model.json`
 - boundary: Why this is a finding and not a footnote. Two models can describe the same corpus from opposite ends - c_i = c_(i-1) + s_i with a rare zero step, and c_i = p_i + k_i with a suppressed repeat - and both reproduce a flat step, uniform marginals and a 0.66 per cent doublet rate, so no statistic on the corpus chooses between them; the choice is made by what a search can see. Our drift screen looks for a symbol keystream, and under the chain reading the keystream is a sequence of steps, which that screen cannot represent: c_i - c_(i-1) is uniform whether or not a step keystream is right, so a correct chain key would die in our screen exactly like a wrong one. That is the gap this row records, and the fix is a differential screen whose power is measured on plants before it is pointed at anything. What is not in doubt: the corpus's statistics, which both readings have to reproduce, and which are one parameter and one lag of departure from an i.i.d. uniform stream (K-STAT-51). related: K-INST-335, K-STAT-51, K-OPEN-18.
 
-**K-STAT-53** · `established`
-
-A step keystream needs no decoder, only a comparison: the steps are observable, so the chain
-reading is searchable exactly. Two of its cases are now measured. A periodic step keystream
-leaves an affine relation of slope 1 at the period, which the symbol lag sweep already counts -
-plants at periods 37 and 211 score z 593.3 and 589.3 on the step screen and 601.5 and 597.4 on
-the symbol screen, so that case was never a gap. An aperiodic step keystream leaves nothing in
-the symbol stream, and there the comparison reads a keytext-built chain plant at 1.0000 while
-both symbol instruments stay flat (z 4.60 and 4.16 over 4 000 lags, inside shuffled-corpus nulls
-of 9.16, 5.29, 5.29). On the corpus the step autocorrelation is flat: max z 2.50 at lag 20 over
-periods 1..4000, no lag over 4.2.
-
-- reproduces: `analysis/lane_843_diff_screen.py`, `analysis/lane_843_diff_screen.json`
-- boundary: This narrows K-STAT-52 rather than confirming it: the sentence that a chain keystream is invisible to our screens holds only for the aperiodic case, and the periodic case was already covered, which is why the residual screen for periodic keys (K-COR-69, K-INST-367) still stands as a real exclusion of chain keys with a repeating step. What is new is a screen with exact power and one family result through it: the 194 keytext forms as step streams, best z 2.60 against an expected maximum of 3.25 for 194 draws of nothing, none over 3. The remaining families (printed integers, arithmetic streams, seeded generators, the clock window) can be pointed at the step stream at the same cost per candidate, and each one carries this comparison's measured power rather than an assumption. related: K-STAT-52, K-COR-69, K-STAT-51, K-INST-390.
-
 **K-STAT-54** · `established`
 
 The integer families are flat as step keystreams: 45 candidates, best 1 + 5 n mod 29 at z 3.03
@@ -1291,6 +1284,22 @@ convention, and the plaintext rune marginal is 1.75, not the 1.062 this tree had
 
 - reproduces: `analysis/lane_864_runningkey_marginal.py`, `analysis/lane_864_runningkey_marginal.json`
 - boundary: A fifth external reader closed the class analytically at monogram chi-square 422-439 where `K-STAT-63` says 832, so both conventions were computed here from the alphabet itself (`lane_864`). The plaintext rune marginal under the digraph-preserving convention - the one the corpus is written in - is IoC x29 = 1.7541 over 364 k runes, and the empirical anchor of the author's own hand (the five solved pages, 1 769 runes) is 1.7765 +- 0.252, which is as sharp as English letters. The *convolution* of two such marginals is 1.0544, because convolving over Z_29 nearly averages them, and with chi2 = n(IoC_conv - 1) at n = 12956 that predicts 704.2 (digraph plaintext, digraph key), 797.1 (digraph, letters) and 973.7 (letters, letters) against the corpus's 26.36 - which is 53 sigma at the audit's flattest marginals and 127 at the sharpest. The exclusion therefore stands and strengthens; what changes is the bookkeeping: the plaintext marginal in `K-STAT-63` reads 1.062, which is neither the marginal (1.754) nor the convolution (1.054) and was being read as the former, and the audit's 1.224 is closer to the anchor but still below it. The bar to quote is the weakest convention, 53 sigma.
+
+**K-STAT-77** · `established`
+
+Periodic step keystreams are open at every period, not excluded: the lag statistics have no
+power once a plaintext is present, and the old sweep's 'up to 4000' was effectively 276
+
+- reproduces: `analysis/lane_865_long_lag_coverage.py`, `analysis/lane_865_long_lag_coverage.json`, `analysis/lane_866_period_power.py`, `analysis/lane_866_period_power.json`
+- boundary: Two defects and one correction, all measured. (1) **Coverage.** `E63`/`K-STAT-53`'s 'any period up to 4 000' came from lanes that take their pairs inside pages (`lane_845`'s docstring says so), and the longest page is 277 runes, so every lag above 276 had zero pairs and the maximum was taken over lags that do not exist; the plants were 37 and 211 runes, inside the window, so the control could not expose it. A fifth external audit found this. (2) **The closed zone.** On the concatenated stream, lags 2..6000, the corpus reads 3.55 (step equal-match at 1684), 4.72 (symbol slope-1 at 3545) and 5.24 (any affine at 1792) against a filtered-iid null of 3.95 +- 0.29, 4.68 +- 0.31 and 5.36 +- 0.26 - nothing above the null anywhere. (3) **Power, which is the part that changes the claim.** The audit reported the same zone closed because its plants reached z 564 and 516. Those plants are streams of the keystream itself, with no plaintext behind them, and under the corpus's construction s_i = (p_i - p_{i-1}) + step_i, so a real plaintext masks the periodic component: the same keystream gives slope-1 z **1.79 / 1.63** on the author's runes, 1.99 / 1.85 on filtered iid, and **590.6 / 528.0** with no plaintext. The statistic tests whether a stream is a keystream, not whether a cipher is a periodic-step cipher. Therefore E63's negative and the audit's replacement are withdrawn together, and the family is open at every period; only a decoder closes it.
+
+**K-STAT-78** · `established`
+
+The repair is continuous at every scale: a filter that restarted at a word opening would put a
+doublet there 1/29 of the time
+
+- reproduces: `analysis/lane_865_long_lag_coverage.py`, `analysis/lane_865_long_lag_coverage.json`
+- boundary: A stronger statement than the boundary count of `K-STAT-71`, and paid for by a fifth audit's suggestion. A filter that restarts resets its comparison, so the first position of each unit carries a doublet at 1/29 = 3.45 %; the corpus carries 0.66 % overall. Measured at three scales: word openings 25 of 3 179 = 0.786 % (a restart would give about 110), line openings 4 of 594, page openings 0 of 54. So V-DELETE and every transition-rule semantic inherit continuity across words, lines and pages, and no layout-reset variant of the encoder needs testing.
 
 ## 2. The doublet deficit and what repairs it
 

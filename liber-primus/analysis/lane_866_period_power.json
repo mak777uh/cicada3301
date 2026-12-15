@@ -1,0 +1,50 @@
+{
+ "n": 12956,
+ "periods": [
+  500,
+  3000
+ ],
+ "plants": {
+  "500": {
+   "solved-pages tiled": {
+    "step_z_at_own_lag": -0.37,
+    "slope1_z_at_own_lag": 1.79,
+    "max_abs_step_z_lags_2_up": 3.8,
+    "max_slope1_z": 5.07
+   },
+   "filtered iid": {
+    "step_z_at_own_lag": -0.86,
+    "slope1_z_at_own_lag": 1.99,
+    "max_abs_step_z_lags_2_up": 4.22,
+    "max_slope1_z": 4.58
+   },
+   "keystream without a plaintext (the audit's plant)": {
+    "step_z_at_own_lag": -21.1,
+    "slope1_z_at_own_lag": 590.6
+   }
+  },
+  "3000": {
+   "solved-pages tiled": {
+    "step_z_at_own_lag": -0.62,
+    "slope1_z_at_own_lag": 1.63,
+    "max_abs_step_z_lags_2_up": 4.21,
+    "max_slope1_z": 5.1
+   },
+   "filtered iid": {
+    "step_z_at_own_lag": -0.24,
+    "slope1_z_at_own_lag": 1.85,
+    "max_abs_step_z_lags_2_up": 3.9,
+    "max_slope1_z": 4.81
+   },
+   "keystream without a plaintext (the audit's plant)": {
+    "step_z_at_own_lag": -18.9,
+    "slope1_z_at_own_lag": 528.0
+   }
+  }
+ },
+ "verdict": {
+  "with_a_plaintext": "no power at either period: |z| under 2 at the signal's own lag, against a null maximum of 3.9-5.4",
+  "without_a_plaintext": "the audit's plants reach three digits, which is why its negative looked powered",
+  "what_this_means": "a periodic step keystream is invisible to lag statistics once a natural plaintext is present, so E63's 'periods up to 4000' and the audit's '277-6000 closed' are both withdrawn, and the family stays open until a decoder closes it"
+ }
+}

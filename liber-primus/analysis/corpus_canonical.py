@@ -6,8 +6,9 @@ checks what it loaded: this one raises unless it gets the canonical length and d
 screened silently, and it names the page list it uses instead of a set of page numbers to subtract.
 
 The canonical text is `data/krisyotam_runes.txt` read page by page and truncated at 12 956 runes - which is exactly `rtkd_master`
-pages 16 to 72, verified rune for rune in `lane_838b`. The truncation cuts the last page in half, which is a property of the
-transcription rather than of the book, and is kept because every claim in the ledger is counted against it.
+pages 16 to 72, verified rune for rune in `lane_838b`. The truncation is **page-aligned**: 12 956 is the sum of the first 55 page
+lengths of the file to the rune (`K-COR-89`, `lane_865`), so no page is cut in half. An earlier version of this docstring said the last
+page was cut, which would have made a per-page statistic treat 66 runes as partial; a fifth external audit noticed it.
 
     from corpus_canonical import load
     runes, pages = load()          # raises if the transcription is not the one the ledger describes

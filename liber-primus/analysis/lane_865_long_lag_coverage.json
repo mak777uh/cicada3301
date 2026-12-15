@@ -1,0 +1,82 @@
+{
+ "n": 12956,
+ "maxlag": 6000,
+ "draws": 120,
+ "alignment": {
+  "pages_in_file": 57,
+  "sum_first_55": 12956,
+  "canonical": 12956,
+  "page_aligned": true,
+  "longest_page": 277,
+  "note": "12 956 is exactly the first 55 pages: the canonical block is page-aligned and no page is cut, so corpus_canonical's 'cuts the last page in half' is wrong"
+ },
+ "corpus": {
+  "step_equal_match": {
+   "max_abs_z_lags_2_up": 3.546,
+   "at_lag": 1684,
+   "z_at_lag_1": -17.369,
+   "note": "lag 1 is the doublet deficit of K-STAT-20, not a periodic signal"
+  },
+  "symbol_slope1": {
+   "max_z": 4.716,
+   "at_lag": 3545
+  },
+  "symbol_any_affine": {
+   "max_z": 5.241,
+   "at_lag": 1792
+  }
+ },
+ "plants": {
+  "500": {
+   "step_equal_match_max_abs_z_lags_2_up": 3.77,
+   "at_lag": 2185,
+   "symbol_slope1_max_z": 4.54,
+   "symbol_any_affine_max_z": 5.24
+  },
+  "3000": {
+   "step_equal_match_max_abs_z_lags_2_up": 3.84,
+   "at_lag": 3976,
+   "symbol_slope1_max_z": 5.48,
+   "symbol_any_affine_max_z": 5.59
+  }
+ },
+ "null": {
+  "draws": 120,
+  "step_equal_match": {
+   "mean": 3.948,
+   "sd": 0.291,
+   "max": 5.024
+  },
+  "symbol_slope1": {
+   "mean": 4.68,
+   "sd": 0.306,
+   "max": 5.783
+  },
+  "symbol_any_affine": {
+   "mean": 5.359,
+   "sd": 0.26,
+   "max": 6.314
+  }
+ },
+ "layout_reset": {
+  "word_initial": {
+   "openings": 3179,
+   "doublets": 25,
+   "rate": 0.00786,
+   "expected_if_reset": 0.03448,
+   "expected_if_continuous": 0.00664
+  },
+  "line_initial": {
+   "openings": 594,
+   "doublets": 4,
+   "rate": 0.00673,
+   "expected_if_reset": 0.03448,
+   "expected_if_continuous": 0.00664
+  },
+  "page_initial": {
+   "boundaries": 54,
+   "doublets": 0
+  },
+  "verdict": "a filter that restarts anywhere would place a doublet at 1/29 = 3.45 % of openings; the openings carry the corpus's own 0.66 %, so the repair is continuous across words, lines and pages"
+ }
+}
