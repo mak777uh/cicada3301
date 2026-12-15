@@ -20,6 +20,7 @@
   the only place the 12,956 runes can carry information.
 -/
 import LP2.Filter
+import LP2.Multiplicity
 import LP2.Identifiability
 import LP2.Corpus
 import LP2.Invariants
@@ -85,6 +86,9 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 #print axioms lag2_needs_more_for_five_sigma
 #print axioms corpus_all_lt
 #print axioms corpus_entries_lt
+#print axioms fire_key_congruent
+#print axioms fire_chain_congruent
+#print axioms fire_twice_needs_repeat
 
 -- The sample bound had three theorems outside the axiom gate until the coverage check was added.
 

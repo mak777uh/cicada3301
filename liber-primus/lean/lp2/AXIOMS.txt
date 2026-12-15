@@ -30,6 +30,9 @@ LP2.enc_keyFor : Quot.sound, propext
 LP2.enc_key_unique : Quot.sound, propext
 LP2.excess_below_a_fifth_of_the_bar : none
 LP2.excess_below_three_sigma : none
+LP2.fire_chain_congruent : Quot.sound, propext
+LP2.fire_key_congruent : Quot.sound, propext
+LP2.fire_twice_needs_repeat : Quot.sound, propext
 LP2.go_noAdj : propext
 LP2.hasDoublet_iff : Quot.sound, propext
 LP2.keyDiff_shift_invariant : Quot.sound, propext

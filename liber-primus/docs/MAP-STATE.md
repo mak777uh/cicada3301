@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **622** — bounded 142, established 377, open 34, superseded 63, unverified 6
+claims: **623** — bounded 142, established 378, open 34, superseded 63, unverified 6
 
-experiments: **525**
+experiments: **526**
 
 ## Frontier
 
@@ -2203,6 +2203,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-375** [established]: The artwork census (zip SHA-256 ed5c2d2d...3237cf) closes claim by claim against its own data and its authors' corrections: 36 marks and 457 dots reproduce; 30 marks are the standard 13-dot [4,5,4] form, the two [4,9] labels for pages 7 and 23 being transcription slips whose coordinates cluster as [4,5,4]; 4 ten-dot [3,4,3] marks sit on pages 36/38/49/56; page 7 carries three marks (13+4+13, all counted); one 23-dot [4,5,5,5,4] mark sits on page 57; and the flower ghosts exist in dot-census.json under flower_dots.left.ghost with two slots and the signature 2 ghost / 3 left filled / 5 right fi…
   * This supersedes K-INST-373 in two directions at once, which is why it is a supersede rather than an edit. Their correction: the identical-form count is 30, not 33, and the [4,9] labels are erratum in redmark-census.json rather than detections - the census needs an erratum, the census itself does not need redoing. My correction: the flower claim does reproduce, from dot-census.json, and my earlier 'does not reproduce' verdict came from opening flower-detect-raw.json, which is filled-only; the 28 I reported was a count of labels in the census file, not of marks. What remains outside the audit: …
   * evidence: `analysis/lane_820_census_corrections.py`*, `analysis/lane_820_census_corrections.json`*, `analysis/lane_818_artwork_census_audit.json`*
+* **K-INST-376** [established]: The bound the key-space screens rest on is a theorem: if the encoder rejects a draw, that draw used the same plaintext symbol with the next key symbol and printed the previous printed symbol, so any two draws printing the same symbol use key symbols congruent modulo 29 (fire_key_congruent), every key symbol of one fire chain is congruent to every other (fire_chain_congruent), and a key with no two consecutive equal symbols cannot fire twice at one position (fire_twice_needs_repeat). All three are kernel-only in the Mathlib-free core, which now carries 54 theorems, 46 of them kernel-only.
+  * Why established. Proven, not argued, and the footprint is pinned in AXIOMS.txt so a later reader can see the proof rests on propext and Quot.sound alone - no Classical.choice, no native_decide. What it changes: the decoders' two-fire allowance is now a derivable bound rather than a tuned parameter, so a decoder allowing three is provably looser than the construction permits, and a decoder allowing one is provably incomplete for a key with adjacent repeats. The measured counterpart stays valuable on its own terms: EXP-730's repeated-key plant [3,3,7,11,11,11,19] at s = 0.95 fails at two fires …
+  * evidence: `lean/lp2/LP2/Multiplicity.lean`*, `lean/lp2/AXIOMS.txt`*, `lean/lp2/README.md`*, `analysis/lane_756_lean_axioms.py`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4557,6 +4560,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Recomputed the marks from dot-census.json coordinates rather than from redmark-census.json labels: clustered dots into marks by x gap (three columns 14 px apart, a 300 px gap, three more, a 550 px gap, three more on page 7), read each mark's column sizes, and checked the flower ghost slots in dot-census.json under flower_dots.left.ghost across pages 40-55.
   * result: Their corrections hold. Pages 7 and 23 cluster as [4,5,4]; page 7 has three marks totalling 30 dots, all counted in the census file, so there is no shortfall; the ghost slots exist with two per page and the signature 2 ghost / 3 left filled / 5 right filled is identical on all 16 pages. My earlier verdict that the flower counts do not reproduce was wrong: I looked in flower-detect-raw.json, which is filled-only.
   * artifacts: `analysis/lane_820_census_corrections.py`
+* **EXP-742-LEAN-MULTIPLICITY** [pass] Is the multiplicity bound the screens assume - at most k fires per position, k set by the key's repeated symbols - a theorem or only a measurement?
+  * method: LP2/Multiplicity.lean in the Mathlib-free core: model the encoder's own condition (a rejected draw uses the same plaintext with the next key symbol and must print the previous printed symbol) and prove that congruent prints force congruent key symbols. Built with lake; footprints printed by #print axioms in Main.lean and pinned into AXIOMS.txt; the live counters in lean/lp2/README.md re-generated from the tree.
+  * result: Three theorems compile and are kernel-only (propext, Quot.sound): fire_key_congruent, fire_chain_congruent, fire_twice_needs_repeat. Core now 12 modules, 54 theorems, 46 kernel-only, 108 axiom entries, 27 definitions, 9 examples, 8 native. Two failed proof shapes on the way: Nat.ModEq is not in core Lean 4, and omega cannot cancel modulo a symbolic modulus.
+  * artifacts: `analysis/lane_794_lean_loop.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

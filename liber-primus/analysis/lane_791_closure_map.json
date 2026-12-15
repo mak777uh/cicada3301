@@ -1,6 +1,6 @@
 {
  "claims": {
-  "established": 377,
+  "established": 378,
   "superseded": 63,
   "bounded": 142,
   "unverified": 6,
@@ -194,6 +194,6 @@
    "prior": "cannot be excluded"
   }
  ],
- "theorems": 52,
+ "theorems": 55,
  "doc": "docs/CLOSURE-MAP.md"
 }

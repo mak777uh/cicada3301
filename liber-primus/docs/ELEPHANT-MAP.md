@@ -48,6 +48,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E34 | survival of derived keytext candidates under a repair-aware screen, and the cost of one candidate | 0 of 2 838 survive; 16.8 ms per candidate (220 ms before the rows were computed lazily); four plants read at full length with 359-419 fires | four plants, one per derivation class, enciphered by the same generator the sweep uses | instrument | the keytext library as a class under reversal, the 28 offsets, per-page reset and two alphabet maps |
 | E35 | reproducibility of the artwork census prose from its shipped data | 6 claims checked: 4 hold exactly, 2 fail (13-dot count 28 not 33; flower counts absent from the JSON), 1 untestable without the page images | the package's own JSON, recomputed independently | data | the 13-dot form being uniform across 33 marks; the flower counts being a detector output rather than a human reading of the exhibits |
 | E37 | cost and selection of a repair-aware screen over generated keystreams | 1.53 ms per candidate on a 64-rune prefix, from 220 ms at full length; 85 of 20 000 MT timestamps survive the prefix, none survive 256 | one plant per generator family, surviving both the prefix and the full-length decode | instrument | nothing yet: the full window was stopped before it finished, so the family totals are unmeasured |
+| E38 | whether the screens' fire-multiplicity bound is theorem or measurement | theorem: three kernel-only lemmas (propext, Quot.sound); core 12 modules, 54 theorems, 46 kernel-only, 108 axiom entries | EXP-730's repeated-key plant, which fails at two fires and survives at three | theorem | the reading that two fires per position is a tuning choice: it is the multiplicity a key with no three equal adjacent symbols can produce |
 
 ## The surviving families, and which rows bear on each
 
@@ -55,10 +56,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37 | 22 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37 | 22 |
-| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37 | 19 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37 | 15 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38 | 23 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38 | 23 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38 | 20 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37, E38 | 16 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -99,6 +100,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E34** (instrument): the screen is now cheap enough to run over generated keystreams rather than library texts - short-seed PRNG families at the corpus length, which is where the priced spaces actually live
 - **E35** (data): if the images are ever supplied, run the rebuild claim; until then cite the dot census and ghost layer with the hash and cite the flowers as a reading
 - **E37** (instrument): re-run the full 445 653-timestamp window across the three families when the machine is not carrying another sweep; the instrument is plant-verified and priced at 1.53 ms per candidate, so the run is minutes of wall clock, not a project
+- **E38** (theorem): the same treatment for the fire *count*: if a theorem can bound how many positions the deficit allows to fire, given only the doublet count and the suppression rate, then the screens get a second provable bound and the corpus's 86 doublets become a constraint on the fire pattern rather than a statistic
 
 ## Rows that are about the instruments, not the cipher
 
@@ -108,5 +110,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 36 observations, 34 claims cited, 11 instruments, 28 experiments exempt with a written reason.
+Rows: 37 observations, 35 claims cited, 11 instruments, 28 experiments exempt with a written reason.
 

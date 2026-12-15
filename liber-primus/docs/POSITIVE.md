@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 622 claims, 525 experiments.
+Records: 623 claims, 526 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4727,6 +4727,19 @@ ghost / 3 left filled / 5 right filled identical on all sixteen pages of 40-55.
 
 - reproduces: `analysis/lane_820_census_corrections.py`, `analysis/lane_820_census_corrections.json`, `analysis/lane_818_artwork_census_audit.json`
 - boundary: This supersedes K-INST-373 in two directions at once, which is why it is a supersede rather than an edit. Their correction: the identical-form count is 30, not 33, and the [4,9] labels are erratum in redmark-census.json rather than detections - the census needs an erratum, the census itself does not need redoing. My correction: the flower claim does reproduce, from dot-census.json, and my earlier 'does not reproduce' verdict came from opening flower- detect-raw.json, which is filled-only; the 28 I reported was a count of labels in the census file, not of marks. What remains outside the audit: the detection itself, since the 58 page images are not shipped, so the byte-identical rebuild is still unverified; and the ghost centres are eyeballed within about six pixels, so existence and invariance are measured while positions are approximate. Credit: Juno & Eugene, whose work this audits and whose answers made the row cleaner rather than more expensive.
+
+**K-INST-376** · `established`
+
+The bound the key-space screens rest on is a theorem: if the encoder rejects a draw, that draw
+used the same plaintext symbol with the next key symbol and printed the previous printed symbol,
+so any two draws printing the same symbol use key symbols congruent modulo 29
+(fire_key_congruent), every key symbol of one fire chain is congruent to every other
+(fire_chain_congruent), and a key with no two consecutive equal symbols cannot fire twice at one
+position (fire_twice_needs_repeat). All three are kernel-only in the Mathlib-free core, which
+now carries 54 theorems, 46 of them kernel-only.
+
+- reproduces: `lean/lp2/LP2/Multiplicity.lean`, `lean/lp2/AXIOMS.txt`, `lean/lp2/README.md`, `analysis/lane_756_lean_axioms.py`
+- boundary: Why established. Proven, not argued, and the footprint is pinned in AXIOMS.txt so a later reader can see the proof rests on propext and Quot.sound alone - no Classical.choice, no native_decide. What it changes: the decoders' two-fire allowance is now a derivable bound rather than a tuned parameter, so a decoder allowing three is provably looser than the construction permits, and a decoder allowing one is provably incomplete for a key with adjacent repeats. The measured counterpart stays valuable on its own terms: EXP-730's repeated-key plant [3,3,7,11,11,11,19] at s = 0.95 fails at two fires and survives at three, matching its run of 11s. Not covered: the *number* of fires at a chain - this bounds multiplicity given a key, not the fire count of a corpus; and the boundary case where the encoder's attempt cap (40 redraws) truncates a chain, which the model includes and the theorem ignores because the cap does not change the congruence.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

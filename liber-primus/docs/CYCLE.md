@@ -18,7 +18,7 @@ The cheapest way to unpriced the board is `P11-LEAN` (0.5 h, LEAN lane): Add the
 |---|---|---|
 | WEB | network attention | cursor none recorded, unread: unknown |
 | HARDWARE | machine time | a sweep is running (lane S2, exact); its live coverage, rate and candidate counts are in `analysis/cycle-state.json`, which is regenerated every cycle rather than checked |
-| LEAN | seconds | 4 excluded classes rest on a theorem, 51 theorems and lemmas, 51 with a pinned footprint |
+| LEAN | seconds | 4 excluded classes rest on a theorem, 54 theorems and lemmas, 54 with a pinned footprint |
 
 ## What the hardware lane is telling the theorem lane
 
@@ -41,5 +41,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 377 established, 142 bounded, 34 open, 63 superseded.
+Ledger at this reading: 378 established, 142 bounded, 34 open, 63 superseded.
 
