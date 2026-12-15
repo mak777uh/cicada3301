@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 573 claims, 475 experiments.
+Records: 575 claims, 478 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4253,6 +4253,30 @@ the corpus's 0.192.
 
 - reproduces: `analysis/lane_776_solved_page_doublets.py`, `analysis/lane_776_solved_page_doublets.json`
 - boundary: Why established. A page whose construction and plaintext are both recorded, so the prediction is a calculation rather than a fit, and the decryption is verified by its first runes (ANENDWITHINTHEDEEPWEB) before any statistic is taken. What it settles: the formula behind K-INST-327's floors, the filter calibration and the deficit exclusions reproduces ground truth, so those results gain an independent check they did not have; and depletion is a distinguishing property of LP2's construction rather than of Liber Primus ciphertext in general. What it does not settle: which construction produces depletion - one solved page of 85 runes cannot rule out that the totient keystream also depletes at LP2's scale, only that it does not at this one. related: EXP-689, K-INST-327, K-INST-331, K-INST-332.
+
+**K-INST-334** · `established`
+
+LP2's ciphertext departs from a uniformly random rune stream at lag 1 and nowhere else: the
+rig's own feedback encoder at supp 0.827 reproduces the lag-1 coincidence rate (0.00612 against
+the corpus's 0.00664, z +0.75), all 29 deeper lags sit at the additive flat 0.0345, and the
+largest of them (lag 11, 2.69 sigma) is the expected maximum under homogeneity - family-wise p
+0.21.
+
+- reproduces: `analysis/lane_777_coincidence_profile.py`, `analysis/lane_777_coincidence_profile.json`
+- boundary: Why established. Thirty lags read at once, each against a shuffle of the corpus's own runes and against 200 streams from the encoder the sweep actually uses, with the family-wise correction computed from the model streams themselves rather than asserted. What it settles: the anomaly is a neighbour rule with no window, the encoder needs no parameter beyond the skip, and the lag-11 hint in the monitoring list is noise at this many looks - so it can be removed from the watch list rather than watched. What it does not settle: which construction carries the neighbour rule, since a rate can be reproduced by more than one implementation (K-INST-335). related: EXP-690, K-INST-331, K-INST-328, K-COR-69.
+
+**K-INST-335** · `established`
+
+The doublet rate requires output feedback in LP2's construction. Any additive stream c = p + k
+with a keystream spread over the 29 differences has doublet rate 1/29 whatever the plaintext is
+(measured 0.03441, corpus 16.3 sigma below); key-side deletion and the duplicate-drift shape
+stay at that floor; hard plaintext deletion lands at zero doublets against the corpus's 86. Both
+skip relations (burn one draw, burn two) reproduce the corpus at the rig's strength (0.00608, z
++0.91 and +0.83) with fitted suppression in the low 0.80s, so the statistic validates the family
+in flight and cannot choose between them.
+
+- reproduces: `analysis/lane_778_family_doublet_floor.py`, `analysis/lane_778_family_doublet_floor.json`, `analysis/lane_779_relation_fits.py`, `analysis/lane_779_relation_fits.json`
+- boundary: Why established. The floor is arithmetic and then measured three ways on a corpus-length plaintext with the rig's own reducer; the exclusions come from opposite directions (above the corpus for deletion on the key side, below it for hard deletion on the plaintext side); the fits are a suppression grid compared with the 0.827 the inversion measured by an independent route. What it settles: the family the two sweeps search is the family the corpus requires, and the shapes without feedback are out. What it does not settle: whether the feedback skips a key draw or drops the plaintext symbol - both leave the same rate and differ only in alignment, so the separation has to come from the plaintext score. That is the honest limit of a one-statistic test, and it is stated as a limit rather than hidden. related: EXP-691, EXP-692, K-INST-327, K-INST-334.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

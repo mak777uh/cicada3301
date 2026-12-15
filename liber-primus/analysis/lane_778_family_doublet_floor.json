@@ -1,0 +1,32 @@
+{
+ "corpus": {
+  "doublets": 86,
+  "rate": 0.00663836356619066
+ },
+ "cells": [
+  {
+   "family": "additive (c = p + k)",
+   "rate": 0.034410909558728935,
+   "sd": 0.0017027014262526905,
+   "z_vs_corpus": -16.31087257245104,
+   "ratio": 0.1929145044789065
+  },
+  {
+   "family": "additive + duplicate drift",
+   "rate": 0.03446751575968095,
+   "sd": 0.0015519583171966556,
+   "z_vs_corpus": -17.93163636234692,
+   "ratio": 0.19259767986980994
+  },
+  {
+   "family": "Variant A (skip on repeat)",
+   "rate": 0.006199665508812556,
+   "sd": 0.0006735917267754362,
+   "z_vs_corpus": 0.651281837260982,
+   "ratio": 1.0707615687902055
+  }
+ ],
+ "reps": 300,
+ "supp": 0.827,
+ "verdict": "The additive family cannot produce this corpus. A random29 keystream gives a ciphertext doublet rate of 0.03441 over 300 streams (sd 0.00170), which is 1/29 as the arithmetic says, and the corpus sits 16 sigma below it - not a shortfall any key can close, because the plaintext's difference masses sum to one and a keystream spread over all 29 differences multiplies them back up to 1/29. Allowing the duplicate-based drift the pair relation admits changes nothing (0.03447, z -18). Variant A, which is the only one of the three that reacts to what it just emitted, lands at 0.00620 against the corpus's 0.00664 (z +0.65). So the doublet rate alone decides the relation a decoder must use: a sweep of the first two families cannot return the corpus however many seeds it covers, and the shape that can is the output-feedback skip the project already has an encoder for."
+}

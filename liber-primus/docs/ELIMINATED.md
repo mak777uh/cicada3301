@@ -807,5 +807,14 @@ positions periodic in a way a key period would explain?
 - **EXP-688-PLAINTEXT-DOUBLET-BASELINE** — What is the doublet rate of a rune stream known to be plaintext, and what does that make of the corpus's
 deficit?
   → Ordinary writing is already depleted, and the corpus is depleted further
+- **EXP-690-COINCIDENCE-PROFILE** — Is the repeat rule about the neighbour only, or about a window - and does any deeper lag carry structure?
+  → Lag 1 is matched by the encoder to z +0.75 (corpus 0.00664, model 0.00612) and every deeper lag sits at the
+additive flat 0.0345
+- **EXP-691-ADDITIVE-FAMILY-FLOOR** — What doublet rate can the additive family produce, and is the corpus inside what any plaintext and key can
+give together?
+  → Additive gives 0.03441 (sd 0.00170, corpus 16.3 sigma below); additive with duplicate drift gives 0.03447
+(17.9 sigma below); the feedback encoder at supp 0.827 gives 0.00620 against the corpus's 0.00664 (z +0.65).
+So the additive family cannot produce this corpus for any plaintext or key, and the corpus requires a rule
+that reacts to the previously emitted rune
 
-Total: 228 eliminated or failed.
+Total: 230 eliminated or failed.

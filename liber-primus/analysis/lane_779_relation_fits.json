@@ -1,0 +1,149 @@
+{
+ "corpus_rate": 0.00663836356619066,
+ "reps": 200,
+ "rows": [
+  {
+   "family": "keyskip1 at rig supp",
+   "supp": 0.83,
+   "burn": 1,
+   "rate": 0.006079505982246237,
+   "sd": 0.0006128849427163083,
+   "z_vs_corpus": 0.9118474692289938
+  },
+  {
+   "family": "keyskip2 at rig supp",
+   "supp": 0.83,
+   "burn": 2,
+   "rate": 0.006077962176765727,
+   "sd": 0.0006716547480578611,
+   "z_vs_corpus": 0.8343593059460599
+  },
+  {
+   "family": "key deletion, every 2-th",
+   "supp": null,
+   "burn": null,
+   "rate": 0.03452720957159398,
+   "sd": 0.0016457285028157688,
+   "z_vs_corpus": -16.946201003195082
+  },
+  {
+   "family": "key deletion, every 3-th",
+   "supp": null,
+   "burn": null,
+   "rate": 0.034590891547664995,
+   "sd": 0.0016627103512547373,
+   "z_vs_corpus": -16.8114235653735
+  },
+  {
+   "family": "key deletion, every 5-th",
+   "supp": null,
+   "burn": null,
+   "rate": 0.0344245465071401,
+   "sd": 0.0015547452989689192,
+   "z_vs_corpus": -17.871855254604576
+  },
+  {
+   "family": "plaintext deletion (hard)",
+   "supp": null,
+   "burn": null,
+   "rate": 0.0,
+   "sd": 0.0,
+   "z_vs_corpus": 0.0
+  }
+ ],
+ "fits": {
+  "keyskip1": {
+   "supp": 0.8,
+   "rate": 0.007250096487842532,
+   "grid": [
+    [
+     0.5,
+     0.01754148977228869
+    ],
+    [
+     0.55,
+     0.016026630644538787
+    ],
+    [
+     0.6,
+     0.01455036665380162
+    ],
+    [
+     0.65,
+     0.012703589347742184
+    ],
+    [
+     0.7,
+     0.010972597452720957
+    ],
+    [
+     0.75,
+     0.00920494017753763
+    ],
+    [
+     0.8,
+     0.007250096487842532
+    ],
+    [
+     0.85,
+     0.005436125048243921
+    ],
+    [
+     0.9,
+     0.003703203396372057
+    ],
+    [
+     0.95,
+     0.0018255499807024315
+    ]
+   ]
+  },
+  "keyskip2": {
+   "supp": 0.8,
+   "rate": 0.007238517946738711,
+   "grid": [
+    [
+     0.5,
+     0.01768622153608645
+    ],
+    [
+     0.55,
+     0.01603627942879197
+    ],
+    [
+     0.6,
+     0.014668081821690467
+    ],
+    [
+     0.65,
+     0.012610961018911617
+    ],
+    [
+     0.7,
+     0.010908915476649942
+    ],
+    [
+     0.75,
+     0.009179853338479352
+    ],
+    [
+     0.8,
+     0.007238517946738711
+    ],
+    [
+     0.85,
+     0.005519104592821305
+    ],
+    [
+     0.9,
+     0.003651099961404863
+    ],
+    [
+     0.95,
+     0.0018583558471632574
+    ]
+   ]
+  }
+ },
+ "verdict": "The doublet rate requires feedback and cannot choose its implementation. Both skip relations reproduce the corpus at the strength the rig uses (0.00608 against 0.00664, z +0.91 and +0.83), and their fitted values land in the low 0.80s, consistent with the 0.827 the inversion measured by a different route. Every shape without feedback is excluded, on one side or the other: key-side deletion of every k-th key symbol stays at the additive floor (0.03442-0.03459, sixteen to eighteen sigma above the corpus), and hard plaintext-side deletion reaches the opposite extreme - it refuses the repeat every time, so it predicts 0 doublets where the corpus has 86, which one pass over the corpus rules out as decisively. What the statistic cannot do is separate the two ways of implementing the rule, skipping a key draw or dropping the plaintext symbol that would repeat: both remove the repeat and leave the same rate, and they differ only in alignment. That is exactly why the separation has to come from the plaintext score, and it is the honest limit of this measurement."
+}
