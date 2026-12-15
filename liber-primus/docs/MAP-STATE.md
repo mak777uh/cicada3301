@@ -4,19 +4,25 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **640** — bounded 144, established 391, open 34, superseded 65, unverified 6
+claims: **641** — bounded 145, established 391, open 34, superseded 65, unverified 6
 
-experiments: **546**
+experiments: **547**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -374,6 +380,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * Why bounded: the set is what this record can attribute to the puzzle from published accounts, and each number is used in its natural form - no offsets, no orderings other than the one stated, no two numbers mixed. A number printed where this record has not read, or the same number used after a permutation, is another hypothesis and prices at about a second per candidate. What it does say: 'the key is 3301', 'the year is the seed', 'the product in the URL is the keystream' - the three readings the primeness motif invites most directly - are excluded at the corpus's own construction. What it do…
 * **K-INST-385** — bounded negative: The one-fire cap does not degrade the repair-aware screen, it kills it: at the corpus's own length and suppression the encoder fires twice or more at 0.000712 of positions, so a period-40 stream of 12 956 runes contains a double fire with probability 0.9999, and under the screen's own hard letter mask the cap-1 decoder given the true key has no path beyond the first one - it died at rune 5 909 of 12 956. The sweep that rejected all 1 024 period-40 candidates would therefore have rejected its own true key, so it does not exclude the period-40 repair model; it measures the cap. Cap 3 reads 0.99…
   * Why this is an instrument row rather than a finding about the cipher: it says nothing about whether the block is a repaired stream, only that a negative on the repair model was taken with a screen that could not represent the model at the length it was tested at. What it settles: `K-INST-367`'s own caveat is not a restriction but a wall, and its price survives - the 0.025 s per candidate is true for cap 1 and becomes 0.020-0.028 s at cap 3 on the wrong keys a sweep spends its time on, because a wrong key dies within a handful of runes and pays numpy overhead rather than positions, which is al…
+* **K-INST-386** — bounded negative: The 1 336 959-key clock space is three minutes of the corrected screen, not a purchase: batched over 1 024 keys at cap 3 the screen costs 0.150 s per batch on the corpus stream, so 0.000147 s per key and 0.0545 hours serial (0.0045 hours on twelve threads), against the 7.35 hours the single-key price implied. The batched shape reproduces a plain dictionary recurrence and the single-key decoder to the last bit at caps 0 to 3, and its whole-stream verdict matches on every key. What the gate taught: the residue axis is cyclic, so an implementation that pads it instead of rolling forbids a fire f…
+  * Why this is the row `P4-CLOCK` needed. Its blocker was never the size of the space, it was that a null read with a blind or unfaithful instrument says nothing; `K-INST-366` gave the readability and `K-INST-385` gave the cap, and this gives the price, which is 3.3 minutes serial rather than 9.3 hours. What the number rests on: a wrong key dies within tens of runes under the hard letter mask - the mask is the screen's own formulation, and the batch price is an upper bound because each batch stops at its last survivor, so the figure cannot be too low through that route. What it does not settle, …
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -2265,6 +2273,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-385** [bounded]: The one-fire cap does not degrade the repair-aware screen, it kills it: at the corpus's own length and suppression the encoder fires twice or more at 0.000712 of positions, so a period-40 stream of 12 956 runes contains a double fire with probability 0.9999, and under the screen's own hard letter mask the cap-1 decoder given the true key has no path beyond the first one - it died at rune 5 909 of 12 956. The sweep that rejected all 1 024 period-40 candidates would therefore have rejected its own true key, so it does not exclude the period-40 repair model; it measures the cap. Cap 3 reads 0.99…
   * Why this is an instrument row rather than a finding about the cipher: it says nothing about whether the block is a repaired stream, only that a negative on the repair model was taken with a screen that could not represent the model at the length it was tested at. What it settles: `K-INST-367`'s own caveat is not a restriction but a wall, and its price survives - the 0.025 s per candidate is true for cap 1 and becomes 0.020-0.028 s at cap 3 on the wrong keys a sweep spends its time on, because a wrong key dies within a handful of runes and pays numpy overhead rather than positions, which is al…
   * evidence: `analysis/lane_834_fire_multiplicity.py`*, `analysis/lane_834_fire_multiplicity.json`*
+* **K-INST-386** [bounded]: The 1 336 959-key clock space is three minutes of the corrected screen, not a purchase: batched over 1 024 keys at cap 3 the screen costs 0.150 s per batch on the corpus stream, so 0.000147 s per key and 0.0545 hours serial (0.0045 hours on twelve threads), against the 7.35 hours the single-key price implied. The batched shape reproduces a plain dictionary recurrence and the single-key decoder to the last bit at caps 0 to 3, and its whole-stream verdict matches on every key. What the gate taught: the residue axis is cyclic, so an implementation that pads it instead of rolling forbids a fire f…
+  * Why this is the row `P4-CLOCK` needed. Its blocker was never the size of the space, it was that a null read with a blind or unfaithful instrument says nothing; `K-INST-366` gave the readability and `K-INST-385` gave the cap, and this gives the price, which is 3.3 minutes serial rather than 9.3 hours. What the number rests on: a wrong key dies within tens of runes under the hard letter mask - the mask is the screen's own formulation, and the batch price is an upper bound because each batch stops at its last survivor, so the figure cannot be too low through that route. What it does not settle, …
+  * evidence: `analysis/lane_835_batch_cap3.py`*, `analysis/lane_835_batch_cap3.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4703,6 +4714,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: analysis/lane_834_fire_multiplicity.py: plants of the corpus's own length at the corpus's own suppression with period-40 keys, the encoder's fire count recorded per printed position; a drift-modulo-period Viterbi extended to k fires at one position, legal only when each of the k rejected draws reproduces the previous printed symbol, run at cap 1, 2 and 3 under the screen's hard letter mask and under a soft floor; 40 plants for the fire rate and 4 for the decoding, with 24 decoy keys per plant ranked on clean prefixes; and a timing of both caps at corpus length, on the true key (worst case) an…
   * result: Encoder fire multiplicity over 40 plants of 12956 runes: {"0": 503721, "1": 14146, "2": 369, "3": 4, "4": 0, "5": 0} - fires per position 0.02802, double-fire rate 0.000712, so 9.22 double fires expected at corpus length and P(none) = 0.0001. Plant 834 carries 2 doubles; under the hard letter mask its cap-1 decoder died at rune 5909 (accuracy 0.9993 up to there) while cap 2 and cap 3 read 0.9994 of 12 956, and under a soft floor cap 1 kept 0.9955 after the double fire against 0.9994. Plants with no double fire: cap 1 reads 0.9993-0.9999, so the instrument is not blind. True key against 24 dec…
   * artifacts: `analysis/lane_834_fire_multiplicity.py`, `analysis/lane_834_fire_multiplicity.json`
+* **EXP-763-BATCH-CAP3** [pass] What does the cap-3 screen cost per key when it is batched over keys, and does the batched shape reproduce the single-key decoder exactly?
+  * method: analysis/lane_835_batch_cap3.py: the drift DP carried as a (K, L) array with the residue axis rolled rather than padded, k-fire legality as a conjunction over the k rejected draws; gated against two independent implementations - a plain dictionary recurrence with no rolls and no batching, and lane_834's single-key decoder - at caps 0 to 3 on an 80-rune segment, and against the same decoder's whole-stream survival verdict on 12 956 runes; then timed at K = 1 024 on the corpus stream, on a plant stream, and for one key read whole.
+  * result: Gate: the batched cap-3 screen equals a plain dictionary recurrence on an 80-rune segment at caps 1 to 3 (cap0: 0.0e+00, cap1: 0.0e+00, cap2: 0.0e+00, cap3: 0.0e+00; cap 0 both have no finite path) and equals the single-key decoder's whole-stream verdict for all eight keys at every cap; the padding variant that forbade the cyclic wrap failed exactly this check on the true key. Price at K = 1 024 on the corpus stream: 0.150 s per batch, so 0.000147 s per key, 1 336 959 keys = 0.0545 h serial (0.0045 h on twelve threads). Worst case, one key read to the last rune: 2.54 s, so a space in which ev…
+  * artifacts: `analysis/lane_835_batch_cap3.py`, `analysis/lane_835_batch_cap3.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

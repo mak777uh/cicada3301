@@ -6,7 +6,7 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
-| 1 | `P4-CLOCK` | 0.6 | 4.92 | maybe | measured |
+| 1 | `P4-CLOCK` | 0.1 | 30.00 | maybe | measured |
 | 2 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
 | 3 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
 | 4 | `P6-C17` | 3.0 | 0.33 | no | estimate |
@@ -28,7 +28,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 
 | item | hours | score |
 |---|---|---|
-| `P4-CLOCK` | 0.6 | 4.92 |
+| `P4-CLOCK` | 0.1 | 30.00 |
 | `P11-LEAN` | 0.5 | 4.00 |
 | `P13-KEYSEARCH` | 1.0 | 3.00 |
 | `P10-GPU` | 12.0 | 0.17 |
@@ -67,16 +67,18 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **What it buys.** A named bounded space that has never been read end to end with the current instrument; either a hit or a closure with measured power.
 
-**Cost.** 0.6 h — measured 2026-12-16: 0.020 s per candidate key at cap 3 on this host, so the 1 336 959-key space is 0.61 h on twelve threads and 7.35 h serial (EXP-762). Was blocked on two things and both are now closed - the null is readable because a DP carrying key drift and the last emitted symbol reads 99.9 per cent of a plant at a known key (K-INST-366), and the cheap screen is sound at corpus length only at a cap of three fires per position (K-INST-385), which it now carries. The price is for one corpus-length stream per key, the convention the probe and P13 both use; a sweep that applies each key to the unread pages separately multiplies it by the page count, and that price is not measured here.
+**Cost.** 0.1 h — measured 2026-12-16: the cap-3 screen is 0.150 s per 1 024-key batch, so the whole 1 336 959-key space is 0.0545 h serial and 0.0045 h on twelve threads (EXP-763, K-INST-386) - 3.3 minutes of compute, and the 0.1 h is the family wiring and the modelling decision that the screen cannot make. Worst case if every key were read whole: 942 h, which no sweep pays. Was blocked on an unreadable null and an unpriced screen; both closed (K-INST-366, K-INST-385).
 
 **The probe that decides it** (done). Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min.
 
 **How it gets cheaper.**
-- C kernel for the dense screen, Python only on survivors
-- one null per family, not per offset
-- checkpoint per family so the lane can be stopped
+- batch 1 024 keys per solver step: the batch axis is the only axis that matters, and the residue axis is 40 wide
+- roll the residue axis, never pad it: the drift is cyclic mod the period, and padding loses the true key's path
+- cap the fires at three per position, which corpus-length plants require (K-INST-385)
+- stop a batch when its last key dies, so the price is what a sweep pays rather than what a survivor pays
+- checkpoint per family so the lane can be stopped and resumed
 
-**Evidence it rests on.** `analysis/lane_834_fire_multiplicity.json`, `analysis/map-ledger.jsonl`
+**Evidence it rests on.** `analysis/lane_834_fire_multiplicity.json`, `analysis/lane_835_batch_cap3.json`, `analysis/map-ledger.jsonl`
 
 ## 2. Poll Lean every cycle and give each surviving construction the lemma it needs
 

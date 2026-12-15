@@ -1,5 +1,5 @@
 {
- "written_at": "2026-12-15T14:30:10Z",
+ "written_at": "2026-12-15T14:38:25Z",
  "lanes": {
   "WEB": {
    "cursor": null,
@@ -14,7 +14,7 @@
    "workers": 12,
    "best_pmax": 7.670723299260088,
    "claim_bar": 7.6342,
-   "checkpoint_age_s": 32362.7,
+   "checkpoint_age_s": 32858.0,
    "candidate_file": true
   },
   "LEAN": {
@@ -32,7 +32,7 @@
   "workers": 12,
   "best_pmax": 7.670723299260088,
   "claim_bar": 7.6342,
-  "checkpoint_age_s": 32362.7,
+  "checkpoint_age_s": 32858.0,
   "candidate_file": true
  },
  "candidate_signature": {
@@ -44,8 +44,8 @@
  "decision": {
   "id": "P4-CLOCK",
   "lane": "HARDWARE",
-  "score": 4.92,
-  "hours": 0.61,
+  "score": 30.0,
+  "hours": 0.1,
   "yields_reading": "maybe",
   "probe": "Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measur",
   "probe_status": "done"

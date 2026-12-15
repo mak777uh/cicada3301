@@ -1,0 +1,62 @@
+{
+ "period": 40,
+ "length": 12956,
+ "cap": 3,
+ "supp": 0.807,
+ "plant_doubles": 2,
+ "gate_cap_equality": {
+  "cap0": {
+   "segment_length": 80,
+   "segment_brute_vs_batched_max_abs_difference": null,
+   "segment_same_finite_pattern_brute": true,
+   "segment_brute_vs_lane834_max_abs_difference": null,
+   "whole_stream_survivors": 0,
+   "whole_stream_lane834_vs_batched_on_survivors": null,
+   "whole_stream_death_agrees_with_lane834": true
+  },
+  "cap1": {
+   "segment_length": 80,
+   "segment_brute_vs_batched_max_abs_difference": 0.0,
+   "segment_same_finite_pattern_brute": true,
+   "segment_brute_vs_lane834_max_abs_difference": 0.0,
+   "whole_stream_survivors": 0,
+   "whole_stream_lane834_vs_batched_on_survivors": null,
+   "whole_stream_death_agrees_with_lane834": true
+  },
+  "cap2": {
+   "segment_length": 80,
+   "segment_brute_vs_batched_max_abs_difference": 0.0,
+   "segment_same_finite_pattern_brute": true,
+   "segment_brute_vs_lane834_max_abs_difference": 0.0,
+   "whole_stream_survivors": 1,
+   "whole_stream_lane834_vs_batched_on_survivors": 0.0,
+   "whole_stream_death_agrees_with_lane834": true
+  },
+  "cap3": {
+   "segment_length": 80,
+   "segment_brute_vs_batched_max_abs_difference": 0.0,
+   "segment_same_finite_pattern_brute": true,
+   "segment_brute_vs_lane834_max_abs_difference": 0.0,
+   "whole_stream_survivors": 1,
+   "whole_stream_lane834_vs_batched_on_survivors": 0.0,
+   "whole_stream_death_agrees_with_lane834": true
+  }
+ },
+ "gate_passes": true,
+ "price": {
+  "batch_keys": 1024,
+  "seconds_per_batch_corpus_stream": 0.15,
+  "seconds_per_key_corpus_stream": 0.000147,
+  "seconds_per_batch_plant_stream": 0.176,
+  "seconds_per_key_plant_stream": 0.000171,
+  "seconds_one_key_read_whole": 2.5373,
+  "clock_space_serial_hours_on_corpus_stream": 0.0545,
+  "clock_space_hours_on_12_threads": 0.0045,
+  "clock_space_serial_hours_if_every_key_read_whole": 942.28
+ },
+ "verdict": {
+  "statement": "The batched cap-3 screen agrees with two independent implementations at caps 0 to 3: on an 80-rune segment its scores equal a plain dictionary recurrence to the last bit ([None, 0.0, 0.0, 0.0]) and equal the single-key decoder's ([None, 0.0, 0.0, 0.0]), and on the whole stream its score is finite exactly for the keys the single decoder reads to the end ([True, True, True, True]). At K = 1 024 on the corpus stream it costs 0.150 s per batch, so 0.000147 s per key and 0.0545 hours for the 1 336 959-key clock space - 0.0045 hours on twelve threads. The worst case, one key read to the last rune, is 2.54 s, and if every key were read whole the space would be 942.3 hours; neither is what a sweep pays, because a wrong key dies within a handful of runes.",
+  "what_it_changes": "The price of `P4-CLOCK` was quoted from a single-key decoder whose wrong-key cost was measured on a plant stream, and it came out at 7.35 hours serial. Batched over 1 024 keys on the corpus stream and at the cap the instrument actually needs, the space is 0.05 hours serial and 0.00 hours on twelve threads, which is minutes. The reason is the one `K-INST-367` already gives and that the single-key price hid: a wrong key dies early, and batching makes its death cost a fraction of a batch step rather than a fraction of a Python loop.",
+  "caveat": "The corpus-stream price is measured on uniformly random keys, which is a proxy for the clock families rather than the families themselves; a family whose keystream keeps the letter path alive longer costs more, and the plant-stream figure (%.6f s per key) bounds that from above. The stream priced is one corpus-length stream per key, the convention the probe and P13 use - applying each key to each unread page separately multiplies the sweep by the page count. Cap 3 is carried here because it is the cap that survives corpus length, and the doubling of transition count that costs +14 per cent single-key costs less than that batched."
+ }
+}

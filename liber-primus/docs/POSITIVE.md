@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 640 claims, 546 experiments.
+Records: 641 claims, 547 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4948,6 +4948,19 @@ a sweep actually pays for (0.0198 s against 0.0174), which puts the 1 336 959-ke
 
 - reproduces: `analysis/lane_834_fire_multiplicity.py`, `analysis/lane_834_fire_multiplicity.json`
 - boundary: Why this is an instrument row rather than a finding about the cipher: it says nothing about whether the block is a repaired stream, only that a negative on the repair model was taken with a screen that could not represent the model at the length it was tested at. What it settles: `K-INST-367`'s own caveat is not a restriction but a wall, and its price survives - the 0.025 s per candidate is true for cap 1 and becomes 0.020-0.028 s at cap 3 on the wrong keys a sweep spends its time on, because a wrong key dies within a handful of runes and pays numpy overhead rather than positions, which is also why the corrected cap is only 14 per cent dearer. What the plant does not flatter: the trigram is built from the same text the plant comes from, so the decoders are helped; the decoy comparison is what keeps that honest, and there the ranking rule had to be stated to be measured - a candidate that dies is rejected rather than scored, and survivors are compared per position, because a hypothesis dying at rune 3 has run up only three runes of cost and a cumulative score ranks suicide above survival (the first version of this lane made exactly that error and put the true key last of 25). Not covered: a corpus plaintext more repetitive than this trigram fires more often, so 9.22 doubles at corpus length is a floor, and the 4 triples in 518 240 positions put 0.1 expected triples at corpus length, which is why cap 3 rather than cap 2 is the safe instrument. The period-40 repair model now stands unexcluded and unread, and the sweep that would read it is cheaper than the row it corrects. related: K-INST-366, K-INST-367, K-INST-371, EXP-729, EXP-737.
+
+**K-INST-386** · `bounded`
+
+The 1 336 959-key clock space is three minutes of the corrected screen, not a purchase: batched
+over 1 024 keys at cap 3 the screen costs 0.150 s per batch on the corpus stream, so 0.000147 s
+per key and 0.0545 hours serial (0.0045 hours on twelve threads), against the 7.35 hours the
+single-key price implied. The batched shape reproduces a plain dictionary recurrence and the
+single-key decoder to the last bit at caps 0 to 3, and its whole-stream verdict matches on every
+key. What the gate taught: the residue axis is cyclic, so an implementation that pads it instead
+of rolling forbids a fire from residue 39 to 0 and loses the true key its path.
+
+- reproduces: `analysis/lane_835_batch_cap3.py`, `analysis/lane_835_batch_cap3.json`
+- boundary: Why this is the row `P4-CLOCK` needed. Its blocker was never the size of the space, it was that a null read with a blind or unfaithful instrument says nothing; `K-INST-366` gave the readability and `K-INST-385` gave the cap, and this gives the price, which is 3.3 minutes serial rather than 9.3 hours. What the number rests on: a wrong key dies within tens of runes under the hard letter mask - the mask is the screen's own formulation, and the batch price is an upper bound because each batch stops at its last survivor, so the figure cannot be too low through that route. What it does not settle, and this is the honest state of the row: which stream the clock keys are applied to. The probe's convention is one corpus-length stream per key, which is what is priced here; a sweep that applies each key to each unread page separately, or that uses the families' own 900-symbol keystreams with the drift modulo 900 rather than 40, is a different and larger job - 22 times the state width at 900, which is still under a day but is not this measurement. So the queue's remaining work on the clock hypothesis is a modelling decision and a family wiring, not compute. related: K-INST-366, K-INST-367, K-INST-385, EXP-762, EXP-729.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
