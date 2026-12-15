@@ -1,0 +1,652 @@
+{
+ "runes": 12956,
+ "alphabets": 98,
+ "streams": 7,
+ "axes": {
+  "n": {
+   "fires": 316,
+   "axis": 600,
+   "plant_positions_read": 12956,
+   "plant_reads": true,
+   "plant_score": -31003.989284767347
+  },
+  "n2": {
+   "fires": 342,
+   "axis": 600,
+   "plant_positions_read": 12956,
+   "plant_reads": true,
+   "plant_score": -31006.402851481056
+  },
+  "triangular": {
+   "fires": 388,
+   "axis": 600,
+   "plant_positions_read": 12956,
+   "plant_reads": true,
+   "plant_score": -30998.92484301099
+  },
+  "primes": {
+   "fires": 342,
+   "axis": 600,
+   "plant_positions_read": 12956,
+   "plant_reads": true,
+   "plant_score": -30997.467683378185
+  },
+  "prime_gaps": {
+   "fires": 308,
+   "axis": 600,
+   "plant_positions_read": 12956,
+   "plant_reads": true,
+   "plant_score": -31004.67173747392
+  },
+  "totient": {
+   "fires": 362,
+   "axis": 600,
+   "plant_positions_read": 12956,
+   "plant_reads": true,
+   "plant_score": -31001.415397342662
+  },
+  "pi_n": {
+   "fires": 1106,
+   "axis": 1181,
+   "plant_positions_read": 787,
+   "plant_reads": false,
+   "plant_score": null
+  }
+ },
+ "unreadable_streams": [
+  "pi_n"
+ ],
+ "results": [
+  {
+   "alphabet": "identity",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/agrippa_occult_philosophy_book3_1651jf.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/blavatsky_secret_doctrine_v1.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/cicada_2012_2013_puzzle_texts.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/cicada_koans_and_lp_sections.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/cicada_pgp_messages.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/crowley_book_of_lies_clean.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/crowley_book_of_the_law_hermetic.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/crowley_liber777_clean.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/dante_inferno_cary.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/dante_inferno_longfellow.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/declaration_of_independence.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/emerson_essays_first_series.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/emerson_essays_second_series.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/homer_odyssey_butler.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/kjb_ecclesiastes.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/kjb_genesis.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/kjb_gospel_john.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/kjb_psalms.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/kjb_revelation.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/levi_history_of_magic.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/lovecraft_call_of_cthulhu.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/lovecraft_charles_dexter_ward.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/lovecraft_colour_out_of_space.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/lovecraft_dunwich_horror.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/lovecraft_mountains_madness.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/lovecraft_shunned_house.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/lp1_english_forward.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/lp1_english_reversed.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/mabinogion_vol1_guest_edwards_ed.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/magna_carta.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/manly_hall_initiates_flame.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/melville_moby_dick.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/plato_republic_jowett.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/poe_complete_works.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/poe_tales_vol2.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/shakespeare_hamlet.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/shakespeare_tempest.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada18/us_constitution.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/aesop_fables.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/arabian_nights_burton_v1.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/arabian_nights_lane.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/aristotle_nicomachean_ethics.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/bacon_novum_organum.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/bhagavad_gita_arnold.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/bible_douay_rheims.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/blavatsky_secret_doctrine_v2.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/bunyan_pilgrims_progress.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/carroll_sylvie_and_bruno.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/cervantes_don_quixote_ormsby.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/cicero_tusculan_disputations.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/dequincey_opium_eater.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/gibbon_decline_fall_v1.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/goethe_faust_taylor.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/gospel_of_buddha_carus.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/grimm_fairy_tales.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/herodotus_histories.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/hesiod_theogony_works.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/homer_iliad.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/kant_critique_pure_reason.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/kjb_ezekiel.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/kjb_isaiah.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/kjb_job.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/leibniz_theodicy.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/lucretius_nature_things.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/mahabharata_v1_ganguli.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/mill_on_liberty.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/milton_paradise_regained.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/nietzsche_twilight_idols.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/ovid_metamorphoses.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/ovid_metamorphoses_viii_xv.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/paine_age_of_reason.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/paine_common_sense.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/plato_symposium.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/plato_timaeus.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/schopenhauer_world_will.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/shelley_frankenstein.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/stoker_dracula.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/suetonius_twelve_caesars.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/tao_te_ching_legge.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/thucydides_peloponnesian_war.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/tyndale_new_testament.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/upanishads_hume.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/virgil_aeneid_dryden.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/virgil_aeneid_latin.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/armada19/voltaire_candide.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/mabinogion.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/runepoem_oe.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/runepoem_translit.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/self_reliance.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/solved_plaintext.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/thematic.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/welsh/welsh_mabinogion.stub.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/welsh/welsh_mabinogion.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  },
+  {
+   "alphabet": "data/keys/words_expanded.txt",
+   "read_to_end": 0,
+   "best_key": "n",
+   "best_score": null
+  }
+ ],
+ "total_decodes": 588,
+ "axis": 600,
+ "verdict": "6 of 7 integer streams have a plant that reads to the end at the axis they demand ({'n': 316, 'n2': 342, 'triangular': 388, 'primes': 342, 'prime_gaps': 308, 'totient': 362} fires), so the family could be run there; 588 decodes at axis 600, 0 of them keeping a letter path. Streams still unreadable even at their own axis: ['pi_n']."
+}

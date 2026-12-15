@@ -1,0 +1,90 @@
+{
+ "runes": 12956,
+ "corpus_doublets": 86,
+ "corpus_fires_implied": 359,
+ "corpus_fire_rate": 0.02770916949675826,
+ "streams": {
+  "n": {
+   "fires": 317,
+   "fire_rate": 0.024467428218585982,
+   "doublets": 82,
+   "forced_doublets": 82,
+   "longest_constant_run": 1,
+   "changes_at": 1.0,
+   "ratio_to_corpus_fires": 0.883008356545961
+  },
+  "n2": {
+   "fires": 354,
+   "fire_rate": 0.027323247916023464,
+   "doublets": 94,
+   "forced_doublets": 94,
+   "longest_constant_run": 2,
+   "changes_at": 0.9654959475106136,
+   "ratio_to_corpus_fires": 0.9860724233983287
+  },
+  "triangular": {
+   "fires": 375,
+   "fire_rate": 0.028944118555109602,
+   "doublets": 98,
+   "forced_doublets": 98,
+   "longest_constant_run": 2,
+   "changes_at": 0.9655731377846392,
+   "ratio_to_corpus_fires": 1.0445682451253482
+  },
+  "primes": {
+   "fires": 348,
+   "fire_rate": 0.02686014201914171,
+   "doublets": 92,
+   "forced_doublets": 92,
+   "longest_constant_run": 2,
+   "changes_at": 0.9996912389038981,
+   "ratio_to_corpus_fires": 0.9693593314763231
+  },
+  "prime_gaps": {
+   "fires": 315,
+   "fire_rate": 0.024313059586292065,
+   "doublets": 82,
+   "forced_doublets": 82,
+   "longest_constant_run": 3,
+   "changes_at": 0.955769972983404,
+   "ratio_to_corpus_fires": 0.8774373259052924
+  },
+  "totient": {
+   "fires": 403,
+   "fire_rate": 0.03110527940722445,
+   "doublets": 106,
+   "forced_doublets": 106,
+   "longest_constant_run": 3,
+   "changes_at": 0.9651099961404863,
+   "ratio_to_corpus_fires": 1.1225626740947074
+  },
+  "pi_n": {
+   "fires": 1105,
+   "fire_rate": 0.08528866934238963,
+   "doublets": 252,
+   "forced_doublets": 252,
+   "longest_constant_run": 36,
+   "changes_at": 0.11902740254727905,
+   "ratio_to_corpus_fires": 3.0779944289693595
+  },
+  "random": {
+   "fires": 340,
+   "fire_rate": 0.026242667489966037,
+   "doublets": 92,
+   "forced_doublets": 92,
+   "longest_constant_run": 3,
+   "changes_at": 0.9663450405248939,
+   "ratio_to_corpus_fires": 0.9470752089136489
+  },
+  "keytext(agrippa)": {
+   "fires": 360,
+   "fire_rate": 0.02778635381290522,
+   "doublets": 96,
+   "forced_doublets": 96,
+   "longest_constant_run": 3,
+   "changes_at": 0.9680432265534543,
+   "ratio_to_corpus_fires": 1.0027855153203342
+  }
+ },
+ "verdict": "Reproducing the corpus's law costs 340 fires for a random keystream; pi(n) demands 1105 fires - 3.1 times the corpus's 0.0277 per position - because it changes at only 0.119 of positions and its longest constant run is 36. So pi(n) is excluded by the fire budget before any decode: no alphabet, no sign and no alignment rescues a keystream that cannot change often enough to repair. Streams over twice the corpus rate: {'pi_n': 3.0779944289693595}."
+}

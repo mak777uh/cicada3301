@@ -4,25 +4,22 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **658** — bounded 141, established 394, open 51, superseded 66, unverified 6
+claims: **660** — bounded 141, established 396, open 51, superseded 66, unverified 6
 
-experiments: **560**
+experiments: **562**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 1 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-392 — analysis/lane_847_quagmire.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -933,6 +930,9 @@ Drifted:
 * **K-INST-392** [established]: A keyed alphabet wrapped round the key is closed for the alphabets the library can build: 98 alphabets x 104 keys = 10192 decodes, none keeping a letter path to the end, against plants that read all 12 956 positions. The class had no record in this ledger before, and the monoalphabetic exclusion does not reach it, because with the repair rule inside the swap the doublet count is suppressed whatever the alphabet.
   * Why the theorem did not cover it and why the grep mattered. An injective map cannot change how many neighbours are equal, so a swap after the key is excluded by K-STAT-20 - but that argument counts an un-suppressed stream. Under the repair rule the redraw triggers on the printed rune, so a swapped stream suppresses repeats exactly where an unswapped one would, 86 doublets is what comes out for *any* alphabet, and the alphabet is invisible to every statistic in the ledger at once: marginal uniform, 86 doublets, iid steps. Only a decode can see it, which is why this had to be a lane rather than…
   * evidence: `analysis/lane_847_quagmire.py`*, `analysis/lane_847_quagmire.json`*
+* **K-INST-393** [established]: The integer keys under a keyed alphabet are measured and closed: at the 600-cell axis their own plants demand (308-388 fires, reading 12 956 of 12 956), 588 decodes across 98 alphabets keep no letter path to the end. With K-INST-392 this closes the keyed-alphabet class for both libraries.
+  * The axis is the one the plant asks for, not the one the previous lane carried; that is what turns the 784 unreadable decodes of K-INST-392 into 588 measured ones plus one stream retired by argument (K-STAT-56). related: K-INST-392, K-STAT-56, K-STAT-20.
+  * evidence: `analysis/lane_848_alphabet_integer.py`*, `analysis/lane_848_alphabet_integer.json`*
 * **K-STAT-34** [superseded]: The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41 (z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a structure.
   * Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that do…
   * evidence: `analysis/lane_800_doublet_changepoints.py`*, `analysis/lane_800_doublet_changepoints.json`*, `docs/ELEPHANT-MAP.md`*, `analysis/lane_806_page_breaks.py`*
@@ -999,6 +999,9 @@ Drifted:
 * **K-STAT-55** [established]: The step stream is iid: under the chain reading the keystream is a one-time pad, and no search for structure in it can succeed. Eight 29x29 contingency tests over lags 1..8 reach at most z 0.40; the adjacent-equal rate is 0.03659 against 1/29 = 0.03448; and the stream does not compress against its own shuffles (8197 against 8193, z 0.68). The instruments are not blind: a Markov step at 0.25 self-transition gives z 587.0 and a period-37 step stream z 5160.3.
   * Why this belongs next to K-STAT-51 rather than in a footnote. The corpus's only law is the suppressed repeat - the printed rune avoids the previous printed rune with strength 0.813 and otherwise the stream is uniform - and this lane says the same is true one level down: the steps carry no memory either. Both readings predict it, so it does not choose between them, but it does bound what any screen can be. If the keystream is iid uniform and unknown, the cipher is a one-time pad and the book is unbreakable; the book is a puzzle, so the keystream must be *derivable* rather than merely random - …
   * evidence: `analysis/lane_845_step_iid.py`*, `analysis/lane_845_step_iid.json`*
+* **K-STAT-56** [established]: The integer keys under a keyed alphabet are closed as measurement, not coverage: six of the seven streams read their plants to the end at the axis they demand, and 588 decodes at that axis keep no letter path. The seventh, pi(n), is excluded by a class argument instead - it demands 3.1 times the corpus's fire rate because it changes at 0.119 of positions - which retires it without a decode.
+  * Two things worth keeping. First, the axis must be measured from the plant and never guessed: the previous lane's 520 cells was enough for the keytext keys and not for the integer ones, and guessing would have produced 784 negatives that meant nothing (this is the audit's recurring error, in the instrument rather than in the loader). Second, the fire rate is a *class filter*: the repair rule can only redraw if advancing the index changes the key, so a keystream with long constant runs is incapable of producing the corpus's 86 doublets at the corpus's 359 fires, whatever alphabet, sign or align…
+  * evidence: `analysis/lane_849_fire_budget.py`*, `analysis/lane_849_fire_budget.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4855,6 +4858,14 @@ Drifted:
   * method: analysis/lane_847_quagmire.py: one keyed alphabet per keytext in the library (the standard construction, keyword then the rest of the 29 runes) plus the identity, each inverted and applied to the canonical corpus so that sigma^-1(c) = p + k, then the cap-3 drift screen over the 96 keytext keys and 8 integer streams; plants enciphered with the repair rule inside the alphabet check that the pipeline reads a keyed-alphabet ciphertext.
   * result: 98 alphabets (the identity plus one keyed alphabet per keytext) x 104 keys = 10192 decodes, 0 of them keeping a letter path to the end of the 12 956-rune corpus, and the identity control reads 0 - so the earlier negatives for these keys are reproduced and the alphabets are the only new thing. Plants through the same sigma-inverse pipeline read [12956, 12956, 12956] of 12 956 positions with [354, 353, 376] fires, so a keyed alphabet would have been found. The 784 integer-key decodes are unreadable rather than negative: the same integer plant dies at [727] positions because its [1011] fires exc…
   * artifacts: `analysis/lane_847_quagmire.py`, `analysis/lane_847_quagmire.json`
+* **EXP-777-ALPHABET-INTEGER** [pass] Do the integer keys survive under a keyed alphabet once the drift axis is sized by their own plants rather than by the previous lane's 520 cells?
+  * method: analysis/lane_848_alphabet_integer.py: for each integer stream, encode English under the repair rule at the corpus's suppression, measure the fires it demands, set the axis to that number, confirm the plant reads to the end, then run all 98 alphabets against the streams whose plant reads.
+  * result: Six of seven integer streams have a plant that reads all 12 956 positions at the axis they demand (fires 308-388, axis 600), and 588 decodes at that axis keep no letter path to the end. The seventh, pi(n), fails its own plant at 1 181 cells, and the reason is structural: it changes at only 0.119 of positions with a longest constant run of 36, so under the repair rule it demands 1105 fires (0.0853 per position, 3.1 times the corpus's 0.0277) and would print 252 doublets against the corpus's 86. A random keystream demands 340 fires and a keytext 360, both at the corpus's rate.
+  * artifacts: `analysis/lane_848_alphabet_integer.py`, `analysis/lane_848_alphabet_integer.json`
+* **EXP-778-FIRE-BUDGET** [pass] Is the fire rate a keystream demands a class filter - can it exclude a stream that cannot repair, before any decode?
+  * method: analysis/lane_849_fire_budget.py: encode 12 956 letters of English under the repair rule (suppression 0.807, up to 200 retries) with each candidate keystream, count fires and printed doublets, and compare with the corpus's 359 fires and 86 doublets, with a random keystream and a keytext as reference points.
+  * result: Six of seven integer streams have a plant that reads all 12 956 positions at the axis they demand (fires 308-388, axis 600), and 588 decodes at that axis keep no letter path to the end. The seventh, pi(n), fails its own plant at 1 181 cells, and the reason is structural: it changes at only 0.119 of positions with a longest constant run of 36, so under the repair rule it demands 1105 fires (0.0853 per position, 3.1 times the corpus's 0.0277) and would print 252 doublets against the corpus's 86. A random keystream demands 340 fires and a keytext 360, both at the corpus's rate.
+  * artifacts: `analysis/lane_849_fire_budget.py`, `analysis/lane_849_fire_budget.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

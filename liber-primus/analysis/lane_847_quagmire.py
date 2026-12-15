@@ -52,6 +52,17 @@ def keyed_alphabet(keyword):
     return np.asarray(seen + rest, dtype=np.int64)
 
 
+def alphabets_of():
+    """The identity, then one keyed alphabet per keytext in the library, built from its first distinct letters."""
+    out = [("identity", np.arange(N, dtype=np.int64))]
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "keys", "**", "*.txt"), recursive=True)):
+        ks = letters(path)
+        if len(ks) < 40:
+            continue
+        out.append((os.path.relpath(path, ROOT), keyed_alphabet([x % N for x in ks[:KEYWORD]])))
+    return out
+
+
 def integer_streams(n):
     idx = np.arange(1, n + 1, dtype=np.int64)
     out = {"n": idx, "n2": idx ** 2 % N, "triangular": (idx * (idx + 1) // 2) % N}
@@ -82,13 +93,8 @@ def main():
     arr = np.asarray(runes, dtype=np.int64)
 
     # alphabets: the identity, then one per keytext, built from its first distinct letters
-    alphabets = [("identity", np.arange(N, dtype=np.int64))]
+    alphabets = alphabets_of()
     files = sorted(glob.glob(os.path.join(ROOT, "data", "keys", "**", "*.txt"), recursive=True))
-    for path in files:
-        ks = letters(path)
-        if len(ks) < 40:
-            continue
-        alphabets.append((os.path.relpath(path, ROOT), keyed_alphabet([x % N for x in ks[:KEYWORD]])))
 
     # keys: the keytext library and the integer streams
     keys = []

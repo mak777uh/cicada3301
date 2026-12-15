@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 658 claims, 560 experiments.
+Records: 660 claims, 562 experiments.
 
 ## 0. Recorded by experiments
 
@@ -917,6 +917,15 @@ suppressed whatever the alphabet.
 - reproduces: `analysis/lane_847_quagmire.py`, `analysis/lane_847_quagmire.json`
 - boundary: Why the theorem did not cover it and why the grep mattered. An injective map cannot change how many neighbours are equal, so a swap after the key is excluded by K-STAT-20 - but that argument counts an un-suppressed stream. Under the repair rule the redraw triggers on the printed rune, so a swapped stream suppresses repeats exactly where an unswapped one would, 86 doublets is what comes out for *any* alphabet, and the alphabet is invisible to every statistic in the ledger at once: marginal uniform, 86 doublets, iid steps. Only a decode can see it, which is why this had to be a lane rather than an argument. The honest gap the lane leaves: the 784 integer-key decodes are unreadable, not negative, because those keystreams force more fires than the drift axis holds (the integer plant dies at 727 of 12 956 with 1011 fires against an axis of 520) - so the integer half needs its own run at a per-key drift budget. Alphabets outside the keyword construction (an arbitrary permutation is 29! and unreachable) remain open, which is the same sentence the community's topic ends on. related: K-STAT-20, K-STAT-51, K-INST-390, K-EXT-20.
 
+**K-INST-393** · `established`
+
+The integer keys under a keyed alphabet are measured and closed: at the 600-cell axis their own
+plants demand (308-388 fires, reading 12 956 of 12 956), 588 decodes across 98 alphabets keep no
+letter path to the end. With K-INST-392 this closes the keyed-alphabet class for both libraries.
+
+- reproduces: `analysis/lane_848_alphabet_integer.py`, `analysis/lane_848_alphabet_integer.json`
+- boundary: The axis is the one the plant asks for, not the one the previous lane carried; that is what turns the 784 unreadable decodes of K-INST-392 into 588 measured ones plus one stream retired by argument (K-STAT-56). related: K-INST-392, K-STAT-56, K-STAT-20.
+
 **K-STAT-39** · `established`
 
 The doublet gap series carries no serial structure once page breaks are handled: of the 85 gaps
@@ -1099,6 +1108,17 @@ Markov step at 0.25 self-transition gives z 587.0 and a period-37 step stream z 
 
 - reproduces: `analysis/lane_845_step_iid.py`, `analysis/lane_845_step_iid.json`
 - boundary: Why this belongs next to K-STAT-51 rather than in a footnote. The corpus's only law is the suppressed repeat - the printed rune avoids the previous printed rune with strength 0.813 and otherwise the stream is uniform - and this lane says the same is true one level down: the steps carry no memory either. Both readings predict it, so it does not choose between them, but it does bound what any screen can be. If the keystream is iid uniform and unknown, the cipher is a one-time pad and the book is unbreakable; the book is a puzzle, so the keystream must be *derivable* rather than merely random - and what remains is to find the derivation, not to detect it. That is why the remaining instruments in P14-CHAIN and P13-KEYSEARCH are comparisons against named families, and why a statistical handle on the key is not on the list: there is none to have. The one thing this does not cover is a keystream that is a permutation of a structured stream - the shuffle destroys order but not the multiset - which is why the comparison screen (K-STAT-53, K-STAT-54) is the instrument that matters and this lane is its bound, not its replacement. related: K-STAT-51, K-STAT-52, K-STAT-53, K-STAT-54.
+
+**K-STAT-56** · `established`
+
+The integer keys under a keyed alphabet are closed as measurement, not coverage: six of the
+seven streams read their plants to the end at the axis they demand, and 588 decodes at that axis
+keep no letter path. The seventh, pi(n), is excluded by a class argument instead - it demands
+3.1 times the corpus's fire rate because it changes at 0.119 of positions - which retires it
+without a decode.
+
+- reproduces: `analysis/lane_849_fire_budget.py`, `analysis/lane_849_fire_budget.json`
+- boundary: Two things worth keeping. First, the axis must be measured from the plant and never guessed: the previous lane's 520 cells was enough for the keytext keys and not for the integer ones, and guessing would have produced 784 negatives that meant nothing (this is the audit's recurring error, in the instrument rather than in the loader). Second, the fire rate is a *class filter*: the repair rule can only redraw if advancing the index changes the key, so a keystream with long constant runs is incapable of producing the corpus's 86 doublets at the corpus's 359 fires, whatever alphabet, sign or alignment is applied. Measured: pi(n) needs 1 105 fires (0.0853 per position) with a longest constant run of 36 and would print 252 doublets; a random keystream needs 340 (0.0262) and a keytext 360 (0.0278), so the filter leaves the live families alone. The cheapest version of the rule for future lanes: before decoding a candidate, ask whether its fire rate is within noise of 0.0277. related: K-INST-392, K-STAT-41, K-STAT-51, K-INST-335.
 
 ## 2. The doublet deficit and what repairs it
 
