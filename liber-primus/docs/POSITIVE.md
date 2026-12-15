@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 696 claims, 575 experiments.
+Records: 701 claims, 576 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1300,6 +1300,32 @@ doublet there 1/29 of the time
 
 - reproduces: `analysis/lane_865_long_lag_coverage.py`, `analysis/lane_865_long_lag_coverage.json`
 - boundary: A stronger statement than the boundary count of `K-STAT-71`, and paid for by a fifth audit's suggestion. A filter that restarts resets its comparison, so the first position of each unit carries a doublet at 1/29 = 3.45 %; the corpus carries 0.66 % overall. Measured at three scales: word openings 25 of 3 179 = 0.786 % (a restart would give about 110), line openings 4 of 594, page openings 0 of 54. So V-DELETE and every transition-rule semantic inherit continuity across words, lines and pages, and no layout-reset variant of the encoder needs testing.
+
+**K-STAT-79** · `established`
+
+There is no seam in the ciphertext's intensity: the doublet, F and step rates are constant over
+all 12 956 runes, and an edge that switched the repair off would have been found to within 25
+runes wherever it sat
+
+- reproduces: `analysis/lane_868_doublet_boundary_scan.py`, `analysis/lane_868_doublet_boundary_scan.json`, `analysis/lane_867_segment_boundaries.py`, `analysis/lane_867_segment_boundaries.json`
+- boundary: The direct test of whether the book is one object. A Poisson likelihood-ratio scan over every split point at 25-rune spacing, on three channels, against 2 000 filtered-iid corpora of the same page structure. **Corpus.** Doublets: max LLR **2.37** at 4575, null mean 2.63 with p99 6.63 and maximum 8.82 over 2 000 draws, p 0.51. The F rune, the interrupter candidate: **2.04** at 650, null p99 6.45, maximum 10.83, p 0.65. Positions where the step stream repeats: **1.49** at 10 725, null p99 7.00, maximum 9.11, p 0.86. No channel reaches its null's median. **Power, which is the part that makes this a measurement rather than an absence.** A planted boundary that stops repairing at 3 000 reads LLR 45.2 and locates it at 3 000 exactly; at 6 000 it reads 55.1 and locates it at 6 025. A plant that moves s to 0.95 - a fourfold drop in doublet rate - reads 14.1 and 16.0, above the bar but with a location error of 75 and 975 runes. Plants at s 0.90 and 0.88, rate changes of 1.6x and 1.35x, read 1.7 to 6.4 and are invisible. So: an intensity edge of the kind that switches the repair off is excluded at every position; an edge that modulates s by less than about half could hide anywhere. **A negative that is not used.** The BIC-penalised piecewise-Poisson fit (`lane_867`) prefers four breaks on the corpus, but 74 of 200 null streams also prefer four and the corpus's likelihood gain of 10.42 sits below the null's maximum of 17.68, so the penalty is simply too weak to be evidence either way and no claim rests on it.
+
+**K-STAT-80** · `established`
+
+No page and no 1 000-3 000-rune stretch of the book has a rune distribution of its own, and the
+apparent excess evenness is the repair seen through a marginal fitted on the same runes
+
+- reproduces: `analysis/lane_870_page_alphabet.py`, `analysis/lane_870_page_alphabet.json`, `analysis/lane_871_region_alphabet.py`, `analysis/lane_871_region_alphabet.json`, `analysis/lane_873_balance_matched.py`, `analysis/lane_873_balance_matched.json`
+- boundary: If the book were assembled from pieces enciphered under different alphabets, a piece would carry its own frequencies. It does not. **Per page** (55 pages, 66 to 277 runes): worst chi- square 38.3 on 28 df, against a null maximum whose 95th and 99th percentiles over 500 matched draws are 55.2 and 60.6 - no page flags. **Per region**, windows of 1 000 / 2 000 / 3 000 runes at a quarter-length stride: maxima 34.9 / 31.3 / 28.5 against null maxima 47.9 / 46.8 / 47.5, p 1.00 at every scale. **The trap I walked into and out of.** `lane_871` first read as if every stretch were far too even (mean chi-square 22.8 / 20.3 / 18.9 against 28 df, z -3.3 to -3.7), which would have been a strong statement about a balanced keystream. Two artefacts produced it: the reference marginal was fitted on the same runes being tested, which deflates the statistic by about 1 - L/n, and the plants were scored against the corpus's marginal while carrying their own. With the marginal fitted separately on each sample the corpus reads 25.19 / 24.35 / 22.73 / 21.36 / 17.68 at 250-3 000 runes, inside an OTP-class plant at 25.91 / 25.25 / 23.81 / 21.69 / 20.04 (z between -0.92 and -0.14) and inside a shuffled-deck-keystream plant at 25.05 / 24.48 / 23.60 / 21.95 / 20.28 (z between -0.59 and +0.13). A permutation null that holds the multiset exactly fixed gives z -2.32 at 250 runes, and that deficit is the repair itself: forbidding repeats spreads symbols. So the evenness carries no signal, and the statistic has no power to separate the two keystream models either - both cover the corpus.
+
+**K-STAT-81** · `bounded`
+
+The uneven spacing of doublets is not a seam but a front-of-book effect: ac(1) 0.5069 in the
+first half against 0.1933 in the second, and collapsing the 3 140-3 852 stretch drops the whole-
+book figure from 0.3778 to 0.1748
+
+- reproduces: `analysis/lane_874_gap_robust.py`, `analysis/lane_874_gap_robust.json`
+- boundary: `K-STAT-62`'s anomaly is the only live signal the boundary hunt produced, so it matters where it lives. Against 2 000 filtered-iid draws: all 85 gaps ac(1) **0.3778** (null -0.0127 +- 0.1006, z 3.88, p 0.0005); drop the largest gap 0.2766 (z 2.83); drop the two largest 0.2549 (z 2.57); first half **0.5069** (z 3.85); second half 0.1933 (z 1.56); with the 712-rune desert collapsed to a single gap, 0.1748 (z 1.81, p 0.043). So the clustering is real, survives every leave-one-out, and sits mostly in the front half - it is not the fingerprint of a single outlier. But the *rate* is flat there (`K-STAT-79`), so this is not a piece of different intensity: it is the timing of the repairs inside one intensity. The three branches a fifth audit proposed for this - episodic s, far structure in the keystream steps, transcription - remain open, and `P24-SEGMENT-PREREG` is the instrument to separate them.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5217,6 +5243,23 @@ arithmetic-sequence families were read through the same gate
 
 - reproduces: `analysis/lane_862_instar_numbers.py`, `analysis/lane_829_documented_numbers.py`, `analysis/lane_816_keytext_repair.py`
 - boundary: `K-STAT-68` named lanes 841, 847, 848, 850, 851 and 852. The same `p < 26` gate and the same Latin-order model sit in `lane_816_keytext_repair`, which `lane_829_documented_numbers` reads through, so `E42` (thirteen arithmetic sequences as keystreams) and `E46` (documented integers as seeds) were also measured by a decoder that rejects its own true key. Both are void as negatives and both are owed a re-read: `E46`'s has been done (`K-STAT-74`, 90 derivations, 0 reads), `E42`'s is priced in `P19`.
+
+**K-INST-399** · `bounded`
+
+A dispersion test on the gaps between doublets cannot localize a mechanism boundary: it failed
+to see its own plant, so its empty result is not a negative
+
+- reproduces: `analysis/lane_869_mechanism_edges.py`, `analysis/lane_869_mechanism_edges.json`
+- boundary: The idea was to find a seam in the *mechanism* rather than the rate: split the book at every candidate point and compare the two halves on the index of dispersion of the gaps and on their serial correlation, with the gap order permuted for the null so that each side keeps its own multiset. With 85 gaps the dispersion is dominated by one or two long gaps: the null's 99th percentile of the maximum split difference is 478.3, and a plant built with genuinely bursty repair - s alternating between 0.7365 and 0.8785 every 500 runes, same mean rate, real memory - reads 334.7, under the bar. Only a plant that replaces a whole half with a lower rate flags (475.8). An instrument that cannot detect the effect it was built for cannot report its absence, so this lane supports no claim about mechanism seams; the mechanism question is carried by `K-STAT-81` and `P24` instead.
+
+**K-INST-400** · `bounded`
+
+With 86 doublets the localization of any boundary is bounded: a rate edge that removes the
+repair is excluded anywhere, one that changes the rate by less than about 2x is invisible, and 2
+000 runes is the shortest segment this data can resolve
+
+- reproduces: `analysis/lane_868_doublet_boundary_scan.json`, `analysis/lane_867_segment_boundaries.json`
+- boundary: The resolution limit, stated so that later negatives inherit it rather than rediscovering it. Detection (LLR above the null maximum of 8.82) and location error, from the plants of `lane_868`: s to 0.0 at 3 000 - LLR 45.2, error 0; at 6 000 - 55.1, error 25; s to 0.95 (4x fewer doublets) at 3 000 - 14.1, error 75; at 6 000 - 16.0, error 975; s to 0.90 (1.6x) - 2.9 and 1.7, not detected; s to 0.88 (1.35x) - 6.4 and 4.5, not detected. So the amplitude threshold sits between a 1.6x and a 4x change in the doublet rate, and the location of a marginal detection is worth only a few hundred runes. Since the doublet is the *only* trace the repair leaves, no amount of further work on this corpus raises that resolution - only a key can.
 
 **K-STAT-68** · `established`
 

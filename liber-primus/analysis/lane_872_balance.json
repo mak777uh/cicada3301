@@ -1,0 +1,137 @@
+{
+ "n": 12956,
+ "draws": 300,
+ "scales": [
+  250,
+  500,
+  1000,
+  2000,
+  3000
+ ],
+ "book": {
+  "chi2": 0.0,
+  "null_mean": 26.42,
+  "null_sd": 7.49,
+  "z": -3.52
+ },
+ "observed": {
+  "250": {
+   "mean_chi2": 25.19,
+   "windows": 51,
+   "null_mean": 26.43,
+   "null_sd": 0.96,
+   "z": -1.3,
+   "p_lower": 0.09
+  },
+  "500": {
+   "mean_chi2": 24.35,
+   "windows": 25,
+   "null_mean": 26.46,
+   "null_sd": 1.45,
+   "z": -1.45,
+   "p_lower": 0.077
+  },
+  "1000": {
+   "mean_chi2": 22.73,
+   "windows": 12,
+   "null_mean": 26.47,
+   "null_sd": 2.25,
+   "z": -1.67,
+   "p_lower": 0.027
+  },
+  "2000": {
+   "mean_chi2": 21.36,
+   "windows": 6,
+   "null_mean": 26.36,
+   "null_sd": 3.22,
+   "z": -1.55,
+   "p_lower": 0.043
+  },
+  "3000": {
+   "mean_chi2": 17.68,
+   "windows": 4,
+   "null_mean": 26.4,
+   "null_sd": 4.09,
+   "z": -2.13,
+   "p_lower": 0.003
+  }
+ },
+ "plants": {
+  "uniform_key": {
+   "250": {
+    "mean_chi2": 29.08,
+    "z_vs_null": 2.77
+   },
+   "500": {
+    "mean_chi2": 27.93,
+    "z_vs_null": 1.02
+   },
+   "1000": {
+    "mean_chi2": 32.27,
+    "z_vs_null": 2.58
+   },
+   "2000": {
+    "mean_chi2": 35.85,
+    "z_vs_null": 2.95
+   },
+   "3000": {
+    "mean_chi2": 41.13,
+    "z_vs_null": 3.6
+   },
+   "book": 66.72
+  },
+  "deck_key": {
+   "250": {
+    "mean_chi2": 27.0,
+    "z_vs_null": 0.59
+   },
+   "500": {
+    "mean_chi2": 26.2,
+    "z_vs_null": -0.18
+   },
+   "1000": {
+    "mean_chi2": 27.92,
+    "z_vs_null": 0.64
+   },
+   "2000": {
+    "mean_chi2": 28.56,
+    "z_vs_null": 0.68
+   },
+   "3000": {
+    "mean_chi2": 29.97,
+    "z_vs_null": 0.87
+   },
+   "book": 43.49
+  },
+  "deck_key_sub": {
+   "250": {
+    "mean_chi2": 27.47,
+    "z_vs_null": 1.08
+   },
+   "500": {
+    "mean_chi2": 28.26,
+    "z_vs_null": 1.24
+   },
+   "1000": {
+    "mean_chi2": 32.25,
+    "z_vs_null": 2.57
+   },
+   "2000": {
+    "mean_chi2": 32.45,
+    "z_vs_null": 1.89
+   },
+   "3000": {
+    "mean_chi2": 37.78,
+    "z_vs_null": 2.78
+   },
+   "book": 62.83
+  }
+ },
+ "solved_control": {
+  "n": 1769,
+  "book_chi2": 0.0,
+  "df": 28,
+  "mean_chi2_L250": 30.58,
+  "windows": 7
+ }
+}

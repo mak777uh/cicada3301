@@ -1,0 +1,180 @@
+{
+ "n": 12956,
+ "draws": 2000,
+ "step": 25,
+ "channels": {
+  "doublets": {
+   "max_llr": 2.37,
+   "at": 4575,
+   "top": [
+    {
+     "at": 4575,
+     "llr": 2.37
+    },
+    {
+     "at": 4550,
+     "llr": 2.29
+    },
+    {
+     "at": 4375,
+     "llr": 2.26
+    },
+    {
+     "at": 4525,
+     "llr": 2.21
+    },
+    {
+     "at": 4350,
+     "llr": 2.19
+    }
+   ],
+   "rate": 0.00664,
+   "events": 86,
+   "null_mean": 2.63,
+   "null_p99": 6.63,
+   "null_max": 8.82,
+   "p_upper": 0.5065
+  },
+  "F": {
+   "max_llr": 2.039,
+   "at": 650,
+   "top": [
+    {
+     "at": 650,
+     "llr": 2.04
+    },
+    {
+     "at": 12575,
+     "llr": 1.93
+    },
+    {
+     "at": 12400,
+     "llr": 1.8
+    },
+    {
+     "at": 525,
+     "llr": 1.76
+    },
+    {
+     "at": 12550,
+     "llr": 1.72
+    }
+   ],
+   "rate": 0.03535,
+   "events": 458,
+   "null_mean": 2.71,
+   "null_p99": 6.45,
+   "null_max": 10.83,
+   "p_upper": 0.6535
+  },
+  "step_equal": {
+   "max_llr": 1.49,
+   "at": 10725,
+   "top": [
+    {
+     "at": 10725,
+     "llr": 1.49
+    },
+    {
+     "at": 10750,
+     "llr": 1.47
+    },
+    {
+     "at": 10700,
+     "llr": 1.31
+    },
+    {
+     "at": 11000,
+     "llr": 1.26
+    },
+    {
+     "at": 10775,
+     "llr": 1.25
+    }
+   ],
+   "rate": 0.03365,
+   "events": 436,
+   "null_mean": 2.67,
+   "null_p99": 7.0,
+   "null_max": 9.11,
+   "p_upper": 0.863
+  }
+ },
+ "power": {
+  "null_max_used_as_bar": 8.82,
+  "plants": [
+   {
+    "s_after": 0.95,
+    "at": 3000,
+    "doublets": 44,
+    "max_llr": 14.087,
+    "found_at": 3075,
+    "detected": true,
+    "location_error": 75
+   },
+   {
+    "s_after": 0.95,
+    "at": 6000,
+    "doublets": 51,
+    "max_llr": 15.991,
+    "found_at": 6975,
+    "detected": true,
+    "location_error": 975
+   },
+   {
+    "s_after": 0.9,
+    "at": 3000,
+    "doublets": 52,
+    "max_llr": 2.919,
+    "found_at": 2825,
+    "detected": false,
+    "location_error": 175
+   },
+   {
+    "s_after": 0.9,
+    "at": 6000,
+    "doublets": 73,
+    "max_llr": 1.661,
+    "found_at": 12250,
+    "detected": false,
+    "location_error": 6250
+   },
+   {
+    "s_after": 0.88,
+    "at": 3000,
+    "doublets": 65,
+    "max_llr": 6.428,
+    "found_at": 525,
+    "detected": false,
+    "location_error": 2475
+   },
+   {
+    "s_after": 0.88,
+    "at": 6000,
+    "doublets": 71,
+    "max_llr": 4.459,
+    "found_at": 5925,
+    "detected": false,
+    "location_error": 75
+   },
+   {
+    "s_after": 0.0,
+    "at": 3000,
+    "doublets": 353,
+    "max_llr": 45.218,
+    "found_at": 3000,
+    "detected": true,
+    "location_error": 0
+   },
+   {
+    "s_after": 0.0,
+    "at": 6000,
+    "doublets": 260,
+    "max_llr": 55.074,
+    "found_at": 6025,
+    "detected": true,
+    "location_error": 25
+   }
+  ]
+ }
+}

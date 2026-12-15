@@ -1,0 +1,40 @@
+{
+ "n": 12956,
+ "draws": 400,
+ "1000": {
+  "L": 1000,
+  "windows": 48,
+  "max_chi2": 34.9,
+  "at": 10250,
+  "mean_chi2": 22.8,
+  "null_max_mean": 47.9,
+  "null_max_p95": 59.4,
+  "p_upper": 1.0,
+  "null_window_mean": 28.6,
+  "window_mean_z": -3.32
+ },
+ "2000": {
+  "L": 2000,
+  "windows": 22,
+  "max_chi2": 31.3,
+  "at": 0,
+  "mean_chi2": 20.3,
+  "null_max_mean": 46.8,
+  "null_max_p95": 57.8,
+  "p_upper": 1.0,
+  "null_window_mean": 30.8,
+  "window_mean_z": -3.68
+ },
+ "3000": {
+  "L": 3000,
+  "windows": 14,
+  "max_chi2": 28.5,
+  "at": 750,
+  "mean_chi2": 18.9,
+  "null_max_mean": 47.5,
+  "null_max_p95": 60.3,
+  "p_upper": 1.0,
+  "null_window_mean": 33.0,
+  "window_mean_z": -3.65
+ }
+}

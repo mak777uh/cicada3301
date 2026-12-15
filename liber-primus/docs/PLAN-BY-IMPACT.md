@@ -16,12 +16,13 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 8 | `P21-FRONTDOOR-STALENESS` | 1.5 | 1.33 | no | estimate |
 | 9 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 | maybe | estimate |
 | 10 | `P23-PAYLOAD-BYTES` | 3.0 | 1.00 | maybe | estimate |
-| 11 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
-| 12 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
-| 13 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 14 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 15 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 16 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 11 | `P24-SEGMENT-PREREG` | 2.0 | 1.00 | no | estimate |
+| 12 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
+| 13 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
+| 14 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 15 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 16 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 17 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -71,6 +72,7 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P15-OLP` | 0.5 h | Fetch their facts page and diff its claim list against ours. 20 min. |
 | `P20-LOWER-TAIL-GATE` | 1.5 h | regenerate elephant-view.json with a lower_tail_p field on every max-z row and confirm the two arms of K-STAT-70 come out as measured. 20 min. |
 | `P21-FRONTDOOR-STALENESS` | 1.5 h | regenerate PROBLEM.json and show that its open list no longer contains a family the ledger marks eliminated. 20 min. |
+| `P24-SEGMENT-PREREG` | 2.0 h | fit K = 2 with the boundary free and report the profile likelihood over positions 500..12 456, against the same profile on 200 null streams. If the corpus curve is inside the null's envelope everywhere, the anomaly is not a boundary and the three causes shrink to transcription. 40 minutes. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P18-AUTOKEY-BEAM` | 3.0 h | Decode the audit's plant with beam 10^3 and 10^4 and report recovery; if 10^4 does not recover it, the lane is not worth its hours. 20 min. |
 | `P22-JAVA-LCG-SELFREF` | 3.0 h | run the LCG family alone (three constants, no string hash) through lane_859's decoder with its own plant. 30 min. |
@@ -238,7 +240,22 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_256_payload_period.py`, `analysis/audit-register.jsonl`
 
-## 11. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
+## 11. Ask the segmentation as a declared model with K regions and an amplitude, and score it against plants that put a boundary in
+
+**What it buys.** The rate channels are closed (`K-STAT-79`) and so are the marginal channels (`K-STAT-80`), but the timing of the repairs is not uniform (`K-STAT-62`, `K-STAT-81`: ac(1) 0.5069 in the first half against 0.1933 in the second). Scanning for an edge cannot use that, because a scan has no model and 86 events give it no resolution down to a few hundred runes. The discriminating question is a likelihood ratio between two declared models - one constant s, and s piecewise constant over K regions at a stated amplitude - with the boundaries estimated, the ratio calibrated on plants that really do have a boundary, and the three candidate causes (episodic s, far structure in the keystream steps, transcription) entered as separate predictions about where the boundaries should fall. It is cheap because the events are 85 numbers.
+
+**Cost.** 2.0 h — one lane: 85 event positions, a two-model likelihood with unknown boundaries, 2 000 calibrated draws, three plants
+
+**The probe that decides it** (pending). fit K = 2 with the boundary free and report the profile likelihood over positions 500..12 456, against the same profile on 200 null streams. If the corpus curve is inside the null's envelope everywhere, the anomaly is not a boundary and the three causes shrink to transcription. 40 minutes.
+
+**How it gets cheaper.**
+- reuse lane_868's filtered-iid generator and its plant builder, which already produce the four amplitudes
+- score with the empirical null of the likelihood ratio rather than a theoretical quantile, since 85 events are far from asymptotic
+- state the predicted boundary locations for each of the three causes before looking at the fitted ones
+
+**Evidence it rests on.** `analysis/lane_868_doublet_boundary_scan.py`, `analysis/lane_874_gap_robust.py`, `analysis/lane_869_mechanism_edges.py`, `analysis/lane_867_segment_boundaries.json`
+
+## 12. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
 
 **What it buys.** The third audit names both and neither is a small addition to an existing lane: the LCG needs the exact three-way combination Java uses and the string hash needs a seed pack assembled from the book's own text, gematria sums, the onion address, the PGP fingerprint and the koan phrases. Recording them as priced work rather than as a half-built sweep is the discipline two audits were spent learning.
 
@@ -252,7 +269,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_861_new_families.py`, `analysis/audit-register.jsonl`
 
-## 12. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
+## 13. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
 
 **What it buys.** K-STAT-68 shows the clock, quagmire, alphabet-integer and hash screens (and the keytext screen, already re-read and still empty) measured a decoder that returns -inf on its own true key. Their negatives are therefore not negatives. The repair exists and is certified (lane_859: plant rank 1 of 61), so what is owed is compute: the same families through lane_859.score_batch with plants rebuilt from solved-page runes rather than from letters().
 
@@ -267,7 +284,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_858_alphabet_power.json`, `analysis/lane_859_repaired_read.json`, `analysis/audit-register.jsonl`
 
-## 13. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 14. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -280,7 +297,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 14. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 15. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -293,7 +310,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 15. A GPU pass over the keystream spaces, if a device is ever attached
+## 16. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -310,7 +327,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 16. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 17. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

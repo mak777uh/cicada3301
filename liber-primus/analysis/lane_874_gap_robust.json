@@ -1,0 +1,50 @@
+{
+ "n": 12956,
+ "draws": 2000,
+ "doublets": 86,
+ "variants": {
+  "all": {
+   "observed": 0.3778,
+   "null_mean": -0.0127,
+   "null_sd": 0.1006,
+   "z": 3.88,
+   "p_upper": 0.0005
+  },
+  "drop_largest": {
+   "observed": 0.2766,
+   "null_mean": -0.0136,
+   "null_sd": 0.1025,
+   "z": 2.83,
+   "p_upper": 0.004
+  },
+  "drop_two_largest": {
+   "observed": 0.2549,
+   "null_mean": -0.0137,
+   "null_sd": 0.1046,
+   "z": 2.57,
+   "p_upper": 0.0065
+  },
+  "first_half": {
+   "observed": 0.5069,
+   "null_mean": -0.022,
+   "null_sd": 0.1373,
+   "z": 3.85,
+   "p_upper": 0.0
+  },
+  "second_half": {
+   "observed": 0.1933,
+   "null_mean": -0.0249,
+   "null_sd": 0.1395,
+   "z": 1.56,
+   "p_upper": 0.065
+  },
+  "desert_collapsed": {
+   "observed": 0.1748,
+   "null_mean": -0.0146,
+   "null_sd": 0.1045,
+   "z": 1.81,
+   "p_upper": 0.0425
+  },
+  "desert_collapsed_n_gaps": 85
+ }
+}

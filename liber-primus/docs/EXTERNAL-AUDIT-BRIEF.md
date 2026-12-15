@@ -189,6 +189,26 @@ Chain reading (§3.6, confirmed with χ² 801.4/784); image key hunt closed publ
 697 000 candidates, all negative); 1.24 billion decoder tests with 46/76 lanes null; a shared machine-checked ledger with distributed shards
 (`open-liber-primus`). See `docs/ELEPHANT-AUDIT-2026-12-16.md` §6a.
 
+### 4.6 No seam: the book is one object in every channel the ciphertext exposes
+We asked whether the 12 956 runes are one piece or several, because if the enciphering changed anywhere the boundary would be the most valuable
+fact in the file. Four channels, each with a null and with plants (`K-STAT-79`, `K-STAT-80`, `K-STAT-81`, `lane_867`-`lane_875`):
+
+| channel | corpus | null | power |
+|---|---|---|---|
+| change point in the doublet rate (scan at 25-rune spacing) | LLR 2.37 at 4575 | p99 6.63, max 8.82 over 2 000 draws | a planted repair-off boundary reads 45.2 and 55.1, located to 0 / 25 runes |
+| change point in the F rune's density | 2.04 at 650 | p99 6.45, max 10.83 | same scan |
+| change point in the step stream's repeat rate | 1.49 at 10 725 | p99 7.00, max 9.11 | same scan |
+| per-page / per-region rune distribution (55 pages, windows of 1 000-3 000) | worst page 38.3; region maxima 34.9 / 31.3 / 28.5 | page p99 60.6; region maxima 47.9 / 46.8 / 47.5 | a different alphabet order inside a stretch would read in the hundreds, as §3.6's running-key test does |
+
+So no piece of the book differs in intensity or in alphabet. The amplitude that could hide is stated, not implied: a rate change of less than
+about a factor of two, or a piece shorter than roughly 2 000 runes (`K-INST-400`), because the repair leaves exactly 86 traces and no more.
+
+The one real heterogeneity is *not* a seam: the spacing of those 86 traces is uneven, and unevenly so along the book — ac(1) 0.5069 in the
+first half against 0.1933 in the second, falling to 0.1748 once the 3 140-3 852 stretch is collapsed — while their *rate* is flat everywhere.
+That is the repair's timing varying inside one intensity, and three causes remain open for it (episodic s, far structure in the keystream
+steps, transcription), registered as `P24-SEGMENT-PREREG`. Two candidate signals raised during this hunt died on their own plants and are
+recorded as such (`K-INST-399` and the retraction inside `K-STAT-80`), so a later reader does not resurrect them.
+
 ---
 
 ## 5. What is **not** verified, and where auditors have already been wrong

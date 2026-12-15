@@ -157,6 +157,15 @@ was hoped for; the distinction is the reason the row was retired instead of anno
   widths, all 29 constant rune shifts, 4 channels - no stretch of 45 runes or more is in the clear (best −5.2797 against a same-family null
   of −5.2944 ± 0.1384) and no stretch of 120 runes or more is a relabelled or transposed English (`K-STAT-65`, `K-STAT-66`, `lane_857`), with
   plant power at both lengths. The bound is at segment resolution now, not at page resolution.
+- **Measured 2026-12-17, segments.** Whether the book is one object or several was asked directly, at the resolution the data allows
+  (`K-STAT-79`, `K-STAT-80`, `K-STAT-81`, `lane_867`-`lane_875`). No seam appears anywhere: the doublet, F and step rates are constant over
+  all 12 956 runes (max likelihood ratio 2.37 against a null whose maximum is 8.82) while a planted boundary that switches the repair off is
+  found to within 25 runes with a ratio of 45 to 55, and no page or 1 000-3 000-rune stretch carries a rune distribution of its own (worst
+  page 38.3 against a null 99th percentile of 60.6). Two candidate signals were raised during the hunt and both died: a "too flat" evenness
+  that was the marginal fitted on the same runes plus the repair itself, and a dispersion test that could not see its own plant
+  (`K-INST-399`). What survives is narrower: the *timing* of the repairs is uneven in the front half of the book (ac(1) 0.5069 against
+  0.1933) while their rate is flat, so the heterogeneity is inside one intensity rather than between pieces. The limit is arithmetic:
+  86 events do not resolve a segment shorter than about 2 000 runes or a rate change smaller than a factor of two (`K-INST-400`).
 - The stepping-rotor reading is a formulation with a cost, not a result. Its power is unmeasured, and until it is measured, no negative that
   comes from it means anything. The per-site screen that came before it is retracted, which is the reason to trust the ordering.
 
@@ -167,3 +176,6 @@ was hoped for; the distinction is the reason the row was retired instead of anno
     python3 analysis/lane_797_memory_one.py         # margins, bigrams against proper nulls, the windowed parabola
     python3 analysis/lane_798_repair_screen.py      # the plant that killed the 86-equation screen
     python3 analysis/lane_857_clear_windows.py      # is any *stretch* in the clear, or under a simpler method (K-STAT-65/66)
+    python3 analysis/lane_868_doublet_boundary_scan.py  # is there a seam in the intensity, and how big an edge would show (K-STAT-79)
+    python3 analysis/lane_873_balance_matched.py    # does any page or stretch carry its own alphabet (K-STAT-80)
+    python3 analysis/lane_874_gap_robust.py         # where the repair-timing anomaly actually sits (K-STAT-81)

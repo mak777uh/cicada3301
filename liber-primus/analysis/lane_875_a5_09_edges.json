@@ -1,0 +1,81 @@
+{
+ "n": 12956,
+ "draws": 2000,
+ "rate": 0.00664,
+ "page_slots_of_20": 1100,
+ "first20": {
+  "observed": 3,
+  "null_mean": 7.11,
+  "null_sd": 2.63,
+  "p_two_sided": 0.141
+ },
+ "last20": {
+  "observed": 10,
+  "null_mean": 7.6,
+  "null_sd": 2.79,
+  "p_two_sided": 0.474
+ },
+ "ten_longest_gaps": [
+  {
+   "start": 3140,
+   "length": 712,
+   "page": 13,
+   "offset_in_page": 207
+  },
+  {
+   "start": 8934,
+   "length": 662,
+   "page": 37,
+   "offset_in_page": 228
+  },
+  {
+   "start": 1038,
+   "length": 553,
+   "page": 5,
+   "offset_in_page": 92
+  },
+  {
+   "start": 3852,
+   "length": 537,
+   "page": 17,
+   "offset_in_page": 90
+  },
+  {
+   "start": 2740,
+   "length": 400,
+   "page": 12,
+   "offset_in_page": 80
+  },
+  {
+   "start": 1591,
+   "length": 390,
+   "page": 7,
+   "offset_in_page": 121
+  },
+  {
+   "start": 6756,
+   "length": 362,
+   "page": 28,
+   "offset_in_page": 229
+  },
+  {
+   "start": 10166,
+   "length": 342,
+   "page": 43,
+   "offset_in_page": 22
+  },
+  {
+   "start": 9596,
+   "length": 321,
+   "page": 40,
+   "offset_in_page": 196
+  },
+  {
+   "start": 4774,
+   "length": 301,
+   "page": 20,
+   "offset_in_page": 212
+  }
+ ],
+ "note": "counts are doublets at page-local positions 1..20 and at the last 20 positions of each page, compared with the same counts on filtered-iid streams split into the same page lengths"
+}
