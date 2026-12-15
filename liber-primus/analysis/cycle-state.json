@@ -1,5 +1,5 @@
 {
- "written_at": "2026-12-15T13:44:55Z",
+ "written_at": "2026-12-15T13:52:42Z",
  "lanes": {
   "WEB": {
    "cursor": null,
@@ -14,13 +14,13 @@
    "workers": 12,
    "best_pmax": 7.670723299260088,
    "claim_bar": 7.6342,
-   "checkpoint_age_s": 29647.5,
+   "checkpoint_age_s": 30113.7,
    "candidate_file": true
   },
   "LEAN": {
    "theorem_classes": 4,
-   "theorems": 73,
-   "theorems_pinned": 73
+   "theorems": 77,
+   "theorems_pinned": 77
   }
  },
  "hardware": {
@@ -32,7 +32,7 @@
   "workers": 12,
   "best_pmax": 7.670723299260088,
   "claim_bar": 7.6342,
-  "checkpoint_age_s": 29647.5,
+  "checkpoint_age_s": 30113.7,
   "candidate_file": true
  },
  "candidate_signature": {

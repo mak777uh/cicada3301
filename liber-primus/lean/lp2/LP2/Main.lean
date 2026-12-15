@@ -33,6 +33,7 @@ import LP2.Silent
 import LP2.SilentBound
 import LP2.DeletionIter
 import LP2.SilentJoin
+import LP2.TwoLayer
 
 namespace LP2
 
@@ -139,4 +140,8 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 #print axioms adjCount_silent_upper
 #print axioms silentPrint_join_bound
 #print axioms silent_incidence
+#print axioms adjCount_comp_injective
+#print axioms adjCount_silent_then_map
+#print axioms adjCount_comp_two_sublists
+#print axioms two_layer_incidence
 end LP2

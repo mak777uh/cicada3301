@@ -1,6 +1,8 @@
 LP2.adjCountFrom_head_le : Quot.sound, propext
 LP2.adjCountFrom_le_length : Quot.sound, propext
 LP2.adjCountFrom_sublist_bound : Quot.sound, propext
+LP2.adjCount_comp_injective : Quot.sound, propext
+LP2.adjCount_comp_two_sublists : Quot.sound, propext
 LP2.adjCount_cons_cons : none
 LP2.adjCount_delete_abs_le_one : Quot.sound, propext
 LP2.adjCount_delete_bounds : Quot.sound, propext
@@ -8,6 +10,7 @@ LP2.adjCount_delete_iter : Quot.sound, propext
 LP2.adjCount_eq_adjCountFrom_none : propext
 LP2.adjCount_map_of_injective : Quot.sound, propext
 LP2.adjCount_pair : none
+LP2.adjCount_silent_then_map : Quot.sound, propext
 LP2.adjCount_silent_upper : Quot.sound, propext
 LP2.any_plaintext_fits_corpus : Classical.choice, Quot.sound, corpus_all_lt._native.native_decide.ax_1_1, corpus_len._native.native_decide.ax_1_1, propext
 LP2.checkPeriodic_complete : Classical.choice, Quot.sound, propext
@@ -70,4 +73,5 @@ LP2.skipVal_shift_29 : skipVal_shift_29._native.native_decide.ax_1_1
 LP2.strictPrint_ne_of_doublet : propext
 LP2.strictPrint_noAdj : propext
 LP2.strict_keyskip_cannot_print_corpus : Classical.choice, Quot.sound, corpus_has_doublet._native.native_decide.ax_1_1, propext
+LP2.two_layer_incidence : Quot.sound, propext
 LP2.twolayer_strict_outer_ne : propext

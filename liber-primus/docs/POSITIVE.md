@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 637 claims, 543 experiments.
+Records: 638 claims, 544 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3458,6 +3458,18 @@ k-fold deletion bound already says what a sublist costs.
 
 - reproduces: `lean/lp2/LP2/SilentJoin.lean`, `lean/lp2/AXIOMS.txt`
 - boundary: Why this is a corollary and not the lemma the queue named. The queue asked for a count version of the join rule - 'a hidden join prints a doublet exactly when its neighbours agree' - because the local theorem could not be lifted by a fold. It does not have to be: `silentPrint_eq_filter` identifies the mechanism with `List.filter`, which is the general fact the local theorem was approximating, and `List.filter_sublist` hands the question to E50's bound. Four theorems, footprints propext (the identity) and propext plus Quot.sound (the three with Nat arithmetic). What it changes: the map's V-SILENT and V-DELETE rows now share one arithmetic test at 152 positions instead of two loose bounds, and any silent fit below 1.17 per cent of positions is excluded by arithmetic. What it does not do: the bound is on what silence can *destroy*; the other direction - printed doublets are at most one per hidden run, not one per hidden symbol - is the sharper bookkeeping that needs positions, and it stays in the queue rather than being claimed here.
+
+**K-INST-384** · `established`
+
+Composition buys a construction nothing. A sublist followed by an injective relabelling carries
+at most two more adjacent equal pairs per element in excess, so V-TWOLAYER inherits the same
+floor as the single-layer families: reaching the corpus's 86 doublets from the 389 English of
+its length carries needs at least 152 positions removed or silenced - 1.17 per cent of 12 956 -
+whatever layer sits on top. Two deletions in series are one sublist, so a second layer does not
+double the price; an injective substitution costs exactly zero.
+
+- reproduces: `lean/lp2/LP2/TwoLayer.lean`, `lean/lp2/AXIOMS.txt`
+- boundary: Why this was the missing piece rather than another bound. The record had three count facts proved separately and no statement about their composition: substitution is exactly neutral (`adjCount_map_of_injective`), deletion is bounded by two per removed position (`adjCount_delete_iter`), and silence is a filter, hence a sublist, hence the same bound (`silentPrint_join_bound`). A construction is allowed to use more than one of them, and until the bound was stated in the right variable - positions removed, not layers applied - there was no theorem to point at when a two-layer fit was proposed. Now there is, and the arithmetic is unchanged: 389 → 86 needs 152 positions. What it does not do: it is a bound on what a construction can destroy, not a discriminator that says which layer is which, so V-TWOLAYER remains a class that is constrained but not excluded - the remaining question is a statistic, not a count. It also does not cover a layer that is neither an injective relabelling nor a deletion: a nonlinear mixing, a transposition, or a keystream consumed with skips are outside this family by construction.
 
 ## 4. Refuted
 

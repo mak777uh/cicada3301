@@ -69,9 +69,13 @@ NEXT = [
      "the printed stream is `l.filter p`, `List.filter_sublist` makes that a sublist, and E50's k-fold bound does the rest. "
      "What remains is the other side of the same count - printed doublets at most one per hidden *run* rather than one per "
      "hidden symbol - which needs positions and would tighten what a threshold can produce, not what it can destroy"),
-    ("V-TWOLAYER", "`adjCount_comp` — the count after two constructions, as a function of each",
-     "composition is the one place where the proved pieces do not yet combine: substitution is exactly neutral, deletion is bounded, "
-     "and two applications of a bounded map is a bounded map only if the bound is stated in the right variable"),
+    ("V-TWOLAYER", "`adjCount_comp` — **proved** in `LP2/TwoLayer.lean`: composition in the right variable, and it buys "
+     "nothing - an injective relabelling costs zero, two deletions in series are one sublist, so the price stays two per "
+     "removed position rather than two per layer",
+     "the queue's third entry. `two_layer_incidence` puts V-TWOLAYER on the same 152-position floor as one-layer deletion, "
+     "so a two-layer fit below 1.17 per cent is excluded by arithmetic. What is left for this class is not a bound but a "
+     "discriminator: nothing here says which of the two layers is which, and that is a question for a statistic, not for a "
+     "count"),
     ("Plaintext-dependent feedback (autokey-class)", "`adjCount_feedback_injective` — a map whose action per position is injective given "
      "the prefix leaves the count where it was",
      "this is the family the corpus's own structure points at (doublet-regime clustering), and it is the only surviving class with no "
