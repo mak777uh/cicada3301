@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 623 claims, 526 experiments.
+Records: 625 claims, 529 experiments.
 
 ## 0. Recorded by experiments
 
@@ -928,6 +928,20 @@ statistical clean-up would produce.
 
 - reproduces: `analysis/lane_815_order_of_operations.py`, `analysis/lane_815_order_of_operations.json`, `analysis/lane_814_structure_power.json`
 - boundary: This supersedes K-STAT-42, whose arithmetic was right and whose scope was not: the 35-to-41-sigma exclusion of columnar reads and strides holds for those transforms as the last operation on the printed runes, not for the structural family in general. The reason is the same one that made the lag profile blind in the first place - a permutation of an iid stream is an iid stream - applied to the thinning instead of to the cipher. Consequences: (a) the pre-thinning family moves into the space that only a key or hidden-state hypothesis can test, which is what the repair-aware decoder is for; (b) it explains why the deficit is the only anomaly: it is the trace of the last operation, and everything before it is invisible by construction. Not covered: constructions whose disorder is applied after the thinning and is smaller than the ~12 per cent adjacency budget (K-STAT-42's dose-response still stands for those), and any construction that is unreadable even with its hidden state, which is C17's readability stage rather than a statistical question. related: EXP-735, EXP-736, K-STAT-41.
+
+**K-STAT-44** · `established`
+
+Neither of the two within-word echoes another lab keeps beside the adjacent-repeat deficit is a
+law of this corpus once the null is unconditional. The lag-5 equality excess is 82 of 1975 pairs
+(4.15 per cent) against 68.7 +- 8.2 under a global shuffle re-split by word lengths, z +1.63,
+and the excess decays monotonically from lag 2, which sits at 3.45 per cent = 1/29; the lag-6
+affine relation y = 24 - 2x is 60 of 1228 (4.89 per cent) against 42.7 +- 6.5, z +2.65, but it
+is one of 812 affine relations whose own maximum under the same null is +3.35 +- 0.40 against an
+observed maximum of +3.21, p = 0.60. The adjacent-repeat deficit therefore remains the only
+measured law of the object.
+
+- reproduces: `analysis/lane_254c_null.py`, `analysis/lane_821_lag6_affine_max.py`, `analysis/lane_821.json`
+- boundary: Why established: both statistics are decided by their own nulls rather than by a threshold, and the two nulls are the ones the earlier lanes named and did not run - the global shuffle that keeps the multiset, the word lengths and the absence of replacement (EXP-743, the gap EXP-254-LAGS wrote itself), and the maximum over the family rather than the per-relation expectation (EXP-744), which is the difference between 'an affine law exists' and 'an affine relation was chosen after looking at 812'. What this corrects is our own record as much as theirs: EXP-254-LAGS reproduced the lag-5 excess at z +3.61 against a within-word shuffle and explained the inflation in prose; the number under the right null is +1.63. What it does not do: it does not show their transcription, their page set or their S weighting are wrong, and it does not exclude a within-word structure that is not a lag or an affine relation - only the two they name, at the lags they name, on our transcription of the same 12 956 runes. Their affinely top family (y = 18 + 3x, y = 1 + 21x, y = 19 + 7x) sits at +2.8..+3.2, which is where 812 relations are expected to reach, so nothing there either.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -4740,6 +4754,19 @@ now carries 54 theorems, 46 of them kernel-only.
 
 - reproduces: `lean/lp2/LP2/Multiplicity.lean`, `lean/lp2/AXIOMS.txt`, `lean/lp2/README.md`, `analysis/lane_756_lean_axioms.py`
 - boundary: Why established. Proven, not argued, and the footprint is pinned in AXIOMS.txt so a later reader can see the proof rests on propext and Quot.sound alone - no Classical.choice, no native_decide. What it changes: the decoders' two-fire allowance is now a derivable bound rather than a tuned parameter, so a decoder allowing three is provably looser than the construction permits, and a decoder allowing one is provably incomplete for a key with adjacent repeats. The measured counterpart stays valuable on its own terms: EXP-730's repeated-key plant [3,3,7,11,11,11,19] at s = 0.95 fails at two fires and survives at three, matching its run of 11s. Not covered: the *number* of fires at a chain - this bounds multiplicity given a key, not the fire count of a corpus; and the boundary case where the encoder's attempt cap (40 redraws) truncates a chain, which the model includes and the theorem ignores because the cap does not change the congruence.
+
+**K-INST-377** · `established`
+
+The repair-aware screen's two-fire cap was too tight to read its own plants, and the reason is
+the chain law rather than a bug: a position fires k times only if k rejected draws each printed
+the previous symbol, so the multiplicity of a uniform keystream falls by 29 per step (measured
+344 / 14 / 1 at multiplicities 1 / 2 / 3 in a 372-fire plant, against 344 / 11.9 / 0.48
+predicted). A cap of two therefore cannot represent about one plant in two, and the first clock
+sweep - 1 337 014 timestamps, 0 survivors past 256 runes - was correctly refused by its own
+gate. At cap 3 all three plants survive every stage and the sweep becomes readable.
+
+- reproduces: `analysis/lane_822_plant_diagnosis.py`, `analysis/lane_819_clock_repair.py`
+- boundary: Why established: the diagnosis is a replay of the plant through the encoder that built it, so there is nothing to argue about - the failing plants each contain exactly one position with three fires, the passing one contains none, and the prefix that dies is the prefix that covers the three-fire position (sha256 at 14 kills the 64-rune stage, drand48 at 7288 leaves the prefix stages alive and kills the full-length one). What this corrects in our own record: the cap was inherited from K-INST-368's bound of three fires per position, which is a bound on what a key *can* do, and it was silently used as a bound on what a keystream *will* do. The two are different, and the plant gate is the instrument that caught the difference. What is not settled here: whether the corpus itself has positions that fire three times - ~359 fires over 12 956 positions predicts 12.4 positions at multiplicity 2 and 0.4 at 3 for a uniform keystream, so the corpus is likely to contain one three-fire position too, which is why the cap is an instrument setting rather than a corpus fact.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

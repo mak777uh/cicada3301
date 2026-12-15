@@ -29,7 +29,7 @@ SUPP = 0.807
 LEN = 12956
 READABLE = {1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 73}
 STAMP_LO, STAMP_HI = 1356827461, 1357273113
-MAXFIRE = 2
+MAXFIRE = 3              # see lane_822: a uniform keystream puts a three-fire position in one plant in two
 DRIFT_CAP = 800          # the deficit implies ~359 fires, so 800 states is generous; the whole-array bound would be 2n and useless
 
 sys.path.insert(0, HERE)
@@ -131,6 +131,8 @@ def main():
     ap.add_argument("--batch", type=int, default=2048)
     ap.add_argument("--stages", default="64,256,1024")
     ap.add_argument("--limit", type=int, default=0, help="smoke test: cap the seeds per family")
+    ap.add_argument("--maxfire", type=int, default=MAXFIRE,
+                    help="fires allowed at one position; 3 is the smallest cap a uniform-keystream plant survives (lane 822)")
     ap.add_argument("--out", default=os.path.join(HERE, "lane_819_clock_repair.json"))
     a = ap.parse_args()
 
@@ -146,8 +148,8 @@ def main():
         seed = (STAMP_LO + STAMP_HI) // 2
         ks = np.asarray(fn([seed], LEN + DRIFT_CAP + 4))[0]
         ct, fires = encode(plain, list(ks))
-        alive, _ = screen_batch(ct[:min(stages)], ks.reshape(1, -1), logp, logu)
-        full_alive, _ = screen_batch(ct, ks.reshape(1, -1), logp, logu)
+        alive, _ = screen_batch(ct[:min(stages)], ks.reshape(1, -1), logp, logu, maxfire=a.maxfire)
+        full_alive, _ = screen_batch(ct, ks.reshape(1, -1), logp, logu, maxfire=a.maxfire)
         plants.append({"family": fam, "seed": seed, "fires": fires, "survives_prefix": bool(alive[0]),
                        "survives_full": bool(full_alive[0])})
 
@@ -167,7 +169,7 @@ def main():
             block = seeds[start:start + a.batch]
             need = stages[0] + min(2 * stages[0] + 2, DRIFT_CAP) + 4
             keys = np.asarray(fn(block, need), dtype=np.int64)
-            alive, _ = screen_batch(corpus[:stages[0]], keys, logp, logu)
+            alive, _ = screen_batch(corpus[:stages[0]], keys, logp, logu, maxfire=a.maxfire)
             tried += len(block)
             if not alive.any():
                 continue
@@ -175,7 +177,7 @@ def main():
             for stage in stages[1:]:
                 sub = block[alive]
                 keys = np.asarray(fn(sub, stage + min(2 * stage + 2, DRIFT_CAP) + 4), dtype=np.int64)
-                alive2, _ = screen_batch(corpus[:stage], keys, logp, logu)
+                alive2, _ = screen_batch(corpus[:stage], keys, logp, logu, maxfire=a.maxfire)
                 sub_all = sub
                 newmask = np.zeros(len(sub_all), dtype=bool)
                 newmask[alive2] = True
@@ -185,7 +187,7 @@ def main():
                     break
             if len(sub):
                 keys = np.asarray(fn(sub, LEN + DRIFT_CAP + 4), dtype=np.int64)
-                alive3, sc3 = screen_batch(corpus, keys, logp, logu)
+                alive3, sc3 = screen_batch(corpus, keys, logp, logu, maxfire=a.maxfire)
                 reached["full"] += int(alive3.sum())
                 for idx in np.flatnonzero(alive3):
                     survivors.append({"seed": int(sub[idx]), "score": round(float(sc3[idx]), 1)})
@@ -193,7 +195,7 @@ def main():
                         "seconds": round(time.perf_counter() - t0, 1)}
 
     ok = all(pl["survives_prefix"] and pl["survives_full"] for pl in plants)
-    out = {"plants": plants, "window": [STAMP_LO, STAMP_HI], "stages": stages, "maxfire": MAXFIRE, "corpus_runes": len(corpus),
+    out = {"plants": plants, "window": [STAMP_LO, STAMP_HI], "stages": stages, "maxfire": a.maxfire, "corpus_runes": len(corpus),
            "families": results, "verdict": {}}
     total = sum(r["seeds"] for r in results.values())
     surv = sum(len(r["survivors"]) for r in results.values())
