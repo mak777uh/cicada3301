@@ -29,7 +29,7 @@ The map exists because the negatives were earned one class at a time and never r
 
 ## The reopened block
 
-`K-EX-18` excluded every plaintext-independent keystream by the doublet rate, and it is **bounded**, not established: `K-OPEN-18` records that under a re-draw the statistic belongs to the filter rather than to the stream. So any family excluded that way with a straight scan is a candidate for re-examination. Counted mechanically, **75** live claims talk about a keystream without mentioning the repair model:
+`K-EX-18` excluded every plaintext-independent keystream by the doublet rate, and it is **bounded**, not established: `K-OPEN-18` records that under a re-draw the statistic belongs to the filter rather than to the stream. So any family excluded that way with a straight scan is a candidate for re-examination. Counted mechanically, **76** live claims talk about a keystream without mentioning the repair model:
 
     K-COR-16, K-COR-19, K-COR-31, K-COR-35, K-COR-37, K-COR-61, K-COR-80, K-COR-82, K-EX-01, K-EX-07, K-EX-10, K-EX-12, K-EX-13, K-EX-14, K-EX-15, K-EX-18, K-EX-19, K-EX-21, K-EX-25, K-EXT-07, K-GEN-04, K-GEN-07, K-INST-08, K-INST-135 …
 
@@ -56,17 +56,17 @@ The high-value ones are the families that were cheapest to exclude and would be 
 | class | prior | why it survives | what would settle it | status |
 |---|---|---|---|---|
 | V-DELETE — deletion of plaintext runes under a feedback filter | **highest** | it is the only family whose mechanism can create the deficit: delete_middle_creates says equal neighbours survive a deletion as a doublet, and deletion_delta gives the exact change in count, so the observed 86 is reachable without touching the key side | a full-coverage sweep under a decoder whose recovery on plants is measured first; plants already recover at rank 1 of 4 096 | P1-DECODER — the blocker is decoder power, not the hypothesis |
-| V-SILENT — runes hidden by a value threshold | **high** | a special case of deletion with its own Lean accounting (silentPrint_*): a hidden rune between two equal ones leaves them adjacent, which is the mechanism the deficit needs, and the print accounting is exact | enumerate the threshold family against the corpus and check the doublet rate and marginals it implies; cheap, and it is a finite family | cheap and unstarted — the best value in the map |
+| V-SILENT — runes hidden by a value threshold on the printed symbol | **excluded** | the enumeration the map asked for was shorter than a sweep, because the rule is deterministic: a symbol at or above the threshold is never printed, so the printed stream can use only the values below it. The corpus uses all 29 values, each at least 399 times, so theta = 28 would require 3.55 per cent of the corpus to be misread and every lower threshold more (E53, K-STAT-50); theta = 29 hides nothing and cannot produce a deficit | run the histogram against the threshold family — done in `analysis/lane_833_threshold_ceiling.py` | excluded as stated. What survives is a threshold on a value that is not the printed symbol's own, which has a free parameter per position and is therefore a container rather than a hypothesis |
 | V-TWOLAYER — two applied constructions | **medium** | it can satisfy every invariant by construction, which is exactly why it is hard to exclude; it is the residual class rather than a prediction | one specific pair, pre-registered, with plants; without that it is not a hypothesis but a container | needs its own plants before it can be swept |
 | Plaintext-dependent feedback (autokey-class) | **medium** | feedback satisfies the additive floor, and plaintext dependence is not excluded by anything in the map | the keyskip sweeps already touch this family at partial coverage; what is missing is a decoder that models the dependence explicitly | partially covered |
 | External one-time pad, not from this CD-ROM | **cannot be excluded** | an information-theoretically closed construction is indistinguishable from a derived key by any test on the ciphertext | nothing — this is the branch that no measurement can close, which is why the project's verdict is a class and not a cipher | unfalsifiable by construction |
 
 ## Where the map points
 
-1. **V-SILENT first.** It is the cheapest survivor with a mechanism that can produce the deficit, its accounting is already in Lean, and the family is finite. Nothing in the map says it has been tried.
-2. **Decoder power before any further sweep.** `P1-DECODER` is not a rival to the sweeps, it is their precondition: with 2-4% recovery on plants, a null from a feedback class would be unreadable, which is the `U` column of this map.
+1. **Decoder power before any further sweep.** `P1-DECODER` is not a rival to the sweeps, it is their precondition: with 2-4% recovery on plants, a null from a feedback class would be unreadable, which is the `U` column of this map.
+2. **V-SILENT was tried and did not survive being tried.** It was ranked first last cycle as the cheapest finite family; the enumeration took a histogram rather than a sweep and closed it (`K-STAT-50`, E53), because a threshold prints only the values below it and the corpus uses all 29. What a silent fit must now specify is which value it thresholds - a threshold on the printed symbol is excluded by inspection.
 3. **Re-price the reopened block, do not assume it closed.** The clock-space figure is the template: 1 742 hours for one window (`K-INST-352`), which is what an honest re-scan costs.
 
 ---
 
-Ledger at generation: **638 claims** (established 390, bounded 143, superseded 65, open 34, unverified 6). Theorems in `lean/lp2/LP2`: **78**, all kernel-checked by `analysis/lane_756_lean_axioms.py`.
+Ledger at generation: **639 claims** (established 391, bounded 143, superseded 65, open 34, unverified 6). Theorems in `lean/lp2/LP2`: **78**, all kernel-checked by `analysis/lane_756_lean_axioms.py`.

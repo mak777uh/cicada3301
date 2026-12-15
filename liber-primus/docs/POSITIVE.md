@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 638 claims, 544 experiments.
+Records: 639 claims, 545 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1014,6 +1014,18 @@ scale once three looks are accounted for (1.43, 2.10, 1.46 over 2, 4 and 8 pages
 
 - reproduces: `analysis/lane_832_fire_modulation.py`, `analysis/lane_832_fire_modulation.json`
 - boundary: Why this is not a repetition of E26. E26 settled the direction by finding that 39 of the 85 gaps straddle a page break, and left the size of the artefact as arithmetic ('pages average 235 runes and the mean gap is 151'). This lane measures it with two nested nulls, so the share is a number with a null attached rather than an argument: moving from Poisson counts to the corpus's own counts lifts the null mean from +0.002 to +0.230, which is 60 per cent of the observed value. It also retires a sentence that is still quoted as the reason E06, E20 and E21 agree - that the correlation dies within a few gaps, so it is local clustering. A local modulation cannot move this statistic at all: memory 0.7 gives -0.0119 and 0.99 gives +0.0415, and only memory near 0.995, hundreds of runes long, reaches +0.0244 - far below the observed 0.3795. So the old reconciliation described a shape the statistic does not have, and the three instruments agree for the reason the decomposition gives instead: there is no modulation to see. What is left unexplained is recorded as such: against the fixed-count null the concatenated value still reads z +2.50, and it is not within-page clustering (z +0.90 on E26's statistic, recomputed) nor a page-edge placement effect (KS z -0.52), so the likeliest reading is that the concatenated estimator mixes page-crossing intervals with real gaps in a way no null reproduces exactly. The practical consequence is bookkeeping: quote the within-page version everywhere.
+
+**K-STAT-50** · `established`
+
+V-SILENT as stated is excluded by the alphabet it would have had to truncate. A value threshold
+prints a symbol only when its value is below the threshold, so the printed stream can use at
+most the values 0..theta-1; the corpus uses all 29 values, each at least 399 times, so no
+threshold at or below 28 is compatible - theta 28 would require 3.55 per cent of the corpus to
+be misread, theta 27 7.18 per cent, and lower thresholds more - and theta 29 hides nothing,
+which cannot produce a deficit.
+
+- reproduces: `analysis/lane_833_threshold_ceiling.py`, `analysis/lane_833_threshold_ceiling.json`
+- boundary: Why this settles the class the closure map called the best value in the map. It asked for an enumeration of the threshold family against the corpus's doublet rate and marginals; the marginals settle it before the doublet rate can: a truncated alphabet of at most theta values cannot be uniform over 29, and this corpus is uniform over 29 to within 1.0 (IOT x 29 = 1.000, K-STAT-01). The rule is deterministic rather than probabilistic, so the refutation does not need a null - it needs a denominator, and the denominator is the number of printed symbols the rule forbids, which is 460 at the most favourable threshold. The plants keep the negative honest: a stream actually printed through a threshold keeps exactly theta distinct values, so the instrument was capable of seeing a truncation. What survives of the family is a threshold on a value that is not the printed symbol's own - the plaintext value, the key, or a transformed symbol - and that has a free parameter per position, which makes it a container rather than a falsifiable hypothesis, the same reason V-TWOLAYER is ranked as residual. The record should stop carrying both readings under one name.
 
 ## 2. The doublet deficit and what repairs it
 

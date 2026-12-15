@@ -1,6 +1,6 @@
 {
  "claims": {
-  "established": 390,
+  "established": 391,
   "superseded": 65,
   "bounded": 143,
   "unverified": 6,
@@ -81,9 +81,10 @@
   "K-STAT-27",
   "K-STAT-39",
   "K-STAT-43",
-  "K-STAT-45"
+  "K-STAT-45",
+  "K-STAT-50"
  ],
- "reopened_count": 75,
+ "reopened_count": 76,
  "excluded": [
   {
    "class": "Monoalphabetic substitution, any key",
@@ -183,8 +184,8 @@
    "prior": "highest"
   },
   {
-   "class": "V-SILENT \u2014 runes hidden by a value threshold",
-   "prior": "high"
+   "class": "V-SILENT \u2014 runes hidden by a value threshold on the printed symbol",
+   "prior": "excluded"
   },
   {
    "class": "V-TWOLAYER \u2014 two applied constructions",

@@ -4,43 +4,23 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **638** — bounded 143, established 390, open 34, superseded 65, unverified 6
+claims: **639** — bounded 143, established 391, open 34, superseded 65, unverified 6
 
-experiments: **544**
+experiments: **545**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 22 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-309 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-319 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-319 — lean/lp2/README.md (changed)
-* K-INST-320 — lean/lp2/LP2/Main.lean (changed)
-* K-INST-320 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-321 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-321 — lean/lp2/README.md (changed)
-* K-INST-324 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-324 — lean/lp2/README.md (changed)
-* K-INST-326 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-356 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-356 — docs/LEAN-LOOP.md (changed)
-* K-INST-357 — docs/LEAN-LOOP.md (changed)
-* K-INST-362 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-362 — docs/LEAN-LOOP.md (changed)
-* K-INST-363 — docs/LEAN-LOOP.md (changed)
-* K-INST-376 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-376 — lean/lp2/README.md (changed)
-* K-INST-380 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-382 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-382 — docs/LEAN-LOOP.md (changed)
-* K-INST-383 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-353 — analysis/lane_791_closure_map.py (changed)
+* K-INST-354 — analysis/lane_791_closure_map.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -955,6 +935,9 @@ Drifted:
 * **K-STAT-49** [established]: The corpus's +0.380 gap autocorrelation should not be quoted as evidence of a modulation anywhere. Sixty per cent of it is page structure: holding the corpus's own page counts and placing the fires uniformly inside each page already produces +0.2298 (p 0.012), and holding only the multiset of counts in shuffled page order +0.0527, against +0.3795 observed and +0.0024 for Poisson counts. The properly conditioned statistic is unchanged - the 44 within-page gaps give +0.0826, z +0.90 against the corpus's own model, which is K-STAT-39's number to four decimals - and no mechanism tested here produ…
   * Why this is not a repetition of E26. E26 settled the direction by finding that 39 of the 85 gaps straddle a page break, and left the size of the artefact as arithmetic ('pages average 235 runes and the mean gap is 151'). This lane measures it with two nested nulls, so the share is a number with a null attached rather than an argument: moving from Poisson counts to the corpus's own counts lifts the null mean from +0.002 to +0.230, which is 60 per cent of the observed value. It also retires a sentence that is still quoted as the reason E06, E20 and E21 agree - that the correlation dies within a…
   * evidence: `analysis/lane_832_fire_modulation.py`*, `analysis/lane_832_fire_modulation.json`*
+* **K-STAT-50** [established]: V-SILENT as stated is excluded by the alphabet it would have had to truncate. A value threshold prints a symbol only when its value is below the threshold, so the printed stream can use at most the values 0..theta-1; the corpus uses all 29 values, each at least 399 times, so no threshold at or below 28 is compatible - theta 28 would require 3.55 per cent of the corpus to be misread, theta 27 7.18 per cent, and lower thresholds more - and theta 29 hides nothing, which cannot produce a deficit.
+  * Why this settles the class the closure map called the best value in the map. It asked for an enumeration of the threshold family against the corpus's doublet rate and marginals; the marginals settle it before the doublet rate can: a truncated alphabet of at most theta values cannot be uniform over 29, and this corpus is uniform over 29 to within 1.0 (IOT x 29 = 1.000, K-STAT-01). The rule is deterministic rather than probabilistic, so the refutation does not need a null - it needs a denominator, and the denominator is the number of printed symbols the rule forbids, which is 460 at the most fa…
+  * evidence: `analysis/lane_833_threshold_ceiling.py`*, `analysis/lane_833_threshold_ceiling.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4711,6 +4694,10 @@ Drifted:
   * method: lean/lp2/LP2/TwoLayer.lean: composition stated in the variable a construction is priced in - positions removed - by rewriting the relabelling away with `adjCount_map_of_injective` and applying the k-fold sublist bound of `DeletionIter` (E50); checked by the kernel, footprint pinned in `AXIOMS.txt`.
   * result: `LP2/TwoLayer.lean` closes the composition gap the queue named. `adjCount_comp_injective` proves that a sublist followed by an injective relabelling carries at most two more adjacent equal pairs per element in excess, by rewriting with `adjCount_map_of_injective` (the relabelling contributes exactly zero) and then applying E50's k-fold sublist bound. `adjCount_silent_then_map` is the same for a threshold followed by a relabelling, `adjCount_comp_two_sublists` shows two deletions in series cost two per removed position rather than two per layer, and `two_layer_incidence` puts the composed map …
   * artifacts: `lean/lp2/LP2/TwoLayer.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`
+* **EXP-761-THRESHOLD-CEILING** [pass] Is V-SILENT - runes hidden by a value threshold - compatible with the printed alphabet, and if so at which thresholds?
+  * method: analysis/lane_833_threshold_ceiling.py: the corpus's value histogram against the family of thresholds, exploiting that the rule is deterministic - a symbol at or above the threshold is never printed, so the number of distinct values on the page bounds the threshold from above; the required transcription error rate is reported per threshold, and four plants show that a genuinely thresholded stream does carry the truncation the instrument looks for.
+  * result: Corpus 12956 runes, 29 distinct values present, smallest per-value count 399, largest value present 28. Counts: 458, 450, 455, 458, 424, 443, 438, 401, 414, 446, 471, 450, 399, 445, 458, 434, 442, 445, 439, 436, 460, 454, 492, 439, 482, 445, 448, 470, 460. A threshold at theta prints only the values below theta, so the count of printed symbols at or above it must be zero: observed 460 at theta 28 (3.55 per cent of the corpus would have to be misread), 930 at theta 27 (7.18 per cent), and every lower threshold worse; theta 29 hides nothing. Plants: a stream genuinely printed through a threshol…
+  * artifacts: `analysis/lane_833_threshold_ceiling.py`, `analysis/lane_833_threshold_ceiling.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

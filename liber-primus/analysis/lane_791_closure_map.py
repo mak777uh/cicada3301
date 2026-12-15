@@ -107,11 +107,14 @@ SURVIVORS = [
      "deletion_delta gives the exact change in count, so the observed 86 is reachable without touching the key side",
      "a full-coverage sweep under a decoder whose recovery on plants is measured first; plants already recover at rank 1 of 4 096",
      "P1-DECODER — the blocker is decoder power, not the hypothesis"),
-    ("V-SILENT — runes hidden by a value threshold", "high",
-     "a special case of deletion with its own Lean accounting (silentPrint_*): a hidden rune between two equal ones leaves them adjacent, which is the "
-     "mechanism the deficit needs, and the print accounting is exact",
-     "enumerate the threshold family against the corpus and check the doublet rate and marginals it implies; cheap, and it is a finite family",
-     "cheap and unstarted — the best value in the map"),
+    ("V-SILENT — runes hidden by a value threshold on the printed symbol", "excluded",
+     "the enumeration the map asked for was shorter than a sweep, because the rule is deterministic: a symbol at or above "
+     "the threshold is never printed, so the printed stream can use only the values below it. The corpus uses all 29 "
+     "values, each at least 399 times, so theta = 28 would require 3.55 per cent of the corpus to be misread and every "
+     "lower threshold more (E53, K-STAT-50); theta = 29 hides nothing and cannot produce a deficit",
+     "run the histogram against the threshold family — done in `analysis/lane_833_threshold_ceiling.py`",
+     "excluded as stated. What survives is a threshold on a value that is not the printed symbol's own, which has a free "
+     "parameter per position and is therefore a container rather than a hypothesis"),
     ("V-TWOLAYER — two applied constructions", "medium",
      "it can satisfy every invariant by construction, which is exactly why it is hard to exclude; it is the residual class rather than a prediction",
      "one specific pair, pre-registered, with plants; without that it is not a hypothesis but a container",
@@ -224,10 +227,12 @@ def main():
         doc.append("| %s | **%s** | %s | %s | %s |" % (cls, prior, why, settle, status))
 
     doc += ["", "## Where the map points", "",
-            "1. **V-SILENT first.** It is the cheapest survivor with a mechanism that can produce the deficit, its accounting is already in Lean, and "
-            "the family is finite. Nothing in the map says it has been tried.",
-            "2. **Decoder power before any further sweep.** `P1-DECODER` is not a rival to the sweeps, it is their precondition: with 2-4% recovery "
+            "1. **Decoder power before any further sweep.** `P1-DECODER` is not a rival to the sweeps, it is their precondition: with 2-4% recovery "
             "on plants, a null from a feedback class would be unreadable, which is the `U` column of this map.",
+            "2. **V-SILENT was tried and did not survive being tried.** It was ranked first last cycle as the cheapest finite family; the "
+            "enumeration took a histogram rather than a sweep and closed it (`K-STAT-50`, E53), because a threshold prints only the values "
+            "below it and the corpus uses all 29. What a silent fit must now specify is which value it thresholds - a threshold on the "
+            "printed symbol is excluded by inspection.",
             "3. **Re-price the reopened block, do not assume it closed.** The clock-space figure is the template: 1 742 hours for one window "
             "(`K-INST-352`), which is what an honest re-scan costs.",
             "", "---", "",
