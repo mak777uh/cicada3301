@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **610** — bounded 138, established 371, open 34, superseded 61, unverified 6
+claims: **611** — bounded 138, established 372, open 34, superseded 61, unverified 6
 
-experiments: **512**
+experiments: **513**
 
 ## Frontier
 
@@ -883,6 +883,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-39** [established]: The doublet gap series carries no serial structure once page breaks are handled: of the 85 gaps taken over the concatenated book, 39 straddle a page break and are not gaps between two doublets of one stream at all. Within pages the 44 remaining gaps give ac(1) = +0.0826 (z = +0.90 against 200 memory-one chains at the corpus's own rate and page lengths; permutation p = 0.2334), dispersion z = -0.91 / -0.70 / -0.21 at widths 50 / 100 / 200 sites, and runs-of-stays z = -0.76.
   * Why established. Three constructions of the same series, two nulls (a simulated model and a distribution-free permutation), a run-length statistic that needs no model, and the arithmetic that explains the difference: pages average 235 runes and the mean gap is 151, so a large share of intervals must cross a break. What it settles: the drift, the clustering and the 'memory of one event' were an artefact of differencing across page boundaries; the corpus is memory-one with a suppressed self-transition and nothing else, at every measure this project has. What it does not settle: whether a within…
   * evidence: `analysis/lane_806_page_breaks.py`*, `analysis/lane_806_page_breaks.json`*, `docs/ELEPHANT-MAP.md`*
+* **K-STAT-40** [established]: The 86 surviving doublets are exchangeable with random sites: p = 0.409 by rune identity (chi-square over 29 bins against each rune's occurrence count), 0.384 by position in the word (first 15, interior 26, last 19 against 18.7, 26.6, 14.8 for the 60 within-word survivors), and 0.447 by page (34 of 55 pages carry at least one, maximum 5, chi-square 54.7 on 55 df). The firing decision therefore shows no dependence on the rune, on where the pair sits in its word, or on the page.
+  * Why established. Three tests, each with the exposure that is right for it, and a correction that matters: the first version scaled the word-position expectations to all 86 doublets when only 60 are inside words, which reported p = 0.010 and would have been written up as a foothold. Scaling to the 60 gives 0.384. What it settles: the class of informed rules keyed on rune value, word position or page is excluded, so the suppression destroys plaintext information rather than encoding it, and the corpus's only channel about the plaintext is the count. What it does not settle: exchangeability of t…
+  * evidence: `analysis/lane_807_doublet_exchangeability.py`*, `analysis/lane_807_doublet_exchangeability.json`*, `docs/ELEPHANT-MAP.md`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4457,6 +4460,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Recomputed both statistics with the gap series built three ways - all gaps over the concatenated book, within-page gaps only, cross-page pseudo-gaps alone - each against 200 memory-one chains at the corpus's rate and the corpus's own page lengths, and against 20 000 permutations of the within-page gaps; added a model-free run-length statistic on the signs of the gaps about their median.
   * result: 39 of the 85 gaps straddled a page break, leaving 44 real gaps. Within pages: ac(1) = +0.0826 (z = +0.90, permutation p = 0.2334), dispersion z = -0.91 / -0.70 / -0.21 at widths 50 / 100 / 200, runs z = -0.76. Nothing survives. The +0.38, the permutation p of 0.0004 and the whole 'clustering with a memory of one event' were the page-crossing pseudo-gaps.
   * artifacts: `analysis/lane_806_page_breaks.py`
+* **EXP-727-DOUBLET-EXCHANGEABILITY** [pass] Are the 86 surviving doublets exchangeable with random sites, which would make the suppression blind, or do they carry structure, which would make it informed?
+  * method: Three chi-square tests with their own exposures: rune identity over 29 bins against each rune's occurrence count; position in the word (first / interior / last) against the pair counts, scaled to the 60 within-word survivors because 26 of the 86 lie across a word break; page against each page's own pair count.
+  * result: p = 0.409 (rune identity, chi-square 28.9 on 28 df), 0.384 (position in word, chi-square 1.92 on 2 df, observed 15/26/19 against 18.7/26.6/14.8), 0.447 (page, chi-square 54.7 on 55 df, 34 of 55 pages carry at least one, max 5). All three are exchangeable, with the smallest p far above the Bonferroni threshold of 0.0167 for three tests.
+  * artifacts: `analysis/lane_807_doublet_exchangeability.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

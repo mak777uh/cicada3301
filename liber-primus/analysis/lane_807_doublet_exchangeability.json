@@ -1,0 +1,74 @@
+{
+ "corpus": {
+  "pages": 55,
+  "runes": 12956,
+  "doublets": 86,
+  "pairs": 9640
+ },
+ "rune_identity": {
+  "observed_top": [
+   [
+    7,
+    "\u16ab"
+   ],
+   [
+    5,
+    "\u16c9"
+   ],
+   [
+    4,
+    "\u16b9"
+   ],
+   [
+    3,
+    "\u16a0"
+   ],
+   [
+    3,
+    "\u16a9"
+   ]
+  ],
+  "assembled": 60,
+  "chi2": 29.07,
+  "df_effective": 29,
+  "p": 0.4088
+ },
+ "position_in_word": {
+  "observed": {
+   "first": 15,
+   "last": 19,
+   "interior": 26
+  },
+  "exposure": {
+   "first": 2998,
+   "last": 2377,
+   "interior": 4265
+  },
+  "within_word_doublets": 60,
+  "expected": [
+   18.66,
+   26.55,
+   14.79
+  ],
+  "chi2": 1.92,
+  "df": 2,
+  "p": 0.384
+ },
+ "page": {
+  "pages_with_a_doublet": 34,
+  "pages": 55,
+  "chi2": 54.72,
+  "df_effective": 55,
+  "p": 0.447,
+  "max_page_hits": 5
+ },
+ "verdict": {
+  "p_values": [
+   0.4088,
+   0.384,
+   0.447
+  ],
+  "all_exchangeable": true,
+  "statement": "The survivors are exchangeable with random sites on all three counts (p = 0.409 rune identity, 0.384 position in word, 0.447 page), so the firing decision carries no visible dependence on the rune, on where the pair sits in its word, or on the page. That is what a blind stochastic repair looks like, and it means the suppression destroys information rather than encoding it: the corpus's only channel about the plaintext is the *count*, not which sites survived."
+ }
+}

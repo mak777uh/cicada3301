@@ -38,6 +38,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E24 | index of dispersion of the doublet count at six window widths | z = -1.42, -1.41, -0.42, +0.89, +1.72, -0.76 for w = 50 to 1600; the counts are Poisson at every scale | 200 memory-one chains at the corpus's rate and page lengths | statistic | a rate that drifts slowly enough to clump events at any scale from 50 to 1600 sites; any rate modulation as the cause of the gap clustering, at the scales measured |
 | E25 | ac(1) of the gaps against a permutation null | +0.3795 against -0.0115 +- 0.1038 over 20 000 shuffles, p = 0.0004 | the observed 85 gaps shuffled among themselves, which assumes nothing about their distribution | statistic | the explanation that the +0.38 was an artefact of the geometric null or of the estimator's variance |
 | E26 | gap autocorrelation and dispersion recomputed with page breaks handled three ways | 44 within-page gaps: ac(1) = +0.0826 (z +0.90, permutation p 0.2334), dispersion z -0.91/-0.70/-0.21, runs z -0.76; 39 of the 85 gaps were page-crossing pseudo-gaps | 200 memory-one chains at the corpus's rate and page lengths, plus 20 000 permutations of the within-page gaps | statistic | the drift, the clustering and the 'memory of one event' as properties of the ciphertext - they were differencing artefacts; any need for a second parameter in the object: one suppressed self-transition explains every measurement |
+| E27 | exchangeability of the 86 survivors: rune identity, position in word, page | p = 0.409, 0.384, 0.447 - all exchangeable, smallest far above the Bonferroni threshold for three tests | each test's own exposure (rune occurrence counts, pair counts within words, pair counts per page) | statistic | an informed repair keyed on the rune value, the position inside the word, or the page; any hope that the survivors carry plaintext structure beyond their number |
 
 ## The surviving families, and which rows bear on each
 
@@ -45,10 +46,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26 | 12 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26 | 12 |
-| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18 | 10 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26 | 8 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27 | 13 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27 | 13 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27 | 11 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27 | 9 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -79,6 +80,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E24** (statistic): superseded by E26 (K-STAT-39)
 - **E25** (statistic): superseded by E26 (K-STAT-39)
 - **E26** (statistic): restate what the suppression *is* rather than how it varies: a stochastic keyskip is the only mechanism consistent with one parameter, and its fire rate is what the deficit fixes at 0.807
+- **E27** (statistic): use the count as the channel: the fire rate 0.807 is a measured parameter of the construction, so a candidate decode can be tested for whether it *could* have produced 86 survivors at that rate before any language model is applied
 
 ## Rows that are about the instruments, not the cipher
 
@@ -88,5 +90,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 26 observations, 22 claims cited, 4 instruments, 28 experiments exempt with a written reason.
+Rows: 27 observations, 23 claims cited, 4 instruments, 28 experiments exempt with a written reason.
 

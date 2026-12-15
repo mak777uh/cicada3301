@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 610 claims, 512 experiments.
+Records: 611 claims, 513 experiments.
 
 ## 0. Recorded by experiments
 
@@ -891,6 +891,18 @@ dispersion z = -0.91 / -0.70 / -0.21 at widths 50 / 100 / 200 sites, and runs-of
 
 - reproduces: `analysis/lane_806_page_breaks.py`, `analysis/lane_806_page_breaks.json`, `docs/ELEPHANT-MAP.md`
 - boundary: Why established. Three constructions of the same series, two nulls (a simulated model and a distribution-free permutation), a run-length statistic that needs no model, and the arithmetic that explains the difference: pages average 235 runes and the mean gap is 151, so a large share of intervals must cross a break. What it settles: the drift, the clustering and the 'memory of one event' were an artefact of differencing across page boundaries; the corpus is memory-one with a suppressed self-transition and nothing else, at every measure this project has. What it does not settle: whether a within-page series of 44 gaps could have detected a small real clustering - power falls with the count, and this negative is at 44 events. related: EXP-726, K-STAT-21, and the five superseded claims listed below.
+
+**K-STAT-40** · `established`
+
+The 86 surviving doublets are exchangeable with random sites: p = 0.409 by rune identity (chi-
+square over 29 bins against each rune's occurrence count), 0.384 by position in the word (first
+15, interior 26, last 19 against 18.7, 26.6, 14.8 for the 60 within-word survivors), and 0.447
+by page (34 of 55 pages carry at least one, maximum 5, chi-square 54.7 on 55 df). The firing
+decision therefore shows no dependence on the rune, on where the pair sits in its word, or on
+the page.
+
+- reproduces: `analysis/lane_807_doublet_exchangeability.py`, `analysis/lane_807_doublet_exchangeability.json`, `docs/ELEPHANT-MAP.md`
+- boundary: Why established. Three tests, each with the exposure that is right for it, and a correction that matters: the first version scaled the word-position expectations to all 86 doublets when only 60 are inside words, which reported p = 0.010 and would have been written up as a foothold. Scaling to the 60 gives 0.384. What it settles: the class of informed rules keyed on rune value, word position or page is excluded, so the suppression destroys plaintext information rather than encoding it, and the corpus's only channel about the plaintext is the count. What it does not settle: exchangeability of the survivors cannot exclude every informed rule - one that fires on a property perfectly correlated with these three would pass - and it says nothing about the plaintext side of the channel, which is where a solve would have to come from. related: EXP-727, K-STAT-39, K-INST-358, K-STAT-31.
 
 ## 2. The doublet deficit and what repairs it
 
