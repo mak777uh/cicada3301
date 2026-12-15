@@ -4,19 +4,25 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **656** — bounded 140, established 393, open 51, superseded 66, unverified 6
+claims: **658** — bounded 141, established 394, open 51, superseded 66, unverified 6
 
-experiments: **559**
+experiments: **560**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -172,6 +178,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * External claim, recorded as data and dated: RiskAverseTech/cicada-ioc, README and closing statement, read 2026-12-16. Held as bounded because it is another lab's measurement, not ours; the parts we could reproduce are marked in the text with our own numbers, and the parts we could not are cited rather than adopted.
 * **K-EXT-20** — bounded negative: A shared, machine-checked ledger for this problem exists outside this repository: open-liber-primus publishes Facts, Possible ciphers and Ideas per section, a verification protocol that charges for every bit of a recipe and requires a replayable search, and a distributed brute-force with named shards. It also has an import path for a contributor's existing work, which makes it the natural place to compare our ledger - and the only source of free compute for the spaces we have priced and not swept.
   * External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, README and help/import paths, read 2026-12-16. Held as bounded because it is another lab's measurement, not ours; the parts we could reproduce are marked in the text with our own numbers, and the parts we could not are cited rather than adopted.
+* **K-EXT-21** — bounded negative: The community's shared ledger keeps a topic for secret alphabets (Quagmire, Gromark, keyed alphabets) and rules out the typical cases: a swap after an independent key changes nothing about repeated neighbours, a repeating key of 1-20 runes under a secret alphabet is ruled out, and so are digit keys under one. What it leaves open is a secret alphabet applied *before* the key, chosen so that a plaintext step becomes rare, together with a matching key - which is the same wall this tree's new lane ends at (K-INST-392).
+  * External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, topics/mixed-alphabets.md, read 2026-12-16. Their argument for the after-key case is the same injectivity argument as K-STAT-20; their open case is the one that matters, and their planned searches (812 affine swaps per section, five block swaps under four number streams) overlap this tree's K-STAT-48 and the new K-INST-392 without covering it.
 * **K-GEN-01** — **rejected**: glibc `random()%29`, gen 0
   * **2³² = 100 %** · −13.0298 vs −12.0602 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-05, which carries the sweep's own bound
 * **K-GEN-03** — **rejected**: PHP standard MT, three reductions
@@ -922,6 +930,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-391** [established]: The clock window is closed under the chain reading: 445 653 authenticated seconds times three families times three mappings times four offsets give 36 combinations and no survivor, where 0.0007 false survivors per combination were expected; the per-page restart convention matches no seed on two pages. The sweep is exact - the planted key is the only seed flagged in each family - and it costs seconds rather than the 3.25 h the symbol-reading screen was priced at.
   * The price difference is the finding, not a footnote. P4-CLOCK was the plan's top row at 11.11 units per hour but it was a compute purchase: a symbol keystream has to be decoded through a repair state that drifts by up to 520 cells, and the decoder's plant recovery is 2-4 per cent, so a null across 60 pages is a statistical purchase rather than a measurement (K-INST-366, K-INST-387). Under the chain reading the same space is decided by a comparison whose power is 1, because the steps are observable (K-STAT-53): what costs money is generating values, not testing them, and six values per key are…
   * evidence: `analysis/lane_846_clock_steps.py`*, `analysis/lane_846_clock_steps.json`*
+* **K-INST-392** [established]: A keyed alphabet wrapped round the key is closed for the alphabets the library can build: 98 alphabets x 104 keys = 10192 decodes, none keeping a letter path to the end, against plants that read all 12 956 positions. The class had no record in this ledger before, and the monoalphabetic exclusion does not reach it, because with the repair rule inside the swap the doublet count is suppressed whatever the alphabet.
+  * Why the theorem did not cover it and why the grep mattered. An injective map cannot change how many neighbours are equal, so a swap after the key is excluded by K-STAT-20 - but that argument counts an un-suppressed stream. Under the repair rule the redraw triggers on the printed rune, so a swapped stream suppresses repeats exactly where an unswapped one would, 86 doublets is what comes out for *any* alphabet, and the alphabet is invisible to every statistic in the ledger at once: marginal uniform, 86 doublets, iid steps. Only a decode can see it, which is why this had to be a lane rather than…
+  * evidence: `analysis/lane_847_quagmire.py`*, `analysis/lane_847_quagmire.json`*
 * **K-STAT-34** [superseded]: The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41 (z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a structure.
   * Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that do…
   * evidence: `analysis/lane_800_doublet_changepoints.py`*, `analysis/lane_800_doublet_changepoints.json`*, `docs/ELEPHANT-MAP.md`*, `analysis/lane_806_page_breaks.py`*
@@ -2392,6 +2403,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-EXT-20** [bounded]: A shared, machine-checked ledger for this problem exists outside this repository: open-liber-primus publishes Facts, Possible ciphers and Ideas per section, a verification protocol that charges for every bit of a recipe and requires a replayable search, and a distributed brute-force with named shards. It also has an import path for a contributor's existing work, which makes it the natural place to compare our ledger - and the only source of free compute for the spaces we have priced and not swept.
   * External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, README and help/import paths, read 2026-12-16. Held as bounded because it is another lab's measurement, not ours; the parts we could reproduce are marked in the text with our own numbers, and the parts we could not are cited rather than adopted.
   * evidence: `analysis/lane_842_step_model.py`*
+* **K-EXT-21** [bounded]: The community's shared ledger keeps a topic for secret alphabets (Quagmire, Gromark, keyed alphabets) and rules out the typical cases: a swap after an independent key changes nothing about repeated neighbours, a repeating key of 1-20 runes under a secret alphabet is ruled out, and so are digit keys under one. What it leaves open is a secret alphabet applied *before* the key, chosen so that a plaintext step becomes rare, together with a matching key - which is the same wall this tree's new lane ends at (K-INST-392).
+  * External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, topics/mixed-alphabets.md, read 2026-12-16. Their argument for the after-key case is the same injectivity argument as K-STAT-20; their open case is the one that matters, and their planned searches (812 affine swaps per section, five block swaps under four number streams) overlap this tree's K-STAT-48 and the new K-INST-392 without covering it.
+  * evidence: `analysis/lane_847_quagmire.json`*
 
 ### 10. Unknowns that gate everything else
 
@@ -4837,6 +4851,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: analysis/lane_846_clock_steps.py: generate the first ten values of each family for every second in the window, map them to steps three ways (v mod 29, 1 + v mod 28, -v mod 29), and compare the first six steps with the corpus head at four offsets; separately require all 55 page heads to be prefixes of one stream (the per-page restart convention); plants inside the window verify that a planted key is flagged and nothing else is.
   * result: 445653 authenticated seconds (1356827461..1357273113) x 3 families x 3 mappings x 4 offsets = 36 book-convention combinations, 0 survivors against an expected 0.0007 per combination; the per-page restart convention (all 55 page heads as prefixes of one stream) gives 0 seeds matching two or more pages, the maximum a seed hits being 0. Plants: for each of the three families a planted key inside the window is the single seed flagged, so the sweep reads what it is for.
   * artifacts: `analysis/lane_846_clock_steps.py`, `analysis/lane_846_clock_steps.json`
+* **EXP-776-QUAGMIRE** [pass] Is a secret alphabet wrapped round the key - Quagmire, Gromark, a keyed alphabet - excluded by the repair-aware screen, and was it ever tested in this tree at all?
+  * method: analysis/lane_847_quagmire.py: one keyed alphabet per keytext in the library (the standard construction, keyword then the rest of the 29 runes) plus the identity, each inverted and applied to the canonical corpus so that sigma^-1(c) = p + k, then the cap-3 drift screen over the 96 keytext keys and 8 integer streams; plants enciphered with the repair rule inside the alphabet check that the pipeline reads a keyed-alphabet ciphertext.
+  * result: 98 alphabets (the identity plus one keyed alphabet per keytext) x 104 keys = 10192 decodes, 0 of them keeping a letter path to the end of the 12 956-rune corpus, and the identity control reads 0 - so the earlier negatives for these keys are reproduced and the alphabets are the only new thing. Plants through the same sigma-inverse pipeline read [12956, 12956, 12956] of 12 956 positions with [354, 353, 376] fires, so a keyed alphabet would have been found. The 784 integer-key decodes are unreadable rather than negative: the same integer plant dies at [727] positions because its [1011] fires exc…
+  * artifacts: `analysis/lane_847_quagmire.py`, `analysis/lane_847_quagmire.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

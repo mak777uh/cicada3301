@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 656 claims, 559 experiments.
+Records: 658 claims, 560 experiments.
 
 ## 0. Recorded by experiments
 
@@ -905,6 +905,17 @@ seed on two pages. The sweep is exact - the planted key is the only seed flagged
 
 - reproduces: `analysis/lane_846_clock_steps.py`, `analysis/lane_846_clock_steps.json`
 - boundary: The price difference is the finding, not a footnote. P4-CLOCK was the plan's top row at 11.11 units per hour but it was a compute purchase: a symbol keystream has to be decoded through a repair state that drifts by up to 520 cells, and the decoder's plant recovery is 2-4 per cent, so a null across 60 pages is a statistical purchase rather than a measurement (K-INST-366, K-INST-387). Under the chain reading the same space is decided by a comparison whose power is 1, because the steps are observable (K-STAT-53): what costs money is generating values, not testing them, and six values per key are enough to make the null empty. Two conventions were tested rather than assumed - the stream running from the corpus's first rune, and each page restarting it - because the plan named the stream convention as the row's real open question. What this does not close: the same space read as a symbol keystream (still 3.25 h serial, still unrun), a window outside the authenticated timestamps, and mappings beyond the three tested. related: K-STAT-53, K-STAT-55, K-INST-367, K-INST-387, P4-CLOCK.
+
+**K-INST-392** · `established`
+
+A keyed alphabet wrapped round the key is closed for the alphabets the library can build: 98
+alphabets x 104 keys = 10192 decodes, none keeping a letter path to the end, against plants that
+read all 12 956 positions. The class had no record in this ledger before, and the monoalphabetic
+exclusion does not reach it, because with the repair rule inside the swap the doublet count is
+suppressed whatever the alphabet.
+
+- reproduces: `analysis/lane_847_quagmire.py`, `analysis/lane_847_quagmire.json`
+- boundary: Why the theorem did not cover it and why the grep mattered. An injective map cannot change how many neighbours are equal, so a swap after the key is excluded by K-STAT-20 - but that argument counts an un-suppressed stream. Under the repair rule the redraw triggers on the printed rune, so a swapped stream suppresses repeats exactly where an unswapped one would, 86 doublets is what comes out for *any* alphabet, and the alphabet is invisible to every statistic in the ledger at once: marginal uniform, 86 doublets, iid steps. Only a decode can see it, which is why this had to be a lane rather than an argument. The honest gap the lane leaves: the 784 integer-key decodes are unreadable, not negative, because those keystreams force more fires than the drift axis holds (the integer plant dies at 727 of 12 956 with 1011 fires against an axis of 520) - so the integer half needs its own run at a per-key drift budget. Alphabets outside the keyword construction (an arbitrary permutation is 29! and unreachable) remain open, which is the same sentence the community's topic ends on. related: K-STAT-20, K-STAT-51, K-INST-390, K-EXT-20.
 
 **K-STAT-39** · `established`
 
@@ -5125,6 +5136,18 @@ spaces we have priced and not swept.
 
 - reproduces: `analysis/lane_842_step_model.py`
 - boundary: External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, README and help/import paths, read 2026-12-16. Held as bounded because it is another lab's measurement, not ours; the parts we could reproduce are marked in the text with our own numbers, and the parts we could not are cited rather than adopted.
+
+**K-EXT-21** · `bounded`
+
+The community's shared ledger keeps a topic for secret alphabets (Quagmire, Gromark, keyed
+alphabets) and rules out the typical cases: a swap after an independent key changes nothing
+about repeated neighbours, a repeating key of 1-20 runes under a secret alphabet is ruled out,
+and so are digit keys under one. What it leaves open is a secret alphabet applied *before* the
+key, chosen so that a plaintext step becomes rare, together with a matching key - which is the
+same wall this tree's new lane ends at (K-INST-392).
+
+- reproduces: `analysis/lane_847_quagmire.json`
+- boundary: External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, topics/mixed-alphabets.md, read 2026-12-16. Their argument for the after-key case is the same injectivity argument as K-STAT-20; their open case is the one that matters, and their planned searches (812 affine swaps per section, five block swaps under four number streams) overlap this tree's K-STAT-48 and the new K-INST-392 without covering it.
 
 ## audit flags
 

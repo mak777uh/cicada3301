@@ -183,6 +183,22 @@ cipher is unbreakable. It says the break cannot come from statistics — it has 
 (seeded generators beyond the clock window, a window outside the authenticated timestamps, mappings this lane did not test, and the filter's
 own repair, which is the one place where ciphertext and plaintext still touch).
 
+## 6d. A class the ledger never recorded: a secret alphabet inside the repair rule (`E67`)
+
+Searching the ledger for `quagmire`, `alberti` or `mixed alphabet` returned **nothing**. The class was not excluded, it was absent — and it
+matters, because the theorem that looks like it covers it does not: an injective map cannot change how many neighbours are equal, so a swap
+*after* the key is excluded (**K-STAT-20**), but that argument counts an un-suppressed stream. Put the repair rule inside the swap and the
+redraw triggers on the *printed* rune, so 86 doublets comes out for **any** alphabet, and the alphabet is invisible to every statistic at
+once: marginal uniform, 86 doublets, iid steps.
+
+Only a decode can see it, and now one has run: 98 alphabets (identity plus one keyed alphabet per keytext) × 104 keys = **10 192 decodes,
+none** keeping a letter path to the end, with the identity control reproducing the earlier negatives and plants reading **12 956 of 12 956**
+(353–376 fires). The 784 integer-key decodes are **unreadable, not negative**: those keystreams force 1 011–1 105 fires against a 520-cell
+drift axis, and the integer plant dies at 727 — that half is `P16-ALPHABET`, priced at 0.3 h.
+
+What stays open is the sentence the community's own topic ends on: an alphabet chosen so that a plaintext step becomes rare, together with a
+matching key. A general permutation is 29! and unreachable by enumeration, so that case can only fall to an idea, not to compute.
+
 ## 7. Audit of the audit
 
 

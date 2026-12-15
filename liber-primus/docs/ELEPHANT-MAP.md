@@ -77,6 +77,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E64 | the integer families as step keystreams, compared directly with the observed step stream | 45 candidates, best 1 + 5 n mod 29 z 3.03 against an expected maximum of 2.76, one over 3 | iid draws from the step marginal of the canonical text, per candidate, so a stream confined to few values is not charged for the values it cannot take | data | the integer families of E42 and E46 as aperiodic step keystreams under the chain reading: the counters, the primes, the totient, pi(n), Fibonacci, the 28 affine counters, the constants' digits and the printed integers |
 | E65 | structure in the step stream itself: memory of previous steps up to lag 8, adjacent-equal rate, and compressibility against shuffles | contingency max z 0.40 over eight lags; adjacent-equal 0.03659 against 1/29; compressed 8197 against 8193 (z 0.68) | independence for the contingency tables, 1/29 for the adjacent-equal rate, and 200 shuffles of the same stream for the compressed length | data | a step keystream with a Markov memory of order up to 8; a step keystream with a period up to 4 000 (with K-STAT-53); a step keystream that a model-free compressor can distinguish from its own shuffle |
 | E66 | the clock window (445 653 authenticated seconds x MT19937, SHA-256 counter mode, drand48) compared with the observed step stream, both stream conventions | 36 book combinations, 0 survivors (0.0007 expected per combination); 0 seeds matching two or more page heads, maximum pages hit by any seed 0; plants flagged exactly one seed per family | uniform six-step match 1/29^6 per comparison, with the plants measuring that the sweep finds a key that is there | coverage | the clock window as an aperiodic step keystream under the chain reading, for the three families and three mappings tested, under either stream convention |
+| E67 | a keyed alphabet wrapped round the key, with the repair rule inside the swap: 98 alphabets x 104 keys | 10192 decodes, 0 keeping a letter path to the end; identity control 0; plants read 12 956 of 12 956 with 353-376 fires; the 784 integer-key decodes are unreadable (integer plant dies at 727 of 12 956 with 1 011-1 105 fires against a 520-cell drift axis) | plants enciphered with the repair rule inside the alphabet, and the identity alphabet as a control that reproduces the earlier keytext and integer negatives | coverage | a keyed alphabet from any of the 97 library texts, composed with any keytext key, under the repair rule; the reading that the doublet deficit excludes a secret alphabet: it does not, because the redraw triggers on the printed rune and 86 doublets follows for any alphabet |
 
 ## The surviving families, and which rows bear on each
 
@@ -157,6 +158,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E64** (data): the clock window and the seeded generators through the same comparison, which is what is left of P14-CHAIN
 - **E65** (data): stop looking for a statistical handle on the key and spend the remaining hours on named derivations: the clock window (P4-CLOCK) and the seeded generators, both compared exactly
 - **E66** (coverage): the same exact comparison over the seeded-generator space, and the symbol-reading sweep only if its 3.25 h is worth a 2-4 per cent recovery
+- **E67** (coverage): run the same lane at a per-key drift budget for the integer streams; the alphabets beyond the keyword construction are unreachable by enumeration
 
 ## Rows that are about the instruments, not the cipher
 
@@ -166,5 +168,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 65 observations, 64 claims cited, 19 instruments, 28 experiments exempt with a written reason.
+Rows: 66 observations, 66 claims cited, 19 instruments, 28 experiments exempt with a written reason.
 
