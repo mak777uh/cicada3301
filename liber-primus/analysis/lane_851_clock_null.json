@@ -1,0 +1,45 @@
+{
+ "seeds": 445653,
+ "random_keys": 445653,
+ "longest_read": 180,
+ "over_128": 14,
+ "mean_read": 10.354982463934945,
+ "lambda": 0.0965718680338542,
+ "hist": {
+  "16": 101373,
+  "32": 27038,
+  "64": 1989,
+  "96": 174,
+  "128": 14,
+  "192": 0,
+  "256": 0
+ },
+ "seconds": 92.5,
+ "stage2": [
+  {
+   "family": "mt",
+   "seed": 1357182478,
+   "prefix_read": 155,
+   "full_read": 155,
+   "score": null,
+   "read_to_the_end": false
+  },
+  {
+   "family": "drand48",
+   "seed": 1357090000,
+   "prefix_read": 186,
+   "full_read": 186,
+   "score": null,
+   "read_to_the_end": false
+  },
+  {
+   "family": "sha256",
+   "seed": 1356954684,
+   "prefix_read": 180,
+   "full_read": 180,
+   "score": null,
+   "read_to_the_end": false
+  }
+ ],
+ "verdict": "Random keys over the same 256-rune prefix: 14 of 445653 read past 128 positions, the longest read is 180, mean read 10.35. The clock families gave 9-12 past 128 with longest 155-186, so the excess over the geometric approximation is the instrument's own tail, not a clock signal - and stage 2 confirms it: the longest clock reads stop at [155, 186, 180] of 12 956."
+}

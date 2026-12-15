@@ -39,11 +39,11 @@
   "consequence": "the doublet deficit belongs to the encoder's filter, not to the key"
  },
  "ledger": {
-  "records": 1222,
-  "claims": 660,
+  "records": 1226,
+  "claims": 662,
   "by_epistemic": {
-   "established": 396,
-   "superseded": 66,
+   "established": 397,
+   "superseded": 67,
    "bounded": 141,
    "unverified": 6,
    "open": 51
@@ -87,6 +87,7 @@
    "K-INST-371",
    "K-INST-372",
    "K-INST-373",
+   "K-INST-394",
    "K-INST-68",
    "K-OPEN-05",
    "K-OPEN-06",
@@ -116,7 +117,7 @@
    "K-STR-07",
    "K-STR-08"
   ],
-  "superseded_count": 66
+  "superseded_count": 67
  },
  "voids": {
   "explicit": [
@@ -170,6 +171,7 @@
    "K-INST-371",
    "K-INST-372",
    "K-INST-373",
+   "K-INST-394",
    "K-INST-68",
    "K-OPEN-05",
    "K-OPEN-06",
@@ -246,24 +248,17 @@
   }
  },
  "rows": {
-  "count": 68,
+  "count": 69,
   "by_argument": {
    "statistic": 29,
    "theorem": 9,
    "instrument": 19,
-   "coverage": 5,
+   "coverage": 6,
    "data": 6
   }
  },
  "plan": {
   "top": [
-   {
-    "id": "P4-CLOCK",
-    "score": 11.11,
-    "hours": 0.27,
-    "probe_status": "done",
-    "hours_basis": "measured 2026-12-16: 0.00876 s per keystream at cap 3 on the drift axis, so 1 336 959 keystreams are 3.25 h serial and 0.27 h on twelve threads (EXP-764, K-INST-387). Not the residue screen's minutes: a clock keystream d"
-   },
    {
     "id": "P0-CORPUS",
     "score": 7.5,
@@ -291,8 +286,15 @@
     "hours": 0.5,
     "probe_status": "done",
     "hours_basis": "measured: the core builds in seconds and the loop regenerates docs/LEAN-LOOP.md in under a second"
+   },
+   {
+    "id": "P13-KEYSEARCH",
+    "score": 3.0,
+    "hours": 1.0,
+    "probe_status": "done",
+    "hours_basis": "measured 2026-12-16: the screen is 0.020 s per candidate key at cap 3 and 0.017 s at cap 1 (EXP-762), so the clock space is 0.61 h on twelve threads instead of 0.54 - the one-fire restriction this row's hour was meant to"
    }
   ],
-  "items": 13
+  "items": 12
  }
 }

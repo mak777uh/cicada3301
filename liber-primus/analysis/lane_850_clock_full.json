@@ -1,0 +1,96 @@
+{
+ "window": [
+  1356827461,
+  1357273113
+ ],
+ "seeds": 445653,
+ "prefix": 256,
+ "cap": 3,
+ "drift": 64,
+ "bar": 128,
+ "limit": 0,
+ "note_longest_read_formula": "expected longest read is ln(keys)/lambda, with lambda measured from the sweep itself",
+ "results": {
+  "mt": {
+   "longest_read": 155,
+   "longest_seed": 1357182478,
+   "over_bar": 12,
+   "mean_read": 10.346884235043857,
+   "lambda": 0.09664745224587519,
+   "expected_longest_read": 134.58498490146692,
+   "expected_over_bar": 1.889707421793334,
+   "hist": {
+    "16": 101696,
+    "32": 27021,
+    "64": 1963,
+    "96": 147,
+    "128": 12,
+    "192": 0,
+    "256": 0
+   },
+   "seconds": 110.1
+  },
+  "drand48": {
+   "longest_read": 186,
+   "longest_seed": 1357090000,
+   "over_bar": 12,
+   "mean_read": 10.342993315427025,
+   "lambda": 0.09668380994778915,
+   "expected_longest_read": 134.5343745586827,
+   "expected_over_bar": 1.8809335598151162,
+   "hist": {
+    "16": 101431,
+    "32": 27201,
+    "64": 1964,
+    "96": 138,
+    "128": 12,
+    "192": 0,
+    "256": 0
+   },
+   "seconds": 66.8
+  },
+  "sha256": {
+   "longest_read": 180,
+   "longest_seed": 1356954684,
+   "over_bar": 9,
+   "mean_read": 10.245035936030948,
+   "lambda": 0.09760824717881977,
+   "expected_longest_read": 133.26021393916437,
+   "expected_over_bar": 1.6710300996167302,
+   "hist": {
+    "16": 100247,
+    "32": 26609,
+    "64": 1911,
+    "96": 151,
+    "128": 9,
+    "192": 0,
+    "256": 0
+   },
+   "seconds": 92.0
+  }
+ },
+ "plants": {
+  "mt": {
+   "seed": 1356827478,
+   "fires": 361,
+   "prefix_read": 256,
+   "full_read": 12956,
+   "read_to_the_end": true
+  },
+  "drand48": {
+   "seed": 1356827807,
+   "fires": 352,
+   "prefix_read": 256,
+   "full_read": 12956,
+   "read_to_the_end": true
+  },
+  "sha256": {
+   "seed": 1356827672,
+   "fires": 347,
+   "prefix_read": 256,
+   "full_read": 12956,
+   "read_to_the_end": true
+  }
+ },
+ "survivors": []
+}

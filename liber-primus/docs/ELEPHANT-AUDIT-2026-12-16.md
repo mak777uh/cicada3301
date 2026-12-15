@@ -199,6 +199,25 @@ drift axis, and the integer plant dies at 727 — that half is `P16-ALPHABET`, p
 What stays open is the sentence the community's own topic ends on: an alphabet chosen so that a plaintext step becomes rare, together with a
 matching key. A general permutation is 29! and unreachable by enumeration, so that case can only fall to an idea, not to compute.
 
+## 6e. The clock window, read whole under both readings (`E70`, `K-INST-395`)
+
+The plan's top row was the last big named space nobody had read end to end. It is now read twice: as a step keystream (6c) and as a symbol
+keystream (here), and both readings close it.
+
+- **The statistic that made it cheap.** The cap-3 screen carries a hard constraint that costs nothing to test: a wrong key puts a rune outside
+  the 26-letter alphabet about three times in twenty-nine positions, so it **dies in ten runes**. Read length, not score, decides a key.
+- **The result.** All **1 336 959** keys (445 653 authenticated seconds × mt19937, drand48, SHA-256) read at most **186 of a 256-rune prefix**;
+  a null of the same size from iid uniform keystreams reaches **180** with **14** keys past 128 positions, against **12/12/9** for the three
+  clock families — indistinguishable. Stage 2 stops the three longest reads at **155/186/180 of 12 956**: they do not survive one rune past
+  their prefix.
+- **The price.** **269 s** on eight workers, not the 3.25 h the row was priced at, and the plants read 256/256 and 12 956/12 956 (fires
+  347–361).
+
+With this, both readings of the clock window are shut, and what is live is a short list rather than a long one: the filter's own repair (V-DELETE),
+plaintext-dependent feedback (autokey), alphabets outside the keyword construction, and the possibility that the derivation is something nobody
+has named. That last item is the honest one: the audit can now say the keystream is uniform, memoryless, iid and not derived from the clock,
+and it cannot say what it *is*.
+
 ## 7. Audit of the audit
 
 

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 660 claims, 562 experiments.
+Records: 662 claims, 564 experiments.
 
 ## 0. Recorded by experiments
 
@@ -925,6 +925,18 @@ letter path to the end. With K-INST-392 this closes the keyed-alphabet class for
 
 - reproduces: `analysis/lane_848_alphabet_integer.py`, `analysis/lane_848_alphabet_integer.json`
 - boundary: The axis is the one the plant asks for, not the one the previous lane carried; that is what turns the 784 unreadable decodes of K-INST-392 into 588 measured ones plus one stream retired by argument (K-STAT-56). related: K-INST-392, K-STAT-56, K-STAT-20.
+
+**K-INST-395** · `established`
+
+The clock window is closed under the symbol reading as well as the chain reading: all 1 336 959
+keys (445 653 authenticated seconds x mt19937, drand48, SHA-256) read at most 186 runes of a
+256-rune prefix, a null of the same size from random keystreams reaches 180 with 14 keys past
+128 positions against the clock families' 12/12/9, and the three longest reads die at
+155/186/180 of 12 956. The space costs 269 s on eight workers, not the 3.25 h the row priced.
+This restates K-INST-394 with one number corrected: the plants' fires are 347-361, not 341-361.
+
+- reproduces: `analysis/lane_850_clock_full.json`, `analysis/lane_851_clock_null.json`
+- boundary: Correction recorded the way this ledger records corrections: a new id that supersedes the old one, with what changed named, rather than an edit to a claim that other rows already cite. The substance is unchanged and the mechanism is worth keeping in view - the screen's power is a hard constraint (a wrong key puts a rune outside the 26-letter alphabet about three times in twenty-nine positions, so it dies in ten runes), which is why read length, not score, decides the space and why a 3.25-hour purchase became a four-minute measurement. related: K-INST-391, K-STAT-53, K-STAT-56, E70.
 
 **K-STAT-39** · `established`
 

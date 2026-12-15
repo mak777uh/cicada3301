@@ -6,16 +6,15 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
-| 1 | `P4-CLOCK` | 0.3 | 11.11 | maybe | measured |
-| 2 | `P0-CORPUS` | 0.4 | 7.50 | maybe | measured |
-| 3 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
-| 4 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
-| 5 | `P14-CHAIN` | 1.0 | 3.00 | maybe | measured |
-| 6 | `P15-OLP` | 0.5 | 2.00 | maybe | estimate |
-| 7 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 8 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 9 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 10 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 1 | `P0-CORPUS` | 0.4 | 7.50 | maybe | measured |
+| 2 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
+| 3 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
+| 4 | `P14-CHAIN` | 1.0 | 3.00 | maybe | measured |
+| 5 | `P15-OLP` | 0.5 | 2.00 | maybe | estimate |
+| 6 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 7 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 8 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 9 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -31,7 +30,6 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 
 | item | hours | score |
 |---|---|---|
-| `P4-CLOCK` | 0.3 | 11.11 |
 | `P0-CORPUS` | 0.4 | 7.50 |
 | `P11-LEAN` | 0.5 | 4.00 |
 | `P13-KEYSEARCH` | 1.0 | 3.00 |
@@ -70,25 +68,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 - `P8-MEDIA` — Nothing yet, because there is no video: measured on 2026-12-15, this tree and the operator's download folder hold no LP source video, and the host has neither ffmpeg nor OpenCV. Recorded as a conditional item so the idea is not lost and so nobody re-proposes it as if it were ready. **Cost basis.** blocked on input: needs the video's path and its properties (duration, fps, resolution), which decide whether frame extraction is a 20-minute job or a 12-hour one
 
-## 1. Sweep the remaining clock space under a repair-tolerant screen, and settle the glibc state convention (K-GEN-02)
-
-**What it buys.** A named bounded space that has never been read end to end with the current instrument; either a hit or a closure with measured power.
-
-**Cost.** 0.3 h — measured 2026-12-16: 0.00876 s per keystream at cap 3 on the drift axis, so 1 336 959 keystreams are 3.25 h serial and 0.27 h on twelve threads (EXP-764, K-INST-387). Not the residue screen's minutes: a clock keystream does not repeat, so the state is the drift (521 cells) rather than the drift mod 40 (EXP-763). Worst case if every keystream were read whole: 1286 h. Remaining work is the stream convention - per key against per page - not the compute.
-
-**The probe that decides it** (done). Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min.
-
-**How it gets cheaper.**
-- batch 256 keystreams per step: the batch axis is what removes the Python overhead
-- pad the drift axis and roll the residue axis - they are different machines, and mixing them up loses the key
-- cap the fires at three per position: 4 triples in 518 240 plant positions mean 0.1 expected at corpus length
-- stop a batch when its last keystream dies, which is position 83 of 12 956 and why the sweep is hours not days
-- generate each family's keystream inside the batch loop rather than materialising 80 million symbols
-- checkpoint per family so the lane can be stopped and resumed
-
-**Evidence it rests on.** `analysis/lane_834_fire_multiplicity.json`, `analysis/lane_835_batch_cap3.json`, `analysis/lane_836_drift_cap3.json`, `analysis/map-ledger.jsonl`
-
-## 2. Re-run the cheap screens on the clean corpus, now that the loader is known to have been feeding them plaintext
+## 1. Re-run the cheap screens on the clean corpus, now that the loader is known to have been feeding them plaintext
 
 **What it buys.** Every negative that used the contaminated loader becomes a measurement instead of an anecdote. The keytext library, the arithmetic streams and the printed integers cost seconds each; the clock space costs 3.25 h serial at cap 3. Until this is done, the tree's most-quoted rejections are statements about a stream that begins with 834 runes of solved plaintext.
 
@@ -104,7 +84,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_838b_corpus_settled.json`, `analysis/lane_839_contaminated_screen.json`
 
-## 3. Poll Lean every cycle and give each surviving construction the lemma it needs
+## 2. Poll Lean every cycle and give each surviving construction the lemma it needs
 
 **What it buys.** The only one of the three kinds of research that removes a class without searching it, and the only one whose marginal cost is seconds: the core builds without Mathlib. Two classes left the space this way (substitution, strict keyskip) and a third constraint came out with a number attached (152 positions). analysis/lane_794_lean_loop.py refuses a class labelled 'proved' that no theorem carries, so the loop cannot quietly become a folder.
 
@@ -120,7 +100,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`, `analysis/lane_794_lean_loop.py`
 
-## 4. Screen the priced key spaces with the batched repair-aware DP
+## 3. Screen the priced key spaces with the batched repair-aware DP
 
 **What it buys.** Rejects a whole key family in one pass at 0.025 s per candidate: a candidate whose implied fire pattern cannot be realised with the corpus's doublet structure is refused before any language model runs, and a candidate that survives arrives with its plaintext already repaired rather than garbled by the fires.
 
@@ -137,7 +117,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_798_repair_screen.py`, `analysis/lane_808_repair_decode.json`, `analysis/lane_834_fire_multiplicity.json`, `docs/ELEPHANT.md`
 
-## 5. Build the differential screen the chain reading needs, and point it at the families already priced
+## 4. Build the differential screen the chain reading needs, and point it at the families already priced
 
 **What it buys.** The public labs' reading of the corpus - each rune the previous plus a step from a flat keystream - is not excluded by anything we have, and our drift screen cannot see it: it searches a symbol keystream, so a correct chain key dies in it exactly as a wrong one does (K-STAT-52). A differential screen (c_i - c_(i-1) against a step keystream, with the same repair state) makes every family we have already enumerated searchable under the other reading, for the price of one instrument.
 
@@ -152,7 +132,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_842_step_model.json`, `analysis/lane_841_keytext_clean.json`
 
-## 6. Compare this ledger against open-liber-primus, and spend its distributed shards on the spaces we have priced
+## 5. Compare this ledger against open-liber-primus, and spend its distributed shards on the spaces we have priced
 
 **What it buys.** Two ledgers of the same negatives exist and have never been compared: ours, and a shared machine-checked one with a replay protocol. The comparison is where a disagreement between labs becomes visible, and the shards are the only free compute this problem has - the clock space is 0.27 h on twelve threads here and would be a donation there.
 
@@ -166,7 +146,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`, `analysis/elephant-view.json`
 
-## 7. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 6. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -179,7 +159,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 8. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 7. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -192,7 +172,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 9. A GPU pass over the keystream spaces, if a device is ever attached
+## 8. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -209,7 +189,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 10. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 9. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

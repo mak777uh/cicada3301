@@ -80,6 +80,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E67 | a keyed alphabet wrapped round the key, with the repair rule inside the swap: 98 alphabets x 104 keys | 10192 decodes, 0 keeping a letter path to the end; identity control 0; plants read 12 956 of 12 956 with 353-376 fires; the 784 integer-key decodes are unreadable (integer plant dies at 727 of 12 956 with 1 011-1 105 fires against a 520-cell drift axis) | plants enciphered with the repair rule inside the alphabet, and the identity alphabet as a control that reproduces the earlier keytext and integer negatives | coverage | a keyed alphabet from any of the 97 library texts, composed with any keytext key, under the repair rule; the reading that the doublet deficit excludes a secret alphabet: it does not, because the redraw triggers on the printed rune and 86 doublets follows for any alphabet |
 | E68 | the integer keys under 98 keyed alphabets, at the drift axis their own plants demand | 588 decodes at axis 600, 0 keeping a letter path; plants for the six usable streams read 12 956 of 12 956 with 308-388 fires | plants enciphered with the repair rule inside the alphabet at the same axis | coverage | any keyed alphabet from the library composed with the counter, prime, totient, prime-gap, quadratic or triangular streams |
 | E69 | the fires a candidate keystream demands when asked to reproduce the corpus's doublet law, against the corpus's 0.0277 per position | pi(n) demands 1105 fires (0.0853 per position, x3.1) with a longest constant run of 36 and would print 252 doublets; a random keystream demands 340 and a keytext 360, both at the corpus's rate | a random keystream and a keytext as reference points for the rate a workable stream demands | theorem | pi(n) mod 29 as the keystream, with any alphabet, sign or alignment: it cannot change often enough to repair; as a class filter, any stream whose demanded fire rate is far above the corpus's |
+| E70 | how far each of the 1 336 959 clock keys reads through the letter-only constraint of the cap-3 screen (K-INST-394 superseded by K-INST-395: the plants' fires are 347-361, not 341-361) | longest reads {'mt': 155, 'drand48': 186, 'sha256': 180} of 256; a null of 445 653 random keystreams gives 14 past 128 with longest 180; the three longest die at 155/186/180 of 12 956; plants read 256/256 and 12 956/12 956 | 445 653 iid uniform keystreams through the identical instrument and prefix | coverage | the clock window as a symbol keystream for mt19937, drand48 and SHA-256 counter mode, over every second of the authenticated author window |
 
 ## The surviving families, and which rows bear on each
 
@@ -163,6 +164,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E67** (coverage): run the same lane at a per-key drift budget for the integer streams; the alphabets beyond the keyword construction are unreachable by enumeration
 - **E68** (coverage): the class filter of E69 applies before any further stream is screened
 - **E69** (theorem): apply the rate test before decoding: a stream within noise of 0.0277 is worth a lane, one far above it is not
+- **E70** (coverage): nothing in this space: the row closes, and the live list is now the filter's repair, autokey and arbitrary alphabets
 
 ## Rows that are about the instruments, not the cipher
 
@@ -172,5 +174,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 68 observations, 68 claims cited, 19 instruments, 28 experiments exempt with a written reason.
+Rows: 69 observations, 69 claims cited, 19 instruments, 28 experiments exempt with a written reason.
 

@@ -6,9 +6,9 @@ Three kinds of research, three currencies, one decision. The program that writes
 
 ## The decision
 
-**`P4-CLOCK`** - HARDWARE lane, 11.11 per hour, 0.3 h.
+**`P0-CORPUS`** - UNASSIGNED lane, 7.50 per hour, 0.4 h.
 
-> Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measur
+> Load the corpus through the fixed page list, assert 12 956 runes and 86 doublets, then re-run one cheap family (the keytexts) end to end. 10 min.
 
 The cheapest way to unpriced the board is `P15-OLP` (0.5 h, UNASSIGNED lane): Fetch their facts page and diff its claim list against ours. 20 min.
 
@@ -28,7 +28,6 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 | row | lane | score | hours | state |
 |---|---|---|---|---|
-| `P4-CLOCK` | HARDWARE | 11.11 | 0.3 | priced |
 | `P0-CORPUS` | UNASSIGNED | 7.50 | 0.4 | priced |
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | priced |
 | `P13-KEYSEARCH` | UNASSIGNED | 3.00 | 1.0 | priced |
@@ -44,5 +43,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 396 established, 141 bounded, 51 open, 66 superseded.
+Ledger at this reading: 397 established, 141 bounded, 51 open, 67 superseded.
 
