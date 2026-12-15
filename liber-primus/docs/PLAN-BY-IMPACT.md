@@ -12,11 +12,15 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 4 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
 | 5 | `P14-CHAIN` | 1.0 | 3.00 | maybe | measured |
 | 6 | `P15-OLP` | 0.5 | 2.00 | maybe | estimate |
-| 7 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 | maybe | estimate |
-| 8 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 9 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 10 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 11 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 7 | `P20-LOWER-TAIL-GATE` | 1.5 | 2.00 | no | estimate |
+| 8 | `P21-FRONTDOOR-STALENESS` | 1.5 | 1.33 | no | estimate |
+| 9 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 | maybe | estimate |
+| 10 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
+| 11 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
+| 12 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 13 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 14 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 15 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -39,6 +43,8 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | `P14-CHAIN` | 1.0 | 3.00 |
 | `P15-OLP` | 0.5 | 2.00 |
 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 |
+| `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 |
+| `P19-ALPHABET-RE-READ` | 5.0 | 0.60 |
 | `P10-GPU` | 12.0 | 0.17 |
 
 **The tie-break that used to be interpretability has been spent, by measurement.** A clock-space or pad sweep returns a negative that only means something if the decoder can see the construction it swept. That was open when this section first said so - the drift decoders recovered 2 and 4 per cent of a plant (EXP-614) - and it closed on 2026-12-15: a DP carrying (key drift, last emitted symbol) reads 99.9 per cent of a plant once the key is known, against 7.5 per cent for the same decode without that state (EXP-728, K-INST-366). So no item has to precede the sweeps any more, and the obstacle the sweeps address - the key - is exactly what is left. The order above is therefore cost per point of weight, with no interpretability override.
@@ -61,9 +67,13 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 |---|---|---|
 | `P17-HMAC` | 0.4 h | Check HMAC-SHA256 output against hmac.new for three keys and confirm a plant reads 12 956/12 956. 10 min. |
 | `P15-OLP` | 0.5 h | Fetch their facts page and diff its claim list against ours. 20 min. |
+| `P20-LOWER-TAIL-GATE` | 1.5 h | regenerate elephant-view.json with a lower_tail_p field on every max-z row and confirm the two arms of K-STAT-70 come out as measured. 20 min. |
+| `P21-FRONTDOOR-STALENESS` | 1.5 h | regenerate PROBLEM.json and show that its open list no longer contains a family the ledger marks eliminated. 20 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P18-AUTOKEY-BEAM` | 3.0 h | Decode the audit's plant with beam 10^3 and 10^4 and report recovery; if 10^4 does not recover it, the lane is not worth its hours. 20 min. |
+| `P22-JAVA-LCG-SELFREF` | 3.0 h | run the LCG family alone (three constants, no string hash) through lane_859's decoder with its own plant. 30 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
+| `P19-ALPHABET-RE-READ` | 5.0 h | re-read the quagmire family (98 alphabets x 104 keys) with the repaired decoder and its own plant; if the plant certifies and nothing reads, the family is closed honestly. 25 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
 | `P10-GPU` | 12.0 h | Re-price: the screen this row was priced for now runs in 0.78 h on the CPU (EXP-729, K-INST-367), so the device case is the language-model beam and not the key screen. Measure the beam's share of a sweep before renting anything. 15 min. |
 
@@ -167,7 +177,35 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`, `analysis/elephant-view.json`
 
-## 7. Build the drift-aware beam decoder for autokey inside the repair rule, and run it on the plant that already exists
+## 7. Put a lower-tail p beside every max z this tree reports, and gate both tails
+
+**What it buys.** Every bar in the tree is one-sided (bar 4.2 = sqrt(2 ln 4000)), so 'too flat' was never a flag and the audit is right that the missing gate is a defect in the instrument rather than a missing result. K-STAT-70 measures where two of the tree's own maxima sit: one at the bottom of its null (p 0.005 / 0.015), one in the middle (p 0.79). The gate makes the distinction automatic for the dozens of maxima the view reports.
+
+**Cost.** 1.5 h — one function in elephant_view.py plus the nulls already computed in lane_860
+
+**The probe that decides it** (pending). regenerate elephant-view.json with a lower_tail_p field on every max-z row and confirm the two arms of K-STAT-70 come out as measured. 20 min.
+
+**How it gets cheaper.**
+- reuse lane_860's page-aware and permutation nulls
+- report both tails and the draw count for every maximum
+
+**Evidence it rests on.** `analysis/lane_860_audit_stats.json`
+
+## 8. Generate PROBLEM.json's search-space status from the live ledger, and gate cross-artifact staleness in preflight
+
+**What it buys.** PROBLEM.json is the machine-readable front door and its status block is a summary of a snapshot; AGENTS already says LEDGER.json is stale. An agent that reads the front door first can re-run a closed lane. Generating the status from map-ledger.jsonl (as docs/MAP-STATE.md already is) plus a preflight check that fails when the two disagree removes that failure mode.
+
+**Cost.** 1.5 h — one generator edit plus one preflight check
+
+**The probe that decides it** (pending). regenerate PROBLEM.json and show that its open list no longer contains a family the ledger marks eliminated. 20 min.
+
+**How it gets cheaper.**
+- reuse build_problem.py's existing structure
+- make the check an equality test between the generated status and the live counts, so it cannot drift
+
+**Evidence it rests on.** `PROBLEM.json`, `analysis/map_ledger.py`, `analysis/audit-register.jsonl`
+
+## 9. Build the drift-aware beam decoder for autokey inside the repair rule, and run it on the plant that already exists
 
 **What it buys.** The second audit showed the step screens have no power here (K-STAT-64) and specified the instrument that does: under autokey the recovered plaintext *is* the keystream, so a hypothesis about a plaintext prefix generates the key for the next position and a beam over (drift, last letters, score) can carry it. The plant is already built and measured (12 956 runes, 94 doublets, 411 fires), so a decoder that cannot return it is disqualified before it touches the corpus.
 
@@ -182,7 +220,36 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_856_audit2.json`, `analysis/lane_853_autokey.py`, `analysis/lane_855_tail_groundtruth.py`
 
-## 8. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 10. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
+
+**What it buys.** The third audit names both and neither is a small addition to an existing lane: the LCG needs the exact three-way combination Java uses and the string hash needs a seed pack assembled from the book's own text, gematria sums, the onion address, the PGP fingerprint and the koan phrases. Recording them as priced work rather than as a half-built sweep is the discipline two audits were spent learning.
+
+**Cost.** 3.0 h — one lane for the LCG family, one for the seed pack, both through the certified decoder
+
+**The probe that decides it** (pending). run the LCG family alone (three constants, no string hash) through lane_859's decoder with its own plant. 30 min.
+
+**How it gets cheaper.**
+- build the seed pack from SOLVED-PAGES.json and the published transcripts
+- price it after P19, because a labelled derivation behind a decoder with no power is what got us here
+
+**Evidence it rests on.** `analysis/lane_861_new_families.py`, `analysis/audit-register.jsonl`
+
+## 11. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
+
+**What it buys.** K-STAT-68 shows the clock, quagmire, alphabet-integer and hash screens (and the keytext screen, already re-read and still empty) measured a decoder that returns -inf on its own true key. Their negatives are therefore not negatives. The repair exists and is certified (lane_859: plant rank 1 of 61), so what is owed is compute: the same families through lane_859.score_batch with plants rebuilt from solved-page runes rather than from letters().
+
+**Cost.** 5.0 h — the keytext family took 2.5 min for 194 keystreams plus controls; the clock space is 1.34M keystreams and its full read now runs the whole block instead of dying at position 10, so it is priced at 6-10 h alone
+
+**The probe that decides it** (pending). re-read the quagmire family (98 alphabets x 104 keys) with the repaired decoder and its own plant; if the plant certifies and nothing reads, the family is closed honestly. 25 min.
+
+**How it gets cheaper.**
+- screen on 1500 runes at drift 60 before any full read
+- reuse lane_859.score_batch unchanged - it is the certified decoder
+- build every plant from SOLVED-PAGES.json, never from letters()
+
+**Evidence it rests on.** `analysis/lane_858_alphabet_power.json`, `analysis/lane_859_repaired_read.json`, `analysis/audit-register.jsonl`
+
+## 12. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -195,7 +262,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 9. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 13. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -208,7 +275,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 10. A GPU pass over the keystream spaces, if a device is ever attached
+## 14. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -225,7 +292,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 11. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 15. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 675 claims, 569 experiments.
+Records: 683 claims, 571 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1234,6 +1234,39 @@ reordered by a reading transposition
 
 - reproduces: `analysis/lane_857_clear_windows.py`, `analysis/lane_857_clear_windows.json`
 - boundary: This is the channel the quadgram cannot serve, and it matters because a 'simpler segment' need not be readable: a monoalphabetic substitution or a columnar read of English destroys letter identity but preserves the unigram distribution, so IoC x29 stays near English's 1.06 while a pad against a uniform key drives the block to 1.00. Measured in windows of 60, 120, 240 and 360 runes over all 12 956 offsets: the largest local IoC x29 anywhere is 2.1627 at 60 runes (offset 9458), against a shuffle null maximum of 2.117 on average (best 2.49) - p 0.27; at 120, 240 and 360 runes the corpus's maximum (1.4622, 1.2316, 1.1484) is *below* the null mean (1.527, 1.250, 1.161), p 0.93, 0.76, 0.81. Plants made by English -> runes -> a random relabelling of the 29 rune labels are found in 100 % of cases at 120, 240 and 360 runes and 53 % at 60. So no such stretch of 120 runes exists; below 60 runes the channel has no power and this bound does not speak for it.
+
+**K-STAT-69** · `established`
+
+The filter's strength has one empirical degree of freedom: the two s values are one number
+through two formulas, and no other measurement of s exists
+
+- reproduces: `analysis/lane_860_audit_stats.py`, `analysis/lane_860_audit_stats.json`
+- boundary: The external audit's F3, confirmed. With r = 86/12955 = 0.006638, s_single = 1 - 29r = 0.807487 and s_recursive = (1 - 29r)/(1 - r) = 0.812884 - algebraically s_recursive = s_single/(1 - r), both functions of the same D = 86. The fire count that used to look like a second route is latent (K-STAT-59), and the solved pages cannot supply one because they are unfiltered: 49 doublets in 1768 pairs = 2.771 % against the iid expectation 3.448 % (z -1.55), which is the language's own rate rather than a filtered one. So the law's band must carry the semantic choice between the readings (single 0.8075, recursive 0.8129, skip-by-two about 0.83) and not only binomial noise.
+
+**K-STAT-70** · `bounded`
+
+The lower tail of the equal-match maximum is real but small: p 0.005 against a filtered-iid null
+and 0.015 under a permutation null, while the contingency maximum is unremarkable
+
+- reproduces: `analysis/lane_860_audit_stats.py`, `analysis/lane_860_audit_stats.json`
+- boundary: The external audit's F4, which asked for a two-sided gate and offered two numbers. Recomputed here with page-aware nulls over lags 1..4000: the corpus's equal-match autocorrelation maximum is 2.124 at lag 213, against a filtered-iid null of 3.112 +- 0.702 (minimum 2.122), lower-tail p 0.005; and against a permutation null that holds the corpus's own monogram and page lengths fixed, 2.991 +- 0.686 (minimum 2.037), p 0.015. Its contingency maximum over lags 1..8 is 8.316 against a null of 7.402 +- 1.091, p 0.79 - so the audit's other arm (corpus 0.40 against a null of 1.80, p < 0.0025) does not reproduce, and two numbers that far apart cannot both be this statistic. Verdict: one statistic at the bottom of its null at p 0.015 is a flag worth a gate, not the 1e-5 that would break the iid premise from the inside. Every max-z in the tree is one-sided; the fix is to report the lower-tail p beside each of them.
+
+**K-STAT-71** · `established`
+
+The doublet deficit is uniform at sub-page resolution: no doublet at any of the 54 page
+boundaries, no rune-specific suppression, and the solved pages carry the language's own rate on
+the same pipeline
+
+- reproduces: `analysis/lane_860_audit_stats.py`, `analysis/lane_860_audit_stats.json`
+- boundary: Three cheap tests the audit asked for (F6.2, F6.3, F6.4), run against the canonical corpus. (a) Boundaries: 0 of the 54 page boundaries carry a doublet, where a per-page filter reset would put 1.86 there (P(0) about 0.16) and a continuous filter 0.36 - so the repair does not restart on each page, which no claim in this tree stated before and which supports reading the block continuously. (b) Per rune: chi-square 27.7 on 28 df against the monogram-implied expectation, whose 29 terms sum to the 86 observed doublets, so there is no rune-dependent suppression. (c) Solved pages as a named control for the transcription: 49 of 1768 pairs = 2.771 % against the enciphered 86 of 12955 = 0.664 %, ratio 4.17, on the same pipeline, alphabet and transcription - so the deficit is produced by the cipher and not by the transcription.
+
+**K-STAT-72** · `established`
+
+The single absent adjacent bigram in the corpus is BB, a doublet - which is what the repair
+model predicts
+
+- reproduces: `analysis/lane_860_audit_stats.py`, `analysis/lane_860_audit_stats.json`
+- boundary: Of the 841 adjacent bigrams, exactly one is missing from 12 955 pairs: (17,17), B followed by B. Under the repair the only adjacent bigrams a ciphertext can never show are the doubles, because a repeat is redrawn; the audit's own null found 302 of 302 gaps to be doubles. So the corpus's bigram table is complete off the diagonal, which is a sharper statement than '840 of 841 present'.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -3409,6 +3442,22 @@ chance.
 - reproduces: `analysis/lane_378_payload_pad.py`
 - boundary: Best phase z = 3.25 against a measured 200-pad null, which is the multiplicity level for 60 blocks x 4 conventions; zero blocks beat the null maximum. Repair decode: payload -4.0909, random pad -4.2501, reference English about -3.0. This closes K-OPEN-15 in the drifting direction, where K-EX-28's lag-256 coincidence test had no power: the book does not carry its own pad in the silent code pages, at least not as a byte-mod-29 stream read in any of these four ways. What remains open about the payload is only its meaning, not its use as a key.
 
+**K-INST-397** · `established`
+
+The V-DELETE floor mixes two branches: 152 is the English-plaintext floor and 181 the uniform-
+key floor the live fit is measured on, so the pass is 2.0x rather than 2.4x
+
+- reproduces: `analysis/lane_860_audit_stats.json`, `docs/EXTERNAL-AUDIT-BRIEF.md`
+- boundary: The audit's F7, checked arithmetically. The Lean floor of 152 positions (1.17 %) is stated on the English-plaintext branch, whose pre-filter expectation is the smaller one; the live fit (360.7 suppressed of 446.7 expected) is the uniform-key branch, whose matched floor is 181 positions, 1.397 % of 12956. 360.7/181 = 2.0, not 360.7/152 = 2.4. The number is load- bearing in the brief and in E50-E52's summary line, so both branches are now named wherever it appears.
+
+**K-STAT-73** · `bounded`
+
+Eighteen derivations the third audit said were never enumerated read nothing: 72 variants, best
+-4.722 per rune against a read bar of -3.2
+
+- reproduces: `analysis/lane_861_new_families.py`, `analysis/lane_861_new_families.json`
+- boundary: The audit's F8 named rule-30 CA (Mathematica's default generator before 6.0), base-29 Champernowne and Copeland-Erdos, constants in base 29, RC4 on short keys, and xorshift/KISS/MWC. All are now read through `lane_859`'s repaired decoder - every Gematria value legal, model trained in Gematria space - with two index maps and both signs, 72 variants in total, screened on 1500 runes with the family's best variant certified across all 12956. Best score anywhere -4.7220, worst -5.0728, against a genuine read at about -2.89 and a noise level of -4.41; no variant reads. Each family's own keystream first recovers real plaintext at rank 1 of 20, so no negative here is hollow. The audit's companion argument - that a base-29 Champernowne stream under the filter reproduces the corpus's statistics, so the statistics do not force a complicated derivation - is correct and is already K-STAT-60's point: the shape is uninformative, and only a read discriminates.
+
 ## 4. Mechanism recovery
 
 **K-INST-220** · `established`
@@ -5119,6 +5168,22 @@ where that prefix ends rather than anything about the keytexts.
 
 - reproduces: `analysis/lane_841_keytext_clean.py`, `analysis/lane_841_keytext_clean.json`, `analysis/corpus_canonical.py`
 - boundary: Why this is a closure and not a re-statement. Three things had to be true for the old null to be unreadable and are now measured: the screen had to be able to find a key if one were right, and four plants from the same material read the whole stream; the corpus had to be the one the ledger's counts describe, and it is loaded by a function that raises otherwise; and the null had to be able to fail, and 20 shuffled keystreams die exactly as the library does. What this does not cover: the per-page-reset and alphabet-shifted forms of K-INST-378, which remain open and cost minutes; keystreams derived from the same texts by a mapping this lane does not produce; and any text not in the library. What it settles about the record: the keytext branch of the loader's bill is paid for the straight family and its rotations, and the rest of that bill is the arithmetic and integer families, which are of the same order. related: K-COR-87, K-INST-388, K-INST-389, K-INST-371, K-INST-378, K-STAT-41, P0-CORPUS.
+
+**K-INST-396** · `established`
+
+The tree's negative language omits the transition model: skip_by_two, which reproduces the
+corpus's doublet rate, is named nowhere
+
+- reproduces: `analysis/lane_858_alphabet_power.py`, `analysis/audit-register.jsonl`
+- boundary: The audit's F2, confirmed by counting. A rejection that burns two draws rather than one reproduces the observed doublet rate and is mentioned in 0 records of `map-ledger.jsonl`, `elephant.jsonl` and `plan-by-impact.jsonl`. Every negative whose legality rule assumes one key advance per position is therefore a statement about one corner of the transition space, and its leaves should say so. The same audit correctly notes that the brief named neither the register trap (round18/L7: power 1.00 on English, 0.33 Latin, 0.00 Welsh) nor the alphabet trap of K-STAT-68; both are now in its section 5.3, and the repaired decoder reads `corpus_canonical.load()` only, as every lane must.
+
+**K-STAT-68** · `established`
+
+The flagship drift decoder could not read the book's alphabet: its gate forbade 4.58 % of real
+plaintext and it returned -inf on its own true keystream
+
+- reproduces: `analysis/lane_858_alphabet_power.py`, `analysis/lane_858_alphabet_power.json`, `analysis/lane_859_repaired_read.py`, `analysis/lane_859_repaired_read.json`
+- boundary: The external audit of 2026-12-17 (F1) read the code and was right. `lane_836.score_drift_batch` decodes with `ok = p_of < 26` in Gematria space, which forbids Y (26), IA (27) and EA (28), and scores the survivors through `l834.trigram_model(letters(...))` where `letters()` returns `ord(c) - 97` - the Latin order - so Gematria index 18 (E) is scored as the Latin letter `s` and 24 (A) as `y`. Measured here on 1769 runes of genuine plaintext (the five solved pages): 4.58 % of runes are forbidden values (Y 55, IA 8, EA 18), the flagship's own rule returns -inf at rune 38, and a 400-rune plant enciphered under a known keystream is rejected by its own key at rune 54. Its plant was built as `letters(...)[:LENGTH]`, an alphabet the book does not have, which is why the gate never fired in the lane's own test. A model trained in Gematria space through the same rune mapping separates the same plaintext from uniform noise by 1.863 nats per rune (z 45.4), and with the gate opened the true key ranks 1 of 201 (-2.8893 against a best wrong key at -4.2335). Six lanes read through that decoder (841 keytexts, 847 quagmires, 848 alphabet integers, 850 clock, 851 clock null, 852 hash keys), so their negatives are measurements of a decoder with no power against the real target, not negatives. One of them has been re-read with the repaired instrument and still reads nothing: the keytext family's best form is -4.6696 per rune against its own shuffled control at -4.6781, with the same plant certifying at rank 1 of 61.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

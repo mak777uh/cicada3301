@@ -298,3 +298,34 @@ Sources: `analysis/lane_837_elephant_audit.py`, `lane_838_corpus_reconcile.py`, 
 `lane_839_contaminated_screen.py`, `lane_834_fire_multiplicity.py`, `lane_835_batch_cap3.py`, `lane_836_drift_cap3.py`;
 ledger claims `K-COR-87`, `K-INST-385`–`K-INST-388`, `K-STAT-17`, `K-STAT-19`, `K-STAT-20`, `K-STAT-23`, `K-INST-335`,
 `K-STAT-50`, `K-STAT-51`; rows `E54`–`E59`.
+
+## 6i. A third audit, and this one was about the instrument (`E79`–`E81`)
+
+The third external reader did not argue with a number; it read the decoder and found that the decoder could not read the book. All 41 atomic
+claims of all three audits are in `analysis/audit-register.jsonl`, generated into `docs/AUDIT-REGISTER.md`, so nothing here is answered only
+in prose. What this audit changed:
+
+- **The flagship decoder is alphabetically blind** (`K-STAT-68`, `E79`). `lane_836.score_drift_batch` gates the plaintext at `p < 26` in
+  Gematria space — forbidding **Y, IA, EA** — and scores what survives through a model trained in Latin order, so Gematria E is read as Latin
+  `s`. Genuine plaintext is 4.58 % forbidden values, the decoder returns **−inf on its own true keystream at rune 38** (plant: 54), and its
+  plant lived in `letters(...)`, an alphabet the book does not have. A matched rune-space model separates the same text from noise by **1.863
+  nats per rune**, and with the gate opened the true key ranks **1 of 201**. Six lanes read through that decoder; one of them (the keytext
+  family) has been re-read with the repaired instrument and still reads nothing, at −4.6696 against its own shuffled control at −4.6781.
+- **The law has one degree of freedom** (`K-STAT-69`). 0.812884 = 0.807487/(1 − r): the two s values are algebra, and the solved pages cannot
+  supply a second measurement because they are unfiltered (2.771 % against the iid 3.448 %, z −1.55).
+- **The lower tail is now measured, and it is small** (`K-STAT-70`, `E80`). The equal-match maximum sits at the bottom of its null: 2.124
+  against 3.112 ± 0.702 (p 0.005), and 2.991 ± 0.686 under a permutation null that fixes the monogram (p 0.015). The audit's other arm does
+  not reproduce: its contingency maximum reads 8.316 against 7.402 ± 1.091 (p 0.79), not 0.40 against 1.80. One flag, no disproof of the iid
+  premise, and a two-sided gate is owed (`P20`).
+- **The deficit is uniform below a page** (`K-STAT-71`): 0 doublets at 54 page boundaries, where a per-page restart would put 1.86 — so the
+  repair does not restart on each page, which nothing in this tree had said. Per-rune χ² 27.7 on 28 df; solved pages 2.771 % against the
+  block's 0.664 % as a named transcription control.
+- **The single missing bigram is BB** (`K-STAT-72`), a doublet, which is what the repair predicts.
+- **Eighteen families it said we never enumerated read nothing** (`K-STAT-73`, `E81`): base-29 Champernowne and Copeland–Erdős, rule 30,
+  xorshift32, KISS99, MWC1616, six constants in base 29, six RC4 keys — 72 variants, best −4.7220 against a read bar of −3.2, every family's
+  own plant recovering at rank 1 of 20.
+- **Two of its findings were wrong**, and the register says so with the measurement: R28/L3's write-up exists (`analysis/round28/L3/RESULTS.md`,
+  and the ledger cites the round five times), and the contingency hyper-flatness does not survive reconstruction.
+
+The plan's first row is now the instrument and not an enumeration: `P19-ALPHABET-RE-READ` re-reads the five families that remain, because a
+labelled derivation behind a decoder with no power is exactly the failure this audit found.

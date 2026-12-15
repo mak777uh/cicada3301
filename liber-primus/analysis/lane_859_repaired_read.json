@@ -1,0 +1,129 @@
+{
+ "n_runes": 12956,
+ "screen": {
+  "len": 1500,
+  "drift": 60,
+  "cap": 3
+ },
+ "certify_drift": 520,
+ "mappings": {
+  "a_to_0": {
+   "keystreams": 194,
+   "screen_best": [
+    {
+     "name": "data/keys/armada19/kjb_ezekiel.txt|straight",
+     "score_per_rune": -4.6696
+    },
+    {
+     "name": "data/keys/armada18/cicada_koans_and_lp_sections.txt|straight",
+     "score_per_rune": -4.6847
+    },
+    {
+     "name": "data/keys/armada18/lp1_english_forward.txt|straight",
+     "score_per_rune": -4.6957
+    },
+    {
+     "name": "data/keys/armada18/us_constitution.txt|straight",
+     "score_per_rune": -4.6999
+    },
+    {
+     "name": "data/keys/runepoem_oe.txt|straight",
+     "score_per_rune": -4.7007
+    }
+   ],
+   "screen_best_score_per_rune": -4.6696,
+   "screen_shuffle_best_per_rune": -4.6781,
+   "screen_shuffle_mean_per_rune": -4.7621,
+   "certified": [
+    {
+     "name": "data/keys/armada19/kjb_ezekiel.txt|straight",
+     "score_per_rune": -4.7342
+    },
+    {
+     "name": "data/keys/armada18/cicada_koans_and_lp_sections.txt|straight",
+     "score_per_rune": -4.7378
+    },
+    {
+     "name": "data/keys/armada18/lp1_english_forward.txt|straight",
+     "score_per_rune": -4.7377
+    },
+    {
+     "name": "data/keys/armada18/us_constitution.txt|straight",
+     "score_per_rune": -4.7258
+    },
+    {
+     "name": "data/keys/runepoem_oe.txt|straight",
+     "score_per_rune": -4.7255
+    }
+   ],
+   "finite_over_full_block": 20,
+   "of": 20
+  },
+  "a_to_1": {
+   "keystreams": 194,
+   "screen_best": [
+    {
+     "name": "data/keys/armada18/crowley_book_of_the_law_hermetic.txt|reversed",
+     "score_per_rune": -4.6536
+    },
+    {
+     "name": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt|straight",
+     "score_per_rune": -4.6585
+    },
+    {
+     "name": "data/keys/armada18/emerson_essays_first_series.txt|straight",
+     "score_per_rune": -4.6736
+    },
+    {
+     "name": "data/keys/armada18/kjb_psalms.txt|reversed",
+     "score_per_rune": -4.6892
+    },
+    {
+     "name": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt|reversed",
+     "score_per_rune": -4.6927
+    }
+   ],
+   "screen_best_score_per_rune": -4.6536,
+   "screen_shuffle_best_per_rune": -4.688,
+   "screen_shuffle_mean_per_rune": -4.7734,
+   "certified": [
+    {
+     "name": "data/keys/armada18/crowley_book_of_the_law_hermetic.txt|reversed",
+     "score_per_rune": -4.7343
+    },
+    {
+     "name": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt|straight",
+     "score_per_rune": -4.7398
+    },
+    {
+     "name": "data/keys/armada18/emerson_essays_first_series.txt|straight",
+     "score_per_rune": -4.7292
+    },
+    {
+     "name": "data/keys/armada18/kjb_psalms.txt|reversed",
+     "score_per_rune": -4.7252
+    },
+    {
+     "name": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt|reversed",
+     "score_per_rune": -4.7298
+    }
+   ],
+   "finite_over_full_block": 20,
+   "of": 20
+  }
+ },
+ "family": {},
+ "plant": {
+  "keytext": "data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt",
+  "fires": 40,
+  "score_per_rune": -2.8108,
+  "best_wrong_per_rune": -4.6973,
+  "rank_of_61": 1,
+  "certified": true
+ },
+ "bars": {
+  "genuine_read_per_rune": -2.89,
+  "noise_per_rune": -4.41,
+  "source": "lane_858_alphabet_power.json A/C"
+ }
+}

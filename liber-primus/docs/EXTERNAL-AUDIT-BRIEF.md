@@ -104,11 +104,13 @@ only if `p < 26` (letters, no space), up to `cap` repairs per position, and a re
 
 ### 3.4 Read length — the lever that made large spaces affordable
 `analysis/lane_850_clock_full.py: read_lengths(ct, ks, cap, drift)` returns, per key, the first position where **no** legal state exists.
-Because a wrong key puts a rune outside the 26-letter alphabet in 3 of 29 positions, a wrong key dies within ~10 runes. Measured failure rate
-`λ = 0.0966` per position (mean read 10.35), so over `N` keys the longest chance read is `ln N / λ`.
-Cost: **0.00876 s** per full 12 956-rune read at cap 3, versus **~1.4e-4 s** per 256-rune prefix read — 50×, and it turned a 3.25 h sweep into
-269 s (`OPT-09`). **Caveat we insist on:** the prefix sieve is nearly blind (a 64-rune prefix admits as many random keys as real ones), so the
-negative is carried by stage 2 — the full read — and the sieve always ships with a null of the same size.
+A wrong key leaves the 26-letter alphabet that the old screen gated at, so a wrong key died within ~10 runes; the `λ = 0.0966` failure rate and
+the mean read of 10.35 that follows from it are a property of *that gate*, and `K-STAT-68` retires them — see §4.5.
+Cost: **0.00876 s per keystream** at cap 3 is the *batch* price, amortised over a batch that stops when its last member dies (position 83 of
+12 956, `K-INST-387`), against **2.24 s per 256-keystream batch** and **2.54 s for one keystream read whole** (`E56`). Quoting the first as the
+price of a full read is a factor-of-290 error and the external audit of 2026-12-17 is right about it. **Caveat we insist on:** the prefix sieve
+is nearly blind (a 64-rune prefix admits as many random keys as real ones), so the negative is carried by stage 2 — the full read — and the
+sieve always ships with a null of the same size.
 
 ### 3.5 The fire budget — a class filter
 A repair can only work if advancing the index changes the key. So a keystream with long constant runs cannot produce the corpus's 86 doublets
@@ -154,8 +156,9 @@ See §3.2. `s = 0.8129` (0.807 ± 0.038 by the independent route). One free para
 
 ### 4.3 The keystream is an OTP
 Uniform (χ² 26.6 on 28 df), memoryless (eight contingency tests, max z 0.40), no periodic structure (step autocorrelation over periods 1–4 000:
-max z 2.50), no serial structure a compressor can see (z 0.68). Hence: **no statistical attack exists**, and the book is either unbreakable or
-derivable.
+max z 2.50), no serial structure a compressor can see (z 0.68). Hence: **no statistical attack has been found**, and the book is either
+unbreakable or derivable *conditional on the keystream being iid against a uniform plaintext* — which is a premise, not a theorem
+(`AGENTS.md` §1 forbids the stronger phrasing, and the external audit of 2026-12-17 is right that this paragraph had drifted back to it).
 
 ### 4.4 Excluded, and by what kind of argument
 | Class | Row | Argument |
@@ -192,17 +195,35 @@ Chain reading (§3.6, confirmed with χ² 801.4/784); image key hunt closed publ
 
 ### 5.1 What is still live
 1. **V-DELETE / the filter's own repair** — the one place where ciphertext and plaintext still touch. Bounds computed: a deletion floor of
-   152 positions (1.17 %), and the live fit passes it at 2.4×. Not swept.
+   152 positions (1.17 %) on the English-plaintext branch and **181 positions (1.397 %) on the uniform-key branch**, which is the branch the live
+   fit is measured on (360.7 suppressed of 446.7 expected) — so the correct statement is "passes at 2.0×", not 2.4×, and the external audit of
+   2026-12-17 is right about the mixing (`K-INST-397`). Not swept.
 2. **Autokey composed with the repair rule** — plain autokey is now excluded (E72), but the composition has no keystream index to advance, so it
    needs its own model before it can be tested at all.
 3. **Alphabets outside the keyword construction** — a general permutation is 29! and unreachable; the open case is an alphabet chosen so that a
    plaintext step becomes rare, plus a matching key.
 4. **A derivation nobody has named.** This is the honest remainder, and the most likely one.
+5. **The six whole-book read families, re-read with an instrument that can see the alphabet** (`P19`). Their negatives were produced by the
+   decoder of `K-STAT-68`. One of the six has been re-read honestly and still reads nothing — the keytext family, best −4.6696 per rune against
+   its own shuffled control at −4.6781 and a genuine read at −2.89 (`lane_859`) — and the other five are priced, not closed.
 
 ### 5.2 Two classes we specifically do **not** claim to have excluded
 External OTP (information-theoretically indistinguishable from a derived key), and any keystream whose family we have not enumerated.
 
 ### 5.3 Traps that produced real errors in this tree
+- **Alphabet and register mismatch** (`K-STAT-68`). The flagship drift decoder gated the plaintext at `p < 26` in Gematria space — which forbids
+  **Y (26), IA (27), EA (28)** — and scored the survivors through a model trained in Latin order (`ord - 97`), so Gematria E was read as the
+  Latin letter `s`. Genuine runic plaintext is 4.58 % forbidden values, and the decoder returns **−inf on its own true keystream** after 38
+  runes (plant: 54). Six lanes are built on that decoder (841 keytexts, 847 quagmires, 848 alphabet integers, 850 clock, 851 clock null, 852
+  hash keys) and their plants were built from `letters(...)`, i.e. in an alphabet the book does not have. A matched rune-space model separates
+  the same plaintext from noise by **1.86 nats per rune**, and with the gate opened the true key ranks 1 of 201 (`lane_858`, `lane_859`).
+  **A plant must be built in the alphabet the corpus actually uses.**
+- **Unnamed transition states** (`K-INST-396`). `skip_by_two` — a rejection that burns two draws — reproduces the corpus's doublet rate and is
+  named nowhere: the string occurs **0** times in `map-ledger.jsonl`, `elephant.jsonl` and `plan-by-impact.jsonl`. Every negative whose
+  legality rule assumes one key advance per position is therefore a statement about one corner of the transition space.
+- **Bars with only an upper tail** (`K-STAT-70`). Every max-z gate in this tree is one-sided, so "too flat" was never a flag. Measured: the
+  equal-match autocorrelation maximum sits at the **bottom** of its null (p 0.005 against a filtered-iid null, 0.015 against a permutation
+  null that fixes the corpus's own monogram), while the contingency maximum does **not** (p 0.79). Both tails are now gated.
 - **Loader taint.** Screens used to read a stream beginning with 834 runes of *solved plaintext*, so correct keys died at position 17.
   Every negative from before the canonical loader is suspect; `analysis/loader_taint.py` lists 22 live records touched by it.
   **Use `corpus_canonical.load()` and nothing else.**
@@ -221,6 +242,10 @@ External OTP (information-theoretically indistinguishable from a derived key), a
 
 ### 5.4 The pattern we require
 `plant → power → family → null`. If you send us a negative without a plant and a null, we will not record it, and we will say why.
+
+Every claim made by the three external audits run against this tree, with the verdict and the measurement that decides it, is in
+`docs/AUDIT-REGISTER.md` (generated from `analysis/audit-register.jsonl`, 41 claims). Two of its rows contradict the auditor, and both name
+the counter-measurement; a reader who wants to know whether a point was answered, and how, should read that page rather than this one.
 
 ---
 

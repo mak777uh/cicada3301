@@ -1,0 +1,613 @@
+{
+ "n_runes": 12956,
+ "families": {
+  "champernowne29": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8606,
+     "screen_score_per_rune": -4.8482,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8503,
+     "screen_score_per_rune": -4.7323,
+     "corpus_score_per_rune": -4.7555,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8606,
+     "screen_score_per_rune": -4.8123,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8503,
+     "screen_score_per_rune": -4.8173,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|minus"
+  },
+  "copeland_erdos29": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8141,
+     "screen_score_per_rune": -4.8012,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.834,
+     "screen_score_per_rune": -4.7812,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8141,
+     "screen_score_per_rune": -4.7139,
+     "corpus_score_per_rune": -4.7587,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.834,
+     "screen_score_per_rune": -4.7207,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits1|plus"
+  },
+  "rule30": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.7873,
+     "screen_score_per_rune": -5.1852,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.7694,
+     "screen_score_per_rune": -5.1904,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.7873,
+     "screen_score_per_rune": -5.1801,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.7694,
+     "screen_score_per_rune": -5.1795,
+     "corpus_score_per_rune": -5.0728,
+     "reads": false
+    }
+   },
+   "best_variant": "digits1|minus"
+  },
+  "xorshift32": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8413,
+     "screen_score_per_rune": -4.671,
+     "corpus_score_per_rune": -4.7406,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8472,
+     "screen_score_per_rune": -4.7489,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8413,
+     "screen_score_per_rune": -4.7616,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8472,
+     "screen_score_per_rune": -4.7432,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|plus"
+  },
+  "kiss99": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8236,
+     "screen_score_per_rune": -4.766,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8045,
+     "screen_score_per_rune": -4.7379,
+     "corpus_score_per_rune": -4.7496,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8236,
+     "screen_score_per_rune": -4.8137,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8045,
+     "screen_score_per_rune": -4.7427,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|minus"
+  },
+  "mwc1616": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8082,
+     "screen_score_per_rune": -4.7922,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8265,
+     "screen_score_per_rune": -4.7996,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8082,
+     "screen_score_per_rune": -4.7921,
+     "corpus_score_per_rune": -4.7433,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8265,
+     "screen_score_per_rune": -4.7971,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits1|plus"
+  },
+  "pi_29": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8271,
+     "screen_score_per_rune": -4.743,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8443,
+     "screen_score_per_rune": -4.7397,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8271,
+     "screen_score_per_rune": -4.7115,
+     "corpus_score_per_rune": -4.7228,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8443,
+     "screen_score_per_rune": -4.7703,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits1|plus"
+  },
+  "e_29": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8446,
+     "screen_score_per_rune": -4.7555,
+     "corpus_score_per_rune": -4.7392,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8446,
+     "screen_score_per_rune": -4.7806,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8446,
+     "screen_score_per_rune": -4.7681,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8446,
+     "screen_score_per_rune": -4.7704,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|plus"
+  },
+  "phi_29": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8583,
+     "screen_score_per_rune": -4.7182,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8258,
+     "screen_score_per_rune": -4.7873,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8583,
+     "screen_score_per_rune": -4.7136,
+     "corpus_score_per_rune": -4.7271,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8258,
+     "screen_score_per_rune": -4.7242,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits1|plus"
+  },
+  "sqrt2_29": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8572,
+     "screen_score_per_rune": -4.7211,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8187,
+     "screen_score_per_rune": -4.694,
+     "corpus_score_per_rune": -4.7521,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8572,
+     "screen_score_per_rune": -4.6986,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8187,
+     "screen_score_per_rune": -4.7287,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|minus"
+  },
+  "sqrt3_29": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.854,
+     "screen_score_per_rune": -4.7602,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8215,
+     "screen_score_per_rune": -4.7782,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.854,
+     "screen_score_per_rune": -4.7481,
+     "corpus_score_per_rune": -4.7378,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8215,
+     "screen_score_per_rune": -4.7789,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits1|plus"
+  },
+  "ln2_29": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8256,
+     "screen_score_per_rune": -4.7748,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8252,
+     "screen_score_per_rune": -4.7942,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8256,
+     "screen_score_per_rune": -4.7392,
+     "corpus_score_per_rune": -4.734,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8252,
+     "screen_score_per_rune": -4.7747,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits1|plus"
+  },
+  "rc4:DIVINITY": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8023,
+     "screen_score_per_rune": -4.7298,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8482,
+     "screen_score_per_rune": -4.7082,
+     "corpus_score_per_rune": -4.7323,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8023,
+     "screen_score_per_rune": -4.8211,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8482,
+     "screen_score_per_rune": -4.7418,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|minus"
+  },
+  "rc4:3301": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8346,
+     "screen_score_per_rune": -4.7512,
+     "corpus_score_per_rune": -4.7295,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8348,
+     "screen_score_per_rune": -4.7518,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8346,
+     "screen_score_per_rune": -4.7558,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8348,
+     "screen_score_per_rune": -4.7997,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|plus"
+  },
+  "rc4:instar emergens": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8508,
+     "screen_score_per_rune": -4.8091,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8373,
+     "screen_score_per_rune": -4.7842,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8508,
+     "screen_score_per_rune": -4.7219,
+     "corpus_score_per_rune": -4.7268,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8373,
+     "screen_score_per_rune": -4.8046,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits1|plus"
+  },
+  "rc4:CICADA": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8239,
+     "screen_score_per_rune": -4.7642,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8669,
+     "screen_score_per_rune": -4.7574,
+     "corpus_score_per_rune": -4.7396,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8239,
+     "screen_score_per_rune": -4.7585,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8669,
+     "screen_score_per_rune": -4.8049,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|minus"
+  },
+  "rc4:PRIMESARESACRED": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8515,
+     "screen_score_per_rune": -4.7638,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8293,
+     "screen_score_per_rune": -4.7019,
+     "corpus_score_per_rune": -4.722,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8515,
+     "screen_score_per_rune": -4.7983,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8293,
+     "screen_score_per_rune": -4.7417,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|minus"
+  },
+  "rc4:TOTIENT": {
+   "variants": {
+    "digits0|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8227,
+     "screen_score_per_rune": -4.7086,
+     "corpus_score_per_rune": -4.7306,
+     "reads": false
+    },
+    "digits0|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8428,
+     "screen_score_per_rune": -4.746,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|plus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8227,
+     "screen_score_per_rune": -4.776,
+     "corpus_score_per_rune": null,
+     "reads": false
+    },
+    "digits1|minus": {
+     "plant_rank_of_20": 1,
+     "plant_score_per_rune": -2.8428,
+     "screen_score_per_rune": -4.8096,
+     "corpus_score_per_rune": null,
+     "reads": false
+    }
+   },
+   "best_variant": "digits0|plus"
+  }
+ },
+ "bars": {
+  "genuine_read_per_rune": -2.89,
+  "noise_per_rune": -4.41,
+  "source": "lane_858_alphabet_power.json"
+ },
+ "summary": {
+  "families": 18,
+  "variants": 72,
+  "reads": [],
+  "best_score_any": -4.722,
+  "worst_score_any": -5.0728,
+  "bar_for_a_read": -3.2,
+  "plant_power": "every family's own keystream recovers real plaintext at rank 1 of 20"
+ }
+}

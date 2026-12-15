@@ -1,0 +1,47 @@
+{
+ "A_registration": {
+  "plaintext_runes": 1769,
+  "y_ia_ea": {
+   "Y": 55,
+   "IA": 8,
+   "EA": 18
+  },
+  "forbidden_share": 0.0458,
+  "audit_figure": "21 Y, 2 IA, 9 EA in 776 characters of LP1_REAL (their own count)",
+  "expected_read_length_if_gate26": 21.8,
+  "flagship_model": {
+   "text_score": null,
+   "text_stop_index": 38,
+   "noise_finite": 0,
+   "noise_score_mean": null,
+   "noise_stop_mean": 8.0
+  },
+  "matched_model": {
+   "text_score_per_rune": -2.7737,
+   "noise_score_per_rune": -4.6372,
+   "noise_sd_per_rune": 0.041,
+   "z": 45.4,
+   "separation_nats_per_rune": 1.863
+  }
+ },
+ "B_true_key_in_flagship": {
+  "segment": 400,
+  "fires": 8,
+  "score": null,
+  "stop_index": 54,
+  "direct_score_same_rule": null,
+  "verdict": "the decoder returns -inf on its own true key"
+ },
+ "C_repaired": {
+  "true_key_score_per_rune": -2.8893,
+  "best_wrong_per_rune": -4.2335,
+  "wrong_mean_per_rune": -4.4127,
+  "true_key_rank_of_201": 1,
+  "recovered": true
+ },
+ "D_gate_cap": {
+  "longest_forbidden_free_run": 129,
+  "plaintext_runes": 1769,
+  "note": "with p < 26 the flagship cannot read past this many runes of real plaintext, however right the key is"
+ }
+}

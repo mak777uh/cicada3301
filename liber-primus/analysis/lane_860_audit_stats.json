@@ -1,0 +1,154 @@
+{
+ "runes": 12956,
+ "pages": 55,
+ "supp": 0.8075,
+ "F3": {
+  "observed_doublets": 86,
+  "pairs": 12955,
+  "r": 0.006638,
+  "s_single": 0.807487,
+  "s_recursive": 0.812884,
+  "algebra": "both are functions of the same r: s_recursive = s_single / (1 - r). One observed number, two formulas.",
+  "degrees_of_freedom": 1,
+  "solved_pages": {
+   "runes": 1769,
+   "doublets": 49,
+   "rate": 0.02771,
+   "iid_rate": 0.03448,
+   "verdict": "solved pages carry the iid rate, so s cannot be measured on them: the repair applies only to enciphered pages"
+  }
+ },
+ "F4": {
+  "draws": 200,
+  "null": "page-aware filtered iid, same page lengths, supp 0.8075",
+  "equal_match_ac": {
+   "observed_max_z": 2.124,
+   "at_lag": 213,
+   "null_mean": 3.112,
+   "null_sd": 0.702,
+   "null_min": 2.122,
+   "null_max": 6.001,
+   "lower_tail_p": 0.005,
+   "permutation_arm": {
+    "null_mean": 2.991,
+    "null_sd": 0.686,
+    "null_min": 2.037,
+    "lower_tail_p": 0.015,
+    "why": "this null holds the corpus's own monogram and page lengths fixed, so a lower tail here is structure beyond the marginal, not the marginal's flatness leaking into the statistic"
+   },
+   "audit_figure": {
+    "null_mean": 5.42,
+    "null_min": 2.59,
+    "draws": 150
+   }
+  },
+  "contingency_max_z_lags_1_8": {
+   "observed": 8.316,
+   "null_mean": 7.402,
+   "null_sd": 1.091,
+   "null_min": 4.769,
+   "null_max": 10.805,
+   "lower_tail_p": 0.79,
+   "audit_figure": {
+    "null_mean": 1.8,
+    "null_min": 0.51,
+    "draws": 400
+   }
+  }
+ },
+ "F6_1_missing_bigram": {
+  "missing": [
+   [
+    17,
+    17
+   ]
+  ],
+  "all_are_doublets": true,
+  "audit_prediction": "under the repair model every missing adjacent bigram is a doublet XX (302/302 of their null gaps)",
+  "verdict": "consistent with the repair model"
+ },
+ "F6_2_boundary_doublets": {
+  "boundaries": 54,
+  "doublets_at_boundaries": 0,
+  "at": [],
+  "expected_if_per_page_reset": 1.862,
+  "expected_if_continuous_filter": 0.358,
+  "observed_interior_rate": 0.00664,
+  "verdict": "no doublet at any boundary: the filter does not restart per page"
+ },
+ "F6_3_per_rune": {
+  "counts": [
+   4,
+   2,
+   4,
+   4,
+   2,
+   1,
+   5,
+   6,
+   2,
+   4,
+   2,
+   4,
+   2,
+   1,
+   6,
+   3,
+   2,
+   0,
+   4,
+   2,
+   3,
+   2,
+   4,
+   2,
+   1,
+   7,
+   2,
+   2,
+   3
+  ],
+  "expected_from_monogram": [
+   3.12,
+   3.01,
+   3.08,
+   3.12,
+   2.67,
+   2.92,
+   2.85,
+   2.39,
+   2.55,
+   2.96,
+   3.3,
+   3.01,
+   2.37,
+   2.94,
+   3.12,
+   2.8,
+   2.9,
+   2.94,
+   2.86,
+   2.82,
+   3.14,
+   3.06,
+   3.6,
+   2.86,
+   3.45,
+   2.94,
+   2.98,
+   3.28,
+   3.14
+  ],
+  "chi2": 27.7,
+  "df": 28,
+  "p_bar_05": 42.6,
+  "verdict": "no rune-specific suppression"
+ },
+ "F6_4_solved_control": {
+  "solved_runes": 1769,
+  "solved_doublet_rate": 0.02771,
+  "enciphered_rate": 0.00664,
+  "ratio": 4.17,
+  "argument": "same pipeline, same alphabet, same transcription: the solved section shows the language's own rate and the enciphered section does not, so the deficit is produced by the cipher rather than by the transcription"
+ }
+}
