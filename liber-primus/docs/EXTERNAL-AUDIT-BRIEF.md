@@ -1,0 +1,263 @@
+# External audit brief — Liber Primus, 12 956 runes
+
+**For an outside agent, running on any model, who will try to break this work.**
+Commit `67c7fe9`, 2026-12-16. Repo root: `repo/liber-primus` (in WSL: `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus`).
+
+You are not being asked to agree. You are asked to **reproduce, refute, or extend**. Every number below has a script and a JSON
+beside it; if a number does not reproduce, that is the finding and we want it.
+
+---
+
+## 0. What we want from you, specifically
+
+1. **Refute the law.** The corpus is uniform, memoryless and short of adjacent repeats by a factor 5.19. We explain that with one parameter
+   (a repair rule inside the encoder). Find a model that fits the same statistics with *fewer* free parameters, or show that ours does not fit
+   something we did not test. §3 and §6 tell you where the tests are.
+2. **Attack the negatives.** We claim ~20 classes are dead. Pick the one you find least convincing, read its row in `analysis/elephant.jsonl`,
+   and check whether the instrument's power was measured. See §5.3 for the traps that have already produced one wrong negative in this tree.
+3. **Add a family we never enumerated.** §7 lists what is still alive. If you can name a derivation that is consistent with our statistics
+   *and* was never screened, that is worth more than any commentary.
+4. **Do not report a negative without a plant.** We will not accept one, and neither should you: a screen whose power is unmeasured excludes
+   nothing. §5.4 gives the pattern.
+
+---
+
+## 1. One screen of the result
+
+The book's remaining mystery is a single parameter. The ciphertext is statistically **uniform and memoryless**, except that a rune almost never
+repeats its predecessor: **86 adjacent repeats in 12 955 pairs = 0.6638 % against 3.4483 % expected = 1/29**, a deficit of **5.19×**
+(z = −17.3 against an iid null). Everything else is flat: IoC×29 = 0.99987, entropy 4.8565 of 4.858 bits, no 3-in-a-row repeats, 840 of 841
+distinct 2-grams present, lag profile 2–64 flat at 0.02982–0.03773.
+
+One model reproduces all of it: `c_i = (p_i + k_i) mod 29`, where if the redraw would repeat the previous printed rune the encoder advances the
+keystream and re-enciphers — with probability **s = 0.813** (independent estimate from the fire count: 0.807 ± 0.038). The deficit therefore
+belongs to the **encoder's filter, not to the key**. That single sentence invalidates every earlier negative in this tree that used the doublet
+rate to exclude a keystream family, and 101 claims are flagged as resting on it (`voids.claims_resting_on_the_doublet_statistic` in
+`analysis/elephant-view.json`).
+
+Consequence, and it is the sharpest thing here: under this model the keystream is indistinguishable from a one-time pad (§4.3), so no
+statistical attack can succeed. The book is either unbreakable or **derivable**, and only a named derivation can break it. That is where the
+work now is.
+
+---
+
+## 2. Where everything lives
+
+Source of truth (hand-written, reviewed):
+
+| Path | What it is |
+|---|---|
+| `analysis/map-ledger.jsonl` | **The ledger.** 1 228 append-only records: 663 claims (398 established, 141 bounded, 67 superseded, 51 open, 6 unverified) and 565 experiments. Every claim has an id, an epistemic state, evidence paths and relations. |
+| `analysis/elephant.jsonl` | **The elephant map**, 70 rows (E01–E71): one row per finding, with statistic, value, null, argument type, what it excludes, what it leaves, and what should happen next. |
+| `analysis/plan-by-impact.jsonl` | What to do next, priced in hours and ranked by (weight ÷ hours). |
+| `analysis/opt-cookbook.json` | What is fast on this host and what it cost to find out — 11 entries, each with a measured before/after. Read `OPT-09` before you run anything large. |
+| `analysis/corpus_canonical.py` | **The corpus loader.** Refuses to load unless it gets 12 956 runes and 86 doublets. Use it; never re-derive the text. |
+| `analysis/elephant_view.py` | Recomputes the invariants from the corpus at each run and writes `analysis/elephant-view.json` (corpus, law, voids, ranked moves). `--check` fails if stale. |
+| `analysis/elephant_gate.py` | 8 consistency checks between the map, the corpus, the ledger and the audit document. |
+| `analysis/next_step.py` | Prints the corpus, the law, the voids and the next move with its precedence. |
+| `analysis/preflight.sh` | 36 checks. Green means the tree is self-consistent. Run this first. |
+| `docs/ELEPHANT-AUDIT-2026-12-16.md` | Prose audit, sections 1–7, including 6a–6e written this week. |
+| `docs/ELEPHANT-MAP.md`, `docs/CLOSURE-MAP.md`, `docs/PLAN-BY-IMPACT.md`, `docs/ELIMINATED.md`, `docs/POSITIVE.md` | Generated from the three JSONL files. Do not edit by hand. |
+| `docs/REPRODUCE.md`, `docs/VERIFICATION-LAB.md` | How to re-run and how to verify. |
+
+Generated/derived (do not hand-edit): everything in `docs/` except the audit, plus `analysis/elephant-view.json`, `analysis/MAP-STATE.md`.
+
+Code layout: one lane per question, named `analysis/lane_NNN_*.py`, with its result in `analysis/lane_NNN_*.json` and a recorder
+`analysis/rec_NNN.py` that appends to the ledger. Lanes are reproducible by construction; the recorder is the only writer of claims. Read
+`analysis/lane_850_clock_full.py` + `lane_852_hash_keys.py` for the current style (plant, null, then family).
+
+---
+
+## 3. The formulas, written out
+
+### 3.1 The corpus as an object
+- Alphabet `A = {0..28}` (29 runes, `data/krisyotam_runes.txt`, pages concatenated, truncated at 12 956).
+- Adjacent-repeat count `D = |{i : c_i = c_{i−1}}| = 86`; pairs `N_p = 12 955`. ([K-STAT-20], `analysis/lane_838*.py`)
+- `IoC×29 = 29 · Σ_v n_v(n_v−1) / (N(N−1)) = 0.99987`.
+- Entropy `H = −Σ p_v log2 p_v = 4.8565` against 4.858 maximum.
+- Null for repeats: `E[D] = N_p/29 = 446.7`, `sd = √(N_p·(1/29)(28/29)) = 20.8`, `z = (86 − 446.7)/20.8 = −17.3`.
+
+### 3.2 The model and its one parameter
+```
+c_i = (p_i + k_i) mod 29
+if c_i == c_{i−1}:  with probability s:  k advances (j += 1), redraw c_i
+```
+Predicted doublet rate: `E[D]/N_p = (1/29)(1 − s)`  ⇒  `s = 1 − 29 · (86/12 955) = 0.8076`.
+Measured independently from the fire count: fires per position `f = 0.0277` (359 over 12 956), and `f ≈ s/29` ⇒ `s = 0.807 ± 0.038`.
+The two agree; `analysis/elephant-view.json` carries `filter_strength: 0.8129` and the tolerance band `[0.769, 0.845]`.
+
+### 3.3 The repair-aware decoder (the main instrument)
+`analysis/lane_836_drift_cap3.py: score_drift_batch(ct, ks, logp, logu, cap=3, max_drift=521)`.
+State = drift `d` (how many keystream symbols were burnt so far). At each printed rune, `p = (c_i − ks[i+d]) mod 29`; a candidate survives
+only if `p < 26` (letters, no space), up to `cap` repairs per position, and a repair is legal only if it reproduces the previous ciphertext:
+`(p + ks[i+d−m]) mod 29 == c_{i−1}` for `m = 1..k`. Returns the best score per keystream and the position where the batch died.
+
+### 3.4 Read length — the lever that made large spaces affordable
+`analysis/lane_850_clock_full.py: read_lengths(ct, ks, cap, drift)` returns, per key, the first position where **no** legal state exists.
+Because a wrong key puts a rune outside the 26-letter alphabet in 3 of 29 positions, a wrong key dies within ~10 runes. Measured failure rate
+`λ = 0.0966` per position (mean read 10.35), so over `N` keys the longest chance read is `ln N / λ`.
+Cost: **0.00876 s** per full 12 956-rune read at cap 3, versus **~1.4e-4 s** per 256-rune prefix read — 50×, and it turned a 3.25 h sweep into
+269 s (`OPT-09`). **Caveat we insist on:** the prefix sieve is nearly blind (a 64-rune prefix admits as many random keys as real ones), so the
+negative is carried by stage 2 — the full read — and the sieve always ships with a null of the same size.
+
+### 3.5 The fire budget — a class filter
+A repair can only work if advancing the index changes the key. So a keystream with long constant runs cannot produce the corpus's 86 doublets
+at 359 fires. Recipe (`analysis/lane_849_fire_budget.py`): encode ~12 956 letters of English under the repair rule at `s = 0.807`, count fires
+and printed doublets, and compare with `0.0277` per position and 86 doublets. Reference points: random 340 fires, keytext 360, `π(n)` mod 29
+**1 105** with a longest constant run of 36 and 252 doublets — hence `π(n)` is excluded without a decode ([K-STAT-56], row E69).
+
+### 3.6 The chain reading, and its two instruments
+A public lab reads the same corpus as `c_i = (c_{i−1} + s_i) mod 29`, `s_i` from a flat keystream. The step stream is **observable**:
+`s_i = (c_i − c_{i−1}) mod 29`. Measured ([K-STAT-52], `lane_842`): zero step 86/12 955 = 0.6638 %, flat over the other 28 values at
+`χ² = 41.4` on 27 df, **independent of the previous rune** at `χ² = 801.4` on 784 df (z 0.45). Both readings fit; they differ in what a screen
+can see.
+- *Periodic* step keystream ⇒ `c_{i+p} = c_i + S_p`, an affine relation of slope 1 — already covered by the symbol lag sweep (plants at
+  periods 37/211 score z 601.5/597.4 there against 593.3/589.3 on the step screen).
+- *Aperiodic* step keystream ⇒ invisible to every symbol screen, and readable by direct comparison: a keytext-built chain plant is recovered
+  **1.0000** ([K-STAT-53], `lane_843`).
+- The step stream itself is **iid**: eight 29×29 contingency tests over lags 1–8 give max z **0.40**; adjacent-equal 0.03659 vs 0.03448; zlib
+  length 8197 vs 8193 for its own shuffles (z 0.68); plants with Markov memory 0.25 give z 587 and a period-37 plant z 5 160 ([K-STAT-55]).
+
+### 3.7 The nulls we use, so you can audit the audit
+- **Permutation null** for lag statistics: shuffle within pages, keep page lengths (`lane_583`, `lane_845`).
+- **iid bootstrap** for a candidate's match rate: draw from the observed marginal, so a stream confined to few values is not charged for values
+  it cannot take (`lane_843`, `lane_844`).
+- **Same-size null** for the sieve: as many random keystreams as candidates, same instrument (`lane_851`, `lane_852`).
+- **Plants**: enciphered English under the repair rule at `s = 0.807`, so a correct key must read 12 956/12 956 with ~349 fires.
+
+---
+
+## 4. What we claim is established (with the numbers)
+
+### 4.1 The corpus
+12 956 runes, 55 pages, 29 runes, 86 doublets, 12 955 pairs, `K-COR-87`/`E57`. Canon = `data/krisyotam_runes.txt` pages 16–72 of
+`rtkd_master` truncated at 12 956; two transcriptions verified identical after a 2 797-rune shift (100.0000 % agreement).
+*Known defect*: three corpus conventions still circulate in the tree (57 pages / 58 pages / 73 pages, 12 956 / 13 039 / 15 933 runes) and
+doublet counts are quoted as 86, 88 and 104 depending on the denominator. The canonical loader fixes 12 956/86; anything else in older
+documents is a stale convention, and reconciling the three is listed as unfinished.
+
+### 4.2 The law
+See §3.2. `s = 0.8129` (0.807 ± 0.038 by the independent route). One free parameter.
+
+### 4.3 The keystream is an OTP
+Uniform (χ² 26.6 on 28 df), memoryless (eight contingency tests, max z 0.40), no periodic structure (step autocorrelation over periods 1–4 000:
+max z 2.50), no serial structure a compressor can see (z 0.68). Hence: **no statistical attack exists**, and the book is either unbreakable or
+derivable.
+
+### 4.4 Excluded, and by what kind of argument
+| Class | Row | Argument |
+|---|---|---|
+| Monoalphabetic substitution, any key | E07 | theorem: injective maps preserve the repeat count |
+| Strict repeat filter without deletion | E11 | theorem: prints 0 doublets, corpus has 86 |
+| Periodic key, periods 1–4 (732 540 keys) | E10/E30 | enumeration + flat lag profile |
+| Clock window as a symbol keystream (1 336 959 keys) | E70 | coverage with same-size null |
+| Clock window as a step keystream | E66 | exact comparison, plants read 1.0000 |
+| Public Marsaglia CD-ROM pad | E14 | 100.0000 % coverage, best −6.738686 vs bar −5.3844 |
+| 32-bit MT seed space as symbols | E15 | full 2^32; three crossers, all noise |
+| Keytext library (97 texts × 30 forms) | E61 | 0 of 2 910 read; plants 348–379 fires |
+| Integer families as steps (45) | E64 | best z 3.03 vs 2.76 expected |
+| Keytexts as steps (194 forms) | E63 | best z 2.60 vs 3.25 expected |
+| Keyed alphabets (Quagmire/Gromark) | E67/E68 | 98 alphabets × 104 keys, 0 read; plants 100 % |
+| Hash-keyed keystreams (20 076) | E71 | 0 reach the corpus; null 344 ≥ bar vs 310 |
+| `π(n)` as keystream, under any alphabet | E69 | fire budget: 1 105 fires vs 359 |
+| Number-theoretic streams as symbols | E42 | 0 of 13 with repair and plants |
+| Printed integers as seeds | E46 | 71 candidates, 0 |
+| Layouts 13/17/41/79/503/509 | E48 | no lag/affine relation beyond the shuffled null |
+
+### 4.5 External work we reproduced rather than repeated
+Chain reading (§3.6, confirmed with χ² 801.4/784); image key hunt closed publicly (outguess over 75 images, 96 keys, page-56 SHA-512 against
+697 000 candidates, all negative); 1.24 billion decoder tests with 46/76 lanes null; a shared machine-checked ledger with distributed shards
+(`open-liber-primus`). See `docs/ELEPHANT-AUDIT-2026-12-16.md` §6a.
+
+---
+
+## 5. What is **not** verified, and where auditors have already been wrong
+
+### 5.1 Three live classes
+1. **V-DELETE / the filter's own repair** — the one place where ciphertext and plaintext still touch. Bounds computed: a deletion floor of
+   152 positions (1.17 %), and the live fit passes it at 2.4×. Not swept.
+2. **Autokey / plaintext-dependent feedback** — not excluded by anything here; the community's class tests say plain autokey does not fit, and
+   we have not independently confirmed that.
+3. **Alphabets outside the keyword construction** — a general permutation is 29! and unreachable; the open case is an alphabet chosen so that a
+   plaintext step becomes rare, plus a matching key.
+4. **A derivation nobody has named.** This is the honest remainder, and the most likely one.
+
+### 5.2 Two classes we specifically do **not** claim to have excluded
+External OTP (information-theoretically indistinguishable from a derived key), and any keystream whose family we have not enumerated.
+
+### 5.3 Traps that produced real errors in this tree
+- **Loader taint.** Screens used to read a stream beginning with 834 runes of *solved plaintext*, so correct keys died at position 17.
+  Every negative from before the canonical loader is suspect; `analysis/loader_taint.py` lists 22 live records touched by it.
+  **Use `corpus_canonical.load()` and nothing else.**
+- **Powerless negatives.** The keytext library's headline ("0 of 86 survive past 17 runes") was a measurement of the prefix, not the library.
+- **Doublet-based exclusions.** 101 claims rest on the doublet statistic; since the deficit belongs to the filter, those exclude only the
+  *unfiltered* form of a family (`voids` in the view).
+- **Conventions without alignment.** Four different definitions of "the corpus" and three different doublet counts circulated at once.
+- **Bars without nulls.** A threshold with no same-size null is decoration; we shipped one such bar and had to correct it (`K-INST-394` →
+  `K-INST-395`).
+
+### 5.4 The pattern we require
+`plant → power → family → null`. If you send us a negative without a plant and a null, we will not record it, and we will say why.
+
+---
+
+## 6. How to run it (WSL)
+
+```bash
+cd /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus
+python3 analysis/corpus_canonical.py        # 12956 runes, 55 pages, 86 doublets
+bash analysis/preflight.sh                  # expect: PREFLIGHT_GREEN: 36 checks  (~2-4 min)
+python3 analysis/elephant_view.py --check   # the map is current with the corpus
+python3 analysis/elephant_gate.py           # map vs source
+python3 analysis/next_step.py               # corpus, law, voids, next move
+python3 analysis/map_ledger.py check        # 1228 records self-consistent
+```
+
+Reproduce the four results this brief leans on:
+
+```bash
+python3 analysis/lane_850_clock_full.py --limit 8000 --workers 4   # ~10 s, sieve + plants
+python3 analysis/lane_852_hash_keys.py --words 2000                # ~30 s, family + null
+python3 analysis/lane_845_step_iid.py                              # ~2 min, iid tests + plants
+python3 analysis/lane_849_fire_budget.py                           # ~1 min, fire budget
+```
+
+Costs measured on i7-10700 / RTX 3070 laptop / WSL2. Keep to ≤8 workers; the operator wants the box usable.
+
+---
+
+## 7. Where you can most usefully push
+
+Ranked by what would change our conclusions fastest. Each is stated so that it can be **falsified**.
+
+1. **Name the derivation.** The keystream is iid uniform. If you can produce a derivation consistent with uniform iid output *and* with the
+   book's date, we can test it exactly in minutes — the sieve decides a candidate in ten runes. What falsifies us: nothing, but it would
+   crack the book.
+2. **Find a statistic our review missed.** Candidate areas we tested only partly: position-dependent behaviour by page (§4.1 pages are
+   concatenated, not analysed per page beyond monogram uniformity, worst |z| = 2.13 on 55 tests); the 86 surviving doublets as a *set* (their
+   spacing gives ac(1) = +0.083, z 0.90 after conditioning — we say no signal); word-boundary effects (ratio 1.21, inside a 0.83–1.27 null band).
+3. **Attack V-DELETE properly.** Bounds exist (152 positions), a decoder exists (`lane_836`), and nobody has swept the space with a measured
+   recovery. If you have compute, this is the highest-value purchase left.
+4. **Break our filter-strength estimate.** `s` is inferred two ways that agree (0.8129 vs 0.807 ± 0.038). If you can show they are not
+   independent, or that a different repair rule fits equally well with fewer parameters, that changes the map.
+5. **Check the transcriptions.** The whole tree is one text. `analysis/lane_838b_transcription_split.py` compares two transcriptions after a
+   2 797-rune shift; a third independent transcription would settle an earlier disagreement about pages 2, 3, 13, 14.
+
+---
+
+## 8. How to report
+
+Write your result as a claim with: an id of the form `K-XXX-NN`, the section it belongs to, an epistemic state
+(`established` / `bounded` / `open`), the exact statistic and value, the null and its size, the plant, and the artifact paths. Then append via
+`python3 analysis/map_ledger.py claim ...` (see `analysis/rec_692.py` for the invocation), and if you are overturning something, say so with
+`--supersedes <id>` — the ledger is **append-only** and a correction is a new record, never an edit.
+
+If your conclusion is negative, the same rules hold: a negative is worth recording only with the power that makes it one.
+
+---
+
+## 9. Provenance and limits of this brief
+
+Written at commit `67c7fe9` from the ledger and the five JSONL/JSON sources named in §2; every number quoted here is in those files with its
+evidence paths. What this brief is **not**: a proof that the cipher is unbreakable (it is not), a claim that our exclusions are complete (the
+live list is in §5.1), or an invitation to trust the summary — the summary is exactly what you should be checking.
