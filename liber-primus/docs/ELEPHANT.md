@@ -16,7 +16,7 @@ Written by hand: the tables are numbers the lanes produce, the argument between 
 | repeat rate, lags 2-40 | mean **3.4371 %** | iid **3.4481 %**; 41 % of lags above; max abs z **2.89**; none beyond 3 sigma | flat |
 | the same split by site: inside a word | 60 / 9 640 = 0.622 %, 5.54x deficit | 1/29 | suppressed |
 | the same split by site: across a word break | 26 / 3 261 = 0.797 %, 4.32x deficit | 1/29 | suppressed just as much (two-proportion z = -1.06) |
-| doublet gap autocorrelation | +0.384 over the concatenated book, **+0.083 within pages** (z +0.90, permutation p 0.23) | the model's own null, and a permutation null | **nothing**: the apparent clustering was 39 page-crossing pseudo-gaps |
+| doublet gap autocorrelation | **+0.3800 over all 85 gaps** (permutation null −0.0126 ± 0.1063, z 3.69, p 0.0006); +0.0843 over the 44 within-page gaps (z 0.94, p 0.18) | permutation nulls on each | **real and unexplained**: the unconditioned figure is the larger one, and conditioning on pages is what removed the signal, not what revealed it (K-STAT-62, superseding K-STAT-39) |
 
 Two things about this table are worth saying out loud, because both were gotten wrong before they were gotten right. The bigram
 chi-square of 1 299 looks enormous against its 811 degrees of freedom, and against a *sample* of the same size from either candidate model
@@ -45,12 +45,17 @@ Everything in the table follows from that, and nothing in the table requires any
   the honest statement is *compatible with*, not *proved by*;
 * the longest repeated substring is ~6 runes, which is what an iid 29-ary stream of this length gives anyway: 2 log_29(12956) = 5.6. That
   invariant carries no information and never did;
-* and the one thing that used to look unexplained - the gap autocorrelation - is gone once page breaks are handled (K-STAT-39): 39 of the 85
-gaps differenced across a page boundary, and a doublet cannot span a page, so they were not gaps at all. Within pages, ac(1) = +0.083 with a
-permutation p of 0.23. One parameter, and no residual anomaly.
+* and the one thing that does not fit the plain "one parameter" story is the gap autocorrelation, and it fits it *better* than the model is
+comfortable with: over all 85 gaps between the 86 doublets it is **+0.3800** against a permutation null of −0.0126 ± 0.1063 (z 3.69,
+p 0.0006), while over the 44 gaps that stay inside a page it is +0.0843 (z 0.94). Two readings of one dataset, and the tree held the second
+one for a fortnight because conditioning on pages looked like the careful thing to do; it is not, if the process is homogeneous - the
+conditioned statistic discards 41 of the 85 gaps. `K-STAT-62` supersedes `K-STAT-39`: the clustering is real, and the memory-one chain does
+not produce it (a memory-one chain's gaps are a renewal process with ac(1) of the wrong sign at this rate). One parameter explains the
+deficit and leaves this residual standing, which is the honest state of the elephant.
 
 So the corpus is, at every distance we have measured, an iid uniform 29-ary stream whose adjacent equalities are suppressed by a factor
-**5.17**, with the strength of that suppression drifting slowly.
+**5.17**, with that suppression's *rate* constant across the block (no change-point reaches its null: `K-STAT-34`, best LLR 4.77 against a
+null of 4.86 ± 2.41) but its *gaps* clustered beyond what a constant coin gives (`K-STAT-62`).
 
 ## 3. What that excludes, by argument rather than by sweep
 
@@ -142,6 +147,16 @@ was hoped for; the distinction is the reason the row was retired instead of anno
   instead of across them gives +0.083 with a permutation p of 0.23 (`lane_806_page_breaks.py`, K-STAT-39): 39 of the 85 gaps had been
   differenced across a page break, where no doublet can exist. Five claims were superseded. The retraction is kept in this list rather than
   deleted, because a page that quietly improves is a page a reader cannot audit.
+- **Corrected again 2026-12-16, in the other direction.** That correction was itself too strong (`K-STAT-62`, `lane_856_audit2.py`). Dropping
+  the page-crossing gaps is right only if the gaps are not comparable, and nothing establishes that; the unconditioned ac(1) = +0.3800 is
+  z 3.69 with a permutation p of 0.0006, so "no signal" was the wrong verdict and is withdrawn. What survives is narrower and more
+  interesting: the clustering is real, it is *not* what the memory-one chain produces, and where it comes from is open. The withdrawal is
+  kept in this list for the same reason as the correction above.
+- **Measured 2026-12-16, resolution.** Every "no plaintext here" in this page and in the ledger was a statement about whole pages of 93-270
+  runes, and the corpus's own 180-rune tail (`K-COR-88`) is a plaintext unit that is not a page. Scanned at window resolution instead - 8
+  widths, all 29 constant rune shifts, 4 channels - no stretch of 45 runes or more is in the clear (best −5.2797 against a same-family null
+  of −5.2944 ± 0.1384) and no stretch of 120 runes or more is a relabelled or transposed English (`K-STAT-65`, `K-STAT-66`, `lane_857`), with
+  plant power at both lengths. The bound is at segment resolution now, not at page resolution.
 - The stepping-rotor reading is a formulation with a cost, not a result. Its power is unmeasured, and until it is measured, no negative that
   comes from it means anything. The per-site screen that came before it is retracted, which is the reason to trust the ordering.
 
@@ -151,3 +166,4 @@ was hoped for; the distinction is the reason the row was retired instead of anno
     python3 analysis/lane_796_doublet_site_split.py # the word-break split, tested properly
     python3 analysis/lane_797_memory_one.py         # margins, bigrams against proper nulls, the windowed parabola
     python3 analysis/lane_798_repair_screen.py      # the plant that killed the 86-equation screen
+    python3 analysis/lane_857_clear_windows.py      # is any *stretch* in the clear, or under a simpler method (K-STAT-65/66)

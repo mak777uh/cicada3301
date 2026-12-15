@@ -4,19 +4,25 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **673** — bounded 142, established 406, open 51, superseded 68, unverified 6
+claims: **675** — bounded 144, established 406, open 51, superseded 68, unverified 6
 
-experiments: **568**
+experiments: **569**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-353 — analysis/lane_791_closure_map.json (changed)
+* K-INST-353 — docs/CLOSURE-MAP.md (changed)
+* K-INST-354 — analysis/lane_791_closure_map.json (changed)
+* K-INST-354 — docs/CLOSURE-MAP.md (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -430,6 +436,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * Why established. The dose-response is monotone and measured on the same generator, the two named transforms are measured in the same file, and the statistic that carries the power is identified rather than assumed - the reason is structural, since suppression is a property of adjacency and a permutation destroys adjacency. What it changes. The project's summary was that the corpus is flat everywhere and that this flatness is the evidence against structural hypotheses; the flatness has no power here, and the deficit excludes the family at 35 to 41 sigma. So the one broken symmetry does two job…
 * **K-STAT-64** — bounded negative: The step screens have no measured power against autokey composed with the repair rule: the second audit's plant of that construction has a flat step stream (monogram chi-square 25 on 27 df, against the step stream's own 41.4 on 27), so no step-based test can exclude it. K-STAT-58 excluded autokey *without* the filter by closed-form decode, and that stands; the composition does not.
   * Recorded before anyone spends a lane on it, because the failure mode is the one this tree keeps repeating: a screen pointed at a model it cannot represent, reported as a negative. The audit also names the instrument that would work - a drift-aware beam decoder whose hypotheses are plaintext prefixes, since under autokey the recovered plaintext *is* the keystream - and prices it in hours, not days. related: K-STAT-58, K-STAT-56, OPT-09.
+* **K-STAT-65** — bounded negative: No stretch of the enciphered block of 45 runes or longer is in the clear, under any of the 29 constant rune shifts
+  * Measured at window resolution, which is the resolution the question needs: every page-level instrument in this tree (K-STAT-16, lane 193b, lane 349) works on pages of 93-270 runes and cannot see a segment inside one, and the corpus has already given one counter-example - the 180-rune tail (K-COR-88), a plaintext unit that is not a page and that no page statistic flagged. lane_857 scans every window of 12 956 runes at widths 30/45/60/90/120/180/240/360, under all 29 constant rune shifts (a Caesar shift on runes is the cheapest 'simpler method' and nothing in this tree looked for it inside a se…
+* **K-STAT-66** — bounded negative: No stretch of the block of 120 runes or longer is English relabelled by a substitution or reordered by a reading transposition
+  * This is the channel the quadgram cannot serve, and it matters because a 'simpler segment' need not be readable: a monoalphabetic substitution or a columnar read of English destroys letter identity but preserves the unigram distribution, so IoC x29 stays near English's 1.06 while a pad against a uniform key drives the block to 1.00. Measured in windows of 60, 120, 240 and 360 runes over all 12 956 offsets: the largest local IoC x29 anywhere is 2.1627 at 60 runes (offset 9458), against a shuffle null maximum of 2.117 on average (best 2.49) - p 0.27; at 120, 240 and 360 runes the corpus's maximu…
 * **K-STR-01** — bounded negative: Word boundaries are preserved by the cipher
   * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
 * **K-STR-02** — bounded negative: The cipher substitutes **position by position inside words**
@@ -1038,6 +1048,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-64** [bounded]: The step screens have no measured power against autokey composed with the repair rule: the second audit's plant of that construction has a flat step stream (monogram chi-square 25 on 27 df, against the step stream's own 41.4 on 27), so no step-based test can exclude it. K-STAT-58 excluded autokey *without* the filter by closed-form decode, and that stands; the composition does not.
   * Recorded before anyone spends a lane on it, because the failure mode is the one this tree keeps repeating: a screen pointed at a model it cannot represent, reported as a negative. The audit also names the instrument that would work - a drift-aware beam decoder whose hypotheses are plaintext prefixes, since under autokey the recovered plaintext *is* the keystream - and prices it in hours, not days. related: K-STAT-58, K-STAT-56, OPT-09.
   * evidence: `analysis/lane_856_audit2.py`*, `analysis/lane_856_audit2.json`*
+* **K-STAT-65** [bounded]: No stretch of the enciphered block of 45 runes or longer is in the clear, under any of the 29 constant rune shifts
+  * Measured at window resolution, which is the resolution the question needs: every page-level instrument in this tree (K-STAT-16, lane 193b, lane 349) works on pages of 93-270 runes and cannot see a segment inside one, and the corpus has already given one counter-example - the 180-rune tail (K-COR-88), a plaintext unit that is not a page and that no page statistic flagged. lane_857 scans every window of 12 956 runes at widths 30/45/60/90/120/180/240/360, under all 29 constant rune shifts (a Caesar shift on runes is the cheapest 'simpler method' and nothing in this tree looked for it inside a se…
+  * evidence: `analysis/lane_857_clear_windows.py`*, `analysis/lane_857_clear_windows.json`*
+* **K-STAT-66** [bounded]: No stretch of the block of 120 runes or longer is English relabelled by a substitution or reordered by a reading transposition
+  * This is the channel the quadgram cannot serve, and it matters because a 'simpler segment' need not be readable: a monoalphabetic substitution or a columnar read of English destroys letter identity but preserves the unigram distribution, so IoC x29 stays near English's 1.06 while a pad against a uniform key drives the block to 1.00. Measured in windows of 60, 120, 240 and 360 runes over all 12 956 offsets: the largest local IoC x29 anywhere is 2.1627 at 60 runes (offset 9458), against a shuffle null maximum of 2.117 on average (best 2.49) - p 0.27; at 120, 240 and 360 runes the corpus's maximu…
+  * evidence: `analysis/lane_857_clear_windows.py`*, `analysis/lane_857_clear_windows.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4932,6 +4948,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: analysis/lane_856_audit2.py: (A) ac1 of the 85 doublet gaps and of the 44 within-page gaps, each against 20 000 permutations of the doublet positions; (B) English plaintext and an English key, both mapped to rune indices through lp.gematria word by word, convolved mod 29 with and without the repair filter at s = 0.807, monogram chi-square and IoC x29 compared with the corpus.
   * result: T7 from one dataset: ac1 over all 85 gaps 0.3800 against a permutation null of -0.0126 +- 0.1063 (z 3.69, p 0.0006); over the 44 within-page gaps 0.0843 (z 0.94, p 0.1767). Running key through the Gematria mapping: English plaintext under an English key gives monogram chi-square 832.1 (873.1 with the repair filter) and IoC x29 1.0621 against the corpus's 26.4 and 0.9999, about 113 sigma; so the natural-language running-key family is excluded, not only the 97 library texts.
   * artifacts: `analysis/lane_856_audit2.py`, `analysis/lane_856_audit2.json`, `analysis/lane_855_tail_groundtruth.py`
+* **EXP-785-CLEAR-WINDOWS** [pass] Is any stretch of the enciphered block in the clear, or under a simpler method than the corpus?
+  * method: quadgram score of every window at 8 widths and 29 constant rune shifts against a same-family shuffle null; local IoC x29 windows for relabelled/reordered text; word-hit and doublet-excess channels; power from English plants at each width and a positive control on the corpus's own tail
+  * result: Clear-text channel: best window -5.2797 nats/quadgram at width 30, shift 1, offset 3527; null over the same 8 widths and 29 shifts = -5.2944 +- 0.1384 (400 shuffles), z 0.11, p 0.4175. Best unshifted window -5.6389 at offset 1028; per-width z from -0.07 to +1.94, no width surviving 8 widths x 2 readings. Plants of English->runes recovered {'30': 0.967, '45': 1.0, '60': 1.0, '120': 1.0, '240': 1.0}. The corpus's own 180-rune tail is recovered at -4.3495 when it is appended (offset 13066), so the scan sees text it should see. Local unigram channel: max IoC x29 = 2.1627 at 60 runes (null max 2.1…
+  * artifacts: `analysis/lane_857_clear_windows.py`, `analysis/lane_857_clear_windows.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 672 claims, 568 experiments.
+Records: 675 claims, 569 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1218,6 +1218,22 @@ does not.
 
 - reproduces: `analysis/lane_856_audit2.py`, `analysis/lane_856_audit2.json`
 - boundary: Recorded before anyone spends a lane on it, because the failure mode is the one this tree keeps repeating: a screen pointed at a model it cannot represent, reported as a negative. The audit also names the instrument that would work - a drift-aware beam decoder whose hypotheses are plaintext prefixes, since under autokey the recovered plaintext *is* the keystream - and prices it in hours, not days. related: K-STAT-58, K-STAT-56, OPT-09.
+
+**K-STAT-65** · `bounded`
+
+No stretch of the enciphered block of 45 runes or longer is in the clear, under any of the 29
+constant rune shifts
+
+- reproduces: `analysis/lane_857_clear_windows.py`, `analysis/lane_857_clear_windows.json`
+- boundary: Measured at window resolution, which is the resolution the question needs: every page-level instrument in this tree (K-STAT-16, lane 193b, lane 349) works on pages of 93-270 runes and cannot see a segment inside one, and the corpus has already given one counter-example - the 180-rune tail (K-COR-88), a plaintext unit that is not a page and that no page statistic flagged. lane_857 scans every window of 12 956 runes at widths 30/45/60/90/120/180/240/360, under all 29 constant rune shifts (a Caesar shift on runes is the cheapest 'simpler method' and nothing in this tree looked for it inside a segment). Best window: -5.2797 nats per quadgram at width 30, shift 1, offset 3527, against a null over the same eight widths and twenty-nine shifts of -5.2944 +- 0.1384 from 400 shuffles of the same stream - z 0.11, p 0.4168. The best unshifted window is -5.6389 (offset 1028); per-width z runs -1.00 to +1.94 and no width survives eight widths times two readings at 0.05. Powers: plants of English turned into runes through the same Gematria table are recovered 30/30 at 45, 60, 120 and 240 runes and 29/30 at 30 runes; the corpus's own 180-rune tail, appended to the stream as a positive control, is recovered at -4.3495 at offset 13 066. Supporting channels agree: 38 word hits in the whole block against a shuffle mean of 33.8, no window beating its own shuffled counterpart (p 0.50-1.00), and no window with an excess of doublets (p 1.00 at every width). The floor is 45 runes at 100 % and 30 runes at 96.7 %; below that the scan cannot distinguish.
+
+**K-STAT-66** · `bounded`
+
+No stretch of the block of 120 runes or longer is English relabelled by a substitution or
+reordered by a reading transposition
+
+- reproduces: `analysis/lane_857_clear_windows.py`, `analysis/lane_857_clear_windows.json`
+- boundary: This is the channel the quadgram cannot serve, and it matters because a 'simpler segment' need not be readable: a monoalphabetic substitution or a columnar read of English destroys letter identity but preserves the unigram distribution, so IoC x29 stays near English's 1.06 while a pad against a uniform key drives the block to 1.00. Measured in windows of 60, 120, 240 and 360 runes over all 12 956 offsets: the largest local IoC x29 anywhere is 2.1627 at 60 runes (offset 9458), against a shuffle null maximum of 2.117 on average (best 2.49) - p 0.27; at 120, 240 and 360 runes the corpus's maximum (1.4622, 1.2316, 1.1484) is *below* the null mean (1.527, 1.250, 1.161), p 0.93, 0.76, 0.81. Plants made by English -> runes -> a random relabelling of the 29 rune labels are found in 100 % of cases at 120, 240 and 360 runes and 53 % at 60. So no such stretch of 120 runes exists; below 60 runes the channel has no power and this bound does not speak for it.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5280,6 +5296,19 @@ SHA256 was never in the hash family, is recorded as plan row P17-HMAC.
 
 - reproduces: `analysis/lane_854_audit_response.py`
 - boundary: Recorded as data with its disposition, because an audit that is not answered in the ledger leaves the error in circulation. The audit's own copy was HEAD ebe6176 rather than the 67c7fe9 it asked for, and its preflight was red for input reasons - which is itself the finding K-AUD-04 names.
+
+**K-EXT-23** · `established`
+
+A second external audit reproduced every core number of the brief exactly and then found four
+things: the doublet-gap clustering is real without page conditioning (K-STAT-62, superseding
+K-STAT-39), the natural-language running-key family is excluded by the monogram marginal
+(K-STAT-63, strengthening E61), the step screens are blind to autokey with drift (K-STAT-64),
+and the corpus file's 180-rune tail is readable ground truth that pins the rune convention
+(K-COR-88). Its fifth point - the provenance of the 359 fires - was already answered in
+K-STAT-59.
+
+- reproduces: `analysis/lane_856_audit2.json`
+- boundary: Recorded as data with its disposition. Two of its findings cost this tree a claim it had wrong (T7 conditioning) and one strengthened a class from bounded to established, which is the strongest return an outside audit has produced here. related: K-EXT-22, K-STAT-62, K-STAT-63, K-STAT-64, K-COR-88.
 
 ## audit flags
 

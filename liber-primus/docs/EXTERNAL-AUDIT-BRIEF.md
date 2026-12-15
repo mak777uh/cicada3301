@@ -161,6 +161,8 @@ derivable.
 | Class | Row | Argument |
 |---|---|---|
 | Monoalphabetic substitution, any key | E07 | theorem: injective maps preserve the repeat count |
+| A clear stretch of ≥45 runes, with or without a constant rune shift | E77 | window scan at 8 widths × 29 shifts over all 12 956 offsets: best −5.2797 nats/quadgram against a same-family shuffle null of −5.2944 ± 0.1384 (z 0.11, p 0.42); English plants 30/30 at 45–240 runes; the corpus's own tail recovered at −4.35 |
+| A relabelled (substitution) or reordered (transposition) stretch of ≥120 runes | E78 | local IoC×29 in windows of 60–360: maximum 2.16 at 60 runes (p 0.27), and *below* the null mean at 120/240/360; relabelled-English plants 100 % at 120+ |
 | Strict repeat filter without deletion | E11 | theorem: prints 0 doublets, corpus has 86 |
 | Periodic key, periods 1–4 (732 540 keys) | E10/E30 | enumeration + flat lag profile |
 | Clock window as a symbol keystream (1 336 959 keys) | E70 | coverage with same-size null |

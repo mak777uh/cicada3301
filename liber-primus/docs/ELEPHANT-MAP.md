@@ -87,6 +87,8 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E74 | ac1 of the doublet gaps, unconditioned and page-conditioned, each against a permutation null | all 85 gaps: ac1 0.3800, null -0.0126 +- 0.1063, z 3.69 (p 0.0006); within-page 44 gaps: 0.0843, z 0.94 (p 0.1767) | 20 000 permutations of the 86 doublet positions, recomputed for each statistic | data | the reading that the clustering is an artefact of page structure: it survives unconditioned at z 3.7 |
 | E75 | monogram marginal of an English plaintext convolved with an English key through the Gematria mapping, with and without the repair filter | chi-square 832.1 (873.1 filtered) on 28 df, IoC x29 1.062 / 1.065, against the corpus's 26.4 and 0.99987 - about 113 sigma | the corpus's own monogram chi-square, 26.4 on 28 df | theorem | any natural-language key with a natural-language plaintext, including texts outside the 97-text library |
 | E76 | the 180 runes after the canonical 12 956, transliterated with Gematria Primus | last ~90 runes read as the book's known ending ('parable ... the instar tunneling to the surface ... find the divinity within and emerge'); the first ~90 of the tail do not read under the same mapping | none needed: the transliteration either produces the known text or it does not | data | the possibility that the rune-to-index convention is wrong for the whole transcription |
+| E77 | mean quadgram log10-probability per 4-gram, over every window of 30-360 runes and all 29 constant rune shifts | best window -5.2797 (width 30, shift 1, offset 3527); best unshifted -5.6389 (offset 1028); 38 word hits in the block against a shuffle mean of 33.8; no window with a doublet excess | 400 shuffles of the same stream over the same eight widths and twenty-nine shifts (-5.2944 +- 0.1384), 30 English plants per width (30/30 recovered at 45-240 runes, 29/30 at 30), and the corpus's own 180-rune tail as a positive control (recovered at -4.3495, offset 13 066) | statistics | a clear stretch of 45 runes or more anywhere in the block, with or without a constant rune shift; a Caesar-shifted segment of 45 runes or more |
+| E78 | local IoC x 29 in windows of 60, 120, 240 and 360 runes, every offset | maximum 2.1627 at 60 runes (offset 9458, p 0.27); at 120/240/360 the block's maximum is below the null mean (1.4622 vs 1.527, 1.2316 vs 1.250, 1.1484 vs 1.161) | 200 shuffles of the same stream (maximum over the same windows), and 30 plants per width made by English -> runes -> a random relabelling of the 29 labels: 100 % recovered at 120, 240 and 360 runes, 53 % at 60 | statistics | a stretch of 120 runes or more that is English under a monoalphabetic substitution; a stretch of 120 runes or more that is English read in a transposed order (columnar, reversal) |
 
 ## The surviving families, and which rows bear on each
 
@@ -177,6 +179,8 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E74** (data): test the three explanations the audit names, each falsifiable, starting with the segment-boundary doublet deficit
 - **E75** (theorem): nothing: this is a statement about a class, not about a search
 - **E76** (data): use the tail as the plaintext model for plants instead of a Latin Bible
+- **E77** (statistics): run the same scan with the plaintext model drawn from the corpus's own tail instead of a Latin Bible, and with the repair rule in the decode path rather than only in the encode direction
+- **E78** (statistics): point the same local-unigram instrument at the doublet-clustering segments of K-STAT-62, where a change of regime would have to show up if T7 is structure rather than an artefact of the gap count
 
 ## Rows that are about the instruments, not the cipher
 
@@ -186,5 +190,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 75 observations, 78 claims cited, 19 instruments, 28 experiments exempt with a written reason.
+Rows: 77 observations, 80 claims cited, 19 instruments, 28 experiments exempt with a written reason.
 
