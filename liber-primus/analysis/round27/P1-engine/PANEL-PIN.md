@@ -45,3 +45,42 @@ so the `AD.panel()` path the oracle adjudicates through works on this host today
   built from the same files as the original if the original's CY differed - it certifies that the artifact we hold is internally
   consistent and is the one the bars were computed against. The 8-of-9 rebuild is recorded as achieved in
   `PANEL-RECOVERY-2026-12-11.md`; the ninth register in the pinned file is whatever the pinned file contains.
+
+## Measured follow-up: one register is still on the pre-pin calibration (2026-12-15)
+
+The pin above settles the **language models**. It does not settle the **calibration**, and the difference is measurable. `engine.dat` takes
+its `MU`/`SD` from `vectors.json`'s `constants.panel_mu_n120`, which was written when the vectors were made — before the December rebuild, and
+therefore with the *original* Welsh pair. `panel.npz`'s own `cal(120)` now returns the rebuilt one. Eight registers agree to the last digit:
+
+| register | panel `cal(120)` mu | engine mu | delta |
+|---|---|---|---|
+| eight of nine | identical | identical | 0.00e+00 |
+| CY | −1.998041147 | −1.986412658 | +1.16e−02 |
+
+with `sd` 0.060896 against 0.063620. This is the residue of the December crisis, and it is what the nine remaining V1 failures are: the
+decode path is bit-exact (`dbeam` 0.000e+00, identical plaintext, pointer, skips and character count) and only `pmax` moves, on exactly the
+seeds whose argmax lands on the Welsh register. The stored 64 vectors were made with the pre-pin calibration, so the engine reproduces *them*
+and disagrees with the panel — the vectors and `engine.dat` are on one side, the pin on the other.
+
+The operational size of it, measured with `./grind27 --cydiag 200000` (a diagnostic added for this question: it scores every decode under both
+Welsh pairs and reports both candidate counts):
+
+```
+engine CY (pre-pin):      16 candidates >= 5.0 per 200 000 seeds
+alternate CY (the pin):   19 candidates >= 5.0 per 200 000 seeds
+decodes whose pmax changes: 26 754 (13.38 %), worst |delta| 0.416, the pinned pair higher on every one
+```
+
+The Gumbel prediction is 6.95e−5/seed, i.e. 13.9 per 200 000, so both counts sit inside the K2 band and the null is not in danger. But a
+candidate selected at the bar by the engine can score below it when the oracle re-scores through the panel, and that is a violation of "one
+instrument" that a resumption's RESULTS must not inherit silently.
+
+Two consistent resolutions, and the choice is a decision rather than a detail:
+
+* **(i) Export the pin into the engine** — regenerate `constants.panel_mu_n120` from `panel.npz::cal(120)` and the 64 reference `pmax` values
+  with `pyref`, then rebuild. Engine and oracle become one instrument and V1 goes green by construction. Cost: one export, one `pyref` pass,
+  one rebuild. Consequence: the stored vectors change, so their file stops being a historical record and becomes a generated artifact.
+* **(ii) Keep the pre-pin CY on both sides** — restore that pair into `panel.npz`'s grid so `cal(120)` returns it again. Cheaper on the engine,
+  but it edits the instrument of record and no other length's CY row survives, so the panel would be half-original and half-rebuilt.
+
+Neither is applied here. The measurement is; the decision belongs to the operator.

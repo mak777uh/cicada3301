@@ -4,19 +4,23 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **575** — bounded 132, established 348, open 34, superseded 55, unverified 6
+claims: **576** — bounded 132, established 349, open 34, superseded 55, unverified 6
 
-experiments: **478**
+experiments: **479**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-EX-49 — analysis/round27/P1-engine/grind27.c (changed)
+* K-INST-298 — analysis/round27/P1-engine/PANEL-PIN.md (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2023,6 +2027,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-335** [established]: The doublet rate requires output feedback in LP2's construction. Any additive stream c = p + k with a keystream spread over the 29 differences has doublet rate 1/29 whatever the plaintext is (measured 0.03441, corpus 16.3 sigma below); key-side deletion and the duplicate-drift shape stay at that floor; hard plaintext deletion lands at zero doublets against the corpus's 86. Both skip relations (burn one draw, burn two) reproduce the corpus at the rig's strength (0.00608, z +0.91 and +0.83) with fitted suppression in the low 0.80s, so the statistic validates the family in flight and cannot choo…
   * Why established. The floor is arithmetic and then measured three ways on a corpus-length plaintext with the rig's own reducer; the exclusions come from opposite directions (above the corpus for deletion on the key side, below it for hard deletion on the plaintext side); the fits are a suppression grid compared with the 0.827 the inversion measured by an independent route. What it settles: the family the two sweeps search is the family the corpus requires, and the shapes without feedback are out. What it does not settle: whether the feedback skips a key draw or drops the plaintext symbol - bot…
   * evidence: `analysis/lane_778_family_doublet_floor.py`*, `analysis/lane_778_family_doublet_floor.json`*, `analysis/lane_779_relation_fits.py`*, `analysis/lane_779_relation_fits.json`*
+* **K-INST-336** [established]: The R27 engine and the pinned panel are on two calibrations of the Welsh register: eight of nine registers agree to the last digit and CY differs by 1.16e-2 in mu (1.986413 against 1.998041) and 2.7e-3 in sd, because engine.dat's MU/SD come from vectors.json's pre-rebuild constants while panel.npz's cal(120) is post-rebuild. At the 5.0 candidate bar this moves 13.38 % of decodes, always upward under the pin, by up to 0.416, and gives 19 candidates per 200 000 seeds against 16 - both inside the Gumbel band of 13.9, so the null is safe but the instrument is split.
+  * Why established. A register-by-register diff against the panel's own calibration, then a Python re-score identifying which side moved (the stored vectors and engine.dat are pre-pin; the reference run through the pin reproduces the engine's deviation to the last digit), then a direct measurement of the consequence instead of an estimate: a diagnostic mode that scores every decode under both pairs. What it settles: the nine remaining V1 failures are the December crisis' residue in the calibration rather than a decoder defect, and their operational size is 3 candidates per 200 000 seeds. What it…
+  * evidence: `analysis/lane_780_engine_calibration.py`*, `analysis/lane_780_engine_calibration.json`*, `analysis/lane_781_cy_disagreement.py`*, `analysis/lane_781_cy_disagreement.json`*, `analysis/round27/P1-engine/PANEL-PIN.md`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4189,6 +4196,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: 200 streams per cell on a corpus-length English plaintext: keyskip1 (a rejection burns one key draw) and keyskip2 (two) at the rig's supp 0.83; key-side deletion of every 2nd, 3rd and 5th key symbol; hard plaintext-side deletion; then a suppression grid for each skip relation to find the strength that matches the corpus.
   * result: keyskip1 0.00608 (z +0.91) and keyskip2 0.00608 (z +0.83) against the corpus's 0.00664, so both are live at the rig's strength; their fitted strengths land in the low 0.80s, consistent with the 0.827 the inversion measured independently. Key-side deletion stays at the additive floor (0.03442-0.03459, 16-18 sigma above) and hard plaintext-side deletion predicts zero doublets where the corpus has 86 - excluded from the other side. What the statistic cannot do is separate skipping a key draw from dropping the plaintext symbol, since both remove the repeat and leave the same rate.
   * artifacts: `analysis/lane_779_relation_fits.json`
+* **EXP-693-ENGINE-CALIBRATION-SPLIT** [negative] Where does the engine's nine-vector V1 failure live, and what is it worth at the candidate bar?
+  * method: Register-by-register comparison of engine.dat's MU/SD against the pinned panel's own cal(120); then a Python re-score of all nine failing seeds against the stored vectors to identify which side moved; then a diagnostic added to the engine that scores every decode under both Welsh calibrations and reports both candidate counts over 200 000 seeds.
+  * result: One register: eight of nine agree to the last digit, CY differs by 1.16e-2 in mu and 2.7e-3 in sd. The stored vectors and engine.dat are pre-pin; the pinned panel is post-rebuild, and the Python reference reproduces the engine's deviation on all nine seeds. At bar 5.0 over 200 000 seeds the pre-pin pair gives 16 candidates and the pinned pair 19, with 13.38 % of decodes moving upward under the pin by up to 0.416. The Gumbel prediction is 13.9, so both sit inside the K2 band - the null is not in danger, but engine-selected and oracle-adjudicated scores are on different instruments.
+  * artifacts: `analysis/lane_780_engine_calibration.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

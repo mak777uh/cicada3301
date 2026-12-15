@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 575 claims, 478 experiments.
+Records: 576 claims, 479 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4277,6 +4277,19 @@ in flight and cannot choose between them.
 
 - reproduces: `analysis/lane_778_family_doublet_floor.py`, `analysis/lane_778_family_doublet_floor.json`, `analysis/lane_779_relation_fits.py`, `analysis/lane_779_relation_fits.json`
 - boundary: Why established. The floor is arithmetic and then measured three ways on a corpus-length plaintext with the rig's own reducer; the exclusions come from opposite directions (above the corpus for deletion on the key side, below it for hard deletion on the plaintext side); the fits are a suppression grid compared with the 0.827 the inversion measured by an independent route. What it settles: the family the two sweeps search is the family the corpus requires, and the shapes without feedback are out. What it does not settle: whether the feedback skips a key draw or drops the plaintext symbol - both leave the same rate and differ only in alignment, so the separation has to come from the plaintext score. That is the honest limit of a one-statistic test, and it is stated as a limit rather than hidden. related: EXP-691, EXP-692, K-INST-327, K-INST-334.
+
+**K-INST-336** · `established`
+
+The R27 engine and the pinned panel are on two calibrations of the Welsh register: eight of nine
+registers agree to the last digit and CY differs by 1.16e-2 in mu (1.986413 against 1.998041)
+and 2.7e-3 in sd, because engine.dat's MU/SD come from vectors.json's pre-rebuild constants
+while panel.npz's cal(120) is post-rebuild. At the 5.0 candidate bar this moves 13.38 % of
+decodes, always upward under the pin, by up to 0.416, and gives 19 candidates per 200 000 seeds
+against 16 - both inside the Gumbel band of 13.9, so the null is safe but the instrument is
+split.
+
+- reproduces: `analysis/lane_780_engine_calibration.py`, `analysis/lane_780_engine_calibration.json`, `analysis/lane_781_cy_disagreement.py`, `analysis/lane_781_cy_disagreement.json`, `analysis/round27/P1-engine/PANEL-PIN.md`
+- boundary: Why established. A register-by-register diff against the panel's own calibration, then a Python re-score identifying which side moved (the stored vectors and engine.dat are pre-pin; the reference run through the pin reproduces the engine's deviation to the last digit), then a direct measurement of the consequence instead of an estimate: a diagnostic mode that scores every decode under both pairs. What it settles: the nine remaining V1 failures are the December crisis' residue in the calibration rather than a decoder defect, and their operational size is 3 candidates per 200 000 seeds. What it does not settle: which resolution to take - exporting the pin into the engine, or restoring the pre-pin pair into the panel - because the first turns the stored vectors into a generated artifact and the second edits the instrument of record. Both are written up in P1-engine/PANEL-PIN.md with costs, and the choice is the operator's. related: EXP-693, K-INST-312, the December V1-GATE- FAILURE.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

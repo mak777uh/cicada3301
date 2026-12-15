@@ -816,5 +816,7 @@ give together?
 (17.9 sigma below); the feedback encoder at supp 0.827 gives 0.00620 against the corpus's 0.00664 (z +0.65).
 So the additive family cannot produce this corpus for any plaintext or key, and the corpus requires a rule
 that reacts to the previously emitted rune
+- **EXP-693-ENGINE-CALIBRATION-SPLIT** — Where does the engine's nine-vector V1 failure live, and what is it worth at the candidate bar?
+  → One register: eight of nine agree to the last digit, CY differs by 1.16e-2 in mu and 2.7e-3 in sd
 
-Total: 230 eliminated or failed.
+Total: 231 eliminated or failed.

@@ -392,7 +392,14 @@ static void stable_sort_desc(Hyp *a, Hyp *t, int n) {
 /* Decode `cipher` (120 runes) against ctx->Kx under lane relation; returns final
  * beam-path count artifacts. Mirrors driftbeam.beam_decode exactly (lam=0,
  * max_free=0, start_slack=0, sign=-1). */
-typedef struct { double pmax, beam_score; int ptr_end, n_skips, nchars; } DecOut;
+typedef struct { double pmax, pmax_alt, beam_score; int ptr_end, n_skips, nchars; } DecOut;
+
+/* Diagnostic-only: a second (mu, sd) pair for the Welsh register, so one pass over the same decodes can report pmax under both calibrations.
+   The engine's own CY pair and the pinned panel's disagree by 1.2e-2 in mu; this measures what that disagreement is worth at the candidate bar
+   instead of arguing about it. Set GRIND27_CY_MU and GRIND27_CY_SD and run --cydiag N. */
+static double CY_MU_ALT = 0.0, CY_SD_ALT = 0.0;
+static int    CY_ALT_ON = 1;          /* index of CY in the nine registers */
+static const int CY_REG = 6;
 
 static DecOut decode_seed(const Lane *ln, const StepTab *st, const int *cipher, Ctx *cx) {
     const uint8_t *Kx = cx->Kx;
@@ -507,9 +514,21 @@ static DecOut decode_seed(const Lane *ln, const StepTab *st, const int *cipher, 
         const double z = (acc9[r] / 118.0 - MU[r]) / SD[r];
         if (z > pmax) pmax = z;
     }
+    double pmax_alt = pmax;
+    if (CY_ALT_ON && CY_MU_ALT != 0.0) {
+        double best_other = -1e30;
+        for (int r = 0; r < NREG; r++) {
+            if (r == CY_REG) continue;
+            const double z = (acc9[r] / 118.0 - MU[r]) / SD[r];
+            if (z > best_other) best_other = z;
+        }
+        const double zcy = (acc9[CY_REG] / 118.0 - CY_MU_ALT) / CY_SD_ALT;
+        pmax_alt = zcy > best_other ? zcy : best_other;
+    }
 
     DecOut o;
     o.pmax = pmax;
+    o.pmax_alt = pmax_alt;
     o.beam_score = best->nchars > 3 ? best->sc / (double)(best->nchars - 3) : -999.0;
     o.ptr_end = best->acc;
     o.n_skips = best->acc - ln->offset - (LSCREEN - 1);
@@ -586,6 +605,41 @@ static int self_test(DecOut *plant_out) {
 }
 
 /* ------------------------------------------------------------------ drill (V3) + bench */
+static int cydiag(uint64_t n, int nthreads) {
+    Lane ln = lane_S1();
+    StepTab *st = calloc(LSCREEN, sizeof(StepTab));
+    build_steps(C_SCREEN, st);
+    const uint64_t start = 100000000ULL;
+    uint64_t n_own = 0, n_alt = 0, n_diff = 0, n_alt_higher = 0;
+    double worst_diff = 0.0;
+    #pragma omp parallel num_threads(nthreads)
+    {
+        Ctx *cx = calloc(1, sizeof(Ctx));
+        uint64_t l_own = 0, l_alt = 0, l_diff = 0, l_higher = 0;
+        double lw = 0.0;
+        #pragma omp for schedule(static)
+        for (uint64_t w = start; w < start + n; w++) {
+            DecOut o = screen_one(&ln, st, C_SCREEN, cx, (uint32_t)w);
+            if (o.pmax     >= ln.cand_bar) l_own++;
+            if (o.pmax_alt >= ln.cand_bar) l_alt++;
+            const double d = fabs(o.pmax - o.pmax_alt);
+            if (d > 1e-12) { l_diff++; if (d > lw) lw = d; }
+            if (o.pmax_alt > o.pmax + 1e-12) l_higher++;
+        }
+        #pragma omp critical
+        { n_own += l_own; n_alt += l_alt; n_diff += l_diff; n_alt_higher += l_higher;
+          if (lw > worst_diff) worst_diff = lw; }
+        free(cx);
+    }
+    printf("cydiag: %llu seeds from %llu, bar %.1f\n", (unsigned long long)n, (unsigned long long)start, ln.cand_bar);
+    printf("  engine CY (mu %.15g sd %.15g): %llu candidates\n", MU[CY_REG], SD[CY_REG], (unsigned long long)n_own);
+    printf("  alternate CY (mu %.15g sd %.15g): %llu candidates\n", CY_MU_ALT, CY_SD_ALT, (unsigned long long)n_alt);
+    printf("  decodes whose pmax changes: %llu (%.2f%%), worst |delta| %.6f, alternate higher on %llu\n",
+           (unsigned long long)n_diff, 100.0 * n_diff / (double)n, worst_diff, (unsigned long long)n_alt_higher);
+    free(st);
+    return 0;
+}
+
 static int drill(void) {
     Lane ln = lane_S1();
     StepTab *st = calloc(LSCREEN, sizeof(StepTab));
@@ -1313,7 +1367,7 @@ static int mode_sweep(uint64_t a, uint64_t b, int nthreads, const char *out_path
 /* ------------------------------------------------------------------ main */
 int main(int argc, char **argv) {
     int do_selftest = 0, do_drill = 0, do_status = 0;
-    uint64_t bench_n = 0;
+    uint64_t bench_n = 0, n_cydiag = 0;
     const char *plan = NULL;
     double seconds = 0;
     char dat_path[1200];
@@ -1341,6 +1395,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--drill")) do_drill = 1;
         else if (!strcmp(argv[i], "--status")) do_status = 1;
         else if (!strcmp(argv[i], "--bench") && i + 1 < argc) bench_n = strtoull(argv[++i], NULL, 10);
+        else if (!strcmp(argv[i], "--cydiag") && i + 1 < argc) n_cydiag = strtoull(argv[++i], NULL, 10);
         else if (!strcmp(argv[i], "--plan") && i + 1 < argc) plan = argv[++i];
         else if (!strcmp(argv[i], "--run-dir") && i + 1 < argc)
             snprintf(G_RUNDIR, sizeof G_RUNDIR, "%s", argv[++i]);
@@ -1369,10 +1424,17 @@ int main(int argc, char **argv) {
 
     if (do_status) return show_status();
 
+    {   /* diagnostic: alternate Welsh calibration, used only by --cydiag */
+        const char *em = getenv("GRIND27_CY_MU"), *es = getenv("GRIND27_CY_SD");
+        if (em && es) { CY_MU_ALT = atof(em); CY_SD_ALT = atof(es); } else CY_ALT_ON = 0;
+    }
+
     init_tables();
     load_engine_dat(dat_path);
     load_quadgrams();
     load_panel();
+
+    if (n_cydiag) return cydiag(n_cydiag, G_NW);
 
     if (mode) {                            /* ---- P2 ENGINE-CONTRACT dispatch ---- */
         int cipher[LSCREEN];

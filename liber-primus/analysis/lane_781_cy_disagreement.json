@@ -1,0 +1,97 @@
+{
+ "rows": [
+  {
+   "seed": 3301,
+   "stored_pmax": 0.37612271720009527,
+   "python_pmax": 0.45463079757591657,
+   "delta": 0.0785080803758213,
+   "stored_beam": -7.755988353764694,
+   "python_beam": -7.755988353764694,
+   "nchars": 144,
+   "n_skips": 4
+  },
+  {
+   "seed": 26829769,
+   "stored_pmax": 1.7037042602599395,
+   "python_pmax": 1.503542624707424,
+   "delta": -0.20016163555251554,
+   "stored_beam": -7.172967529946253,
+   "python_beam": -7.172967529946253,
+   "nchars": 147,
+   "n_skips": 4
+  },
+  {
+   "seed": 60183784,
+   "stored_pmax": 1.4905761381734672,
+   "python_pmax": 1.8483422821926434,
+   "delta": 0.35776614401917617,
+   "stored_beam": -7.207760963461192,
+   "python_beam": -7.207760963461192,
+   "nchars": 150,
+   "n_skips": 6
+  },
+  {
+   "seed": 709726973,
+   "stored_pmax": 3.1583942449275133,
+   "python_pmax": 2.6799250604415246,
+   "delta": -0.47846918448598874,
+   "stored_beam": -7.263506253370864,
+   "python_beam": -7.263506253370864,
+   "nchars": 146,
+   "n_skips": 2
+  },
+  {
+   "seed": 1378399482,
+   "stored_pmax": 1.9705502486992037,
+   "python_pmax": 1.7009727909133372,
+   "delta": -0.2695774577858665,
+   "stored_beam": -7.30172400378661,
+   "python_beam": -7.30172400378661,
+   "nchars": 140,
+   "n_skips": 8
+  },
+  {
+   "seed": 1613470560,
+   "stored_pmax": 1.2436789777868744,
+   "python_pmax": 0.9812059147683735,
+   "delta": -0.26247306301850093,
+   "stored_beam": -7.602498829907227,
+   "python_beam": -7.602498829907227,
+   "nchars": 147,
+   "n_skips": 2
+  },
+  {
+   "seed": 3106558684,
+   "stored_pmax": 1.361468597409,
+   "python_pmax": 1.2350602688360333,
+   "delta": -0.1264083285729667,
+   "stored_beam": -7.062665240301833,
+   "python_beam": -7.062665240301833,
+   "nchars": 158,
+   "n_skips": 0
+  },
+  {
+   "seed": 3546910011,
+   "stored_pmax": 1.4507697655658278,
+   "python_pmax": 1.2975075581855298,
+   "delta": -0.15326220738029805,
+   "stored_beam": -7.6439942882818785,
+   "python_beam": -7.6439942882818785,
+   "nchars": 144,
+   "n_skips": 6
+  },
+  {
+   "seed": 4267930568,
+   "stored_pmax": 1.8945784405662418,
+   "python_pmax": 1.1560524669527592,
+   "delta": -0.7385259736134826,
+   "stored_beam": -7.35167386664294,
+   "python_beam": -7.35167386664294,
+   "nchars": 147,
+   "n_skips": 10
+  }
+ ],
+ "agree_count": 0,
+ "count": 9,
+ "verdict": "The pinned panel does not reproduce the stored vectors on 9 of the 9 failing seeds (worst delta 7.385e-01), so the vectors themselves were made against the pre-pin panel: the December rebuild moved the Welsh register and the stored reference moved with it. That means the parity gate is comparing against a document that no longer describes the instrument, and both sides - engine.dat and vectors.json - have to be re-exported from the pin before V1 can mean anything."
+}

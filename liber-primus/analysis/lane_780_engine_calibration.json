@@ -1,0 +1,119 @@
+{
+ "rows": [
+  {
+   "register": "EN_MODERN",
+   "panel_mu": -1.9926754391005939,
+   "engine_mu": -1.9926754391005939,
+   "dmu": 0.0,
+   "panel_sd": 0.05827432252754414,
+   "engine_sd": 0.05827432252754414,
+   "dsd": 0.0,
+   "z_shift_at_mean": 0.0
+  },
+  {
+   "register": "EN_KJV",
+   "panel_mu": -1.985631685776975,
+   "engine_mu": -1.985631685776975,
+   "dmu": 0.0,
+   "panel_sd": 0.055953528988016324,
+   "engine_sd": 0.055953528988016324,
+   "dsd": 0.0,
+   "z_shift_at_mean": 0.0
+  },
+  {
+   "register": "LP1_REAL",
+   "panel_mu": -1.78419066074334,
+   "engine_mu": -1.78419066074334,
+   "dmu": 0.0,
+   "panel_sd": 0.03689702300531549,
+   "engine_sd": 0.03689702300531549,
+   "dsd": 0.0,
+   "z_shift_at_mean": 0.0
+  },
+  {
+   "register": "LATIN",
+   "panel_mu": -2.022766592330246,
+   "engine_mu": -2.022766592330246,
+   "dmu": 0.0,
+   "panel_sd": 0.059705278347618344,
+   "engine_sd": 0.059705278347618344,
+   "dsd": 0.0,
+   "z_shift_at_mean": 0.0
+  },
+  {
+   "register": "OE",
+   "panel_mu": -1.9253042456775724,
+   "engine_mu": -1.9253042456775724,
+   "dmu": 0.0,
+   "panel_sd": 0.05992838994917608,
+   "engine_sd": 0.05992838994917608,
+   "dsd": 0.0,
+   "z_shift_at_mean": 0.0
+  },
+  {
+   "register": "DE",
+   "panel_mu": -1.9372115960473137,
+   "engine_mu": -1.9372115960473137,
+   "dmu": 0.0,
+   "panel_sd": 0.04914458557524408,
+   "engine_sd": 0.04914458557524408,
+   "dsd": 0.0,
+   "z_shift_at_mean": 0.0
+  },
+  {
+   "register": "CY",
+   "panel_mu": -1.998041146860351,
+   "engine_mu": -1.98641265838767,
+   "dmu": 0.011628488472680942,
+   "panel_sd": 0.06089600032256491,
+   "engine_sd": 0.06361995435245707,
+   "dsd": 0.002723954029892159,
+   "z_shift_at_mean": 0.19095652277793398
+  },
+  {
+   "register": "EN_HALFVOWEL",
+   "panel_mu": -1.923119350606238,
+   "engine_mu": -1.923119350606238,
+   "dmu": 0.0,
+   "panel_sd": 0.05983201637452744,
+   "engine_sd": 0.05983201637452744,
+   "dsd": 0.0,
+   "z_shift_at_mean": 0.0
+  },
+  {
+   "register": "EN_NOVOWEL",
+   "panel_mu": -1.8095000147090712,
+   "engine_mu": -1.8095000147090712,
+   "dmu": 0.0,
+   "panel_sd": 0.04556083443994178,
+   "engine_sd": 0.04556083443994178,
+   "dsd": 0.0,
+   "z_shift_at_mean": 0.0
+  }
+ ],
+ "screen": 120,
+ "agree": [
+  "EN_MODERN",
+  "EN_KJV",
+  "LP1_REAL",
+  "LATIN",
+  "OE",
+  "DE",
+  "EN_HALFVOWEL",
+  "EN_NOVOWEL"
+ ],
+ "disagree": [
+  "CY"
+ ],
+ "worst": {
+  "register": "CY",
+  "panel_mu": -1.998041146860351,
+  "engine_mu": -1.98641265838767,
+  "dmu": 0.011628488472680942,
+  "panel_sd": 0.06089600032256491,
+  "engine_sd": 0.06361995435245707,
+  "dsd": 0.002723954029892159,
+  "z_shift_at_mean": 0.19095652277793398
+ },
+ "verdict": "engine.dat carries a calibration that does not match the pinned panel at the screen length: 8 of 9 registers agree to the last digit and 1 do not, with the worst being CY, whose mu differs by 1.163e-02 - a 0.19 sigma shift applied to every decode that peaks on that register. That is the shape the V1 failure has: the decode is bit-exact, so the plaintext, beam score, pointer, skips and character count all match, and only pmax moves, on exactly those seeds whose argmax lands on a mis-calibrated register. Nine of sixty-four is what one bad register out of nine produces. The fix is to re-export MU and SD from the pinned panel rather than to touch the decoder, and until it is applied every pmax the engine reports - including the ones the sweep ranks on - carries that register's bias."
+}
