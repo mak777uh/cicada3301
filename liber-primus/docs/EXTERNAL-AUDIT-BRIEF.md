@@ -141,7 +141,10 @@ can see.
 
 ### 4.1 The corpus
 12 956 runes, 55 pages, 29 runes, 86 doublets, 12 955 pairs, `K-COR-87`/`E57`. Canon = `data/krisyotam_runes.txt` pages 16–72 of
-`rtkd_master` truncated at 12 956; two transcriptions verified identical after a 2 797-rune shift (100.0000 % agreement).
+`rtkd_master` truncated at 12 956 — **and the same file carries 180 more runes after that point, whose last ~90 transliterate under Gematria
+Primus into the book's known ending** ("…parable … the instar tunneling to the surface … find the divinity within and emerge"). That tail is
+ground truth: it pins the rune→index convention and supplies real plaintext statistics for building plants ([K-COR-88], `lane_855`).
+Two transcriptions verified identical after a 2 797-rune shift (100.0000 % agreement).
 *Known defect*: three corpus conventions still circulate in the tree (57 pages / 58 pages / 73 pages, 12 956 / 13 039 / 15 933 runes) and
 doublet counts are quoted as 86, 88 and 104 depending on the denominator. The canonical loader fixes 12 956/86; anything else in older
 documents is a stale convention, and reconciling the three is listed as unfinished.
@@ -165,6 +168,7 @@ derivable.
 | Public Marsaglia CD-ROM pad | E14 | 100.0000 % coverage, best −6.738686 vs bar −5.3844 |
 | 32-bit MT seed space as symbols | E15 | full 2^32; three crossers, all noise |
 | Keytext library (97 texts × 30 forms) | E61 | 0 of 2 910 read; plants 348–379 fires |
+| **Any** natural-language running key | E75 | monogram marginal: English plaintext under an English key gives χ² **832** on 28 df (**873** with the repair filter), IoC×29 1.062, against the corpus's 26.4 and 0.99987 — ~113σ. A class statement, not a library one |
 | Integer families as steps (45) | E64 | best z 3.03 vs 2.76 expected |
 | Keytexts as steps (194 forms) | E63 | best z 2.60 vs 3.25 expected |
 | Keyed alphabets (Quagmire/Gromark) | E67/E68 | 98 alphabets × 104 keys, 0 read; plants 100 % |
@@ -252,7 +256,10 @@ Ranked by what would change our conclusions fastest. Each is stated so that it c
    crack the book.
 2. **Find a statistic our review missed.** Candidate areas we tested only partly: position-dependent behaviour by page (§4.1 pages are
    concatenated, not analysed per page beyond monogram uniformity, worst |z| = 2.13 on 55 tests); the 86 surviving doublets as a *set* (their
-   spacing gives ac(1) = +0.083, z 0.90 after conditioning — we say no signal); word-boundary effects (ratio 1.21, inside a 0.83–1.27 null band).
+   spacing gives ac(1) = **0.3800** over all 85 gaps against a permutation null of −0.0126 ± 0.1063 (z **3.69**, p 0.0006), and 0.0843 over
+   the 44 within-page gaps (z 0.94) — the unconditioned statistic is the primary one and **the clustering is real**: an earlier version of this
+   brief reported only the conditioned number and said "no signal", which was wrong ([K-STAT-62]); word-boundary effects (ratio 1.21, inside a
+   0.83–1.27 null band).
 3. **Attack V-DELETE properly.** Bounds exist (152 positions), a decoder exists (`lane_836`), and nobody has swept the space with a measured
    recovery. If you have compute, this is the highest-value purchase left.
 4. **Model autokey *inside* the repair rule.** Plain autokey is closed by enumeration (E72), but the composition is not even defined yet: the

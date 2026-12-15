@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 668 claims, 567 experiments.
+Records: 672 claims, 568 experiments.
 
 ## 0. Recorded by experiments
 
@@ -456,6 +456,18 @@ the 104 on page 67 exist only in the images.
 
 - reproduces: `analysis/lane_527_page_inventory.py`, `analysis/lane_527_inventory.json`
 - boundary: Recorded because the map listed the code pages as an untested modality and it is easy to read that as untried compute. It is not: without a transcription of the codes there is nothing for any rune instrument in this repository to point at, and the door is an image door - it needs a reader, not a search. That also means K-OPEN-07's magic-square item and the code-page item are not the same kind of task, and the second one cannot be closed by a lane.
+
+**K-COR-88** · `established`
+
+The transcription carries 180 runes after the canonical 12 956, and they are ground truth. The
+last ~90 of them read straight off the Gematria Primus as '... PARABLE ... THE INSTAR TUNNELING
+TO THE SURFACE WE MUST SHED OUR OWN CIRCUMFERENCES FIND THE DIVINITY WITHIN AND EMERGE', while
+the first ~90 of the tail do not read under the same mapping. So the rune-to-index convention is
+pinned on real plaintext, and the cipher/plain boundary lies inside the tail rather than at 12
+956.
+
+- reproduces: `analysis/lane_856_audit2.py`, `analysis/lane_856_audit2.json`
+- boundary: Checked here directly (analysis/lane_855_tail_groundtruth.py): data/krisyotam_runes.txt holds 13 136 runes, the canonical loader keeps 12 956, and Gematria Primus transliteration of the remainder reproduces the book's known ending. Two uses: it is the only real plaintext statistics available for building plants (rather than a Latin Bible), and it is a fixed anchor for reconciling the three corpus conventions (12 956 / 13 039 / 15 933) that the audit lists as unfinished. related: K-COR-01, K-COR-02, K-COR-87.
 
 **K-EXT-08** · `established`
 
@@ -938,18 +950,6 @@ This restates K-INST-394 with one number corrected: the plants' fires are 347-36
 - reproduces: `analysis/lane_850_clock_full.json`, `analysis/lane_851_clock_null.json`
 - boundary: Correction recorded the way this ledger records corrections: a new id that supersedes the old one, with what changed named, rather than an edit to a claim that other rows already cite. The substance is unchanged and the mechanism is worth keeping in view - the screen's power is a hard constraint (a wrong key puts a rune outside the 26-letter alphabet about three times in twenty-nine positions, so it dies in ten runes), which is why read length, not score, decides the space and why a 3.25-hour purchase became a four-minute measurement. related: K-INST-391, K-STAT-53, K-STAT-56, E70.
 
-**K-STAT-39** · `established`
-
-The doublet gap series carries no serial structure once page breaks are handled: of the 85 gaps
-taken over the concatenated book, 39 straddle a page break and are not gaps between two doublets
-of one stream at all. Within pages the 44 remaining gaps give ac(1) = +0.0826 (z = +0.90 against
-200 memory-one chains at the corpus's own rate and page lengths; permutation p = 0.2334),
-dispersion z = -0.91 / -0.70 / -0.21 at widths 50 / 100 / 200 sites, and runs-of-stays z =
--0.76.
-
-- reproduces: `analysis/lane_806_page_breaks.py`, `analysis/lane_806_page_breaks.json`, `docs/ELEPHANT-MAP.md`
-- boundary: Why established. Three constructions of the same series, two nulls (a simulated model and a distribution-free permutation), a run-length statistic that needs no model, and the arithmetic that explains the difference: pages average 235 runes and the mean gap is 151, so a large share of intervals must cross a break. What it settles: the drift, the clustering and the 'memory of one event' were an artefact of differencing across page boundaries; the corpus is memory-one with a suppressed self-transition and nothing else, at every measure this project has. What it does not settle: whether a within-page series of 44 gaps could have detected a small real clustering - power falls with the count, and this negative is at 44 events. related: EXP-726, K-STAT-21, and the five superseded claims listed below.
-
 **K-STAT-40** · `established`
 
 The 86 surviving doublets are exchangeable with random sites: p = 0.409 by rune identity (chi-
@@ -1185,6 +1185,39 @@ unchanged.
 
 - reproduces: `analysis/lane_854_audit_response.py`, `analysis/lane_854_audit_response.json`
 - boundary: This replaces the argument of K-STAT-56, which the external audit correctly found too weak: that lane excluded pi(n) from one simulated fire count with one alignment and a decoder whose plant had died at position 787 (K-AUD-03). The forced-repeat count is an arithmetic consequence of the keystream's shape and the plaintext's repeat rate, so it does not depend on the screen at all. related: K-STAT-56, K-STAT-51, E69.
+
+**K-STAT-62** · `established`
+
+The doublet-gap clustering is real and this tree conditioned it away. Over all 85 gaps between
+the 86 doublets ac1 = 0.3800 against a permutation null of -0.0126 +- 0.1063 (z 3.69, p 0.0006);
+over the 44 within-page gaps, 0.0843 (z 0.94, p 0.1767). The unconditioned statistic is the
+primary one if the doublet process is homogeneous, and 41 of the 85 gaps were being discarded by
+the page conditioning.
+
+- reproduces: `analysis/lane_856_audit2.py`, `analysis/lane_856_audit2.json`
+- boundary: Raised by the second external audit of 2026-12-16, reproduced here from one dataset with a permutation null on each statistic, and it supersedes K-STAT-39 ('+0.083, z 0.90, p 0.23'): that was a low-power measurement of a different quantity, not a refutation. What the signal means is open and falsifiable in three directions the audit names - an episodic s, far structure in the step stream, or a transcription defect - and the clustering's scale (500-1000 runes) is not the page scale. related: K-STAT-18, K-STAT-37, K-STAT-39, K-STAT-49.
+
+**K-STAT-63** · `established`
+
+The natural-language running key is excluded as a family, not just as a library. An English
+plaintext convolved with an English key through the Gematria mapping gives monogram chi-square
+832.1 on 28 df (873.1 with the repair filter at s = 0.807), IoC x29 1.0621, against the corpus's
+26.4 and 0.99987 - about 113 sigma. Any key or plaintext whose rune marginal is a natural
+language is excluded, including texts nobody has collected.
+
+- reproduces: `analysis/lane_856_audit2.py`, `analysis/lane_856_audit2.json`
+- boundary: Proposed by the second audit as a stronger form of E61 and verified here with both marginals built through lp.gematria, so digraph runes are honoured rather than flattened onto 26 letters. Why it is stronger than the library screen: E61 measured 97 texts and 2 910 forms and could only say 'bounded'; this is a statement about the marginal of the whole class. What it does not touch: keys with a flat marginal (tables, digits, ciphertext as key), which stay covered by K-STAT-53, K-STAT-54 and K-STAT-57. related: K-STAT-61, K-INST-390, E61.
+
+**K-STAT-64** · `bounded`
+
+The step screens have no measured power against autokey composed with the repair rule: the
+second audit's plant of that construction has a flat step stream (monogram chi-square 25 on 27
+df, against the step stream's own 41.4 on 27), so no step-based test can exclude it. K-STAT-58
+excluded autokey *without* the filter by closed-form decode, and that stands; the composition
+does not.
+
+- reproduces: `analysis/lane_856_audit2.py`, `analysis/lane_856_audit2.json`
+- boundary: Recorded before anyone spends a lane on it, because the failure mode is the one this tree keeps repeating: a screen pointed at a model it cannot represent, reported as a negative. The audit also names the instrument that would work - a drift-aware beam decoder whose hypotheses are plaintext prefixes, since under autokey the recovered plaintext *is* the keystream - and prices it in hours, not days. related: K-STAT-58, K-STAT-56, OPT-09.
 
 ## 2. The doublet deficit and what repairs it
 

@@ -41,12 +41,12 @@
   "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1235,
-  "claims": 668,
+  "records": 1241,
+  "claims": 673,
   "by_epistemic": {
-   "established": 403,
-   "superseded": 67,
-   "bounded": 141,
+   "established": 406,
+   "superseded": 68,
+   "bounded": 142,
    "unverified": 6,
    "open": 51
   },
@@ -114,12 +114,13 @@
    "K-STAT-36",
    "K-STAT-37",
    "K-STAT-38",
+   "K-STAT-39",
    "K-STAT-42",
    "K-STR-05",
    "K-STR-07",
    "K-STR-08"
   ],
-  "superseded_count": 67
+  "superseded_count": 68
  },
  "voids": {
   "explicit": [
@@ -198,13 +199,14 @@
    "K-STAT-36",
    "K-STAT-37",
    "K-STAT-38",
+   "K-STAT-39",
    "K-STAT-42",
    "K-STR-05",
    "K-STR-07",
    "K-STR-08"
   ],
   "claims_resting_on_the_doublet_statistic": {
-   "count": 103,
+   "count": 104,
    "ids": [
     "K-AUD-01",
     "K-AUD-04",
@@ -222,6 +224,7 @@
     "K-EX-22",
     "K-EXT-08",
     "K-EXT-16",
+    "K-EXT-23",
     "K-INST-130",
     "K-INST-132",
     "K-INST-140",
@@ -244,19 +247,18 @@
     "K-INST-254",
     "K-INST-255",
     "K-INST-262",
-    "K-INST-273",
-    "K-INST-274"
+    "K-INST-273"
    ]
   }
  },
  "rows": {
-  "count": 72,
+  "count": 75,
   "by_argument": {
    "statistic": 29,
-   "theorem": 8,
+   "theorem": 9,
    "instrument": 19,
    "coverage": 8,
-   "data": 7,
+   "data": 9,
    "theorem (forced repeats)": 1
   }
  },
@@ -298,6 +300,6 @@
     "hours_basis": "measured: the core builds in seconds and the loop regenerates docs/LEAN-LOOP.md in under a second"
    }
   ],
-  "items": 13
+  "items": 14
  }
 }

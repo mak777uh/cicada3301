@@ -258,6 +258,27 @@ that is not in the ledger did not happen.
 What the audit did not overturn: the corpus, the deficit, the uniform marginals, the clock closure, the keytext, alphabet, hash and autokey
 exclusions. What it did change is the tree's *voice* about the filter, and that change is worth more than a number.
 
+## 6h. A second external audit, and it took a claim away (`E74`, `E75`, `E76`)
+
+A second outside reader reproduced every core number of the brief exactly and then found what the first audit could not see from a fresh clone.
+
+- **The clustering was real and we had conditioned it away** (`K-STAT-62`, supersedes `K-STAT-39`). Over all **85** gaps between the 86 doublets
+  `ac1 = 0.3800` against a permutation null of `−0.0126 ± 0.1063` (**z 3.69**, p 0.0006); over the 44 within-page gaps, 0.0843 (z 0.94). Both
+  come from one dataset, **41 of the 85 gaps were being discarded**, and the unconditioned statistic is the primary one if the doublet process is
+  homogeneous. "No signal" was too strong, and the earlier claim was superseded through the ledger's own path.
+- **The running-key class, not just the library** (`K-STAT-63`). English plaintext under an English key, both mapped through Gematria, gives
+  monogram χ² **832** on 28 df (**873** with the repair filter) and IoC×29 1.062, against the corpus's **26.4** and 0.99987 — about **113σ**. That
+  turns `E61`'s "0 of 2 910 forms" into a statement about every natural-language key, including texts nobody collected.
+- **The step screens are blind to autokey with drift** (`K-STAT-64`). `K-STAT-58` excluded autokey without the filter by closed-form decode; the
+  composition needed its own model, and the audit built the plant that shows a step screen would see it as noise (step monogram χ² 25 on 27 df).
+  The instrument that would work — a drift-aware beam over plaintext hypotheses — is now `P18-AUTOKEY-BEAM`.
+- **The tail is ground truth** (`K-COR-88`, `E76`). `data/krisyotam_runes.txt` holds 13 136 runes; the 180 after the canonical 12 956 end in
+  "…parable … the instar tunneling to the surface … find the divinity within and emerge", and the first ~90 of the tail do not read. The
+  rune→index convention is pinned on real plaintext, and the cipher/plain boundary sits inside the tail rather than at 12 956.
+
+What this costs and buys: one claim withdrawn, one class strengthened from bounded to established, one instrument limit recorded before it could
+produce a false negative, and a plaintext anchor for future plants. That is a better return than any lane written this week.
+
 ## 7. Audit of the audit
 
 

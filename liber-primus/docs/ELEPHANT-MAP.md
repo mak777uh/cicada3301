@@ -84,6 +84,9 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E71 | hash-keyed keystreams (SHA-256 counter mode both orders, SHAKE-128, mt19937 seeded by the hash) over the puzzle vocabulary and the ten thousand commonest words, sieved by read length | 20076 candidates, longest read 64 of 64, 310 at or above 48, all dead at stage 2; null of 20076 random keystreams reaches 64 with 344 above the bar | the identical sieve on as many iid uniform keystreams as there are candidates | coverage | SHA-256 counter mode (both orders), SHAKE-128 and hash-seeded mt19937, keyed with any of 5 019 words, as the keystream |
 | E72 | autokey decodes computed in closed form over every admissible start: 1 for ciphertext autokey, 29 at lag 1, 841 at lag 2 | best read 198 of 12 956 runes; every configuration at or below the null maximum from 40 random corpora (43/56/90 at 26 values, 99/100/136 at 27, 83/279/298 at 28); plants read 12 956/12 956 with agreement 1.0000 | the identical recurrence on 40 random corpora of the same length, so a chance letter-run is charged against the family | coverage | plaintext autokey at lags 1 and 2, and ciphertext autokey, under plaintext alphabets of 26, 27 and 28 values |
 | E73 | the three corrections an external audit forced: fire-count provenance, identifiability of the mechanism, and a decoder-free bound on pi(n) | fires: derived 360.7 vs simulated 353 positions / 364 total vs closed forms 363.1 / 373.6; models: chain 74 doublets, repair 94, corpus 86 with chi-square 27.6 / 21.6 / 26.4; pi(n) forced repeats 343-365 against 86, random 7-25 | a random keystream for the forced-repeat count, and the same English plaintext for both generative models | data | pi(n) as a keystream, under any offset, sign, alphabet, cap or drift, by arithmetic rather than by screen; the claim that the filter strength was measured twice independently |
+| E74 | ac1 of the doublet gaps, unconditioned and page-conditioned, each against a permutation null | all 85 gaps: ac1 0.3800, null -0.0126 +- 0.1063, z 3.69 (p 0.0006); within-page 44 gaps: 0.0843, z 0.94 (p 0.1767) | 20 000 permutations of the 86 doublet positions, recomputed for each statistic | data | the reading that the clustering is an artefact of page structure: it survives unconditioned at z 3.7 |
+| E75 | monogram marginal of an English plaintext convolved with an English key through the Gematria mapping, with and without the repair filter | chi-square 832.1 (873.1 filtered) on 28 df, IoC x29 1.062 / 1.065, against the corpus's 26.4 and 0.99987 - about 113 sigma | the corpus's own monogram chi-square, 26.4 on 28 df | theorem | any natural-language key with a natural-language plaintext, including texts outside the 97-text library |
+| E76 | the 180 runes after the canonical 12 956, transliterated with Gematria Primus | last ~90 runes read as the book's known ending ('parable ... the instar tunneling to the surface ... find the divinity within and emerge'); the first ~90 of the tail do not read under the same mapping | none needed: the transliteration either produces the known text or it does not | data | the possibility that the rune-to-index convention is wrong for the whole transcription |
 
 ## The surviving families, and which rows bear on each
 
@@ -171,6 +174,9 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E71** (coverage): the sieve is now the first instrument to reach for: it decides a key in ten runes
 - **E72** (coverage): nothing in this class: the live list is now the filter's repair and alphabets outside the keyword construction
 - **E73** (data): keep the description/identification distinction in every future claim that touches the filter
+- **E74** (data): test the three explanations the audit names, each falsifiable, starting with the segment-boundary doublet deficit
+- **E75** (theorem): nothing: this is a statement about a class, not about a search
+- **E76** (data): use the tail as the plaintext model for plants instead of a Latin Bible
 
 ## Rows that are about the instruments, not the cipher
 
@@ -180,5 +186,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 72 observations, 75 claims cited, 19 instruments, 28 experiments exempt with a written reason.
+Rows: 75 observations, 78 claims cited, 19 instruments, 28 experiments exempt with a written reason.
 

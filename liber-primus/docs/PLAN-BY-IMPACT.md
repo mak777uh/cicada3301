@@ -12,10 +12,11 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 4 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
 | 5 | `P14-CHAIN` | 1.0 | 3.00 | maybe | measured |
 | 6 | `P15-OLP` | 0.5 | 2.00 | maybe | estimate |
-| 7 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 8 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 9 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 10 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 7 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 | maybe | estimate |
+| 8 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 9 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 10 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 11 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -37,6 +38,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | `P13-KEYSEARCH` | 1.0 | 3.00 |
 | `P14-CHAIN` | 1.0 | 3.00 |
 | `P15-OLP` | 0.5 | 2.00 |
+| `P18-AUTOKEY-BEAM` | 3.0 | 1.00 |
 | `P10-GPU` | 12.0 | 0.17 |
 
 **The tie-break that used to be interpretability has been spent, by measurement.** A clock-space or pad sweep returns a negative that only means something if the decoder can see the construction it swept. That was open when this section first said so - the drift decoders recovered 2 and 4 per cent of a plant (EXP-614) - and it closed on 2026-12-15: a DP carrying (key drift, last emitted symbol) reads 99.9 per cent of a plant once the key is known, against 7.5 per cent for the same decode without that state (EXP-728, K-INST-366). So no item has to precede the sweeps any more, and the obstacle the sweeps address - the key - is exactly what is left. The order above is therefore cost per point of weight, with no interpretability override.
@@ -60,6 +62,7 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P17-HMAC` | 0.4 h | Check HMAC-SHA256 output against hmac.new for three keys and confirm a plant reads 12 956/12 956. 10 min. |
 | `P15-OLP` | 0.5 h | Fetch their facts page and diff its claim list against ours. 20 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
+| `P18-AUTOKEY-BEAM` | 3.0 h | Decode the audit's plant with beam 10^3 and 10^4 and report recovery; if 10^4 does not recover it, the lane is not worth its hours. 20 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
 | `P10-GPU` | 12.0 h | Re-price: the screen this row was priced for now runs in 0.78 h on the CPU (EXP-729, K-INST-367), so the device case is the language-model beam and not the key screen. Measure the beam's share of a sweep before renting anything. 15 min. |
@@ -164,7 +167,22 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`, `analysis/elephant-view.json`
 
-## 7. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 7. Build the drift-aware beam decoder for autokey inside the repair rule, and run it on the plant that already exists
+
+**What it buys.** The second audit showed the step screens have no power here (K-STAT-64) and specified the instrument that does: under autokey the recovered plaintext *is* the keystream, so a hypothesis about a plaintext prefix generates the key for the next position and a beam over (drift, last letters, score) can carry it. The plant is already built and measured (12 956 runes, 94 doublets, 411 fires), so a decoder that cannot return it is disqualified before it touches the corpus.
+
+**Cost.** 3.0 h — estimate from the audit's specification: one lane for the beam, one for the plant power curve, one for the corpus pass; beam 10^4 over 12 956 positions is about 10^8 state updates
+
+**The probe that decides it** (pending). Decode the audit's plant with beam 10^3 and 10^4 and report recovery; if 10^4 does not recover it, the lane is not worth its hours. 20 min.
+
+**How it gets cheaper.**
+- reuse lane_836's legality rules (p < 26, and a repair must reproduce the previous ciphertext) rather than inventing them
+- score with the corpus's own tail as the plaintext model (K-COR-88), not a Latin Bible
+- measure recovery on the plant at beam widths 10^3, 10^4, 10^5 before the corpus run
+
+**Evidence it rests on.** `analysis/lane_856_audit2.json`, `analysis/lane_853_autokey.py`, `analysis/lane_855_tail_groundtruth.py`
+
+## 8. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -177,7 +195,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 8. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 9. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -190,7 +208,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 9. A GPU pass over the keystream spaces, if a device is ever attached
+## 10. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -207,7 +225,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 10. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 11. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

@@ -1,0 +1,32 @@
+{
+ "runes": 12956,
+ "pages": 55,
+ "boundaries": 54,
+ "t7": {
+  "doublets": 86,
+  "gaps": 85,
+  "crossing": 41,
+  "ac1_all": 0.38001968924100954,
+  "null_all_mean": -0.012589747388233688,
+  "null_all_sd": 0.106349741034029,
+  "z_all": 3.6916821123581203,
+  "ac1_within": 0.08427154576207509,
+  "null_within_mean": -0.057559708283944556,
+  "null_within_sd": 0.15110119676149472,
+  "z_within": 0.9386507657506699,
+  "within_gaps": 44,
+  "p_all": 0.00055,
+  "p_within": 0.17675,
+  "note": "one dataset, two statistics; the audit's claim is that the unconditioned one is the primary"
+ },
+ "running_key": {
+  "plain_chi2": 11363.181537511575,
+  "key_chi2": 10769.057579499844,
+  "convolved_chi2": 832.0853658536583,
+  "filtered_chi2": 873.0739425748687,
+  "corpus_chi2": 26.361685705464648,
+  "z_against_filtered": -113.14668465669432,
+  "letters_note": "both marginals built through lp.gematria, word by word, so digraph runes are honoured"
+ },
+ "verdict": "T7: over all 85 gaps ac1 = 0.3800 against a permutation null of -0.0126 +- 0.1063 (z 3.69, p 0.0006), while the 44 within-page gaps give 0.0843 (z 0.94, p 0.1767). The audit is right that both numbers come from one dataset and that this tree reported the conditioned one; the unconditioned statistic is the primary one if the process is homogeneous, so 'no signal' was too strong. Running key: an English plaintext under an English key gives monogram chi-square 832.1 (873.1 with the repair filter) against the corpus's 26.4 - a gap of -113.1 sigma - so the whole natural-language running-key family is excluded, not only the 97 texts in the library."
+}
