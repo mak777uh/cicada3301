@@ -1,6 +1,6 @@
 {
- "experiments": 480,
- "negatives": 231,
+ "experiments": 482,
+ "negatives": 232,
  "with_control": 143,
  "without_control": [
   "EXP-209-WORD-STATS",
@@ -90,7 +90,8 @@
   "EXP-683-FILTER-MODULATED",
   "EXP-687-DOUBLET-VOID-MAP",
   "EXP-688-PLAINTEXT-DOUBLET-BASELINE",
-  "EXP-691-ADDITIVE-FAMILY-FLOOR"
+  "EXP-691-ADDITIVE-FAMILY-FLOOR",
+  "EXP-696-RESUME-THREADS-MISMATCH"
  ],
  "single_keyword": [
   "EXP-206-FLAG-DECODE",

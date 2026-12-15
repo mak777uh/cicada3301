@@ -4,19 +4,23 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **577** — bounded 132, established 350, open 34, superseded 55, unverified 6
+claims: **579** — bounded 132, established 352, open 34, superseded 55, unverified 6
 
-experiments: **480**
+experiments: **482**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-EX-49 — analysis/round27/P1-engine/run/STATUS.json (changed)
+* K-EX-49 — analysis/round27/P1-engine/grind27.c (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2029,6 +2033,12 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-337** [established]: The R27 engine now runs on the pinned instrument and its gate passes: V1 64/64 vector-exact, V2 planted screen exact at 17.931158509762 with a 12.93 margin, V3 drill exact. The reference was regenerated from the pin (14 of 64 pmax moved by up to 0.7385, every decode artifact unchanged) and the pre-pin file survives verbatim as P0-spec/vectors-pre-pin.json; export_data.py now selects the nine registers by name out of the panel's twelve and reads MU/SD from the panel's own cal(120).
   * Why established. The gate was executed after the change and its output is the evidence: three independent controls, one of them a planted signal, all exact to 0.000e+00. What it settles: the engine's scores and the oracle's adjudication now describe the same instrument, so a candidate selected at the bar is judged by the numbers that selected it - the split measured in K-INST-336 is closed. What it does not settle: the exact relation's own planted control and vector file, which the S2 PREREG requires before that lane's null may count; the vectors regenerated here are the pair relation's. So S…
   * evidence: `analysis/lane_782_regenerate_vectors.py`*, `analysis/lane_782_regenerate_vectors.json`*, `analysis/round27/P1-engine/export_data.py`*, `analysis/round27/P1-engine/BUILD.md`*, `analysis/round27/P0-spec/vectors-pre-pin.json`*
+* **K-INST-338** [established]: The exact relation now carries its own control, so S2's null is admissible rather than borrowed: 64 contiguous reference seeds agree between the C engine and the Python reference to worst |delta| 0.000e+00, and a keyskip1 plant at seed 424242 is recovered with the engine naming that seed as the band's best and reproducing Python's pmax 17.931159 to 1e-12, a margin of 12.93 over the 5.0 bar.
+  * Why established. Both halves were executed: parity is the same comparison V1 makes for the pair relation, and recovery is the plant-and-recover the doctrine requires, with the score agreeing to twelve digits rather than merely clearing the bar. What it settles: the decisiveness question PREREG raised - a lane whose own control is not green cannot contribute a null - and in the lane's favour. What it does not settle: whether that lane will find anything; admissibility is about whether a null counts, not about what it will be. The change that made the measurement possible is `--mode score --rel…
+  * evidence: `analysis/lane_783_exact_relation_control.py`*, `analysis/lane_783_exact_relation_control.json`*, `analysis/round27/P1-engine/grind27.c`*
+* **K-INST-339** [established]: Resuming a grind27 lane with a thread count different from its checkpoint silently drops the tail bands: four threads against a six-worker STATUS restored workers 0-3, printed 'resumed', reported coverage 0.2956 where the true figure was 0.4414, and left seeds 2.86e9-4.29e9 uncovered. The engine now refuses a mismatch (exit 3) and names the count to re-run with; a faithful six-thread resume advanced coverage 0.441384 -> 0.443146 with best pmax unchanged.
+  * Why established. The failure was produced, its effect measured against the committed checkpoint, and the record restored from git before any change was made - then the guard was tested in both branches rather than assumed. What it settles: a class of silent partial coverage in the sweep, which is the same failure mode as the December hit-counter desync - an instrument that reports health while losing state. What it does not settle: whether any earlier run in the project's history moved between thread counts; the guard prevents the future and does not audit the past, and the audit would need e…
+  * evidence: `analysis/round27/P1-engine/grind27.c`*, `analysis/round27/P1-engine/THREADS-4-RESET-EVIDENCE-STATUS.json`*, `analysis/round27/P1-engine/run/STATUS.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4203,6 +4213,14 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Reference vectors regenerated with pyref.stage_a_full against the pinned panel (4 processes), the previous file preserved verbatim as vectors-pre-pin.json; export_data.py repaired to select the nine registers by name out of the panel's twelve and to read MU/SD from the panel's own calibration at the screen length; engine rebuilt with the documented flags and re-gated.
   * result: Yes, and the gate is green for the first time since December: V1 64/64 vector-exact (worst |dpmax| 0.000e+00), V2 planted screen exact at 17.931158509762 (margin 12.93 over the 5.0 bar), V3 drill exact at 2149309687 -> 6.82583546184365. Fourteen of sixty-four pmax values moved by up to 0.7385; every plaintext, beam score, pointer, skip count and character count unchanged. The planted control's own pmax did not move, which confirms the plant's argmax was never the Welsh register.
   * artifacts: `analysis/lane_782_regenerate_vectors.json`
+* **EXP-695-EXACT-RELATION-CONTROL** [pass] Does the exact relation carry its own planted control and reference vectors, as its PREREG requires before the lane's null may count?
+  * method: Sixty-four reference seeds taken as one contiguous band so a single engine run covers them; per-seed pmax produced on both sides (Python through driftbeam.beam_decode with the `exact` preset and the pinned panel, C through a `--mode score` path that was given a `--relation` flag because it previously scored only the pair relation); a keyskip1 plant enciphered at a chosen seed and scored in a ten-seed band around it.
+  * result: Both halves pass. Parity 64 of 64 seeds within 1e-9, worst |delta| 0.000e+00. Plant: the plaintext enciphers under keyskip1 at seed 424242 and decodes back to itself with pmax 17.931159; the engine's best seed in the ten-seed band is exactly 424242 and its pmax agrees with Python to 1e-12, a margin of 12.93 over the 5.0 bar. The pair self-test still passes 64/64 after the relation flag was added, so the change to the score path is additive and the hot path is untouched.
+  * artifacts: `analysis/lane_783_exact_relation_control.json`
+* **EXP-696-RESUME-THREADS-MISMATCH** [negative] What happens when a sweep lane is resumed with a different thread count than the one its checkpoint was written with?
+  * method: Revive S2 at four threads against the six-worker STATUS record, then read the resulting coverage and worker list; restore the record from git and keep the clobbered copy as evidence; install a guard in load_lane_state that counts the recorded workers and refuses a mismatch; then test both branches - refusal at four threads, and a faithful ninety-second resume at six.
+  * result: A silent coverage hole. Four threads restored workers 0-3 only, printed 'resumed', reported coverage 0.2956 against the true 0.4414, and left the two tail bands (seeds 2.86e9-4.29e9) uncovered. The guard now refuses with exit 3 and the instruction to re-run at the recorded count; the faithful six-thread resume advanced coverage 0.441384 -> 0.443146 (1 903 297 006 seeds) in 90 s at ~84k seeds/s, with best pmax unchanged at 7.670723 @ 35563892.
+  * artifacts: `analysis/round27/P1-engine/THREADS-4-RESET-EVIDENCE-STATUS.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

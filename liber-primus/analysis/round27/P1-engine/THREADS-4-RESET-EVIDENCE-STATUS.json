@@ -1,0 +1,15 @@
+{
+ "engine": "grind27", "plan_path": "../sweep_plan.json",
+ "current_lane": "S2", "relation": "exact", "reducer_id": 0, "offset": 0,
+ "from": 0, "to": 4294967296,
+ "cand_bar": 5, "claim_bar": 7.6341931878728095,
+ "lanes_completed": ["S1"],
+ "workers": [
+  {"worker": 0, "band_start": 0, "band_end": 715827882, "cursor": 320319997, "seeds_done": 320319997, "seeds_skipped_excluded": 0, "best_pmax": 7.6707232992600876, "best_word": 35563892, "n_candidates": 28862, "flagged_survivors": [], "done": false},
+  {"worker": 1, "band_start": 715827882, "band_end": 1431655764, "cursor": 1032421287, "seeds_done": 316593648, "seeds_skipped_excluded": 0, "best_pmax": 7.4257774884945071, "best_word": 778991110, "n_candidates": 28736, "flagged_survivors": [], "done": false},
+  {"worker": 2, "band_start": 1431655764, "band_end": 2147483646, "cursor": 1747603793, "seeds_done": 315948161, "seeds_skipped_excluded": 0, "best_pmax": 7.1276426756269284, "best_word": 1547983601, "n_candidates": 28543, "flagged_survivors": [], "done": false},
+  {"worker": 3, "band_start": 2147483646, "band_end": 2863311528, "cursor": 2464101883, "seeds_done": 316618238, "seeds_skipped_excluded": 0, "best_pmax": 7.1705300204716567, "best_word": 2456664964, "n_candidates": 28516, "flagged_survivors": [], "done": false}
+ ],
+ "aggregate": {"seeds_done": 1269480038, "lane_words_covered": 1269479412, "lane_coverage_fraction": 0.295573709, "best_pmax": 7.6707232992600876, "best_word": 35563892, "n_candidates": 114657, "n_claim_bar_hits": 0, "n_claim_bar_hits_memory": 0, "throughput_seeds_per_s": 58915.8},
+ "final_flush": false, "updated_unix": 1797301646
+}

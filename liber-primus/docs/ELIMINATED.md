@@ -818,5 +818,8 @@ So the additive family cannot produce this corpus for any plaintext or key, and 
 that reacts to the previously emitted rune
 - **EXP-693-ENGINE-CALIBRATION-SPLIT** — Where does the engine's nine-vector V1 failure live, and what is it worth at the candidate bar?
   → One register: eight of nine agree to the last digit, CY differs by 1.16e-2 in mu and 2.7e-3 in sd
+- **EXP-696-RESUME-THREADS-MISMATCH** — What happens when a sweep lane is resumed with a different thread count than the one its checkpoint was
+written with?
+  → A silent coverage hole
 
-Total: 231 eliminated or failed.
+Total: 232 eliminated or failed.

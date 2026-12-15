@@ -398,6 +398,7 @@ typedef struct { double pmax, pmax_alt, beam_score; int ptr_end, n_skips, nchars
    The engine's own CY pair and the pinned panel's disagree by 1.2e-2 in mu; this measures what that disagreement is worth at the candidate bar
    instead of arguing about it. Set GRIND27_CY_MU and GRIND27_CY_SD and run --cydiag N. */
 static double CY_MU_ALT = 0.0, CY_SD_ALT = 0.0;
+static int    G_FORCE_PAIR = -1;   /* -1 leaves the lane relation alone; score mode only */
 static int    CY_ALT_ON = 1;          /* index of CY in the nine registers */
 static const int CY_REG = 6;
 
@@ -978,6 +979,21 @@ static void load_lane_state(const Lane *ln) {
                     G_W[i].done       = G_W[i].cursor >= G_W[i].band_end;
                     i++;
                 }
+                /* A resume that reads fewer workers than the record holds does not fail: it restores the first G_NW, leaves the rest
+                   untouched, and the lane then reports a lower coverage with a silent hole where the dropped bands were. Count the recorded
+                   workers and refuse to resume across a different thread count, because the bands are a function of it and the cursors are
+                   meaningless in another partition. Measured on 2026-12-15: reviving S2 with --threads 4 against a six-worker record restored
+                   workers 0-3, dropped 1.26e9 seeds of recorded progress and left bands 5 and 6 uncovered - while printing "resumed". */
+                int recorded = 0;
+                for (const char *q = s; (q = strstr(q, "\"worker\":")) != NULL; q++) recorded++;
+                if (recorded != G_NW) {
+                    fprintf(stderr, "REFUSING TO RESUME: %s/STATUS.json records %d workers but --threads is %d.\n"
+                                    "  The bands and cursors are a function of the thread count, so a different count re-partitions them and "
+                                    "silently drops the tail bands.\n  Re-run with --threads %d to continue this lane faithfully, or move the "
+                                    "run directory aside to start a fresh partition deliberately.\n",
+                            G_RUNDIR, recorded, G_NW, recorded);
+                    exit(3);
+                }
                 if (i == G_NW)
                     printf("resumed lane %s from STATUS.json\n", ln->name);
             }
@@ -1260,12 +1276,16 @@ static void load_cipher_override(const char *path, int *C_out) {
 
 /* --mode score: one u32/line in, one JSON object per line out, INPUT ORDER preserved */
 static int mode_score(const char *seeds_path, const char *out_path, int full,
-                      const int *cipher) {
+                      const int *cipher, int force_pair) {
     FILE *fi = fopen(seeds_path, "r");
     if (!fi) die("cannot open --seeds file");
     FILE *fo = fopen(out_path, "w");
     if (!fo) die("cannot open --out file");
     Lane ln = lane_S1();
+    if (force_pair >= 0 && force_pair != ln.pair) {
+        ln.pair = force_pair;
+        lane_finish_init(&ln);      /* max_skip and nK follow the relation */
+    }
     StepTab *st = calloc(LSCREEN, sizeof(StepTab));
     build_steps(cipher, st);
     Ctx *cx = calloc(1, sizeof(Ctx));
@@ -1396,6 +1416,12 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--status")) do_status = 1;
         else if (!strcmp(argv[i], "--bench") && i + 1 < argc) bench_n = strtoull(argv[++i], NULL, 10);
         else if (!strcmp(argv[i], "--cydiag") && i + 1 < argc) n_cydiag = strtoull(argv[++i], NULL, 10);
+        else if (!strcmp(argv[i], "--relation") && i + 1 < argc) {
+            const char *rr = argv[++i];
+            if (!strcmp(rr, "pair")) G_FORCE_PAIR = 1;
+            else if (!strcmp(rr, "exact")) G_FORCE_PAIR = 0;
+            else die("--relation must be pair or exact");
+        }
         else if (!strcmp(argv[i], "--plan") && i + 1 < argc) plan = argv[++i];
         else if (!strcmp(argv[i], "--run-dir") && i + 1 < argc)
             snprintf(G_RUNDIR, sizeof G_RUNDIR, "%s", argv[++i]);
@@ -1451,7 +1477,7 @@ int main(int argc, char **argv) {
         }
         if (!strcmp(mode, "score")) {
             if (!seeds_path || !out_path) die("--mode score needs --seeds and --out");
-            return mode_score(seeds_path, out_path, full, cipher);
+            return mode_score(seeds_path, out_path, full, cipher, G_FORCE_PAIR);
         }
         if (!strcmp(mode, "sweep")) {
             if (!out_path || !have_bs || !have_be)

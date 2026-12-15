@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 577 claims, 480 experiments.
+Records: 579 claims, 482 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4302,6 +4302,28 @@ own cal(120).
 
 - reproduces: `analysis/lane_782_regenerate_vectors.py`, `analysis/lane_782_regenerate_vectors.json`, `analysis/round27/P1-engine/export_data.py`, `analysis/round27/P1-engine/BUILD.md`, `analysis/round27/P0-spec/vectors-pre-pin.json`
 - boundary: Why established. The gate was executed after the change and its output is the evidence: three independent controls, one of them a planted signal, all exact to 0.000e+00. What it settles: the engine's scores and the oracle's adjudication now describe the same instrument, so a candidate selected at the bar is judged by the numbers that selected it - the split measured in K-INST-336 is closed. What it does not settle: the exact relation's own planted control and vector file, which the S2 PREREG requires before that lane's null may count; the vectors regenerated here are the pair relation's. So S2 is now *resumable* but its null is not yet *admissible*, and the difference is the next step rather than a footnote. related: EXP-694, K-INST-336, the December V1-GATE-FAILURE.
+
+**K-INST-338** · `established`
+
+The exact relation now carries its own control, so S2's null is admissible rather than borrowed:
+64 contiguous reference seeds agree between the C engine and the Python reference to worst
+|delta| 0.000e+00, and a keyskip1 plant at seed 424242 is recovered with the engine naming that
+seed as the band's best and reproducing Python's pmax 17.931159 to 1e-12, a margin of 12.93 over
+the 5.0 bar.
+
+- reproduces: `analysis/lane_783_exact_relation_control.py`, `analysis/lane_783_exact_relation_control.json`, `analysis/round27/P1-engine/grind27.c`
+- boundary: Why established. Both halves were executed: parity is the same comparison V1 makes for the pair relation, and recovery is the plant-and-recover the doctrine requires, with the score agreeing to twelve digits rather than merely clearing the bar. What it settles: the decisiveness question PREREG raised - a lane whose own control is not green cannot contribute a null - and in the lane's favour. What it does not settle: whether that lane will find anything; admissibility is about whether a null counts, not about what it will be. The change that made the measurement possible is `--mode score --relation`, and the pair self-test passing 64/64 afterwards is the evidence that adding it changed nothing in the hot path. related: EXP-695, K-INST-337, K-INST-336.
+
+**K-INST-339** · `established`
+
+Resuming a grind27 lane with a thread count different from its checkpoint silently drops the
+tail bands: four threads against a six-worker STATUS restored workers 0-3, printed 'resumed',
+reported coverage 0.2956 where the true figure was 0.4414, and left seeds 2.86e9-4.29e9
+uncovered. The engine now refuses a mismatch (exit 3) and names the count to re-run with; a
+faithful six-thread resume advanced coverage 0.441384 -> 0.443146 with best pmax unchanged.
+
+- reproduces: `analysis/round27/P1-engine/grind27.c`, `analysis/round27/P1-engine/THREADS-4-RESET-EVIDENCE-STATUS.json`, `analysis/round27/P1-engine/run/STATUS.json`
+- boundary: Why established. The failure was produced, its effect measured against the committed checkpoint, and the record restored from git before any change was made - then the guard was tested in both branches rather than assumed. What it settles: a class of silent partial coverage in the sweep, which is the same failure mode as the December hit-counter desync - an instrument that reports health while losing state. What it does not settle: whether any earlier run in the project's history moved between thread counts; the guard prevents the future and does not audit the past, and the audit would need each lane's STATUS history. related: EXP-696, K-INST-337, ROUND27-S2-FLAG-RESOLUTION.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
