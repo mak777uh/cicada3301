@@ -1,0 +1,67 @@
+{
+ "canonical_runes": 12956,
+ "plaintext_prefix_runes": 834,
+ "plaintext_prefix_doublet_rate_percent": 3.001,
+ "stale_loader_stream_runes": 12956,
+ "results": [
+  {
+   "seed": 9001,
+   "stream": "book only, clean",
+   "positions_read": 12956,
+   "died_at": null,
+   "accuracy_where_defined": 0.9992,
+   "prefix_doublets": 25,
+   "prefix_runes": 834
+  },
+  {
+   "seed": 9001,
+   "stream": "loader stream, plaintext first",
+   "positions_read": 17,
+   "died_at": 17,
+   "accuracy_where_defined": 0.0588,
+   "prefix_doublets": 25,
+   "prefix_runes": 834
+  },
+  {
+   "seed": 9002,
+   "stream": "book only, clean",
+   "positions_read": 12956,
+   "died_at": null,
+   "accuracy_where_defined": 0.9998,
+   "prefix_doublets": 25,
+   "prefix_runes": 834
+  },
+  {
+   "seed": 9002,
+   "stream": "loader stream, plaintext first",
+   "positions_read": 12,
+   "died_at": 12,
+   "accuracy_where_defined": 0.0,
+   "prefix_doublets": 25,
+   "prefix_runes": 834
+  },
+  {
+   "seed": 9003,
+   "stream": "book only, clean",
+   "positions_read": 12956,
+   "died_at": null,
+   "accuracy_where_defined": 0.9989,
+   "prefix_doublets": 25,
+   "prefix_runes": 834
+  },
+  {
+   "seed": 9003,
+   "stream": "loader stream, plaintext first",
+   "positions_read": 6,
+   "died_at": 6,
+   "accuracy_where_defined": 0.0,
+   "prefix_doublets": 25,
+   "prefix_runes": 834
+  }
+ ],
+ "verdict": {
+  "statement": "On its own book the cap-3 screen reads [12956, 12956, 12956] of 12956 positions and stays alive to the end. On the stream the loader actually hands it - 834 runes of solved plaintext followed by the same book - the same screen with the same keystream dies at [17, 12, 6] and never reaches the book, reading [17, 12, 6] positions. The reason is structural: a Viterbi over 12 956 positions asks one path to explain every position, and the first 834 of them are not the book.",
+  "consequence": "Every key-screen negative whose corpus came from that loader - the 86 keytexts of `K-INST-371`, the arithmetic sequences, the printed integers, the 2-4 per cent plant recovery of the older decoders - was measured on a stream that a correct keystream cannot read. Those negatives are re-openings rather than closures, and the remedy is a re-run on the clean corpus, not a reinterpretation. The instrument results survive untouched, because plants are synthetic and were built per lane; what does not survive is any null whose text was the loader's output.",
+  "next": "Re-point the screen at `krisyotam_runes.txt` truncated at 12 956, which is byte-identical to `rtkd_master` pages 16 to 72, and re-run in this order: the keytext library (cheap), the arithmetic and printed-integer families (cheap), and the clock space at cap 3 (3.25 h serial). The fix is a one-line loader change plus the re-runs."
+ }
+}

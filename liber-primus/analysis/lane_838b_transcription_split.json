@@ -1,0 +1,202 @@
+{
+ "krisyotam": {
+  "pages": 57,
+  "runes": 13136,
+  "page_lengths": [
+   262,
+   266,
+   201,
+   217,
+   261,
+   263,
+   196,
+   208
+  ]
+ },
+ "rtkd": {
+  "pages": 73,
+  "runes": 15933,
+  "page_lengths": [
+   184,
+   251,
+   264,
+   157,
+   209,
+   210,
+   218,
+   141
+  ]
+ },
+ "identity_agreement": 0.03441,
+ "chance_level": 0.03448,
+ "positional_agreement": {
+  "1": 0.03258,
+  "2": 0.03578,
+  "3": 0.03541,
+  "5": 0.03549,
+  "10": 0.03512,
+  "29": 0.03479,
+  "40": 0.03558
+ },
+ "page_matching": [
+  {
+   "rtkd_page": 1,
+   "len": 184,
+   "best_krisyotam_page": 24,
+   "best_agreement": 0.0598,
+   "second": 0.0566
+  },
+  {
+   "rtkd_page": 2,
+   "len": 251,
+   "best_krisyotam_page": 54,
+   "best_agreement": 0.0647,
+   "second": 0.0637
+  },
+  {
+   "rtkd_page": 3,
+   "len": 264,
+   "best_krisyotam_page": 16,
+   "best_agreement": 0.0818,
+   "second": 0.0651
+  },
+  {
+   "rtkd_page": 4,
+   "len": 157,
+   "best_krisyotam_page": 49,
+   "best_agreement": 0.0828,
+   "second": 0.0637
+  },
+  {
+   "rtkd_page": 5,
+   "len": 209,
+   "best_krisyotam_page": 43,
+   "best_agreement": 0.0766,
+   "second": 0.0718
+  },
+  {
+   "rtkd_page": 6,
+   "len": 210,
+   "best_krisyotam_page": 55,
+   "best_agreement": 0.0658,
+   "second": 0.0584
+  },
+  {
+   "rtkd_page": 7,
+   "len": 218,
+   "best_krisyotam_page": 5,
+   "best_agreement": 0.0688,
+   "second": 0.0658
+  },
+  {
+   "rtkd_page": 8,
+   "len": 141,
+   "best_krisyotam_page": 11,
+   "best_agreement": 0.078,
+   "second": 0.0638
+  },
+  {
+   "rtkd_page": 9,
+   "len": 187,
+   "best_krisyotam_page": 57,
+   "best_agreement": 0.1053,
+   "second": 0.0789
+  },
+  {
+   "rtkd_page": 10,
+   "len": 207,
+   "best_krisyotam_page": 51,
+   "best_agreement": 0.0652,
+   "second": 0.058
+  },
+  {
+   "rtkd_page": 11,
+   "len": 192,
+   "best_krisyotam_page": 28,
+   "best_agreement": 0.0573,
+   "second": 0.0521
+  },
+  {
+   "rtkd_page": 12,
+   "len": 169,
+   "best_krisyotam_page": 50,
+   "best_agreement": 0.0758,
+   "second": 0.0651
+  },
+  {
+   "rtkd_page": 13,
+   "len": 226,
+   "best_krisyotam_page": 26,
+   "best_agreement": 0.0531,
+   "second": 0.0531
+  },
+  {
+   "rtkd_page": 14,
+   "len": 93,
+   "best_krisyotam_page": 57,
+   "best_agreement": 0.086,
+   "second": 0.0758
+  },
+  {
+   "rtkd_page": 15,
+   "len": 89,
+   "best_krisyotam_page": 53,
+   "best_agreement": 0.0787,
+   "second": 0.0787
+  },
+  {
+   "rtkd_page": 16,
+   "len": 262,
+   "best_krisyotam_page": 1,
+   "best_agreement": 1.0,
+   "second": 0.0761
+  },
+  {
+   "rtkd_page": 17,
+   "len": 266,
+   "best_krisyotam_page": 2,
+   "best_agreement": 1.0,
+   "second": 0.0615
+  },
+  {
+   "rtkd_page": 18,
+   "len": 201,
+   "best_krisyotam_page": 3,
+   "best_agreement": 1.0,
+   "second": 0.0697
+  },
+  {
+   "rtkd_page": 19,
+   "len": 217,
+   "best_krisyotam_page": 4,
+   "best_agreement": 1.0,
+   "second": 0.0645
+  },
+  {
+   "rtkd_page": 20,
+   "len": 261,
+   "best_krisyotam_page": 5,
+   "best_agreement": 1.0,
+   "second": 0.0658
+  }
+ ],
+ "confusion": {
+  "aligned_pairs": 13136,
+  "mean_row_concentration": 0.0526,
+  "chance_row_concentration": 0.0345,
+  "is_a_relabelling": false
+ },
+ "invariants": {
+  "krisyotam_runes": 13136,
+  "krisyotam_doublets": 89,
+  "rtkd_runes": 15933,
+  "rtkd_doublets": 163,
+  "rtkd_minus_readable_runes": 13875,
+  "rtkd_minus_readable_doublets": 113
+ },
+ "verdict": {
+  "finding": "They are not the same text. Identity alignment agrees on 3.44 per cent of positions against a chance level of 3.45, shifting either text does not improve it ({'1': 0.03258, '2': 0.03578, '3': 0.03541, '5': 0.03549, '10': 0.03512, '29': 0.03479, '40': 0.03558}), no page of one matches a page of the other above chance ([(0.0598, 0.0566), (0.0647, 0.0637), (0.0818, 0.0651), (0.0828, 0.0637)]), and the confusion matrix does not concentrate: mean row concentration 0.053 against 0.034 under a relabelling. So this is not an offset and not a different rune order - it is different runes.",
+  "consequence": "The invariant settles what it costs: a relabelling would have to preserve the doublet count exactly (K-STAT-20), and the two bodies do not have it - 89 doublets in 13136 krisyotam runes against 163 in 15933 rtkd runes. So the ledger's statistics and the key screens' negative results are measured on different texts, and every claim whose evidence line is a screen that loaded `parse_master` describes the rtkd text, not the corpus the doublet law is stated for.",
+  "what_to_do": "Decide which transcription is the book before measuring anything else on it, and re-run the screens whose null was computed on the other one. This is a data question with an external answer - the page images - not an experimental one, and until it is answered no corpus-level null in the tree can be quoted as a statement about the book."
+ }
+}

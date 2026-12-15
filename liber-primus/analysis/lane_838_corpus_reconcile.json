@@ -1,0 +1,87 @@
+{
+ "bodies": {
+  "krisyotam_capped_12956 (the ledger's loader)": {
+   "runes": 12956,
+   "pairs": 12955,
+   "doublets": 86,
+   "rate_percent": 0.6638,
+   "ioc_x_29": 0.99987,
+   "runs": {
+    "2": 86,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "krisyotam_full": {
+   "runes": 13136,
+   "pairs": 13135,
+   "doublets": 89,
+   "rate_percent": 0.6776,
+   "ioc_x_29": 0.99984,
+   "runs": {
+    "2": 89,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "rtkd_master_minus_readable (what the key screens load)": {
+   "runes": 13875,
+   "pairs": 13874,
+   "doublets": 113,
+   "rate_percent": 0.8145,
+   "ioc_x_29": 0.99998,
+   "runs": {
+    "2": 113,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "rtkd_master_all_pages": {
+   "runes": 15933,
+   "pairs": 15932,
+   "doublets": 163,
+   "rate_percent": 1.0231,
+   "ioc_x_29": 1.0044,
+   "runs": {
+    "2": 163,
+    "3": 0,
+    "4": 0
+   }
+  }
+ },
+ "transcription_agreement": {
+  "shared_prefix_compared": 12956,
+  "agreeing_runes": 449,
+  "first_difference_at": 0,
+  "agree_fraction": 0.03466
+ },
+ "material_past_the_cap": {
+  "runes": 180,
+  "pairs": 179,
+  "doublets": 3,
+  "rate_percent": 1.676,
+  "versus_body_percent": 0.6638
+ },
+ "canonical_lag_profile": {
+  "1": 0.00664,
+  "2": 0.03404,
+  "3": 0.03389,
+  "4": 0.03544,
+  "5": 0.03699,
+  "6": 0.03514,
+  "7": 0.03483,
+  "8": 0.03383
+ },
+ "canonical_runs": {
+  "2": 86,
+  "3": 0,
+  "4": 0
+ },
+ "filter_strength": 0.8129,
+ "z_against_uniform": -17.37,
+ "verdict": {
+  "text": "The totals do not agree and none of them is a property of the book: the ledger's loader takes 12956 runes of the krisyotam transcription by *truncating at 12 956*, which cuts a page in half, the full transcription is 13136, and the loader the key screens actually call - rtkd_master minus its readable set - is 13875. Over the 12956 runes the two transcriptions share, 3.47 per cent of runes agree and the first disagreement is at rune 0, so the difference between the corpora is mostly truncation and the doublet counts inherit it.",
+  "tail": "The material past the cap is not filtered like the body: 180 runes carry 3 doublets, 1.68 per cent against the body's 0.66, a factor of 2.5. That is the single most consequential number in this lane, because it says the suppression is not a property of the book but of the pages the ledger chose to count.",
+  "canonical": "On the canonical text, and only there: 86 doublets in 12955 pairs = 0.6638 per cent against a uniform 3.4483, 5.19-fold deficit at -17.37 sigma, IoC x 29 = 0.9999, filter strength 0.8129, runs 2:86 3:0 4:0, and lag profile {'1': 0.0066, '2': 0.034, '3': 0.0339, '4': 0.0354, '5': 0.037, '6': 0.0351, '7': 0.0348, '8': 0.0338}."
+ }
+}

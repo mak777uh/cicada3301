@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 642 claims, 548 experiments.
+Records: 645 claims, 551 experiments.
 
 ## 0. Recorded by experiments
 
@@ -477,6 +477,21 @@ did not merge them.
 
 - reproduces: `docs/UPSTREAM-SYNC-2026-12-13.md`
 - boundary: Their overall conclusion is narrower than their headline - they say only a chain cipher reproduces the fingerprint while their own fingerprint run says key-skip-on-collision reproduces it too - but the measurements are careful and independently sourced, which is what makes them worth recording: the doublet statistic is the single number this whole campaign's mechanism rests on, and it now has a second transcription behind it. The crop result also bears on K-OPEN-14: the doublets that survive are genuine in the images, so the transcription's retention of 0.1965 is a measurement of the cipher and not an artefact of glyph merging.
+
+## 1. The corpus as data: transcription, segmentation, what the text is
+
+**K-COR-87** · `established`
+
+The corpus is one text and the tree's loaders disagree about it. `rtkd_master` opens with
+fifteen pages that the krisyotam transcription omits, and after the offset of 2797 runes the two
+agree on 100.0000 per cent of runes; the canonical text is 12956 runes with 86 doublets, and it
+is exactly `rtkd_master` pages 16 to 72. The readable-page set that the key screens subtract is
+stale by that offset and misses pages [2, 3, 13, 14], so their stream carries 834 runes of
+solved plaintext and 85 of `AN END`, and its first 12956 runes hold 107 doublets where the book
+holds 86.
+
+- reproduces: `analysis/lane_838_corpus_reconcile.py`, `analysis/lane_838b_corpus_settled.json`, `analysis/lane_838b_transcription_split.py`
+- boundary: Why this had to be settled before anything else could be audited. Three page counts and four denominators live in the tree - 12 956 with 86 doublets, 13 556 with 104, 13 040 with 88, and the loader's 13 875 with 113 - and no claim says which text it was measured on. The reconciliation shows the difference is not transcription and not truncation alone: it is a page numbering, so the fix is a page list rather than a new file. The audit's own error is on the record too: the first pass compared the two texts at position 0, found 3.44 per cent agreement against a chance level of 3.45, and concluded they were different books; page lengths refuted it in one line. related: K-COR-01, K-COR-78, K-EXT-16, K-STAT-21.
 
 ## 2. C20, the sealed benchmark
 
@@ -1026,6 +1041,22 @@ which cannot produce a deficit.
 
 - reproduces: `analysis/lane_833_threshold_ceiling.py`, `analysis/lane_833_threshold_ceiling.json`
 - boundary: Why this settles the class the closure map called the best value in the map. It asked for an enumeration of the threshold family against the corpus's doublet rate and marginals; the marginals settle it before the doublet rate can: a truncated alphabet of at most theta values cannot be uniform over 29, and this corpus is uniform over 29 to within 1.0 (IOT x 29 = 1.000, K-STAT-01). The rule is deterministic rather than probabilistic, so the refutation does not need a null - it needs a denominator, and the denominator is the number of printed symbols the rule forbids, which is 460 at the most favourable threshold. The plants keep the negative honest: a stream actually printed through a threshold keeps exactly theta distinct values, so the instrument was capable of seeing a truncation. What survives of the family is a threshold on a value that is not the printed symbol's own - the plaintext value, the key, or a transformed symbol - and that has a free parameter per position, which makes it a container rather than a falsifiable hypothesis, the same reason V-TWOLAYER is ranked as residual. The record should stop carrying both readings under one name.
+
+**K-STAT-51** · `established`
+
+The corpus is one law with one free parameter: a uniform draw over the 29 runes in which a
+symbol equal to the previous printed one is redrawn with probability 0.813. It reproduces the
+doublet rate (86 in 12 955 pairs, 0.6638 per cent against uniform 3.4483, a 5.19-fold deficit at
+-17.4 sigma), the flatness of every longer lag (3.448 per cent from lag 2 to 64), the absence of
+runs of three (0 against the 0.6 a memoryless filter predicts) and the alphabet-blind per-symbol
+counts (chi-square 26.6 on 28 df) at once; the ledger's independent estimate from the fire count
+is 0.807 +/- 0.038. So the deficit is a property of the encoder's filter and not of the key, and
+the ciphertext is a uniform one-time pad up to that filter: 840 distinct 2-grams out of 841
+possible, no repeated 8-gram, 323.4 bits of total departure from an i.i.d. uniform stream - all
+of it in one parameter.
+
+- reproduces: `analysis/lane_837_elephant_audit.py`, `analysis/lane_837_elephant_audit.json`, `analysis/corpus_canonical.py`
+- boundary: Why this is the row the audit was for. It closes the question the closure map could only circle: the map listed the doublet deficit as the sharpest single result and used it to exclude the additive family, and `K-OPEN-18` noticed that under a re-draw the statistic belongs to the filter. This measures what the statistic does belong to and finds the model that owns it, with no residual to explain - occupancy saturates (840 of 841 possible 2-grams), the tail is zero where the model says zero, and the per-symbol split is alphabet- blind at p 0.30, so no structure is left over for a second mechanism. What it does not say: which keystream, and therefore which plaintext. With the keystream uniform the ciphertext is independent of the plaintext and no statistic can recover it - the audit's honest answer to whether the book can be read from its own text is no, and the search has to be over derivations of the keystream rather than over properties of the ciphertext. What it changes in practice: the 77 claims that excluded a family by its doublet rate are inadmissible as stated (they exclude the unfiltered form of that family and nothing else), and the filter is what makes the search affordable, because a wrong derived keystream dies within tens of positions. related: K-INST-335, K-OPEN-18, K-STAT-17, K-STAT-23, K-STAT-24, K-COR-87.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -4871,16 +4902,6 @@ same class, not a new class.
 - reproduces: `analysis/lane_811_repaired_periods.py`, `analysis/lane_811_repaired_periods.json`
 - boundary: Bounded because the enumeration covers periods 1 to 4 and no more; period 5 (20.5 million keys, projected 22 minutes from the measured 15 243 keys/s) was still running when this was written. The DP allows at most three fires at a position, which is exact for keys whose longest run of equal adjacent symbols is at most three (K-INST-368) and loose for a key with a longer run. Not covered: longer periods, where the count grows by 29x per step, and non- periodic key material, where the residue reduction does not apply because no phase repeats.
 
-**K-INST-371** · `bounded`
-
-None of the 86 candidate keytexts in data/keys is the corpus's keystream under the repair model:
-each is rejected outright - no letter-valued plaintext path beyond 17 runes - by a drift Viterbi
-that carries the fire state and reads a plant from the same material at 99.9 per cent with 388
-fires. Cost 0.22 s per candidate, so the whole set in 19 s.
-
-- reproduces: `analysis/lane_816_keytext_repair.py`, `analysis/lane_816_keytext_repair.json`
-- boundary: Why bounded. The rejection is conditional on the mapping (letters a-z to 0..25, the convention the earlier lanes used), on this corpus length, on this repair rate, and on two fires per position with drift capped at 520; another mapping of the same text is a different keystream. What it settles: the earlier keytext negatives are no longer excusable as decoder blindness, since the decoder now represents the doublet law and reads its own plant almost perfectly. What the numbers show structurally: for a wrong keystream almost no fire transition is permitted, so the search collapses to a single path and dies within a handful of runes, while the true keystream needs the DP to find ~360 fires - which is why the screen is cheap and has almost no false positives. Not covered: keystreams derived from the same texts by other mappings, offsets or per-page resets, and any keystream longer than the corpus with structure the letter filter cannot see. related: EXP-728, EXP-729, K-INST-366, K-INST-367.
-
 **K-INST-375** · `established`
 
 The artwork census (zip SHA-256 ed5c2d2d...3237cf) closes claim by claim against its own data
@@ -4975,6 +4996,19 @@ hours if every key survived.
 
 - reproduces: `analysis/lane_836_drift_cap3.py`, `analysis/lane_836_drift_cap3.json`
 - boundary: Why the two prices differ by sixty times and both are right. The residue screen's 40-cell state exists because the key repeats: a fire at residue 39 lands on residue 0 through the ordinary transition, and lane 835's gate showed that an implementation which forbids that wrap loses the true key entirely. A clock keystream does not repeat, so nothing wraps, the drift is a fire count and only grows, and the state is 521 wide - which is why the same code shape must pad here and roll there, and why a row that quotes one price for 'the repair screen' is quoting a hypothesis rather than an instrument. What this does not settle: the stream the keys are applied to. The price is for the corpus concatenated, the convention the probe and lane 816 use; a sweep that applies each second to each unread page separately is a different multiplication, and the families' own symbol counts per second may be shorter than the 13 476 symbols the concatenation needs, so tiling is part of the model rather than an implementation detail. related: K-INST-352, K-INST-366, K-INST-367, K-INST-371, K-INST-385, K-INST-386, EXP-763.
+
+**K-INST-388** · `established`
+
+Every key-screen negative taken on the loader's stream is void, and the reason is structural
+rather than statistical: a drift Viterbi over 12 956 positions asks one path to explain all of
+them, and the first 834 of the loader's positions are solved plaintext at 3.001 per cent
+doublets against the book's 0.6638. Planted and measured: the same keystream reads 12 956 of 12
+956 on the clean book and dies at positions [17, 12, 6] on the loader's stream. So a correct
+keystream could not have been found by those screens, and those negatives must be re-run, not
+reinterpreted.
+
+- reproduces: `analysis/lane_839_contaminated_screen.py`, `analysis/lane_839_contaminated_screen.json`, `analysis/lane_838b_corpus_settled.json`
+- boundary: What this does and does not touch. Untouched: the instruments, because every plant in the tree is synthetic and was built inside its own lane; the doublet law, because it is measured on the krisyotam text that pages 16..72 confirm; the Lean theorems, which are about models. Touched: `K-INST-371` (86 keytexts rejected in 19 s), the arithmetic and printed-integer families, the 2-4 per cent plant-recovery argument wherever it was computed against the loader's stream, and the clock space wherever it was screened on it. The bill is small: the keytext library and the integer families are seconds each, and the clock space at cap 3 is 3.25 h serial. What must not happen is the opposite manoeuvre - keeping the negatives and saying the loader difference is immaterial - because the difference is 834 runes of plaintext in front of the text, and a screen that dies at position 6 on a correct keystream has said nothing about the keystream. related: K-INST-367, K-INST-385, K-INST-386, K-INST-387, K-COR-87.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

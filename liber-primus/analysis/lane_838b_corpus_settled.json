@@ -1,0 +1,53 @@
+{
+ "page_offset_runes": 2797,
+ "agreement_after_offset": 1.0,
+ "krisyotam_pages": 57,
+ "rtkd_pages": 73,
+ "bodies": {
+  "canonical: krisyotam truncated at 12956 (the ledger)": {
+   "runes": 12956,
+   "doublets": 86,
+   "rate_percent": 0.6638,
+   "ioc_x_29": 0.99987
+  },
+  "canonical: krisyotam in full": {
+   "runes": 13136,
+   "doublets": 89,
+   "rate_percent": 0.6776,
+   "ioc_x_29": 0.99984
+  },
+  "rtkd pages 16..72 (the unsolved body, clean)": {
+   "runes": 12956,
+   "doublets": 86,
+   "rate_percent": 0.6638,
+   "ioc_x_29": 0.99987
+  },
+  "rtkd minus the stale readable set (what the key screens load)": {
+   "runes": 13875,
+   "doublets": 113,
+   "rate_percent": 0.8145,
+   "ioc_x_29": 0.99998
+  },
+  "the same loader, first 12956 runes (what the screens actually screen)": {
+   "runes": 12956,
+   "doublets": 107,
+   "rate_percent": 0.8259,
+   "ioc_x_29": 1.0002
+  }
+ },
+ "contamination": {
+  "readable_pages_missed_by_the_stale_set": [
+   2,
+   3,
+   13,
+   14
+  ],
+  "runes_of_solved_plaintext_in_the_screened_stream": 834,
+  "an_end_runes_also_included": 85
+ },
+ "verdict": {
+  "correction": "`lane_838` was wrong and this is the correction: the two files are one text. Comparing page lengths instead of position 0 shows `rtkd_master` opening with fifteen pages that krisyotam omits, and after the 2797-rune offset the two agree on 100.00 per cent of runes. The 3.44 per cent was an alignment artefact - the same mistake the audit exists to catch, made by the audit.",
+  "cost": "The readable set the key screens subtract is stale by that offset. It names 12 page numbers and misses pages [2, 3, 13, 14], which are readable, so the stream `lane_810`, `lane_816` and `lane_836` screen is 13875 runes carrying 834 runes of solved plaintext and 85 runes of `AN END`, and the slice they take - the first 12956 runes of that mixture - is not the canonical 12956. Measured: the canonical text has 86 doublets in 12955 pairs (0.6638 per cent, -17.37 sigma below uniform) while the stream the screens actually use has 107 in 12955 (0.8259 per cent, -16.36 sigma).",
+  "consequence": "Two consequences, one cheap and one not. Cheap: the loader must be fixed to the page numbering it actually reads, and every lane that sliced the mixed stream re-pointed at the clean one - the instrument results do not change, because plants are synthetic, but every null computed on the mixed stream does. Not cheap: the screens' negatives were taken against a stream that is 919 runes longer than the book and starts with solved plaintext, so a candidate keystream that decodes the *solved* pages would have been the most likely way for them to fire, and none did. That is a real limit on what those nulls can be read as, and the fix is to re-run them on the clean corpus rather than to reinterpret them."
+ }
+}

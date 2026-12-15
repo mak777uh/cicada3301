@@ -7,12 +7,13 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
 | 1 | `P4-CLOCK` | 0.3 | 11.11 | maybe | measured |
-| 2 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
-| 3 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
-| 4 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 5 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 6 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 7 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 2 | `P0-CORPUS` | 0.4 | 7.50 | maybe | measured |
+| 3 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
+| 4 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
+| 5 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 6 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 7 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 8 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -29,6 +30,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | item | hours | score |
 |---|---|---|
 | `P4-CLOCK` | 0.3 | 11.11 |
+| `P0-CORPUS` | 0.4 | 7.50 |
 | `P11-LEAN` | 0.5 | 4.00 |
 | `P13-KEYSEARCH` | 1.0 | 3.00 |
 | `P10-GPU` | 12.0 | 0.17 |
@@ -51,6 +53,7 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 
 | item | budget it decides | what the probe measures |
 |---|---|---|
+| `P0-CORPUS` | 0.4 h | Load the corpus through the fixed page list, assert 12 956 runes and 86 doublets, then re-run one cheap family (the keytexts) end to end. 10 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
@@ -81,7 +84,23 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_834_fire_multiplicity.json`, `analysis/lane_835_batch_cap3.json`, `analysis/lane_836_drift_cap3.json`, `analysis/map-ledger.jsonl`
 
-## 2. Poll Lean every cycle and give each surviving construction the lemma it needs
+## 2. Re-run the cheap screens on the clean corpus, now that the loader is known to have been feeding them plaintext
+
+**What it buys.** Every negative that used the contaminated loader becomes a measurement instead of an anecdote. The keytext library, the arithmetic streams and the printed integers cost seconds each; the clock space costs 3.25 h serial at cap 3. Until this is done, the tree's most-quoted rejections are statements about a stream that begins with 834 runes of solved plaintext.
+
+**Cost.** 0.4 h — measured 2026-12-16: the loader fix is one page list (K-COR-87), the keytext library screened 86 texts in 19 s under the old loader (K-INST-371), the arithmetic and integer families are of that order, and the clock space at cap 3 is 3.25 h serial / 0.27 h on twelve threads (K-INST-387)
+
+**The probe that decides it** (pending). Load the corpus through the fixed page list, assert 12 956 runes and 86 doublets, then re-run one cheap family (the keytexts) end to end. 10 min.
+
+**How it gets cheaper.**
+- fix the page list once - pages 16..72 of rtkd_master, or krisyotam truncated at 12 956 - and load through it everywhere
+- assert the corpus length and doublet count inside the loader (12 956 and 86), so a contaminated stream cannot be screened silently
+- re-run in cost order: keytexts, integers, arithmetic streams, then the clock space
+- keep the old artifacts and mark them as loader-contaminated rather than deleting them
+
+**Evidence it rests on.** `analysis/lane_838b_corpus_settled.json`, `analysis/lane_839_contaminated_screen.json`
+
+## 3. Poll Lean every cycle and give each surviving construction the lemma it needs
 
 **What it buys.** The only one of the three kinds of research that removes a class without searching it, and the only one whose marginal cost is seconds: the core builds without Mathlib. Two classes left the space this way (substitution, strict keyskip) and a third constraint came out with a number attached (152 positions). analysis/lane_794_lean_loop.py refuses a class labelled 'proved' that no theorem carries, so the loop cannot quietly become a folder.
 
@@ -97,7 +116,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`, `analysis/lane_794_lean_loop.py`
 
-## 3. Screen the priced key spaces with the batched repair-aware DP
+## 4. Screen the priced key spaces with the batched repair-aware DP
 
 **What it buys.** Rejects a whole key family in one pass at 0.025 s per candidate: a candidate whose implied fire pattern cannot be realised with the corpus's doublet structure is refused before any language model runs, and a candidate that survives arrives with its plaintext already repaired rather than garbled by the fires.
 
@@ -114,7 +133,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_798_repair_screen.py`, `analysis/lane_808_repair_decode.json`, `analysis/lane_834_fire_multiplicity.json`, `docs/ELEPHANT.md`
 
-## 4. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 5. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -127,7 +146,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 5. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 6. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -140,7 +159,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 6. A GPU pass over the keystream spaces, if a device is ever attached
+## 7. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -157,7 +176,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 7. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 8. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

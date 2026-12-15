@@ -1,0 +1,135 @@
+# The elephant, audited: one law, one wound, and what is left to search
+
+2026-12-16. Written after a full pass over the ledger (644 claims, 550 experiments), the closure map, the elephant map's 56 rows
+and the 78 kernel-checked theorems. Two of its findings are corrections of this project's own work: the corpus was not one text
+in practice, and the screens that produced the most-quoted negatives could not have found the key. Both are recorded, both are
+cheap to fix, and neither changes what the cipher looks like.
+
+## 1. The pile, made consistent first
+
+Nothing below is quotable until the text is settled, so it was settled first (`lane_838`, `lane_838b`, `K-COR-87`, `E57`).
+
+| candidate corpus | runes | doublets | rate | IoC x 29 |
+|---|---|---|---|---|
+| krisyotam, truncated at 12 956 (**the ledger's loader**) | 12 956 | 86 | 0.6638 % | 0.99987 |
+| krisyotam, in full | 13 136 | 89 | 0.6776 % | 0.99984 |
+| `rtkd_master` pages 16..72 | 12 956 | 86 | 0.6638 % | 0.99987 |
+| `rtkd_master` minus the stale readable set (**what the key screens load**) | 13 875 | 113 | 0.8145 % | 0.99998 |
+| the same loader, first 12 956 runes (**what the screens actually screened**) | 12 956 | **107** | 0.8259 % | 1.00020 |
+
+The two transcriptions are one text. `rtkd_master` opens with fifteen pages krisyotam does not carry; after the offset of 2 797
+runes they agree on **100.0000 %** of runes, and pages 16..72 reproduce the canonical text exactly. The readable-page set the
+screens subtract is stale by that offset: it misses pages 2, 3, 13 and 14, which are readable pages, so the screened stream
+begins with **834 runes of solved plaintext** (3.001 % doublets) and 85 runes of `AN END` before the book starts.
+
+That is not a blemish, it is a wound: a drift Viterbi over 12 956 positions asks **one** path to explain **every** position, so a
+stream that opens with plaintext cannot be read by the book's keystream however right that keystream is. Planted and measured
+(`lane_839`, `K-INST-388`, `E58`): the same keystream reads **12 956 of 12 956** on the clean book and dies at positions **17, 12
+and 6** on the loader's stream. The 86 keytexts rejected in 19 s (`K-INST-371`) are therefore *superseded*, not reinterpreted.
+
+## 2. What the corpus is, as a mathematical object
+
+One measured law, and it is smaller than the map suggests (`lane_837`):
+
+- **uniform**: IoC x 29 = 0.99987 on 12 956 runes, entropy 4.856 of 4.858 bits, all 29 values used, each at least 399 times;
+- **one defect, at lag one**: 86 doublets in 12 955 pairs = 0.6638 % where uniformity gives 3.4483 %, a **5.19-fold deficit at
+  −17.4σ**; from lag 2 to 64 the equality rate is **flat at 3.475 %** (range 3.015–3.756), i.e. independence;
+- **no memory beyond one symbol**: runs of length 3 number **0** and runs of length 4 number **0** against 86 doublets, and the
+  repeat rate after a kept repeat is 0.000 against 0.0082 after anything else. A nearest-symbol filter predicts 86 x 0.0066 ≈ 0.6
+  triplets, so zero is the expected answer, and any window rule, plaintext-driven filter or pre-mixing filter would not give zero;
+- **deficit is alphabet-blind**: per-symbol doublet counts fit at χ² = 31.3 on 28 df (p ≈ 0.30);
+- **one parameter describes the whole anomaly**: a nearest-symbol suppression of strength **s = 0.813** on a uniform draw
+  reproduces both the doublet rate and the zero tail. The ledger's independent estimate from the fire count is 0.807 ± 0.038
+  (359 fires / 12 956), and 0.813 sits inside it.
+
+So the printed stream is: uniform over 29 symbols, i.i.d. except that a draw equal to the previous printed symbol is redrawn
+with probability ≈ 0.81. Written as a cipher,
+
+    c_i = (p_i + k_i) mod 29      k uniform i.i.d. (or derived)
+    if c_i = c_{i-1}: with probability s, k advances and c_i is redrawn
+
+and **the doublet deficit is a property of the `if`, not of `k`**. That sentence is the elephant's trunk, and it is what the map
+has been circling: `K-INST-335`'s additive floor (any additive stream gives exactly 1/29) is true of the cipher without the `if`,
+and void with it. The project already knows this in one place (`K-OPEN-18`) and has not carried it to the other 77 claims.
+
+## 3. What the ciphertext can and cannot say
+
+The audit's hardest statement is an accounting one:
+
+- the entire visible departure from an i.i.d. uniform stream is **one parameter at one lag**; everything else is at the sampling
+  level — **840 distinct 2-grams out of 841 possible**, 9 945 distinct 3-grams of 24 389 (expected 10 050), **zero** repeated
+  8-grams, **zero** runs of three, per-symbol χ² 26.6/28 (p ≈ 0.30). The 2-gram saturation is the sharpest form of it: the text
+  uses essentially every adjacent pair the alphabet allows, which is what full mixing looks like;
+- with `k` uniform, `c` is *independent of `p`* — a one-time pad, in the strict sense. There is no statistic on the ciphertext
+  that can recover the plaintext, and no amount of doublet work, lag profiles, permutation tests or change-point scans will
+  change that. The corpus is not under-analysed; it is, in that model, empty of handles;
+- the only place plaintext information can re-enter is **through a hypothesis about how `k` was derived**, because then `k` is
+  not free and the acceptance test ("does this decode to English") becomes a measurement rather than a guess;
+- the filter makes that test *feasible*: a wrong derived keystream dies within tens of positions under the hard letter mask
+  (measured: 6–17 positions with a corrupted stream, and ~83 for random keystreams on the corpus), so the price of a hypothesis is
+  milliseconds, and a hypothesis space of 10⁹–10¹⁰ becomes hours rather than years.
+
+Which is the answer to "can we already decrypt it". Not from the text: the text is a pad. What is left is a finite list of
+derivations, ranked by how much the surrounding material (solved pages, printed integers, primes, the clock, the 3301
+conventions) constrains them — and that list is short enough to be swept.
+
+## 4. What is excluded, and what of it survives this audit
+
+Twenty classes are dead. Four by Lean theorem, two by full coverage, the rest by statistic or by an instrument that could not
+have seen the target. The audit sorts them by whether they survive the removal of the doublet statistic and of the loader:
+
+**Still dead, and nothing here touches them**
+- monoalphabetic substitution, any key — `adjCount_map_of_injective`: an injective relabelling preserves adjacent-equal count
+  exactly, and no key search moves 86 to ~445;
+- strict anti-repeat filter, and strict keyskip — a filter that never repeats cannot print 86 doublets;
+- transposition alone — preserves the multiset, whose random permutation carries ~3.5 % doublets;
+- page-restarting keys — `K-STAT-19`: no two pages share a keystream, 27σ below the shared-key prediction;
+- public pad (Marsaglia CD-ROM) — 100.0000 % of 17 639 963 712 offsets;
+- V-SILENT as a threshold on the printed symbol — the corpus uses all 29 values, each ≥ 399 times.
+
+**Weakened by the audit**
+- every "keystream excluded by its doublet rate": 77 live claims, void as stated, because the rate belongs to the filter;
+- every key-screen negative that loaded the contaminated stream: void until re-run (section 1);
+- the periodic-key negative: the theorem covers a strict stepper, and a probabilistic filter is outside it; the difference
+  spectrum is at the independence level at lags 2–3 400, which is *not* evidence against a long period, only against a short one.
+
+**Alive, ranked**
+1. **derived keystream families** (PRNG seeds, hashes of printed integers, the clock window) under the filter — the only branch
+   where a sweep is a measurement;
+2. **V-DELETE / silent deletion under feedback** — the mechanism can create the deficit without touching the key, and its incidence
+   floor is 152 positions (1.17 %);
+3. **plaintext-dependent feedback (autokey-class)** — not excluded by anything, needs a decoder that models the dependence;
+4. **V-TWOLAYER** — a container rather than a hypothesis until a specific pair is pre-registered;
+5. **external OTP** — unfalsifiable by construction, and honest to say so.
+
+## 5. The better moves, in cost order
+
+| move | cost | what it buys |
+|---|---|---|
+| **P0-CORPUS** — fix the page list, assert 12 956 / 86 in the loader, re-run the cheap families (keytexts, printed integers, arithmetic streams) | 0.4 h | converts the tree's most-quoted rejections from anecdotes into measurements; nothing else is worth doing first |
+| **P4-CLOCK** — the clock space at cap 3 on the clean corpus, batched over keystreams | 0.27 h on 12 threads (3.25 h serial) | a complete, readable null over 1 336 959 keys × 3 families, or plaintext |
+| **stage-1 screen for the seed spaces** — 20-position prefix screen, batched, before the full DP | ~0.5 h to build and calibrate | makes 2^32 seeds ≈ 12 core-hours instead of 10 500; the only way a 32-bit space is ever "done" |
+| **Lean** — the lemmas the survivors still need (deletion incidence under a probabilistic filter, the composition bound) | 0.5 h | removes classes without searching them; the marginal cost is seconds |
+| **publication / upstream** — tier1 confirmed upstream | 6 h | other people's sweeps, which is the only way the pad branch ever closes |
+
+What not to do: any further work whose statistic is the doublet rate, the lag profile or a permutation null. Section 3 says why,
+and section 2 says the model has no free parameters left to fit.
+
+## 6. Audit of the audit
+
+Two mistakes were made inside this pass and are recorded rather than tidied away:
+
+- the first comparison of the two transcriptions was at position 0, found 3.44 % agreement against a chance level of 3.45 %, and
+  concluded they were **different books**; page lengths refuted it in one line (`lane_838b`);
+- the run-length and per-symbol tests were first computed on the **loader's** 13 875-rune stream, which is how the 113-doublet
+  figure entered this audit's own working notes before it was traced to pages 2, 3, 13, 14.
+
+Both are the same class of error — measuring on a text that is not the text — which is why the recommendation to assert the corpus
+inside the loader is a recommendation to make that class of error impossible, not merely unlikely.
+
+---
+
+Sources: `analysis/lane_837_elephant_audit.py`, `lane_838_corpus_reconcile.py`, `lane_838b_transcription_split.py`,
+`lane_839_contaminated_screen.py`, `lane_834_fire_multiplicity.py`, `lane_835_batch_cap3.py`, `lane_836_drift_cap3.py`;
+ledger claims `K-COR-87`, `K-INST-385`–`K-INST-388`, `K-STAT-17`, `K-STAT-19`, `K-STAT-20`, `K-STAT-23`, `K-INST-335`,
+`K-STAT-50`, `K-STAT-51`; rows `E54`–`E59`.

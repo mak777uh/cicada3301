@@ -1,8 +1,8 @@
 {
  "claims": {
-  "established": 391,
-  "superseded": 65,
-  "bounded": 146,
+  "established": 394,
+  "superseded": 66,
+  "bounded": 145,
   "unverified": 6,
   "open": 34
  },
@@ -15,6 +15,7 @@
   "K-COR-61",
   "K-COR-80",
   "K-COR-82",
+  "K-COR-87",
   "K-EX-01",
   "K-EX-07",
   "K-EX-10",
@@ -73,6 +74,7 @@
   "K-INST-381",
   "K-INST-383",
   "K-INST-386",
+  "K-INST-388",
   "K-INST-66",
   "K-INST-76",
   "K-INST-88",
@@ -85,7 +87,7 @@
   "K-STAT-45",
   "K-STAT-50"
  ],
- "reopened_count": 77,
+ "reopened_count": 79,
  "excluded": [
   {
    "class": "Monoalphabetic substitution, any key",
