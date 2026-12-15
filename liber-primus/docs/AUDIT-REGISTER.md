@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**47 claims from 4 audits.** confirmed 38, partly 3, refuted 2, executed 2, accepted 1. By state: 34 closed, 13 open.
+**56 claims from 5 audits.** confirmed 42, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 41 closed, 15 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -76,6 +76,20 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A4-04 | their own earlier HMAC negative is void because it used A=0..Z=25 rather than Gematria | **confirmed** | K-EXT-26: a self-correction, which changes P17-HMAC's status from 'negative exists' to 'untested in the real alphabet' | P17-HMAC open on both sides |
 | A4-05 | the 256-byte block as key material: 6 656 checks, nothing convincing, best worse than a random-data control | **cannot verify** | K-EXT-27: the block is a page image and is not transcribed here; lane_256 tested only its lag fingerprint as a cyclic key | P23-PAYLOAD-BYTES prices the transcription so the derivation can be run |
 | A4-06 | the shortest path is to replace p < 26 with a model over all 29 runes trained on solved Liber Primus text, then re-read the families the old filter rejected | **confirmed** | the repaired decoder does exactly this (K-STAT-68, lane_859: plant rank 1 of 61, keytext family re-read), and P19 carries the remaining five families | executed in part; P19 continues it |
+
+## Audit 5 - 2026-12-16, public corpus only: reproduction, the running-key magnitude, and an autokey closure that needs its screens named
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A5-01 | T7: ac(1) over all 85 gaps is 0.3795, z 3.78; the brief's 0.083 is within-page conditioning and the signal is real | **confirmed** | K-STAT-62 (already): 0.3800 over all 85, permutation null -0.0126 +- 0.1063, z 3.69, p 0.0006; within pages 0.0843 (z 0.94) | K-STAT-62 supersedes K-STAT-39; the three falsifiable branches are in the plan |
+| A5-02 | the two s routes are cyclic and the provenance of the 359 fires must be shown | **confirmed** | K-STAT-59 (359 = 445 - 86, derived; three fire quantities separated) and K-STAT-69 (one degree of freedom: s_recursive = s_single/(1 - r)) | 'independent' removed from the text; the band carries the semantic choice |
+| A5-03 | the natural-language running key is excluded family-wide by the monogram marginal at chi-square 422-439, ~50 sigma | **confirmed in conclusion, magnitude corrected** | K-STAT-76: the convention range is 422-974, the empirical plaintext marginal is 1.777 +- 0.252 on the solved pages, and the bar is 53 sigma at the flattest convention, 127 at the sharpest | K-STAT-63's 832 sits inside the range; its plaintext IoC of 1.062 is corrected |
+| A5-04 | the step screen has no power against autokey with drift (plant step chi-square 25 against the corpus's 41.4) | **confirmed** | K-STAT-64, measured independently here with the same plant | recorded as an instrument limit before any autokey negative could be published |
+| A5-05 | the autokey family is closed entirely: lag-1 (plant 95.7 %), lag-2 (98.7 %), plaintext-resample, ciphertext-autokey (-13.80), with corpus score equal to its own null | **cannot verify** | K-EXT-28: the code is not in this tree; its prose cites the p < 26 gate, which K-STAT-75 measures as passing a true key 28 % of the time on a sentence and never on a paragraph, so either the code does not gate or the plants did not recover | P18-AUTOKEY-BEAM stands; the drift-variant disagreement is open |
+| A5-06 | a sequential decoder's absolute score is an optimizer artefact; every such claim must show corpus, random and uniform-key plant scores together | **accepted** | their triple (-9.47 / -9.45 / -9.48) is the demonstration, and it is a discipline this tree should adopt | adopted as a requirement for P18 |
+| A5-07 | the tail: the boundary lies inside the 180 runes, the direct transliteration reads the known ending, and plaintext in runes has a 1.676 % adjacent-repeat rate and IoC 1.224 | **partly** | K-EXT-29: the convention agrees with K-COR-88, but the rate disagrees with K-STAT-31 (3.19 %) and the IoC with K-STAT-76 (1.75-1.78 on the solved pages); 90 readable runes cannot estimate a 3 % rate | anchor taken from the solved pages, not the tail |
+| A5-08 | shifts x atbash x 55 segments, 24 keyword Vigenere keys, periods 1-24, word/line-boundary doublets: all at the calibrated null | **confirmed** | consistent with this tree's own screens (K-COR-69, K-STAT-42, K-STAT-13) and adds an independent null calibration | no action; recorded as corroboration |
+| A5-09 | doublets avoid the first 20 runes of a segment (3 against 7.3 expected) and prefer the last 20 (9 against 7.3); 7 of 10 'deserts' are 54-92 runes after a boundary | **open** | a position-in-segment statistic with its own null has not been run here; the audit reports low power and says so | probe: bin doublets by position in segment with a page-local permutation null |
 
 ## What the register is for
 

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 690 claims, 573 experiments.
+Records: 693 claims, 574 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1283,6 +1283,14 @@ and 0 at 300 or more: biased against the truth, not noisy
 
 - reproduces: `analysis/lane_863_gate_pass_rate.py`, `analysis/lane_863_gate_pass_rate.json`
 - boundary: An external auditor ran this experiment independently and published 70 whole passes in 1000, half the failures by rune 20, and 317 of 1000 fragments reaching 48 runes. Reproduced here on this tree's instruments (`lane_863`): 1000 plants of English-in-runes, 3.54 % forbidden values by construction, enciphered under a known keystream with the repair and fed back to `lane_836`'s cap-3 drift DP - 0 whole passes at 600 runes, 0.278 reaching 48 runes, median death at rune 23, 46.2 % dead by rune 20, which is the auditor's 'half by rune 20' and their 0.317. The length sweep explains why two honest measurements gave different numbers: 0.277 at 38 runes, 0.280 at 48, 0.087 at 100, 0.000 at 300 and 600 (300 draws each). The Latin control passes 200 of 200, which is the plant every lane in this tree used and the reason the defect never showed. So `K-STAT-68`'s 'no power' is directionally right and quantitatively wrong: the gate is biased against the true key with a rate that depends on the passage length, and a negative from it means 'this gate did not pass it', never 'this key is not it'.
+
+**K-STAT-76** · `established`
+
+The natural-language running key is excluded at 53 to 127 sigma depending on the marginal
+convention, and the plaintext rune marginal is 1.75, not the 1.062 this tree had been quoting
+
+- reproduces: `analysis/lane_864_runningkey_marginal.py`, `analysis/lane_864_runningkey_marginal.json`
+- boundary: A fifth external reader closed the class analytically at monogram chi-square 422-439 where `K-STAT-63` says 832, so both conventions were computed here from the alphabet itself (`lane_864`). The plaintext rune marginal under the digraph-preserving convention - the one the corpus is written in - is IoC x29 = 1.7541 over 364 k runes, and the empirical anchor of the author's own hand (the five solved pages, 1 769 runes) is 1.7765 +- 0.252, which is as sharp as English letters. The *convolution* of two such marginals is 1.0544, because convolving over Z_29 nearly averages them, and with chi2 = n(IoC_conv - 1) at n = 12956 that predicts 704.2 (digraph plaintext, digraph key), 797.1 (digraph, letters) and 973.7 (letters, letters) against the corpus's 26.36 - which is 53 sigma at the audit's flattest marginals and 127 at the sharpest. The exclusion therefore stands and strengthens; what changes is the bookkeeping: the plaintext marginal in `K-STAT-63` reads 1.062, which is neither the marginal (1.754) nor the convolution (1.054) and was being read as the former, and the audit's 1.224 is closer to the anchor but still below it. The bar to quote is the weakest convention, 53 sigma.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5422,6 +5430,15 @@ keys remain untested on the corpus's real alphabet
 
 - reproduces: `analysis/audit-register.jsonl`, `analysis/lane_858_alphabet_power.json`
 - boundary: A self-correction, recorded because it changes a status rather than adding a fact. Their earlier HMAC search used `A=0..Z=25` for the plaintext, which is the same mismatch `K-STAT-68` names, so its negative measured an artificial representation and does not exclude those keys for Gematria runes. `P17-HMAC` is therefore open on both sides: our own hash screen (`E71`) reads through the gated decoder and is void as a negative (`P19`), and the auditor's independent search is void for the representation. The protocol in `P17` stands; what is missing is a run in the corpus's own alphabet.
+
+**K-EXT-29** · `established`
+
+A fifth audit's tail measurements agree on the convention and disagree on the rate: the boundary
+lies inside the 180-rune tail, but its plaintext doublet rate is 1.68 % against this tree's 3.19
+%
+
+- reproduces: `analysis/lane_864_runningkey_marginal.json`, `analysis/lane_855_tail_groundtruth.py`
+- boundary: The audit confirms `K-COR-88` from the public file independently: the last ~70 runes of the 180-rune tail read by direct Gematria transliteration as the book's known ending, the first ~110 do not read under the direct reading or under atbash, so the cipher/plain boundary is inside the tail and the rune-to-index convention is pinned on ground truth. Two numbers do not agree: it reports an adjacent-repeat rate of 1.676 % for plaintext in runes and a plaintext IoC of 1.224, where `K-STAT-31` gives 3.19 % and `K-STAT-76` now measures 1.75-1.78. The likely cause is sample size and register: 90 readable runes cannot estimate a 3 % rate, and the audit's own register is a technical corpus rather than the book's archaic English. Neither figure changes the deficit's size by anything like its error bar, but a reader should take the anchor from the solved pages, not from the tail.
 
 ## audit flags
 

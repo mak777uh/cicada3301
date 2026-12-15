@@ -4,29 +4,26 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **690** — bounded 147, established 417, open 52, superseded 68, unverified 6
+claims: **693** — bounded 147, established 419, open 53, superseded 68, unverified 6
 
-experiments: **573**
+experiments: **574**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 8 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-396 — analysis/audit-register.jsonl (changed)
 * K-EXT-25 — analysis/audit-register.jsonl (changed)
 * K-EXT-26 — analysis/audit-register.jsonl (changed)
 * K-EXT-27 — analysis/audit-register.jsonl (changed)
+* K-EXT-28 — analysis/audit-register.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -485,6 +482,8 @@ Drifted:
   * the only channel through which a true external pad could be published
 * **K-EXT-27**: The auditor's payload-as-key-material experiment cannot be verified here: the 256-byte block is not transcribed in this tree
   * They ran 6 656 checks (32 variants of the disputed bytes x two SHA-256 expansions x both signs x page starts) and report no convincing read, with their own caveats: no key skips assumed, the key starting at the page boundary. It cannot be reproduced here because the block is a page image and this tree has never transcribed its bytes; `lane_256` tested the payload only as a *cyclic* key through its lag fingerprint, which is a different derivation. So this is external work, unverified, and the gap it exposes is ours: without the bytes there is no way to test any derivation from them. `P23-PAYLO…
+* **K-EXT-28**: A fifth audit reports the autokey family closed with measured power, but its plants cannot have passed the gate its prose cites
+  * Recorded as external work with the question attached rather than as a closed class. The audit reports HMM plant recovery of 95.7 % (lag-1) and 98.7 % (lag-2), with the corpus score equal to its own null in both cases (-9.47 against -9.45 random and -9.48 uniform-key plant) and ciphertext-autokey excluded at -13.80; it also reports the lesson that a sequential decoder's absolute score is an optimizer artefact unless the triple {corpus, random, uniform-key plant} is shown, which this tree should adopt verbatim. Two points keep it from being a closure here. First, its prose cites this tree's `p …
 * **K-GEN-02**: glibc, other state-generation conventions
   * 0 % · —
 * **K-GEN-08**: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
@@ -1084,6 +1083,9 @@ Drifted:
 * **K-STAT-75** [established]: The old gate's pass rate for a true key was 0.28 on a one-sentence passage, 0.087 at 100 runes and 0 at 300 or more: biased against the truth, not noisy
   * An external auditor ran this experiment independently and published 70 whole passes in 1000, half the failures by rune 20, and 317 of 1000 fragments reaching 48 runes. Reproduced here on this tree's instruments (`lane_863`): 1000 plants of English-in-runes, 3.54 % forbidden values by construction, enciphered under a known keystream with the repair and fed back to `lane_836`'s cap-3 drift DP - 0 whole passes at 600 runes, 0.278 reaching 48 runes, median death at rune 23, 46.2 % dead by rune 20, which is the auditor's 'half by rune 20' and their 0.317. The length sweep explains why two honest m…
   * evidence: `analysis/lane_863_gate_pass_rate.py`*, `analysis/lane_863_gate_pass_rate.json`*
+* **K-STAT-76** [established]: The natural-language running key is excluded at 53 to 127 sigma depending on the marginal convention, and the plaintext rune marginal is 1.75, not the 1.062 this tree had been quoting
+  * A fifth external reader closed the class analytically at monogram chi-square 422-439 where `K-STAT-63` says 832, so both conventions were computed here from the alphabet itself (`lane_864`). The plaintext rune marginal under the digraph-preserving convention - the one the corpus is written in - is IoC x29 = 1.7541 over 364 k runes, and the empirical anchor of the author's own hand (the five solved pages, 1 769 runes) is 1.7765 +- 0.252, which is as sharp as English letters. The *convolution* of two such marginals is 1.0544, because convolving over Z_29 nearly averages them, and with chi2 = n(…
+  * evidence: `analysis/lane_864_runningkey_marginal.py`*, `analysis/lane_864_runningkey_marginal.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -2524,6 +2526,12 @@ Drifted:
 * **K-EXT-27** [open]: The auditor's payload-as-key-material experiment cannot be verified here: the 256-byte block is not transcribed in this tree
   * They ran 6 656 checks (32 variants of the disputed bytes x two SHA-256 expansions x both signs x page starts) and report no convincing read, with their own caveats: no key skips assumed, the key starting at the page boundary. It cannot be reproduced here because the block is a page image and this tree has never transcribed its bytes; `lane_256` tested the payload only as a *cyclic* key through its lag fingerprint, which is a different derivation. So this is external work, unverified, and the gap it exposes is ours: without the bytes there is no way to test any derivation from them. `P23-PAYLO…
   * evidence: `analysis/lane_256_payload_period.py`*, `analysis/audit-register.jsonl`*
+* **K-EXT-28** [open]: A fifth audit reports the autokey family closed with measured power, but its plants cannot have passed the gate its prose cites
+  * Recorded as external work with the question attached rather than as a closed class. The audit reports HMM plant recovery of 95.7 % (lag-1) and 98.7 % (lag-2), with the corpus score equal to its own null in both cases (-9.47 against -9.45 random and -9.48 uniform-key plant) and ciphertext-autokey excluded at -13.80; it also reports the lesson that a sequential decoder's absolute score is an optimizer artefact unless the triple {corpus, random, uniform-key plant} is shown, which this tree should adopt verbatim. Two points keep it from being a closure here. First, its prose cites this tree's `p …
+  * evidence: `analysis/audit-register.jsonl`*, `analysis/lane_863_gate_pass_rate.json`*
+* **K-EXT-29** [established]: A fifth audit's tail measurements agree on the convention and disagree on the rate: the boundary lies inside the 180-rune tail, but its plaintext doublet rate is 1.68 % against this tree's 3.19 %
+  * The audit confirms `K-COR-88` from the public file independently: the last ~70 runes of the 180-rune tail read by direct Gematria transliteration as the book's known ending, the first ~110 do not read under the direct reading or under atbash, so the cipher/plain boundary is inside the tail and the rune-to-index convention is pinned on ground truth. Two numbers do not agree: it reports an adjacent-repeat rate of 1.676 % for plaintext in runes and a plaintext IoC of 1.224, where `K-STAT-31` gives 3.19 % and `K-STAT-76` now measures 1.75-1.78. The likely cause is sample size and register: 90 rea…
+  * evidence: `analysis/lane_864_runningkey_marginal.json`*, `analysis/lane_855_tail_groundtruth.py`*
 
 ### 10. Unknowns that gate everything else
 
@@ -5025,6 +5033,10 @@ Drifted:
   * method: 1000 plants of English-in-runes enciphered under a known keystream with the repair, the same keystream fed back to lane_836's cap-3 drift DP and to lane_816's cap-2 decoder; a Latin-alphabet control; the auditor's own sentence; and a length sweep at 38/48/100/300/600 runes, 300 draws each
   * result: cap-3 gate: whole pass 0 of 1000 at 600 runes, 27.8 % reaching 48, median death at rune 23, 46.2 % dead by rune 20. Length sweep: {'38': 0.277, '48': 0.28, '100': 0.087, '300': 0.0, '600': 0.0}. Latin control: 200 of 200 whole. The auditor's sentence dies at rune 20 on a forbidden EA and reads at -2.821 per rune under the repaired decoder.
   * artifacts: `analysis/lane_863_gate_pass_rate.py`, `analysis/lane_863_gate_pass_rate.json`
+* **EXP-790-RUNNINGKEY-MARGINAL** [pass] Which convention gives the running-key monogram marginal, and is this tree's 832 or the audit's 422 the right number?
+  * method: the rune marginal of English under both of this alphabet's conventions (digraph-preserving and letter-splitting), the circular convolution of two marginals over Z_29, and the empirical anchor of the solved pages; chi-square at n = 12956 from chi2 = n(IoC_conv - 1)
+  * result: plaintext marginal IoC x29: digraph 1.754, letter-splitting 2.027, solved-pages anchor 1.7765 +- 0.252. Convolution of like marginals 1.054, so the predicted chi-square is 704.2 (dig/dig), 797.1 (dig/letters), 973.7 (letters/letters), against the corpus's 26.36. This tree's 832 is inside that range; the plaintext marginal quoted in K-STAT-63 (1.062) is not the marginal and not the convolution.
+  * artifacts: `analysis/lane_864_runningkey_marginal.py`, `analysis/lane_864_runningkey_marginal.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

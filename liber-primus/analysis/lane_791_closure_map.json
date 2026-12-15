@@ -1,10 +1,10 @@
 {
  "claims": {
-  "established": 417,
+  "established": 419,
   "superseded": 68,
   "bounded": 147,
   "unverified": 6,
-  "open": 52
+  "open": 53
  },
  "reopened_block": [
   "K-COR-16",

@@ -1,0 +1,91 @@
+{
+ "n_corpus": 12956,
+ "conventions": {
+  "digraph_preserving": {
+   "runes": 363986,
+   "ioc_x29": 1.7541,
+   "top5": [
+    [
+     0.1179,
+     "E"
+    ],
+    [
+     0.0856,
+     "A"
+    ],
+    [
+     0.0764,
+     "O"
+    ],
+    [
+     0.0737,
+     "N"
+    ],
+    [
+     0.0635,
+     "S"
+    ]
+   ]
+  },
+  "letter_splitting": {
+   "runes": 400000,
+   "ioc_x29": 2.0273,
+   "top5": [
+    [
+     0.1257,
+     "E"
+    ],
+    [
+     0.0959,
+     "T"
+    ],
+    [
+     0.0921,
+     "A"
+    ],
+    [
+     0.0866,
+     "H"
+    ],
+    [
+     0.0746,
+     "O"
+    ]
+   ]
+  },
+  "corpus": {
+   "runes": 12956,
+   "ioc_x29": 1.002
+  }
+ },
+ "predicted_monogram_chi2": {
+  "plaintext_digraph_key_digraph": 704.2,
+  "plaintext_digraph_key_letters": 797.1,
+  "plaintext_letters_key_letters": 973.7,
+  "predicted_ioc_x29_digraph_digraph": 1.0544,
+  "predicted_ioc_x29_letters_letters": 1.0752,
+  "corpus_observed_chi2": 26.36,
+  "plaintext_solved_pages_key_digraph": 673.8
+ },
+ "solved_pages_anchor": {
+  "runes": 1769,
+  "ioc_x29": 1.7765,
+  "sd_of_ioc_x29_at_this_size": 0.252,
+  "chi2_a_key_that_leaves_it_alone": 1373.6,
+  "note": "1770-odd runes is too little to pin a marginal: the standard error on IoC x 29 here is a quarter of a unit, which covers both conventions under discussion. The anchor can reject a marginal of 1.00 but cannot choose between 1.05 and 1.22."
+ },
+ "reconciliation": {
+  "this_tree_K_STAT_63": {
+   "chi2": 832,
+   "with_filter": 873,
+   "plaintext_ioc_x29": 1.062
+  },
+  "audit_five": {
+   "chi2": 422,
+   "analytic": 439,
+   "plaintext_ioc_x29": 1.0339,
+   "plaintext_ioc_corrected": 1.224
+  },
+  "note": "the digraph-preserving marginal is the one the corpus is written in; the letter-splitting marginal is the one that flattens and gives the smaller chi-square"
+ }
+}

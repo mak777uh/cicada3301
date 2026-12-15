@@ -173,7 +173,7 @@ unbreakable or derivable *conditional on the keystream being iid against a unifo
 | Public Marsaglia CD-ROM pad | E14 | 100.0000 % coverage, best −6.738686 vs bar −5.3844 |
 | 32-bit MT seed space as symbols | E15 | full 2^32; three crossers, all noise |
 | Keytext library (97 texts × 30 forms) | E61 | 0 of 2 910 read; plants 348–379 fires |
-| **Any** natural-language running key | E75 | monogram marginal: English plaintext under an English key gives χ² **832** on 28 df (**873** with the repair filter), IoC×29 1.062, against the corpus's 26.4 and 0.99987 — ~113σ. A class statement, not a library one |
+| **Any** natural-language running key | E75/E84 | monogram marginal: the plaintext rune marginal is **IoC×29 1.754** (digraph convention) and **1.777 ± 0.252** on the solved pages, the convolution with a like-marginal key is **1.054**, so at n = 12 956 the predicted χ² is **704–974** against the corpus's 26.4 — **53σ at the flattest convention, 127σ at the sharpest** (`K-STAT-76`; an external reader's flatter marginals give 422–439, the same conclusion). A class statement, not a library one |
 | Integer families as steps (45) | E64 | best z 3.03 vs 2.76 expected |
 | Keytexts as steps (194 forms) | E63 | best z 2.60 vs 3.25 expected |
 | Keyed alphabets (Quagmire/Gromark) | E67/E68 | 98 alphabets × 104 keys, 0 read; plants 100 % |
