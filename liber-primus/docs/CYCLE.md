@@ -6,7 +6,9 @@ Three kinds of research, three currencies, one decision. The program that writes
 
 ## The decision
 
-**nothing is priced**: every pending row is waiting on a probe. Run the cheapest one below.
+**`P13-KEYSEARCH`** - UNASSIGNED lane, 3.00 per hour, 1.0 h.
+
+> Time the Python DP on one key page and multiply by the clock space; if a C port is needed to make the lane cheaper than the 1 742-hour full decode, say so before starting. 20 min.
 
 The cheapest way to unpriced the board is `P11-LEAN` (0.5 h, LEAN lane): Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does no
 
@@ -27,7 +29,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | row | lane | score | hours | state |
 |---|---|---|---|---|
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | probe pending |
-| `P13-KEYSEARCH` | UNASSIGNED | 0.50 | 6.0 | probe pending |
+| `P13-KEYSEARCH` | UNASSIGNED | 3.00 | 1.0 | priced |
 | `P6-C17` | WEB | 0.33 | 3.0 | probe pending |
 | `P7-ROUNDS` | WEB | 0.25 | 2.0 | probe pending |
 | `P10-GPU` | HARDWARE | 0.17 | 12.0 | probe pending |
@@ -39,5 +41,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 373 established, 138 bounded, 34 open, 61 superseded.
+Ledger at this reading: 373 established, 139 bounded, 34 open, 61 superseded.
 

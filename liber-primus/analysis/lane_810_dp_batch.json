@@ -1,0 +1,70 @@
+{
+ "single_key_reference": {
+  "accuracy": 0.9996,
+  "seconds_per_key": 0.8696
+ },
+ "batching": {
+  "1": {
+   "keys": 1,
+   "seconds": 0.821,
+   "seconds_per_key": 0.82141,
+   "true_key_is_best": true,
+   "true_key_score": -31005.2,
+   "best_other": null
+  },
+  "8": {
+   "keys": 8,
+   "seconds": 1.058,
+   "seconds_per_key": 0.13228,
+   "true_key_is_best": true,
+   "true_key_score": -31005.2,
+   "best_other": -Infinity
+  },
+  "64": {
+   "keys": 64,
+   "seconds": 2.421,
+   "seconds_per_key": 0.03784,
+   "true_key_is_best": true,
+   "true_key_score": -31005.2,
+   "best_other": -Infinity
+  },
+  "256": {
+   "keys": 256,
+   "seconds": 6.764,
+   "seconds_per_key": 0.02642,
+   "true_key_is_best": true,
+   "true_key_score": -31005.2,
+   "best_other": -Infinity
+  },
+  "1024": {
+   "keys": 1024,
+   "seconds": 25.665,
+   "seconds_per_key": 0.02506,
+   "true_key_is_best": true,
+   "true_key_score": -31005.2,
+   "best_other": -Infinity
+  }
+ },
+ "on_the_corpus": {
+  "batch": 1024,
+  "runes": 13875,
+  "seconds_per_batch": 0.2256,
+  "seconds_per_key_rejected": 0.0002203,
+  "survivors": 0
+ },
+ "clock_space": {
+  "keys": 1336959,
+  "old_hours_serial": 1742.5,
+  "single_hours_serial": 322.9,
+  "worst_case_hours_serial": 9.3,
+  "worst_case_hours_12_threads": 0.78,
+  "rejecting_hours_serial": 0.08,
+  "speedup_vs_the_4_69s_decode": 187.2,
+  "speedup_vs_the_single_key_dp": 34.7
+ },
+ "verdict": {
+  "statement": "Batching the drift Viterbi over keys costs nothing and removes the Python overhead from the bill: the same recurrence at 1 key is 0.870 s per key, at 1024 keys 0.02506 s per key - 35x, with the true key still ranked first. So the 1 336 959-key clock space has two prices, and the difference matters: 9.3 hours serial if every candidate had to survive to the last rune, 0.78 hours on twelve threads, against 1743 hours for the 4.69 s decode that the estimate rested on. A candidate that is wrong dies early and costs 2.20e-04 s, which is what most of a real sweep pays.",
+  "what_it_settles": "A key-space screen is now bound by arithmetic rather than by Python: hours, not months, on the CPU alone, and the batch axis is the GPU axis, so a device port would take the same code shape.",
+  "caveat": "The corpus run rejects every candidate (0 of 1024 survived), which is a statement about this decoder's model and not about the corpus: the DP allows at most one fire per position, while the encoder's own loop allows several, so its 'no path exists' is an exclusion conditional on that restriction. Lifting it is the next measurement, not an assumption. Constants measured while the round-27 sweep held threads, so they are pessimistic if anything."
+ }
+}

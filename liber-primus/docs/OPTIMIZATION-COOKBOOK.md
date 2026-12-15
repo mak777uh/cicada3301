@@ -27,6 +27,8 @@ seed. Porting it — or vectorising it, or buying a GPU for it — would have pr
 | OPT-09 | beam width, the decoder's own search budget | cpu | 64: 135 candidates @ 74 995/s → 32: 133 @ 99 178/s (1.32×) → 16: 131 @ 135 896/s (1.81×); best pmax identical at every width | candidate |
 | OPT-07 | port the beam decode itself (90.7% of the work) to the GPU | gpu | projected 20–50× aggregate from the measured 65 µs per seed; no kernel written | candidate |
 | OPT-08 | the frame: measure → compose → project → slice → log | both | a sweep can no longer start unmeasured | adopt |
+| OPT-10 | the DP state: drop the coordinates the constraint determines | cpu | 4.692 s/key (drift + last symbol) → 0.870 s/key (drift mod the period only), identical plaintext and score | adopt |
+| OPT-11 | batch independent candidates into one array, advance them together | cpu | 0.870 s/key at K = 1 → 0.02506 s/key at K = 1 024 (34.7×), true key still ranked first | adopt |
 
 ## What each answer means in wall time
 

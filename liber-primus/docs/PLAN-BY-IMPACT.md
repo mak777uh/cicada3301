@@ -7,7 +7,7 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
 | 1 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
-| 2 | `P13-KEYSEARCH` | 6.0 | 0.50 | maybe | estimate |
+| 2 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
 | 3 | `P6-C17` | 3.0 | 0.33 | no | estimate |
 | 4 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
 | 5 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
@@ -28,7 +28,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | item | hours | score |
 |---|---|---|
 | `P11-LEAN` | 0.5 | 4.00 |
-| `P13-KEYSEARCH` | 6.0 | 0.50 |
+| `P13-KEYSEARCH` | 1.0 | 3.00 |
 | `P10-GPU` | 12.0 | 0.17 |
 
 **The tie-break that used to be interpretability has been spent, by measurement.** A clock-space or pad sweep returns a negative that only means something if the decoder can see the construction it swept. That was open when this section first said so - the drift decoders recovered 2 and 4 per cent of a plant (EXP-614) - and it closed on 2026-12-15: a DP carrying (key drift, last emitted symbol) reads 99.9 per cent of a plant once the key is known, against 7.5 per cent for the same decode without that state (EXP-728, K-INST-366). So no item has to precede the sweeps any more, and the obstacle the sweeps address - the key - is exactly what is left. The order above is therefore cost per point of weight, with no interpretability override.
@@ -52,9 +52,8 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P11-LEAN` | 0.5 h | Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does not, the queue is wrong about the cost and should be re-ordered. 30 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
-| `P13-KEYSEARCH` | 6.0 h | Time the Python DP on one key page and multiply by the clock space; if a C port is needed to make the lane cheaper than the 1 742-hour full decode, say so before starting. 20 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
-| `P10-GPU` | 12.0 h | Price one card: take the CPU offsets/s measured in this repository, scale by the published bandwidth-bound rate on the same prefilter, and compare the rental cost of that wall clock with the cost of waiting on the CPU. 15 min once a device can be priced. |
+| `P10-GPU` | 12.0 h | Re-price: the screen this row was priced for now runs in 0.78 h on the CPU (EXP-729, K-INST-367), so the device case is the language-model beam and not the key screen. Measure the beam's share of a sweep before renting anything. 15 min. |
 
 Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|retired --note "<what it measured>"`.
 `retired` removes the row from this file: an item whose probe made it unnecessary is not pending work, it is done.
@@ -80,18 +79,18 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`, `analysis/lane_794_lean_loop.py`
 
-## 2. Run the repair-aware DP over the priced key spaces, screened by the fire count
+## 2. Screen the priced key spaces with the batched repair-aware DP
 
-**What it buys.** Turns the clock space and the MT seed families from 'cannot be read even if swept' into 'can be read, and rejected cheaply when wrong': the DP reads a plant at 99.9 per cent given a key, and a candidate key whose implied fire count is far from 359 +- 19 at s = 0.807 is inconsistent before any language model is consulted.
+**What it buys.** Rejects a whole key family in one pass at 0.025 s per candidate: a candidate whose implied fire pattern cannot be realised with the corpus's doublet structure is refused before any language model runs, and a candidate that survives arrives with its plaintext already repaired rather than garbled by the fires.
 
-**Cost.** 6.0 h — estimate: port the DP inner loop to C (it is 104 states per position), then run the clock key-pages and one MT family
+**Cost.** 1.0 h — measured 2026-12-15: the screen is 0.025 s per candidate key batched at K = 1024 (EXP-729), so the clock space is 0.78 h on twelve threads worst case and the hour goes to lifting the one-fire restriction and wiring the families, not to compute
 
-**The probe that decides it** (pending). Time the Python DP on one key page and multiply by the clock space; if a C port is needed to make the lane cheaper than the 1 742-hour full decode, say so before starting. 20 min.
+**The probe that decides it** (done). Time the Python DP on one key page and multiply by the clock space; if a C port is needed to make the lane cheaper than the 1 742-hour full decode, say so before starting. 20 min.
 
 **How it gets cheaper.**
-- state is (key drift, last symbol) - 104 cells per position, not 29^n
-- screen on the fire count first: it costs one pass and rejects whole families
-- the DP is embarrassingly parallel over key candidates, so threads help linearly
+- state is the drift modulo the key period - 40 cells per position, and the last symbol is not part of it (OPT-10)
+- batch 1 024 keys per step, because keys do not interact: 35x on the CPU alone (OPT-11)
+- the batch axis is the GPU axis, so a device port would reuse the shape rather than rewrite it
 - plant-and-recover every port before pointing it at the corpus, as EXP-728 did
 
 **Evidence it rests on.** `analysis/lane_808_repair_decode.json`, `analysis/lane_798_repair_screen.py`, `docs/ELEPHANT.md`
@@ -124,11 +123,11 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 ## 5. A GPU pass over the keystream spaces, if a device is ever attached
 
-**What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound.
+**What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
 **Cost.** 12.0 h — estimate from the measured split: the keystream port already works (RTX 3070, bit-exact 200/200, 3.05M-13.9M seeds/s) and buys 1.09x the task, so the hours go to the decode port, which carries 90.7% of the work and is projected at 20-50x. A narrow beam per thread is affordable (width 16 costs 4 candidates of 135) and V1 64/64 must pass before it replaces anything
 
-**The probe that decides it** (pending). Price one card: take the CPU offsets/s measured in this repository, scale by the published bandwidth-bound rate on the same prefilter, and compare the rental cost of that wall clock with the cost of waiting on the CPU. 15 min once a device can be priced.
+**The probe that decides it** (pending). Re-price: the screen this row was priced for now runs in 0.78 h on the CPU (EXP-729, K-INST-367), so the device case is the language-model beam and not the key screen. Measure the beam's share of a sweep before renting anything. 15 min.
 
 **How it gets cheaper.**
 - bit-slice the prefilter so 32 offsets are tested per word instead of one per byte

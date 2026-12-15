@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **612** — bounded 138, established 373, open 34, superseded 61, unverified 6
+claims: **613** — bounded 139, established 373, open 34, superseded 61, unverified 6
 
-experiments: **514**
+experiments: **515**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 10 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -22,7 +22,13 @@ Drifted:
 * K-INST-312 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-313 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/probe-log.jsonl (changed)
+* K-INST-343 — analysis/opt-cookbook.json (changed)
+* K-INST-344 — analysis/opt-cookbook.json (changed)
+* K-INST-345 — analysis/opt-cookbook.json (changed)
+* K-INST-346 — analysis/opt-cookbook.json (changed)
 * K-INST-347 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-367 — analysis/opt-cookbook.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -364,6 +370,8 @@ Drifted:
   * Why bounded. The two counts are both correct on their own corpus; what is unresolved is which corpus the project means, and nothing in the tree says. What it settles: a ratio quoted from one definition cannot be compared with a z computed on the other, and the difference is large enough to move a conclusion that turns on a factor. What it does not settle: which definition is right - that is a decision about what the 55 pages are, and it belongs to the map, not to a lane. Until it is decided, every statistic should name its corpus in the claim text, which is why K-STAT-30 names its runes. rela…
 * **K-INST-363** — bounded negative: Any construction that reaches the corpus's 86 adjacent repeats from an English plaintext by deleting positions has to touch at least 303 of the 12 956 positions - an incidence of 2.34 per cent - because one deleted position destroys at most one repeat (K-INST-362) and English carries 389 where the corpus carries 86 (K-INST-355). A V-DELETE fit whose rate sits below 2.34 per cent cannot produce the corpus's count at all.
   * Why bounded. The per-position bound is a theorem and the English count is measured, but the composition needs the d-fold induction that is not written: this is arithmetic on a proved local bound, not a proof about constructions. What it settles: a number a V-DELETE or V-SILENT fit has to respect, checkable against the plants this project already runs, and no sweep can produce it. What it does not settle: whether the mechanism is a deletion at all, and whether a construction that converts repeats rather than removing them (a silent print, a threshold) is covered by the same arithmetic - it is …
+* **K-INST-367** — bounded negative: A repair-aware key screen costs 0.025 s per candidate key on the corpus's own length, so the 1 336 959-key clock space is 9.3 hours serial or 0.78 hours on twelve threads in the worst case, against 1 742 hours for the 4.7 s decode the earlier estimate rested on. Two structural facts give the 187x, both measured: the drift DP needs only the drift modulo the key period as state (it reproduces the published decoder's plaintext exactly, same score), and the Viterbi batches over keys because keys do not interact (35x at K = 1024).
+  * Why bounded. The structure is exact and machine-independent; the constants are numpy on this host, and a C or device port is a further factor rather than a further claim. The 0.78 h is the worst case in which every candidate survives to the last rune; a wrong candidate dies early and costs 2.2e-04 s, so a real sweep pays far less. Not covered: the DP allows at most one fire per position while the encoder's loop allows several, so the corpus run's rejection of all 1 024 candidates is conditional on that restriction and is not yet an exclusion of the period-40 repair model. related: EXP-728, EX…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -2167,6 +2175,9 @@ Drifted:
 * **K-INST-366** [established]: The soft repair does not blind a decoder that carries it: given the key and nothing else about the fires, a DP whose state is (key drift, last emitted plaintext) recovers 99.9 per cent of a 4 000-rune plant at s = 0.807 (3 996 of 4 000), against 7.5 per cent for the same decode assuming one key advance per printed position. The fire condition is read entirely from the ciphertext - a fire is possible only where the unadvanced key would have printed the previous symbol.
   * Why established. A plant with a known answer, a baseline that differs in exactly one variable (whether the drift is in the state), and character accuracy against the truth. What it settles: the reason the drift decoders recover 2 to 4 per cent is that they do not carry the fire state, not that the construction is unreadable - so the decoder item is an instrument that now exists, and the remaining obstacle is the key. What it does not settle: recovery with the key unknown, which is the priced problem, and whether the DP's 99.9 per cent survives a wrong key being ranked above the right one (it …
   * evidence: `analysis/lane_808_repair_decode.py`*, `analysis/lane_808_repair_decode.json`*, `docs/ELEPHANT-MAP.md`*
+* **K-INST-367** [bounded]: A repair-aware key screen costs 0.025 s per candidate key on the corpus's own length, so the 1 336 959-key clock space is 9.3 hours serial or 0.78 hours on twelve threads in the worst case, against 1 742 hours for the 4.7 s decode the earlier estimate rested on. Two structural facts give the 187x, both measured: the drift DP needs only the drift modulo the key period as state (it reproduces the published decoder's plaintext exactly, same score), and the Viterbi batches over keys because keys do not interact (35x at K = 1024).
+  * Why bounded. The structure is exact and machine-independent; the constants are numpy on this host, and a C or device port is a further factor rather than a further claim. The 0.78 h is the worst case in which every candidate survives to the last rune; a wrong candidate dies early and costs 2.2e-04 s, so a real sweep pays far less. Not covered: the DP allows at most one fire per position while the encoder's loop allows several, so the corpus run's rejection of all 1 024 candidates is conditional on that restriction and is not yet an exclusion of the period-40 repair model. related: EXP-728, EX…
+  * evidence: `analysis/lane_809_dp_fast.py`*, `analysis/lane_809_dp_fast.json`*, `analysis/lane_810_dp_batch.py`*, `analysis/lane_810_dp_batch.json`*, `analysis/opt-cookbook.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4477,6 +4488,10 @@ Drifted:
   * method: Planted English plaintext (4 000 runes), period-40 key, soft filter at s = 0.807. Decoded by a DP whose state is (key drift, last emitted plaintext symbol), with the fire condition taken from the ciphertext alone: a fire at position i is only possible if the unadvanced key would have printed ct[i-1]. Compared against the same decode assuming one key advance per position, and scored by character accuracy against the known plaintext.
   * result: Repair-aware DP: 0.999 accuracy (3 996 of 4 000 runes). Ignoring the repair: 0.075. The plant's 95 fires are recovered from the ciphertext without knowing where they were, so the repair is transparent given the key.
   * artifacts: `analysis/lane_808_repair_decode.py`
+* **EXP-729-BATCHED-DP** [pass] What does a repair-aware key screen cost per candidate, once the DP state is minimal and the batch is over keys?
+  * method: Reduced the drift DP to a Viterbi whose state is the drift modulo the key period, because the key index depends on the drift only through the period and the printed symbol pins the plaintext. Checked it against the published decoder (lane_808) on the same plant: identical plaintext, same score. Then batched the recurrence over keys at K = 1, 8, 64, 256, 1024 on a 12 956-rune plant and timed a 1 024-key batch on the real corpus.
+  * result: Identical decoding to lane_808, accuracy 0.9998 at 4 000 runes and 0.9996 at 12 956. Per key: 0.870 s at K = 1, 0.02506 s at K = 1024 (35x), true key ranked first in the batch. Clock space 1 336 959 keys: 1 742.5 h serial at 4.692 s/key becomes 9.3 h serial (0.78 h on twelve threads) in the worst case, and 0.08 h serial for candidates rejected early (2.20e-04 s each).
+  * artifacts: `analysis/lane_810_dp_batch.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

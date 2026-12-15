@@ -1,118 +1,175 @@
 {
-  "about": "What is fast on this host, what is not, and what it cost to find out. Every entry is a measurement or an arithmetic consequence of one; an entry with no number is not an entry.",
-  "host": "i7-10700 (8 physical / 16 logical), RTX 3070 Laptop 8.6 GB, CUDA 13.5, CuPy 14.2, WSL2",
-  "rule": "Price the task before running it: split it into stages, measure each stage on each device, compose by Amdahl, and only then choose. Porting the stage that looks expensive is the classic trap here - it was 0.1% of the work.",
-  "entries": [
-    {
-      "id": "OPT-01",
-      "lever": "nine-register panel gather (118 trigrams x 9 registers per seed)",
-      "device": "cpu",
-      "measured": true,
-      "before": "11140 seeds/s full build",
-      "after": "11151 seeds/s with the gather compiled out",
-      "unit": "seeds/s, single thread, 200k seeds, A/B in one sitting",
-      "share_of_task": 0.001,
-      "verdict": "rejected",
-      "why": "The gather is free. It was the obvious thing to vectorise or move to the GPU, and it is 0.1% of a seed - the decode is 90.7%, keystream 9.2%. Never optimise this.",
-      "evidence": ["analysis/round27/P1-engine/stage_cost.sh"],
-      "date": "2026-12-15"
-    },
-    {
-      "id": "OPT-02",
-      "lever": "thread count, taken by re-partitioning the lane's worker bands",
-      "device": "cpu",
-      "measured": true,
-      "before": "six workers, sustained 77 870-86 627 seeds/s; 62307 at four threads, 78754 at six",
-      "after": "twelve workers, sustained 124 190 seeds/s measured over 151 s of live sweeping; 101922 at twelve and 104389 at sixteen in the bench",
-      "unit": "seeds/s aggregate on the S2 lane, plus the gate's recomputed projection",
-      "speedup": 1.5,
-      "verdict": "adopt",
-      "why": "The one lever that pays for half an hour of work: 8.0 h became 5.2 h on the live lane, with coverage preserved to the seed (1 990 174 428 before and after the re-partition) and the previous checkpoint kept beside the new one. The engine refuses a resume across a different worker count (K-INST-339), so the count had to be rewritten rather than merely passed; analysis/reband.py splits every band at its cursor and checks both invariants before writing. Twelve rather than sixteen because the box saturates at twelve and the operator asked for the machine to stay usable.",
-      "evidence": ["analysis/reband.py", "tests/test_reband.py", "analysis/round27/P1-engine/BUILD.md"],
-      "date": "2026-12-15"
-    },
-    {
-      "id": "OPT-03",
-      "lever": "GPU keystream (MT19937 + mod 29) in a CuPy RawKernel",
-      "device": "gpu",
-      "measured": true,
-      "before": "183965 seeds/s, single thread, keystream alone on the CPU",
-      "after": "3.05M-13.9M seeds/s, bit-exact 200/200 seeds",
-      "unit": "seeds/s for the stage",
-      "speedup": 1.09,
-      "verdict": "rejected",
-      "why": "17-75x on the stage and 1.09x on the task, because the stage is 9.2% of it. This is the Amdahl trap in its purest form: the port works perfectly and buys nothing. Keep the kernel as the measured device rate the gate composes with, do not build a schedule on it.",
-      "evidence": ["analysis/lane_785_gpu_keystream.py", "analysis/lane_785_gpu_keystream.json"],
-      "date": "2026-12-15"
-    },
-    {
-      "id": "OPT-04",
-      "lever": "compiler flags (-flto -fno-plt -mtune=native)",
-      "device": "cpu",
-      "measured": true,
-      "before": "91000 seeds/s documented build",
-      "after": "91000 seeds/s with the flags",
-      "unit": "seeds/s",
-      "speedup": 1.0,
-      "verdict": "rejected",
-      "why": "No gain. The hot loop is a branchy dynamic programme over small arrays; inlining across translation units has nothing to give it. Recorded so the afternoon is not spent twice.",
-      "evidence": ["analysis/round27/P1-engine/BUILD.md"],
-      "date": "2026-12-15"
-    },
-    {
-      "id": "OPT-05",
-      "lever": "removing the per-step memcpy of the surviving beam",
-      "device": "cpu",
-      "measured": true,
-      "before": "83622 / 117843 seeds/s at 6 / 16 threads",
-      "after": "81357 / 115655 seeds/s with double buffering instead of the copy",
-      "unit": "seeds/s, A/B back to back, 120k seeds",
-      "speedup": 0.97,
-      "verdict": "rejected",
-      "why": "The copy moves 2 KiB per step, 238 KiB per seed, and it is free: it lives in L1 and the store buffer, while the cost is the branchy transition scan that produces the children. Removed and reverted; the measurement is why. V1 and V3 passed bit-exact under the change, so the negative is about speed only.",
-      "evidence": ["analysis/round27/P1-engine/grind27.c"],
-      "date": "2026-12-15"
-    },
-    {
-      "id": "OPT-07",
-      "lever": "porting the beam decode (the 90.7%) to the GPU",
-      "device": "gpu",
-      "measured": false,
-      "before": "78.8-105k seeds/s aggregate on 6-16 CPU threads; 65 us per seed single-thread",
-      "after": "projected: 20-50x aggregate if a warp handles one seed's beam and divergence is compacted",
-      "unit": "arithmetic from the measured per-seed cost, no kernel written",
-      "speedup": 20,
-      "verdict": "candidate",
-      "why": "This is the only lever that changes the order of magnitude: 2.35e9 remaining seeds at 105k/s is 6.2 h, and 30 minutes needs 12x aggregate throughput. The transitions scanned per seed are 119 steps x 64 hypotheses x up to 4 skips, most rejected by the consistency test, so the work is branchy and a port is a rewrite rather than a translation. Not started, and not to be promised until a kernel reproduces V1 64/64 on the GPU.",
-      "evidence": [],
-      "date": "2026-12-15"
-    },
-    {
-      "id": "OPT-09",
-      "lever": "beam width (the decoder's own search budget)",
-      "device": "cpu",
-      "measured": true,
-      "before": "width 64: 135 candidates, 74995 seeds/s on 1.4M seeds at six threads",
-      "after": "width 32: 133 candidates at 99178/s (1.32x); width 16: 131 at 135896/s (1.81x); width 8 rejected, it moves reference pmax by 1.26",
-      "unit": "seeds/s and candidates retained, band [1.0e8, 1.014e8)",
-      "speedup": 1.81,
-      "verdict": "candidate",
-      "why": "The only lever inside the 90.7% that is cheap to try, and it is a dial rather than a free win: the best pmax and its seed are identical at every width, so narrowing costs marginal candidates near the 5.0 bar and not the head of the distribution. 1.81x is not 12x, so it does not reach thirty minutes by itself; it does make a narrow beam affordable per GPU thread, which is what OPT-07 needs.",
-      "evidence": ["analysis/round27/P1-engine/grind27.c", "analysis/opt-cookbook.json"],
-      "date": "2026-12-15"
-    },
-    {
-      "id": "OPT-08",
-      "lever": "the frame itself: how a long run is decided",
-      "device": "both",
-      "measured": true,
-      "before": "a sweep started by hand, eight hours, no measurement",
-      "after": "analysis/launch.py: measure, compose by Amdahl, project, slice, log; preflight fails on any bypass",
-      "unit": "process",
-      "verdict": "adopt",
-      "why": "The largest single saving in the log is not a kernel: it is that a task can no longer start before its stages have been priced. The panel was going to be optimised; the measurement said 0.1% and closed it in two minutes instead of an afternoon.",
-      "evidence": ["analysis/launch.py", "analysis/check_launch_gate.py", "analysis/run-plan.jsonl"],
-      "date": "2026-12-15"
-    }
-  ]
+ "about": "What is fast on this host, what is not, and what it cost to find out. Every entry is a measurement or an arithmetic consequence of one; an entry with no number is not an entry.",
+ "host": "i7-10700 (8 physical / 16 logical), RTX 3070 Laptop 8.6 GB, CUDA 13.5, CuPy 14.2, WSL2",
+ "rule": "Price the task before running it: split it into stages, measure each stage on each device, compose by Amdahl, and only then choose. Porting the stage that looks expensive is the classic trap here - it was 0.1% of the work.",
+ "entries": [
+  {
+   "id": "OPT-01",
+   "lever": "nine-register panel gather (118 trigrams x 9 registers per seed)",
+   "device": "cpu",
+   "measured": true,
+   "before": "11140 seeds/s full build",
+   "after": "11151 seeds/s with the gather compiled out",
+   "unit": "seeds/s, single thread, 200k seeds, A/B in one sitting",
+   "share_of_task": 0.001,
+   "verdict": "rejected",
+   "why": "The gather is free. It was the obvious thing to vectorise or move to the GPU, and it is 0.1% of a seed - the decode is 90.7%, keystream 9.2%. Never optimise this.",
+   "evidence": [
+    "analysis/round27/P1-engine/stage_cost.sh"
+   ],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "OPT-02",
+   "lever": "thread count, taken by re-partitioning the lane's worker bands",
+   "device": "cpu",
+   "measured": true,
+   "before": "six workers, sustained 77 870-86 627 seeds/s; 62307 at four threads, 78754 at six",
+   "after": "twelve workers, sustained 124 190 seeds/s measured over 151 s of live sweeping; 101922 at twelve and 104389 at sixteen in the bench",
+   "unit": "seeds/s aggregate on the S2 lane, plus the gate's recomputed projection",
+   "speedup": 1.5,
+   "verdict": "adopt",
+   "why": "The one lever that pays for half an hour of work: 8.0 h became 5.2 h on the live lane, with coverage preserved to the seed (1 990 174 428 before and after the re-partition) and the previous checkpoint kept beside the new one. The engine refuses a resume across a different worker count (K-INST-339), so the count had to be rewritten rather than merely passed; analysis/reband.py splits every band at its cursor and checks both invariants before writing. Twelve rather than sixteen because the box saturates at twelve and the operator asked for the machine to stay usable.",
+   "evidence": [
+    "analysis/reband.py",
+    "tests/test_reband.py",
+    "analysis/round27/P1-engine/BUILD.md"
+   ],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "OPT-03",
+   "lever": "GPU keystream (MT19937 + mod 29) in a CuPy RawKernel",
+   "device": "gpu",
+   "measured": true,
+   "before": "183965 seeds/s, single thread, keystream alone on the CPU",
+   "after": "3.05M-13.9M seeds/s, bit-exact 200/200 seeds",
+   "unit": "seeds/s for the stage",
+   "speedup": 1.09,
+   "verdict": "rejected",
+   "why": "17-75x on the stage and 1.09x on the task, because the stage is 9.2% of it. This is the Amdahl trap in its purest form: the port works perfectly and buys nothing. Keep the kernel as the measured device rate the gate composes with, do not build a schedule on it.",
+   "evidence": [
+    "analysis/lane_785_gpu_keystream.py",
+    "analysis/lane_785_gpu_keystream.json"
+   ],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "OPT-04",
+   "lever": "compiler flags (-flto -fno-plt -mtune=native)",
+   "device": "cpu",
+   "measured": true,
+   "before": "91000 seeds/s documented build",
+   "after": "91000 seeds/s with the flags",
+   "unit": "seeds/s",
+   "speedup": 1.0,
+   "verdict": "rejected",
+   "why": "No gain. The hot loop is a branchy dynamic programme over small arrays; inlining across translation units has nothing to give it. Recorded so the afternoon is not spent twice.",
+   "evidence": [
+    "analysis/round27/P1-engine/BUILD.md"
+   ],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "OPT-05",
+   "lever": "removing the per-step memcpy of the surviving beam",
+   "device": "cpu",
+   "measured": true,
+   "before": "83622 / 117843 seeds/s at 6 / 16 threads",
+   "after": "81357 / 115655 seeds/s with double buffering instead of the copy",
+   "unit": "seeds/s, A/B back to back, 120k seeds",
+   "speedup": 0.97,
+   "verdict": "rejected",
+   "why": "The copy moves 2 KiB per step, 238 KiB per seed, and it is free: it lives in L1 and the store buffer, while the cost is the branchy transition scan that produces the children. Removed and reverted; the measurement is why. V1 and V3 passed bit-exact under the change, so the negative is about speed only.",
+   "evidence": [
+    "analysis/round27/P1-engine/grind27.c"
+   ],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "OPT-07",
+   "lever": "porting the beam decode (the 90.7%) to the GPU",
+   "device": "gpu",
+   "measured": false,
+   "before": "78.8-105k seeds/s aggregate on 6-16 CPU threads; 65 us per seed single-thread",
+   "after": "projected: 20-50x aggregate if a warp handles one seed's beam and divergence is compacted",
+   "unit": "arithmetic from the measured per-seed cost, no kernel written",
+   "speedup": 20,
+   "verdict": "candidate",
+   "why": "This is the only lever that changes the order of magnitude: 2.35e9 remaining seeds at 105k/s is 6.2 h, and 30 minutes needs 12x aggregate throughput. The transitions scanned per seed are 119 steps x 64 hypotheses x up to 4 skips, most rejected by the consistency test, so the work is branchy and a port is a rewrite rather than a translation. Not started, and not to be promised until a kernel reproduces V1 64/64 on the GPU.",
+   "evidence": [],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "OPT-09",
+   "lever": "beam width (the decoder's own search budget)",
+   "device": "cpu",
+   "measured": true,
+   "before": "width 64: 135 candidates, 74995 seeds/s on 1.4M seeds at six threads",
+   "after": "width 32: 133 candidates at 99178/s (1.32x); width 16: 131 at 135896/s (1.81x); width 8 rejected, it moves reference pmax by 1.26",
+   "unit": "seeds/s and candidates retained, band [1.0e8, 1.014e8)",
+   "speedup": 1.81,
+   "verdict": "candidate",
+   "why": "The only lever inside the 90.7% that is cheap to try, and it is a dial rather than a free win: the best pmax and its seed are identical at every width, so narrowing costs marginal candidates near the 5.0 bar and not the head of the distribution. 1.81x is not 12x, so it does not reach thirty minutes by itself; it does make a narrow beam affordable per GPU thread, which is what OPT-07 needs.",
+   "evidence": [
+    "analysis/round27/P1-engine/grind27.c",
+    "analysis/opt-cookbook.json"
+   ],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "OPT-08",
+   "lever": "the frame itself: how a long run is decided",
+   "device": "both",
+   "measured": true,
+   "before": "a sweep started by hand, eight hours, no measurement",
+   "after": "analysis/launch.py: measure, compose by Amdahl, project, slice, log; preflight fails on any bypass",
+   "unit": "process",
+   "verdict": "adopt",
+   "why": "The largest single saving in the log is not a kernel: it is that a task can no longer start before its stages have been priced. The panel was going to be optimised; the measurement said 0.1% and closed it in two minutes instead of an afternoon.",
+   "evidence": [
+    "analysis/launch.py",
+    "analysis/check_launch_gate.py",
+    "analysis/run-plan.jsonl"
+   ],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "OPT-10",
+   "lever": "the DP state: drop every coordinate the constraint already determines",
+   "device": "cpu",
+   "measured": true,
+   "before": "4.692 s per candidate key: the drift DP with state (absolute drift, last emitted symbol), whose cost grows with the stream",
+   "after": "0.870 s per candidate key with the drift modulo the period as the only state (5.4x), identical plaintext and identical score",
+   "unit": "seconds per candidate key, 12 956 runes, numpy on this host",
+   "share_of_task": 1.0,
+   "verdict": "adopt",
+   "why": "The quadratic-looking state was carrying no information: two of its three coordinates follow from the third. The check that it was safe was a cross-check against the published decoder - identical plaintext, same score - not an argument that it should be.",
+   "evidence": [
+    "analysis/lane_809_dp_fast.py",
+    "analysis/lane_809_dp_fast.json",
+    "analysis/lane_808_repair_decode.py"
+   ],
+   "date": "2026-12-15",
+   "speedup": 5.4
+  },
+  {
+   "id": "OPT-11",
+   "lever": "batch independent candidates into one array and advance them together",
+   "device": "cpu",
+   "measured": true,
+   "before": "0.870 s per candidate key at a batch of one",
+   "after": "0.02506 s per candidate key at a batch of 1 024 (34.7x), true key still ranked first",
+   "unit": "seconds per candidate key, batch sizes 1/8/64/256/1024",
+   "share_of_task": 1.0,
+   "verdict": "adopt",
+   "why": "The recurrence has no cross-candidate coupling, so the interpreter overhead - not the arithmetic - is what dominates at K = 1. Sharing one step across the batch divides it. The batch axis is also the GPU axis, so a device port would reuse the same shape; this was measured on the CPU alone and needs no device to be true.",
+   "evidence": [
+    "analysis/lane_810_dp_batch.py",
+    "analysis/lane_810_dp_batch.json"
+   ],
+   "date": "2026-12-15",
+   "speedup": 34.7
+  }
+ ]
 }

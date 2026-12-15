@@ -1,0 +1,43 @@
+{
+ "reduction_check": {
+  "plant_runes": 4000,
+  "period": 40,
+  "supp": 0.807,
+  "reference_decoder_lane_808": {
+   "accuracy": 0.9998,
+   "score": -9888.1,
+   "seconds": 0.01
+  },
+  "reduced_dp": {
+   "accuracy": 0.9998,
+   "score": -9888.1,
+   "seconds": 0.25
+  },
+  "identical_decoding": true
+ },
+ "corpus_length_plant": {
+  "runes": 12956,
+  "drift_at_end": 334,
+  "accuracy": 0.9996,
+  "seconds_per_key": 0.844
+ },
+ "wrong_key_on_the_corpus": {
+  "runes": 13875,
+  "seconds": 0.023,
+  "survived": false
+ },
+ "clock_space": {
+  "keys": 1336959,
+  "old_seconds_per_key": 4.69208,
+  "new_seconds_per_key": 0.844,
+  "old_hours_serial": 1742.5,
+  "new_hours_serial": 313.5,
+  "speedup": 5.6,
+  "new_hours_on_12_threads": 26.1
+ },
+ "verdict": {
+  "statement": "The reduced DP reproduces the published decoder exactly on the same plant - identical plaintext, same score - at 99.9750 per cent accuracy, and it needs only the drift modulo the period as state, so its cost is fixed at 0.844 s per key for the corpus length instead of growing with the stream. On the same host that is 5.6x cheaper per key than the 4.69 s decode the 1 742-hour estimate rested on: 1743 hours serial becomes 313.5, and 26.1 hours on twelve threads, with a C port still unspent (the inner loop is a 40-wide max-plus update per position, so a port is a factor, not a claim).",
+  "what_it_settles": "The drift DP is O(n L) with L the key period, so a screen over a key space costs time proportional to the space and not to the space times the stream. The measured constant is numpy on this host; the structure is what the row needed.",
+  "caveat": "One period, one plant, one host. A failing path also dies early, so the corpus-length timing is the honest cost of a *surviving* candidate and an over-estimate for a wrong one."
+ }
+}

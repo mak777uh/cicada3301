@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 612 claims, 514 experiments.
+Records: 613 claims, 515 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4632,6 +4632,18 @@ a fire is possible only where the unadvanced key would have printed the previous
 
 - reproduces: `analysis/lane_808_repair_decode.py`, `analysis/lane_808_repair_decode.json`, `docs/ELEPHANT-MAP.md`
 - boundary: Why established. A plant with a known answer, a baseline that differs in exactly one variable (whether the drift is in the state), and character accuracy against the truth. What it settles: the reason the drift decoders recover 2 to 4 per cent is that they do not carry the fire state, not that the construction is unreadable - so the decoder item is an instrument that now exists, and the remaining obstacle is the key. What it does not settle: recovery with the key unknown, which is the priced problem, and whether the DP's 99.9 per cent survives a wrong key being ranked above the right one (it is a search, not a certificate). related: EXP-728, K-INST-364, K-STAT-40, EXP-614.
+
+**K-INST-367** · `bounded`
+
+A repair-aware key screen costs 0.025 s per candidate key on the corpus's own length, so the 1
+336 959-key clock space is 9.3 hours serial or 0.78 hours on twelve threads in the worst case,
+against 1 742 hours for the 4.7 s decode the earlier estimate rested on. Two structural facts
+give the 187x, both measured: the drift DP needs only the drift modulo the key period as state
+(it reproduces the published decoder's plaintext exactly, same score), and the Viterbi batches
+over keys because keys do not interact (35x at K = 1024).
+
+- reproduces: `analysis/lane_809_dp_fast.py`, `analysis/lane_809_dp_fast.json`, `analysis/lane_810_dp_batch.py`, `analysis/lane_810_dp_batch.json`, `analysis/opt-cookbook.json`
+- boundary: Why bounded. The structure is exact and machine-independent; the constants are numpy on this host, and a C or device port is a further factor rather than a further claim. The 0.78 h is the worst case in which every candidate survives to the last rune; a wrong candidate dies early and costs 2.2e-04 s, so a real sweep pays far less. Not covered: the DP allows at most one fire per position while the encoder's loop allows several, so the corpus run's rejection of all 1 024 candidates is conditional on that restriction and is not yet an exclusion of the period-40 repair model. related: EXP-728, EXP-729, K-INST-366, K-INST-351.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
