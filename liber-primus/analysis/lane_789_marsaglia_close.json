@@ -1,0 +1,32 @@
+{
+ "checkpoints": 756,
+ "units_unique": 756,
+ "units_declared": 756,
+ "pads": 63,
+ "builders": 6,
+ "byte_orders": 2,
+ "offsets_scanned": 17639963712,
+ "pad_space_offsets": 17639963712,
+ "coverage": 1.0,
+ "best": {
+  "score": -6.738686108217992,
+  "pad": "BITS.22",
+  "builder": "mod29",
+  "rev": false,
+  "uid": 21,
+  "file": "21.json",
+  "offset": 7710875,
+  "sign": 1,
+  "pre": -1.2988808155059814,
+  "head": "ETURIONLNGGETHYATGONDEDTHESIAYAARAPHTHEAIDBTOEGEACOPJERGSOEXTEAO"
+ },
+ "bars": {
+  "threshold_for_N": -5.3844,
+  "own_shuffle_null": -6.4847,
+  "binding": -5.3844
+ },
+ "units_above_binding_bar": 0,
+ "distance_below_binding_bar": 1.354286108217992,
+ "manifest": "analysis/round18/L6-offset-marsaglia/out/ckpt_M.sha256",
+ "verdict": "complete space, no unit above the binding bar"
+}

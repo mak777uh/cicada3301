@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 590 claims, 493 experiments.
+Records: 591 claims, 494 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3366,7 +3366,7 @@ stage C (7.6707232992600876 against 7.3835202943286884 under pair, the same doub
 (4.963841996903331 measured), with clauses 2 and 3 passing only because a deterministic decode
 reproduces itself.
 
-- reproduces: `analysis/round27/ORACLE-35563892.md`, `analysis/round27/P1-engine/run/HIT-CANDIDATE.json`, `analysis/round27/P1-engine/grind27.c`
+- reproduces: `analysis/round27/ORACLE-35563892.md`, `analysis/round27/P1-engine/run/HIT-CANDIDATE.pre-log-2026-09.json`, `analysis/round27/P1-engine/grind27.c`
 - boundary: The diagnosis matters more than the verdict, because the wrong one would have invalidated a lane. STATUS's flagged_survivors is a hard-coded empty list (grind27.c:805) - it says nothing about hits and never has. STATUS's n_claim_bar_hits prints G_NHITS (grind27.c:818), a process-global that run_lane() zeroes at lane start (:919) while HIT-CANDIDATE.json survives the resume, so the two files on disk are the expected signature of an interrupted lane, not of a cross-paste between lanes. The ninth intake's version - that G_NHITS is not persisted and so S1's hit is relabelled S2 - is the same observation with the direction inverted, and it is falsified by the file's own bar field, which is S2's. NOT FIXED on purpose: grind27.c is the evidence the ledger pins by sha256, and a one-line fix (clear or re-label the hits file at lane start, or print a persisted counter) would invalidate every pin that cites the engine. Recorded as a decision for the owner, with the exact line numbers, rather than applied.
 
 **K-INST-202** · `established`
@@ -3846,7 +3846,7 @@ resume that rebuilds the in-memory counter from it. It compiles clean; it has no
 - reproduces: `analysis/lane_743_hits_persistence.py`, `analysis/lane_745_grind_compile.json`
 - boundary: Bounded, and why. A clean compile with -Wall -Wextra proves the patch is well-formed C and that its symbols resolve; the preflight check asserts the five structural pieces are present. It does not prove the log's runtime behaviour - that would need a live lane against the panel, which this image cannot run. Until such a run exists, the honest status is 'the defect class is addressed in code and unproven at runtime', and that is what this claim says. Reopens to established when a resumed lane shows the counter matching the log.
 
-**K-INST-304** · `bounded`
+**K-INST-304** · `established`
 
 The Marsaglia lane's 8.73 % coverage is documented and arithmetically consistent (63 pads, 756
 units, 679 remaining = 756 - 77, 1 539 996 304 of 17 639 963 712 offsets) but not verifiable
@@ -3854,7 +3854,7 @@ from a clone: the per-unit checkpoints that prove it are not in the tree. Either
 committed, or the coverage stays a claim about a directory no reader has.
 
 - reproduces: `analysis/round19/C2/MARSAGLIA-STATE.md`, `analysis/round19/C2/out_marsaglia_space.json`, `analysis/round19/C2/ledger.json`
-- boundary: Why bounded and not established. The lane's summaries are committed and recomputable, and they give the cost honestly - 21.3 CPU-hours total, about 19.5 remaining, resume command in the artifact - which is why the lane is still the cheapest open one. But the same class of loss that took the R42/S1 bulk outputs with the deleted skyfling project applies here: coverage resting on state a fresh clone does not have. The remedies are named in analysis/round19/C2/MARSAGLIA-STATE.md: commit the 692 KB of checkpoints or a sha256 manifest of them with per-unit completion flags. Reopens to established when a clone can check the 77 units.
+- boundary: Why bounded and not established. The lane's summaries are committed and recomputable, and they give the cost honestly - 21.3 CPU-hours total, about 19.5 remaining, resume command in the artifact - which is why the lane is still the cheapest open one. But the same class of loss that took the R42/S1 bulk outputs with the deleted skyfling project applies here: coverage resting on state a fresh clone does not have. The remedies are named in analysis/round19/C2/MARSAGLIA-STATE.md: commit the 692 KB of checkpoints or a sha256 manifest of them with per-unit completion flags. Reopens to established when a clone can check the 77 units. · [promoted bounded -> established 2026-12-15] coverage recomputed from all 756 per-unit checkpoints (100.0000% of the pad space, best -6.738686 vs binding bar -5.3844) and a sha256 manifest of those checkpoints committed as analysis/round18/L6-offset- marsaglia/out/ckpt_M.sha256, which is the state whose absence made this claim bounded
 
 ## 8. Instruments, bars and calibration
 
@@ -4446,6 +4446,17 @@ distinct seeds in three lines reports 2/3/2, and a second restart changes nothin
 
 - reproduces: `analysis/round27/P1-engine/grind27.c`, `tests/test_hit_accounting.py`
 - boundary: Why established. It was tested through the engine's real restart path on a copy of the live run directory, in both directions (counts right, idempotent, artifacts agreeing), and the third property failed first - HIT-CANDIDATE.json is written only when a new hit arrives, so after a resume it could disagree with the log. That is the same failure mode as the December desync, found by the probe rather than by argument, which is the whole reason the plan row carried a probe instead of a patch. What it settles: a resume can no longer manufacture, lose or double-count a claim-bar hit, and the raw line count makes a duplicate visible if one ever appears. What it does not settle: the historical flag. Hits written before the log existed live only in HIT-CANDIDATE.json, and the live lane's was archived as HIT- CANDIDATE.pre-log-2026-09.json rather than destroyed - the seed 35563892 is still in candidates.jsonl and still adjudicated NOISE-CROSSER in ROUND27-S2-FLAG-RESOLUTION.md. related: EXP-707, P9-GNHITS, K-INST-339, K-INST-349.
+
+**K-INST-351** · `established`
+
+The public-pad branch is closed over the full Marsaglia space: all 756 declared units (63 pads x
+6 builders x 2 byte orders) are checkpointed, they cover 17 639 963 712 offsets - 100.0000% of
+the pad space - and the best score_norm anywhere is -6.738686, which is 1.3543 below the binding
+bar of -5.3844 with no unit above it. A published random stream as the key is therefore excluded
+at full coverage, not at the 8.73% the summary recorded.
+
+- reproduces: `analysis/lane_789_marsaglia_close.py`, `analysis/lane_789_marsaglia_close.json`, `analysis/round18/L6-offset-marsaglia/out/ckpt_M.sha256`
+- boundary: Why established. Coverage is recomputed from the checkpoints rather than taken from the summary, the unit set is checked against the declared product so 756 files cannot pass for coverage on their own, and the bar used is the stricter of the two the lane published. The manifest makes the claim checkable from a fresh clone, which was the one thing this lane could not offer. What it settles: one member of the OTP-class dilemma - the outer, publicly available pad - is now excluded at full coverage, so the remaining live branch is the derived-key one and that is where the ledger's open work sits. What it does not settle: pads outside this CD-ROM, which is a different space and would need its own inputs; and nothing here says anything about the Marsaglia generators as keystream sources, which is a different lane. related: EXP-708, K-INST-304, P2-MARSAGLIA.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

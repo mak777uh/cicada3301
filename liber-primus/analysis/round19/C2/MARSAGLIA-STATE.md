@@ -1,6 +1,18 @@
 # Marsaglia lane — state, arithmetic, and the one thing that is not reproducible
 
-**Audited 2026-12-14** in response to the third audit's I-2. Three counts circulate for this lane (679, 756, 63) and two statuses
+## Closed 2026-12-15: the sweep had already finished, and the space is a null
+
+Everything below this section describes the state in August — 63/679/756 counts, 8.73% covered, and a plan row that still said "running now". The
+checkpoints in this clone say otherwise, and they are what counts: **756 of 756 declared units** (63 pads × 6 builders × 2 byte orders), **17 639 963
+712 offsets = 100.0000%** of the pad space, best `score_norm` **−6.738686** (BITS.22 / mod29), which is **1.3543 below** the binding bar −5.3844 with
+**zero** units above it. Recomputed by `analysis/lane_789_marsaglia_close.py` → `analysis/lane_789_marsaglia_close.json`; recorded as
+**K-INST-351**; the bounded claim about unverifiable coverage (K-INST-304) is promoted to established on the strength of the manifest.
+
+The consequence for the object: the *outer* member of the OTP-class dilemma — a published random stream as the key — is now excluded at full
+coverage rather than at an eighth of it, so the live branch is the derived-key one. Nineteen CPU-hours were not spent to learn what the
+checkpoints already contained.
+
+**Audited 2026-12-14** in response to the third audit's I-2 (the paragraph below is that audit's reading, kept as written). Three counts circulate for this lane (679, 756, 63) and two statuses
 ("partially-run" in the lane's own ledger, "never-run" in one row of the upstream registry). They are not in fact contradictory, and
 this page is the reconciliation, with the residual risk named.
 

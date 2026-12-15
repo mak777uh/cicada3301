@@ -6,18 +6,18 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
-| 1 | `P2-MARSAGLIA` | 2.0 | 1.00 | maybe | estimate |
-| 2 | `P4-CLOCK` | 5.0 | 0.40 | maybe | estimate |
-| 3 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
-| 4 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 5 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 6 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 7 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 1 | `P4-CLOCK` | 5.0 | 0.40 | maybe | estimate |
+| 2 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
+| 3 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 4 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 5 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 6 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
 ## Completed, kept as record
 
+- `P2-MARSAGLIA` — done 2026-12-15: the sweep had already finished - 756/756 units, 17 639 963 712 offsets = 100% of the pad space, best -6.738686 vs binding bar -5.3844, zero units above it; closed from the checkpoints with a sha256 manifest rather than re-run (K-INST-351) _Finish the Marsaglia public-pad sweep: 679 of 756 units were never run_
 - `P9-GNHITS` — done 2026-12-15: counts distinct seeds, reports raw lines beside it, skips a re-scored seed, re-renders HIT-CANDIDATE.json from the log at lane start; three tests through the real restart path (K-INST-350) _Make the round-27 hit counter persistent, so a resume cannot manufacture a contradiction_
 
 ## The same list, restricted to items that could produce a reading
@@ -27,7 +27,6 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 
 | item | hours | score |
 |---|---|---|
-| `P2-MARSAGLIA` | 2.0 | 1.00 |
 | `P4-CLOCK` | 5.0 | 0.40 |
 | `P1-DECODER` | 8.0 | 0.38 |
 | `P10-GPU` | 12.0 | 0.17 |
@@ -66,22 +65,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 - `P8-MEDIA` — Nothing yet, because there is no video: measured on 2026-12-15, this tree and the operator's download folder hold no LP source video, and the host has neither ffmpeg nor OpenCV. Recorded as a conditional item so the idea is not lost and so nobody re-proposes it as if it were ready. **Cost basis.** blocked on input: needs the video's path and its properties (duration, fps, resolution), which decide whether frame extraction is a 20-minute job or a 12-hour one
 
-## 1. Finish the Marsaglia public-pad sweep: 679 of 756 units were never run
-
-**What it buys.** Closes the last named open lane in the registry: either a plaintext or a hard, complete negative on 17.6e9 offsets of published physical randomness from 1995. Nothing else in the tree can say 'we looked everywhere in this space'.
-
-**Cost.** 2.0 h — estimate unchanged at 2 h, but the state is now stated instead of assumed: 756 units over the pad grid, 77 checkpointed, 679 unrun (C2/ledger.json and C2/MARSAGLIA-STATE.md, which reconciles the three counts 63/679/756 that circulate)
-
-**The probe that decides it** (done). Already probed before the sweep started: one unit through both loaders compared byte for byte, and the image extracted and hash-verified against the published manifest. Done.
-
-**How it gets cheaper.**
-- memmap instead of np.fromfile: one 634 MB pad is shared through the page cache, so nproc went from a memory-capped 3 to 12 (verified byte-invisible on a slice and a whole unit)
-- ISO9660 extracted with the standard library in 18.5 s because 7z is absent and cannot be installed without root
-- checkpoints per (pad, builder, byte-order) mean a kill costs at most one unit per worker
-
-**Evidence it rests on.** `analysis/round19/C2/out_marsaglia_space.json`, `analysis/round18/L6-offset-marsaglia/scripts/check_load_equivalence.py`
-
-## 2. Sweep the remaining clock space under a repair-tolerant screen, and settle the glibc state convention (K-GEN-02)
+## 1. Sweep the remaining clock space under a repair-tolerant screen, and settle the glibc state convention (K-GEN-02)
 
 **What it buys.** A named bounded space that has never been read end to end with the current instrument; either a hit or a closure with measured power.
 
@@ -96,7 +80,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 3. Decoder power under the constructions the Lean core leaves standing (V-DELETE / V-SILENT / V-TWOLAYER)
+## 2. Decoder power under the constructions the Lean core leaves standing (V-DELETE / V-SILENT / V-TWOLAYER)
 
 **What it buys.** The only item here whose failure mode is 'our instrument cannot see it' rather than 'the space is empty'. strict-keyskip is excluded by theorem, so the answer lives in these constructions or in no construction; the drift decoders built for them recover 2 % and 4 % of a plant while scoring at or above real English (EXP-614), which is a blind instrument, not a negative result.
 
@@ -113,7 +97,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_748_solved_control.json`, `lean/lp2/AXIOMS.txt`
 
-## 4. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 3. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -126,7 +110,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 5. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 4. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -139,7 +123,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 6. A GPU pass over the keystream spaces, if a device is ever attached
+## 5. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound.
 
@@ -156,7 +140,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 7. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 6. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 
