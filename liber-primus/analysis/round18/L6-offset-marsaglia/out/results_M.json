@@ -1,8 +1,8 @@
 {
  "lane": "round18/L6 sub-lane B (MARSAGLIA CDROM 1995)",
- "units_done": 77,
+ "units_done": 756,
  "units_total": 756,
- "complete": false,
+ "complete": true,
  "builders": [
   "mod29",
   "hi_nibble",
@@ -19,329 +19,329 @@
  "beam_w": 120,
  "keep": 1000,
  "escalate_top": 40,
- "n_offsets_scanned": 1539996304,
- "threshold_for_at_this_N": -5.3844483566894406,
+ "n_offsets_scanned": 17639963712,
+ "threshold_for_at_this_N": -5.5,
  "per_pad": {
   "BITS.01": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.02": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.11": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.03": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.04": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.05": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.06": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.07": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.08": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.09": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.10": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.12": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.13": {
    "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
-  },
-  "BITS.15": {
-   "bytes": 10000000,
-   "units": 2,
-   "offsets": 39999904
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.14": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
+  },
+  "BITS.15": {
+   "bytes": 10000000,
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.16": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.17": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.18": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.19": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.20": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.21": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.22": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.23": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.24": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.25": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.26": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.27": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.28": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.29": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.30": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.31": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.32": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.33": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.34": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.35": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.36": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.37": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.38": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.39": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.40": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.41": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.42": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.43": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.44": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.45": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.46": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.47": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.48": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.49": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.50": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.51": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.52": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.53": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.54": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.55": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.56": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.57": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.58": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.59": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "BITS.60": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "CALIF.BIT": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "CANADA.BIT": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   },
   "GERMANY.BIT": {
    "bytes": 10000000,
-   "units": 1,
-   "offsets": 19999952
+   "units": 12,
+   "offsets": 279999424
   }
  },
  "best": {
   "offset": 7710875,
   "sign": 1,
-  "pre": -1.2577084302902222,
+  "pre": -1.2988808155059814,
   "score": -6.738686108217992,
   "head": "ETURIONLNGGETHYATGONDEDTHESIAYAARAPHTHEAIDBTOEGEACOPJERGSOEXTEAO",
   "pad": "BITS.22",
@@ -352,7 +352,7 @@
   {
    "offset": 7710875,
    "sign": 1,
-   "pre": -1.2577084302902222,
+   "pre": -1.2988808155059814,
    "score": -6.738686108217992,
    "head": "ETURIONLNGGETHYATGONDEDTHESIAYAARAPHTHEAIDBTOEGEACOPJERGSOEXTEAO",
    "pad": "BITS.22",
@@ -362,7 +362,7 @@
   {
    "offset": 8825836,
    "sign": -1,
-   "pre": -1.3294838666915894,
+   "pre": -1.3485369682312012,
    "score": -6.740109576908457,
    "head": "STOHESHSOTHTHEDIANYTHCLYLINYOTSJOEDANGHMAERETHHOSEWEOHTHFBGNGOIL",
    "pad": "BITS.55",
@@ -370,284 +370,284 @@
    "rev": false
   },
   {
-   "offset": 8101383,
+   "offset": 1304876,
    "sign": 1,
-   "pre": -1.3667045831680298,
-   "score": -6.7527188996343455,
-   "head": "CPBOETRIOUUEDSOSELARGAUTHTHUNGTSTHYEAJIAHNIEOPTIAHJREORUYEOGTHRF",
-   "pad": "BITS.07",
-   "builder": "mod29",
-   "rev": false
+   "pre": -1.3395881652832031,
+   "score": -6.741636854499318,
+   "head": "SLACHAEOEONGJYDETHEEFULACIOPAIANEAAEATCNARMSSEDNGCYDDAPNEAGJOEAG",
+   "pad": "BITS.47",
+   "builder": "hi_nibble",
+   "rev": true
   },
   {
-   "offset": 9161387,
+   "offset": 1863166,
+   "sign": 1,
+   "pre": -1.3876450061798096,
+   "score": -6.743028063974153,
+   "head": "FANDFINEFRNGEOTHFINARUATEWWEOTHWIASTHTIAOEUTNGRIRTHBLFLBTHEASOEE",
+   "pad": "BITS.44",
+   "builder": "mod29",
+   "rev": true
+  },
+  {
+   "offset": 2680693,
+   "sign": 1,
+   "pre": -1.374930739402771,
+   "score": -6.757969461979537,
+   "head": "DOIFENIASEBUTDEWORBRORFLINGWWEATXENAERYRBLTHUEEATHXRSGIRTJIATFPC",
+   "pad": "BITS.56",
+   "builder": "prime_to_idx",
+   "rev": true
+  },
+  {
+   "offset": 2618387,
    "sign": -1,
-   "pre": -1.3927277326583862,
-   "score": -6.77976164929751,
-   "head": "EOEOOGYEARTEADSEATTATEARBYMETHRTGEABNETTIIIUEOYPEOTHGEAWEAREIOTH",
-   "pad": "BITS.15",
+   "pre": -1.3165900707244873,
+   "score": -6.775324356481034,
+   "head": "GOEPREACTHYPBYLOFFSHHEARINGSFAENOTHEEAEONPPSWUIAIAASBTHTHTHPOEHE",
+   "pad": "BITS.49",
    "builder": "mod29",
    "rev": false
   },
   {
-   "offset": 4326572,
+   "offset": 9855470,
    "sign": 1,
-   "pre": -1.3737237453460693,
-   "score": -6.84197221653305,
-   "head": "CGOITHOESEUMACREANRORDECTHOJLJHIAMNUSLUHIARETBNONGREAIASPYNOEEOU",
+   "pre": -1.35890793800354,
+   "score": -6.780783585595612,
+   "head": "DDRESDEARSOURIBEIAEIOETHINGNJDEOTHTHEEAESRSMAENPIPEEIAMIAPLXXCDU",
+   "pad": "BITS.40",
+   "builder": "nibbles",
+   "rev": false
+  },
+  {
+   "offset": 5490487,
+   "sign": 1,
+   "pre": -1.3291417360305786,
+   "score": -6.7887241418671085,
+   "head": "NOSMUPOSRALLCEAUJJWNGDBIDYMUCIACEACFGLEATREIAJXEBASOENGBREAJAEOG",
+   "pad": "BITS.15",
+   "builder": "byte_scaled",
+   "rev": true
+  },
+  {
+   "offset": 64102,
+   "sign": 1,
+   "pre": -1.2876404523849487,
+   "score": -6.7990897510746855,
+   "head": "MDUEIRNOFEAOOEMSELOUERESSTDIUHEEAXAEAWETHINGHMFJIEAEEOEYIRTHHEAD",
+   "pad": "BITS.25",
+   "builder": "nibbles",
+   "rev": true
+  },
+  {
+   "offset": 4834061,
+   "sign": -1,
+   "pre": -1.361708641052246,
+   "score": -6.799701423646451,
+   "head": "HDREATHISTOYOBTHDOTHESIMAGAEWEDSITHSUYNGTIAXFODOTHFAEOPNCYEISTPS",
+   "pad": "BITS.19",
+   "builder": "hi_nibble",
+   "rev": false
+  },
+  {
+   "offset": 9294813,
+   "sign": 1,
+   "pre": -1.3476969003677368,
+   "score": -6.802010715532771,
+   "head": "AEGEONGOEUEONWHYPATHSYONGHNGEDOSMAOMRNGOTWOEFPDUPXIEOTTHYOEAUXFD",
+   "pad": "BITS.54",
+   "builder": "mod29",
+   "rev": true
+  },
+  {
+   "offset": 712535,
+   "sign": -1,
+   "pre": -1.3802316188812256,
+   "score": -6.802511012785759,
+   "head": "FUGOESBYLETHEBARPEOPLEORNANOERPTUEAFEOSIATWNGITHDIBEWTIAIEASBEXL",
+   "pad": "BITS.22",
+   "builder": "prime_to_idx",
+   "rev": false
+  },
+  {
+   "offset": 9665653,
+   "sign": -1,
+   "pre": -1.3786216974258423,
+   "score": -6.808042214725952,
+   "head": "SSEARTHAHBUNDTHEPIEBSOWOSITEOIANHNGWTNGGOESAEYIACAEAGROBDILMDAEA",
+   "pad": "BITS.20",
+   "builder": "byte_scaled",
+   "rev": true
+  },
+  {
+   "offset": 5662128,
+   "sign": -1,
+   "pre": -1.3838520050048828,
+   "score": -6.808140002956939,
+   "head": "DMEILYWPJFMITENWANDPHILMWHGLIARWRLOUEAAJEONARHLXMEAOIAYTTHIAILIA",
    "pad": "BITS.04",
-   "builder": "mod29",
+   "builder": "prime_to_idx",
    "rev": true
   },
   {
-   "offset": 9280673,
-   "sign": 1,
-   "pre": -1.2413461208343506,
-   "score": -6.859376514211741,
-   "head": "WXDLOTHETHYNINGIINTHEFADGMEGRAHTHTAEGEARBTHHGDNCMWIDIDGEODMFEOIN",
-   "pad": "BITS.35",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 285843,
-   "sign": 1,
-   "pre": -1.2848039865493774,
-   "score": -6.860454056649353,
-   "head": "AEEOEALUENOFFBOOUFFDRIENUTEROEAIOEMGGWEAXFXAEHCREANGTOCUTHOEJPBD",
-   "pad": "BITS.15",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 4840413,
-   "sign": 1,
-   "pre": -1.3773318529129028,
-   "score": -6.86195247603464,
-   "head": "IAOETHOLYSBADEEOATHEFLOWNAWNAOIJNNIISAEUTHAEXNGIARNWYTHXIARTJMPA",
-   "pad": "BITS.39",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 9827609,
+   "offset": 9082892,
    "sign": -1,
-   "pre": -1.362565040588379,
-   "score": -6.870619117108354,
-   "head": "HELWHEEXATUISPSWHERINRDSBUHDOEIAPMOEBAEGOEMEARLAEUTESICCGPDEOOEG",
-   "pad": "BITS.38",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 7658510,
-   "sign": -1,
-   "pre": -1.3652933835983276,
-   "score": -6.8706795653079595,
-   "head": "EORGINTHEOFSNCHECIAAETHSHAUIYXFBBTHCFSEALSWOIYOTHYLEOLEONGNGDCMR",
-   "pad": "BITS.25",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 8296713,
-   "sign": -1,
-   "pre": -1.39423406124115,
-   "score": -6.875203235656154,
-   "head": "LYIMESWIISFINREADYRITLIEOLDISOESDTHEOCNGOXNPAEGANJTFNPAXIEANNSAR",
-   "pad": "BITS.15",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 4285075,
-   "sign": 1,
-   "pre": -1.3428210020065308,
-   "score": -6.87766670872098,
-   "head": "NNGOFJWUIBLYJODERSTILDAEOEISLITHEAREATRDAUWEOBFIAIGHLMRRMIDIOEFE",
-   "pad": "BITS.03",
-   "builder": "mod29",
+   "pre": -1.381456971168518,
+   "score": -6.811859553599337,
+   "head": "THYCDOTSEAUEREMAFADSOHEOURGTHTHLNNGCELAMEAUDFSWOERGWHOIATWLUSPIE",
+   "pad": "BITS.29",
+   "builder": "lo_nibble",
    "rev": true
   },
   {
-   "offset": 8345908,
+   "offset": 2979370,
    "sign": -1,
-   "pre": -1.3745592832565308,
-   "score": -6.8796753272661,
-   "head": "JNGFENSROONWHODBLEWRDIDWOEOEAORMNGWHCAEMGMCNTYBFFREAPTEANOOTHFEO",
-   "pad": "BITS.37",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 10088,
-   "sign": 1,
-   "pre": -1.367095708847046,
-   "score": -6.881776152456213,
-   "head": "ONGETANANLIEUUSORLEPSCREATOIAFUHTWOENOEANGPRIMFSTEOLDEETHPSCTSIA",
-   "pad": "BITS.36",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 5450903,
-   "sign": 1,
-   "pre": -1.3575856685638428,
-   "score": -6.882971336218397,
-   "head": "IAFIAAEIEOIMARUGHSTHREMLORLETHAEPUEOMEOOLOTHBIATHABYALYIANGPPCNG",
-   "pad": "BITS.24",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 8407595,
-   "sign": -1,
-   "pre": -1.2707164287567139,
-   "score": -6.889428776946902,
-   "head": "CTHALOWSLETHLEASOTHLASOURGYPDWUTHSREODEONGNGAFNGAEAAEFLXFCSEEAMO",
-   "pad": "BITS.06",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 5808550,
-   "sign": -1,
-   "pre": -1.3800768852233887,
-   "score": -6.889883838591479,
-   "head": "WIAAEOFFEEWOTTHIBENUSEDRYOXIANTHANGEANAEEEDWDCSHMRDLOEGIOHREATHI",
-   "pad": "BITS.18",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 6113848,
-   "sign": -1,
-   "pre": -1.3951762914657593,
-   "score": -6.8927115475735325,
-   "head": "GYPISFRANGMILLOSCGXAEENUARCRTGCPPDENYPEPTMITABROEEGRBSOOLNGTHXHD",
-   "pad": "BITS.58",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 815395,
-   "sign": -1,
-   "pre": -1.3686347007751465,
-   "score": -6.893324306662322,
-   "head": "JHNGIUEYGOLEHDESTHODHEMHNYEAMNGCWILXSEREATHNXLSGOEGWOEAEOMAEOAJP",
-   "pad": "BITS.05",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 2868075,
-   "sign": -1,
-   "pre": -1.3605753183364868,
-   "score": -6.897272923240617,
-   "head": "LHUNCGXHOLDPIMSREASOMYBEUENGEOOEIOEIATYTSNGTHXMCSLSJBEADAEBORAYB",
-   "pad": "BITS.11",
-   "builder": "mod29",
+   "pre": -1.3699665069580078,
+   "score": -6.812762840050066,
+   "head": "EOEAEOLOERMYWOERTTHENDITTHIONTHOWOTHMHNGRHTUDEOETHAAETHDYNTGFTHF",
+   "pad": "BITS.08",
+   "builder": "hi_nibble",
    "rev": true
   },
   {
-   "offset": 956938,
-   "sign": 1,
-   "pre": -1.3478760719299316,
-   "score": -6.898314523290295,
-   "head": "DXEOHINGBXNNENONUSAMSEDALTSFIADOEGJNGJSBTEPFTJTEODCBLMEAAOFFBHSI",
-   "pad": "BITS.30",
-   "builder": "mod29",
+   "offset": 3733270,
+   "sign": -1,
+   "pre": -1.3977837562561035,
+   "score": -6.814019920039577,
+   "head": "NCTOEOWMERJHNGTHTHCOMETHEBRANRWTAGJFHIDHMNGTHYFWNYIANOJJBLEMJEON",
+   "pad": "BITS.08",
+   "builder": "lo_nibble",
    "rev": false
   },
   {
-   "offset": 2191902,
-   "sign": -1,
-   "pre": -1.307985544204712,
-   "score": -6.899030075686943,
-   "head": "NGHECOHATFREASTHREATJOSSSORSGAEEOSARDJYDIAFEAUTHBRUPEAODRMPAEORT",
-   "pad": "BITS.11",
-   "builder": "mod29",
+   "offset": 19154413,
+   "sign": 1,
+   "pre": -1.3457483053207397,
+   "score": -6.814811086232218,
+   "head": "LOERSHAIAHMORYGODMEAFOERHINEMPLHFYEOJOISTHXOEGSYEONEADIEOEGFUTHE",
+   "pad": "BITS.53",
+   "builder": "nibbles",
    "rev": true
   },
   {
-   "offset": 7121721,
-   "sign": -1,
-   "pre": -1.355275273323059,
-   "score": -6.900261551846585,
-   "head": "GROUNGSWEATHYGOWDAHISMITIAAEAWSRHRWCLTHEIAENYEASXPEOLMUIAGNIOWEO",
-   "pad": "BITS.25",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 305232,
+   "offset": 925838,
    "sign": 1,
-   "pre": -1.321873426437378,
-   "score": -6.9007243871150665,
-   "head": "THXOEIAEBTANDHFIDDSANDSTHINGABOEBYEOEAIANHEOXEAOEAJLTXOUXPRTSORI",
-   "pad": "BITS.25",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 8412338,
-   "sign": -1,
-   "pre": -1.350626826286316,
-   "score": -6.9035435363850715,
-   "head": "OTTHISIAEIOEITHALOSTIFTHOUSSBYOEIDILEOBMGMRXRAEOWNGIANGSMJHCGCCS",
-   "pad": "BITS.04",
-   "builder": "mod29",
-   "rev": true
-  },
-  {
-   "offset": 3727048,
-   "sign": -1,
-   "pre": -1.3753498792648315,
-   "score": -6.903887621865598,
-   "head": "THIAJOCSWEDFLYSPEROSSBEOEOTHBAMWTHCNNGEACEOGNEOAEGYYNDWBMHWWEUCL",
-   "pad": "BITS.26",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 3202615,
-   "sign": -1,
-   "pre": -1.3814667463302612,
-   "score": -6.90476349595127,
-   "head": "AEDUNJEGYAEAOMSWITHTHERROUDEHOORIATHOGNLCAEOEWRCLGNUCPIAYXHEEIMF",
-   "pad": "BITS.32",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 4163888,
-   "sign": 1,
-   "pre": -1.3479405641555786,
-   "score": -6.904904861486366,
-   "head": "AEEOTOEEOEAPCHHIDSTSOURHASYMMENTSEOOEOXYEYODWRTHHLIEAIAOEYLBEAHD",
-   "pad": "BITS.26",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 3521756,
-   "sign": 1,
-   "pre": -1.3544561862945557,
-   "score": -6.905358831278735,
-   "head": "CAENOEAELFTATODBACCETHCRENTFOEBMFRTSEIAMIIDMRXCUOENJNGNCLRMHIWIN",
-   "pad": "CALIF.BIT",
-   "builder": "mod29",
-   "rev": false
-  },
-  {
-   "offset": 2710363,
-   "sign": -1,
-   "pre": -1.3661530017852783,
-   "score": -6.906868870797247,
-   "head": "IOEAMRYJOINDAFFERSOATYPAENFNGTHITHEAEALUXAYBIAEANGOEISCWYEOPISEO",
+   "pre": -1.3250972032546997,
+   "score": -6.816065288933458,
+   "head": "TPURMYHADYETITSPINGAETHMEGHPTHAEUPOOUEOUEEAPJHOETCTIATHNGOXSOEEO",
    "pad": "BITS.13",
-   "builder": "mod29",
+   "builder": "byte_scaled",
    "rev": false
+  },
+  {
+   "offset": 4200349,
+   "sign": -1,
+   "pre": -1.3877229690551758,
+   "score": -6.816465818095538,
+   "head": "LXTYEMBENTHYHEALCWBISTONGATJNGEABIARSNOELNGRNNHOEJWWCTHIMLMOHUXB",
+   "pad": "BITS.21",
+   "builder": "byte_scaled",
+   "rev": true
+  },
+  {
+   "offset": 14585704,
+   "sign": 1,
+   "pre": -1.3373222351074219,
+   "score": -6.81751059985117,
+   "head": "LDEASTTHUNACLACHYTRIEYHEOOXOEOEEAARAENGOOEHEOXSLOEIJEAAXIANGCAEO",
+   "pad": "BITS.51",
+   "builder": "nibbles",
+   "rev": true
+  },
+  {
+   "offset": 6093905,
+   "sign": 1,
+   "pre": -1.3782929182052612,
+   "score": -6.817741513747231,
+   "head": "LJUBJLEOFBYMONNATISPWHITHSYTOEFDCSJGCSIAWPRSOEEOIAYUXEONGTTHFUEA",
+   "pad": "BITS.43",
+   "builder": "lo_nibble",
+   "rev": false
+  },
+  {
+   "offset": 6490814,
+   "sign": -1,
+   "pre": -1.383398175239563,
+   "score": -6.817870391742642,
+   "head": "BCRAIWHITBEEATACHATHEAOURTSITHPENGBUOEWEOHACLEONGMCTOWIAEARYOEHN",
+   "pad": "BITS.34",
+   "builder": "prime_to_idx",
+   "rev": false
+  },
+  {
+   "offset": 9100724,
+   "sign": -1,
+   "pre": -1.3829394578933716,
+   "score": -6.821194358141064,
+   "head": "MENHISEPASHEHODOEEASJUDAIAEOELRUNGOIEADNGMAEPDXETTHATWIAFNWEFEOJ",
+   "pad": "BITS.46",
+   "builder": "prime_to_idx",
+   "rev": false
+  },
+  {
+   "offset": 2313398,
+   "sign": 1,
+   "pre": -1.3822108507156372,
+   "score": -6.821754832146088,
+   "head": "UEOTHEOXRCSDEARYNSTERNEARDTAASLNLDPETHUBNJIOPENGIBBBIAYSOAWSAEHD",
+   "pad": "BITS.03",
+   "builder": "lo_nibble",
+   "rev": false
+  },
+  {
+   "offset": 5500913,
+   "sign": 1,
+   "pre": -1.3672047853469849,
+   "score": -6.822929670205512,
+   "head": "AJTHNINGOSTFLIANIPSHISCINGSTIAXNGCYIAEPEASTJLTOBTHDREAUMBERIAOEF",
+   "pad": "BITS.11",
+   "builder": "lo_nibble",
+   "rev": false
+  },
+  {
+   "offset": 9546454,
+   "sign": 1,
+   "pre": -1.3732097148895264,
+   "score": -6.82302818842416,
+   "head": "SDANTOADOCCFGAROEPGRPIRINGUEOEFEAMJEALJUTOTHAEDIDRRYEANGOAEIOYTH",
+   "pad": "BITS.15",
+   "builder": "byte_scaled",
+   "rev": true
+  },
+  {
+   "offset": 4227000,
+   "sign": 1,
+   "pre": -1.3758147954940796,
+   "score": -6.82560617738259,
+   "head": "LNGNGXIEAORAODUPJEENSPARTOMROETHIIAFEOOERCIWSAHBFEOREOETAEBJARCO",
+   "pad": "GERMANY.BIT",
+   "builder": "hi_nibble",
+   "rev": false
+  },
+  {
+   "offset": 4307746,
+   "sign": -1,
+   "pre": -1.3407570123672485,
+   "score": -6.826007266467885,
+   "head": "XJOEAEFYENPEASTLXBTHELAREFATHHGNLPTHNGURAEEAPTHPLNREEOTHSAIYRIAJ",
+   "pad": "BITS.26",
+   "builder": "byte_scaled",
+   "rev": false
+  },
+  {
+   "offset": 3641206,
+   "sign": 1,
+   "pre": -1.389188289642334,
+   "score": -6.826080054558498,
+   "head": "ONGFEASAIMITYYECOMREAMROEAEDUDDIAJNGDBANGGLLHENEOETEANWNGFSTHXTE",
+   "pad": "BITS.48",
+   "builder": "mod29",
+   "rev": true
   }
  ]
 }

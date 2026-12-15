@@ -1,4 +1,27 @@
-# C20 tier 1 — partial credit: 15 of 19 committed blocks
+# C20 tier 1 — crossed, and externally verified
+
+> **Adjudicated upstream, 2026-12-14.** Dukotah pulled `analysis/c20/tier1_read_full.txt` from a fresh clone of this tree and ran it
+> through the committed checker: `tier 1: 1881 runes read, 19 blocks of 100; sha256 132773a4419afcc8…`, `FULL MATCH`, `EXIT=0`.
+> Comment: https://github.com/Dukotah/cicada3301/issues/46#issuecomment-7716133052. Tier 1 is to be revealed with credit to this
+> fork; it is the second crossing after #39.
+>
+> **The boundary, adopted from that adjudication and now recorded here.** The plaintext is certain — a 256-bit digest leaves no room.
+> The *phase path* is a **description**, not a mechanism: several shift lists produce the same 1 881 runes and the digest cannot
+> separate them. The **strict-filter walk is the mechanism**, because it is the part that generalises — read backwards it permits at
+> most three moves per printed rune, and exactly one of the fifty-two walks from the fixed state hashes. Anything below that reads the
+> phase table as a recovered rule should be read through this paragraph.
+>
+> **What the recovered text adds, and what was said upstream in reply** (https://github.com/Dukotah/cicada3301/issues/46#issuecomment-7717847794):
+> the key stream spells MARIGOLD repeated, rotated to start on L; the tier carries **no** doublet filter in either direction (0 of its
+> 51 double advances satisfy the strict condition, and 16 of 16 positions where one step would have printed a doublet printed it); and
+> an open question was put to the maintainer about which serialization the reveal should quote (1 881 digraph-aware against the earlier
+> 1 882).
+
+The rest of this page is the earlier partial-credit issue, kept as written.
+
+---
+
+# Partial-credit issue, as posted (15 of 19)
 
 > Ready-to-post issue for `Dukotah/cicada3301`. Title and body below; the GitHub App connected to this workspace has no
 > write permission on that repository (`403 Resource not accessible by integration`), so this is prepared for a human to post.

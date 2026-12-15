@@ -5,7 +5,7 @@ Generated from `analysis/map-ledger.jsonl` by `analysis/build_reproduce.py`. Do 
 Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c` checks them in place), the lane script the row names when it names one, and the claims that rest on it. A row marked **no script named** is not missing its artifact - the file is there and hashable - it simply does not tell the reader what produced it; those are listed in `docs/VERIFICATION-DEBT.md`.
 ---
 
-460 experiments: 165 name an existing script (36 %), 52 more pin one as an artifact (47 % together), 243 carry neither.
+461 experiments: 165 name an existing script (36 %), 52 more pin one as an artifact (47 % together), 244 carry neither.
 
 ## EXP-205-SEGMENTATION
 
@@ -1450,7 +1450,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 443
 - run: `python3 analysis/amend_055.py`
 - artifacts:
-    - `analysis/map-ledger.jsonl` — sha256 `d33b346351deab77…`
+    - `analysis/map-ledger.jsonl` — sha256 `6a1b629864914d4b…`
 
 ## EXP-444-ALPHABET-COLLAPSE
 
@@ -3151,7 +3151,7 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - verdict: **pass**  ·  lane 757
 - run: `python3 analysis/check_audit_findings.py`
 - artifacts:
-    - `analysis/audit-findings.jsonl` — sha256 `f4183ed560b968575f131dbb0b702450326a82af276f80f82c5dd944e22ace30`
+    - `analysis/audit-findings.jsonl` — sha256 `3ce962c46f9f34996a01bf2d6e81ad91ac126e9429d602cb9209828f0be889b6`
 
 ## EXP-662-SCORE-ANCHORS
 
@@ -3243,6 +3243,13 @@ Each entry lists the artifacts the registry pins (with sha256, so `sha256sum -c`
 - run: **no script in this row or among its artifacts**
 - artifacts:
     - `lean/lp2/LP2/Certificate.lean` — sha256 `fd1ef684c9d363b1939125e3d6a86b8e18298c2867d565a0606345ee3b515009`
+
+## EXP-675-UPSTREAM-TIER1-ADJUDICATION
+
+- verdict: **pass**  ·  lane 764
+- run: **no script in this row or among its artifacts**
+- artifacts:
+    - `docs/C20-TIER1-ISSUE.md` — sha256 `3f41b3977b13c9095808ecad14daa198e7000115bddfe332268b965e97da7d62`
 
 ## EXP-AUDIT-1
 
