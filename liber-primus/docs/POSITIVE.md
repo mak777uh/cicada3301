@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 701 claims, 576 experiments.
+Records: 705 claims, 577 experiments.
 
 ## 0. Recorded by experiments
 
@@ -476,6 +476,22 @@ loader said
 
 - reproduces: `analysis/lane_865_long_lag_coverage.json`, `analysis/corpus_canonical.py`
 - boundary: 12 956 is the sum of the first 55 page lengths in `data/krisyotam_runes.txt` to the rune (the file holds 57 slots: 55 enciphered pages of 66 to 277 runes, then AN END at 85 and the PARABLE at 95). `corpus_canonical`'s docstring said the truncation 'cuts the last page in half', which is wrong and was noticed independently by a fifth external audit; its note is corrected. The correction matters because any per-page statistic that trusted the old sentence would have treated the final page as partial and dropped or down-weighted its 66 runes.
+
+**K-COR-90** · `established`
+
+The anti-repeat repair belongs to the 2015 unsolved section only: AN END carries 2.38 per cent
+doublets and PARABLE 1.06, against 0.664 on the 55 unsolved pages
+
+- reproduces: `analysis/lane_876_anend_convention.py`, `analysis/lane_876_anend_convention.json`
+- boundary: The audit's sharpest structural observation, measured here on the transcription itself. The two solved tail slots hold 2 doublets in 84 positions (2.38 %) on AN END and 1 in 94 (1.06 %) on PARABLE, while the 12 956 runes carry 86 in 12 955 = 0.664 % against an iid expectation of 3.45 %. So the encoder that produced pages 1-55 suppressed repeats and the one that produced the tail did not - `K-COR-36` says as much for AN END from the encipherment side, and this puts the two shares side by side with the unsolved block's. Consequence for the file: the deficit is a property of the *section*, not of the project's tooling or of the accounting, and it rules out reading the tail as a calibration sample for the filter. What it does not say: why the section changed, or whether the same encoder was used with a different setting - the tail is 180 runes and two doublets, which is a share, not a mechanism.
+
+**K-COR-91** · `established`
+
+Two corpora live in this tree and their counts were not labelled: the pin is 12 956 runes on 55
+pages, while lane_828's loader returns 13 875 on 60, and its docstring says 12 956
+
+- reproduces: `analysis/lane_828_f_rune_budget.json`, `analysis/lane_876_anend_convention.json`
+- boundary: The audit's F count and this tree's differed because they counted different objects, not because either miscounted. `lane_828`'s artifact records `corpus_runes: 13875, pages: 60, F_observed: 493, expected: 478.45` while the module's own docstring says 'measured here, on the 12 956-rune corpus' - so the mismatch was invisible from the claim text, and `K-STAT-46` repeated the artifact's numbers as if they described the pin. On the pin the same quantity is F = 458 of 12956 (expectation 446.76). Both figures are internally correct; what was missing is the corpus label. Consequence for the tree, and it generalises past this one claim: every count that rests on a loader must carry the loader's own numbers, and `lane_876` now prints them first for that reason. What it does not affect: the conclusions on either side - the printed-null carrier is excluded on the pin with at most 52 of 359 suppressions, and on the master lineage with at most 43.
 
 **K-EXT-08** · `established`
 
@@ -1326,6 +1342,23 @@ book figure from 0.3778 to 0.1748
 
 - reproduces: `analysis/lane_874_gap_robust.py`, `analysis/lane_874_gap_robust.json`
 - boundary: `K-STAT-62`'s anomaly is the only live signal the boundary hunt produced, so it matters where it lives. Against 2 000 filtered-iid draws: all 85 gaps ac(1) **0.3778** (null -0.0127 +- 0.1006, z 3.88, p 0.0005); drop the largest gap 0.2766 (z 2.83); drop the two largest 0.2549 (z 2.57); first half **0.5069** (z 3.85); second half 0.1933 (z 1.56); with the 712-rune desert collapsed to a single gap, 0.1748 (z 1.81, p 0.043). So the clustering is real, survives every leave-one-out, and sits mostly in the front half - it is not the fingerprint of a single outlier. But the *rate* is flat there (`K-STAT-79`), so this is not a piece of different intensity: it is the timing of the repairs inside one intensity. The three branches a fifth audit proposed for this - episodic s, far structure in the keystream steps, transcription - remain open, and `P24-SEGMENT-PREREG` is the instrument to separate them.
+
+**K-STAT-82** · `established`
+
+The block carries 458 F runes against a uniform 446.76: the audit's count is right, our own 493
+was not reproducible from the pin, and the room for a printed null stays at 14 per cent of the
+suppressions
+
+- reproduces: `analysis/lane_876_anend_convention.py`, `analysis/lane_876_anend_convention.json`
+- boundary: The audit worked with '458 against 446.8 +- 20.8' and this tree's `K-STAT-46` with '493 against 478.4 +- 21.5'. The pin decides: `lane_876` counts 458 F of 12 956 (3.535 %), uniform expectation 446.76, sd 20.6, z +0.55 - the audit's numbers to the digit. Our 493 cannot be reproduced on the pin at all, and its expectation of 478.4 implies a corpus of 13 874 runes, which the pin is not; that claim was written from a longer transcription and its arithmetic was never re-checked against the pin. **The conclusion is untouched and slightly stronger.** The printed-interrupter model needs one extra F per suppressed repeat - 837 of them - and at two sigma above 458 the corpus allows at most 52, which is 14 per cent of the 359 suppressions rather than the 16 per cent the old number allowed. So the documented null is still excluded as the carrier of the deficit at better than z -16, and the invisible classes (a symbol dropped rather than printed) remain what the deficit can be hiding in. What this episode is worth: a claim whose conclusion survived while its two numbers were wrong is exactly the failure mode the tree's own rules are supposed to catch, and it took an external reader with a different corpus to catch this one.
+
+**K-STAT-83** · `bounded`
+
+The totient/primes/phi/gaps family is closed on the unsolved block at every offset 0-120, both
+signs and atbash, with the best of 496 combinations inside its own best-of-grid null
+
+- reproduces: `analysis/lane_876_anend_convention.py`, `analysis/lane_876_anend_convention.json`, `analysis/lane_859_repaired_read.py`
+- boundary: `K-COR-35` tested the AN END generator's own variants only to d = 0..3; the audit reports a wider sweep and this lane earns the width. Four fields - the totients of the primes, the primes themselves, the prime gaps, and the cumulative totient - through c - k and c + k, plain and atbash, at offsets 0, 4, ..., 120 as one continuous stream through the block: 496 combinations. Best corpus -4.7613 (gaps, sign +, offset 88), and 40 random keystreams through the identical grid reach -4.823 on average with a **maximum of -4.7113**, i.e. the null's best is better than the corpus's best, p 0.10. The read ceiling is -2.8912, the planted true key scored on the solved plaintext, so the gap to anything readable is 1.9 nats per rune. The family is therefore closed at this width, and the numbers are on the record so the next reader does not re-derive the grid.
 
 ## 2. The doublet deficit and what repairs it
 

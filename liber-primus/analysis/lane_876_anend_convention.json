@@ -1,0 +1,99 @@
+{
+ "n": 12956,
+ "F": {
+  "count": 458,
+  "share": 0.03535,
+  "variants": {
+   "all 12956": 458,
+   "expected uniform 12956/29": 446.76,
+   "first 12282": 439,
+   "first 9354": 322,
+   "excluding F-doublets": 454,
+   "excluding tails 180 (same as all)": 458
+  },
+  "audit_claim": "458 against 446.8 +- 20.8; our claim K-STAT-46 carries 493 against 478.4 +- 21.5"
+ },
+ "tail": {
+  "slots": [
+   {
+    "slot": 55,
+    "len": 85,
+    "doublets": 2,
+    "share": 0.0238
+   },
+   {
+    "slot": 56,
+    "len": 95,
+    "doublets": 1,
+    "share": 0.0106
+   }
+  ],
+  "corpus_doublet_share": 0.00664,
+  "iid_expectation": 0.03448
+ },
+ "streams": {
+  "top": [
+   {
+    "field": "gaps",
+    "sign": 1,
+    "atbash": false,
+    "offset": 88,
+    "score": -4.7613
+   },
+   {
+    "field": "totient",
+    "sign": 1,
+    "atbash": true,
+    "offset": 28,
+    "score": -4.7726
+   },
+   {
+    "field": "primes",
+    "sign": 1,
+    "atbash": false,
+    "offset": 108,
+    "score": -4.8007
+   },
+   {
+    "field": "primes",
+    "sign": -1,
+    "atbash": false,
+    "offset": 100,
+    "score": -4.8112
+   },
+   {
+    "field": "primes",
+    "sign": -1,
+    "atbash": true,
+    "offset": 44,
+    "score": -4.8427
+   }
+  ],
+  "worst": [
+   {
+    "field": "primes",
+    "sign": 1,
+    "atbash": true,
+    "offset": 120,
+    "score": -5.4655
+   },
+   {
+    "field": "cumulative",
+    "sign": 1,
+    "atbash": true,
+    "offset": 56,
+    "score": -5.4785
+   }
+  ],
+  "grid": 496,
+  "null_best_of_grid_mean": -4.823,
+  "null_best_of_grid_max": -4.7113,
+  "null_best_of_grid_min": -4.9,
+  "p_upper": 0.1,
+  "note": "first 400 runes scored with lane_859's rune-space model; a read would sit near -2.9 as on the solved pages, and the null column is the best-of-grid on 40 random keystreams through the identical grid"
+ },
+ "plant": {
+  "score_true_key": -2.8912,
+  "score_ciphertext": -5.3432
+ }
+}
