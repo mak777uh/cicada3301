@@ -33,6 +33,7 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLAN = os.path.join(HERE, "plan-by-impact.jsonl")
 LOG = os.path.join(HERE, "probe-log.jsonl")
+REGISTRY = os.path.join(HERE, "map-ledger.jsonl")
 STATUSES = ("pending", "done", "not_applicable")
 OUTCOMES = ("needed", "retired")
 
@@ -48,6 +49,11 @@ def save(rows):
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
+def registry():
+    with io.open(REGISTRY, encoding="utf-8") as fh:
+        return [json.loads(l) for l in fh if l.strip()]
+
+
 def log():
     if not os.path.exists(LOG):
         return []
@@ -61,6 +67,7 @@ def main():
     ap.add_argument("--id", help="plan row id, e.g. P1-DECODER")
     ap.add_argument("--outcome", choices=OUTCOMES, help="did the probe make the item necessary, or unnecessary")
     ap.add_argument("--note", default="", help="what the probe measured, in one line")
+    ap.add_argument("--exp", default="", help="for P1-* retirement: the recorded experiment that measured the row away")
     args = ap.parse_args()
 
     rows = load()
@@ -89,9 +96,22 @@ def main():
         print("  RED  --note is required: the log is the evidence that the probe happened")
         return 1
     if args.outcome == "retired" and args.id.startswith("P1-"):
-        # the decoder probe is the one item whose retirement would need an argument, not a measurement
-        print("  RED  refusing to retire %s silently: it is the item the tie-break rests on" % args.id)
-        return 1
+        # The decoder is the item the tie-break rests on, so it may not be retired by a note alone. The first version of this gate refused
+        # the retirement outright, which made it unfalsifiable: on 2026-12-15 a measurement did refute the premise (EXP-728: 0.999 with the
+        # key drift in the state, 0.075 without), and the only way past a permanent no was to edit the JSON by hand - the gate protecting the
+        # plan would have become the reason to bypass it. So it now demands a measurement instead of forbidding the move.
+        if not args.exp:
+            print("  RED  retiring %s needs --exp: the id of a recorded experiment, because this row rests on an argument, not a measurement"
+                  % args.id)
+            return 1
+        rec = [r for r in registry() if r.get("id") == args.exp]
+        if not rec:
+            print("  RED  no record %s in analysis/map-ledger.jsonl, so the retirement has no measurement behind it" % args.exp)
+            return 1
+        if rec[0].get("kind") != "experiment" or rec[0].get("verdict") != "pass":
+            print("  RED  %s is a %s with verdict %s: an argument is not a measurement"
+                  % (args.exp, rec[0].get("kind"), rec[0].get("verdict")))
+            return 1
 
     row = hit[0]
     entry = {

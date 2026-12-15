@@ -1,0 +1,22 @@
+{
+ "plant": {
+  "runes": 4000,
+  "period": 40,
+  "supp": 0.807,
+  "fires": 95,
+  "doublets": 29,
+  "doublet_rate": 0.00725
+ },
+ "decode": {
+  "repair_aware": {
+   "accuracy": 0.999,
+   "score": -10115.8
+  },
+  "ignoring_repair": {
+   "accuracy": 0.075
+  }
+ },
+ "verdict": {
+  "statement": "With the key known and only the fire pattern hidden, a DP that carries (last symbol, key drift) recovers 99.9 per cent of the plant, against 7.5 per cent for the same decode that assumes one key advance per position. So the repair is what blinds the existing decoders: the key is not the only obstacle, and a decoder that ignores the fires cannot read even a stream it has the key for."
+ }
+}

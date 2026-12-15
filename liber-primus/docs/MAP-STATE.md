@@ -4,19 +4,25 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **611** — bounded 138, established 372, open 34, superseded 61, unverified 6
+claims: **612** — bounded 138, established 373, open 34, superseded 61, unverified 6
 
-experiments: **513**
+experiments: **514**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2158,6 +2164,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-364** [established]: Crib consistency under an unknown stepping is a sharp verifier of a candidate key and a poor identifier of the stepping itself: on a period-24 plant with the soft filter at s = 0.807, a random key admits 0 of 177 147 admissible step patterns (20 of 20 draws), while with the key unknown 140 337 of those patterns (79.2 per cent) survive a 12-rune crib. Any proposed decode can therefore be tested for whether it fits the ciphertext under some monotone stepping at essentially zero false-positive rate and without a language model.
   * Why established. Plant with a known answer, exhaustive enumeration of the step patterns within a stated cap, and a null of 20 random keys - the count 0 is an observation of the null, not an analytic claim, and the cap is stated so a reader can disagree with it. What it settles: the instrument's two halves, and the reason the clock space stays priced as before (K-INST-360's reformulation does not become cheap). What it does not settle: whether a *combination* of cribs sharing phases recovers the stepping - each crib multiplies the surviving set rather than narrowing it unless phases coincide, …
   * evidence: `analysis/lane_799_crib_power.py`*, `analysis/lane_799_crib_power.json`*, `docs/ELEPHANT.md`*
+* **K-INST-366** [established]: The soft repair does not blind a decoder that carries it: given the key and nothing else about the fires, a DP whose state is (key drift, last emitted plaintext) recovers 99.9 per cent of a 4 000-rune plant at s = 0.807 (3 996 of 4 000), against 7.5 per cent for the same decode assuming one key advance per printed position. The fire condition is read entirely from the ciphertext - a fire is possible only where the unadvanced key would have printed the previous symbol.
+  * Why established. A plant with a known answer, a baseline that differs in exactly one variable (whether the drift is in the state), and character accuracy against the truth. What it settles: the reason the drift decoders recover 2 to 4 per cent is that they do not carry the fire state, not that the construction is unreadable - so the decoder item is an instrument that now exists, and the remaining obstacle is the key. What it does not settle: recovery with the key unknown, which is the priced problem, and whether the DP's 99.9 per cent survives a wrong key being ranked above the right one (it …
+  * evidence: `analysis/lane_808_repair_decode.py`*, `analysis/lane_808_repair_decode.json`*, `docs/ELEPHANT-MAP.md`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4464,6 +4473,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Three chi-square tests with their own exposures: rune identity over 29 bins against each rune's occurrence count; position in the word (first / interior / last) against the pair counts, scaled to the 60 within-word survivors because 26 of the 86 lie across a word break; page against each page's own pair count.
   * result: p = 0.409 (rune identity, chi-square 28.9 on 28 df), 0.384 (position in word, chi-square 1.92 on 2 df, observed 15/26/19 against 18.7/26.6/14.8), 0.447 (page, chi-square 54.7 on 55 df, 34 of 55 pages carry at least one, max 5). All three are exchangeable, with the smallest p far above the Bonferroni threshold of 0.0167 for three tests.
   * artifacts: `analysis/lane_807_doublet_exchangeability.py`
+* **EXP-728-REPAIR-DECODE** [pass] With the key known and only the fire pattern hidden, does the repair stop a decoder - or is the key the only obstacle?
+  * method: Planted English plaintext (4 000 runes), period-40 key, soft filter at s = 0.807. Decoded by a DP whose state is (key drift, last emitted plaintext symbol), with the fire condition taken from the ciphertext alone: a fire at position i is only possible if the unadvanced key would have printed ct[i-1]. Compared against the same decode assuming one key advance per position, and scored by character accuracy against the known plaintext.
+  * result: Repair-aware DP: 0.999 accuracy (3 996 of 4 000 runes). Ignoring the repair: 0.075. The plant's 95 fires are recovered from the ciphertext without knowing where they were, so the repair is transparent given the key.
+  * artifacts: `analysis/lane_808_repair_decode.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

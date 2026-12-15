@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 611 claims, 513 experiments.
+Records: 612 claims, 514 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4621,6 +4621,17 @@ essentially zero false-positive rate and without a language model.
 
 - reproduces: `analysis/lane_799_crib_power.py`, `analysis/lane_799_crib_power.json`, `docs/ELEPHANT.md`
 - boundary: Why established. Plant with a known answer, exhaustive enumeration of the step patterns within a stated cap, and a null of 20 random keys - the count 0 is an observation of the null, not an analytic claim, and the cap is stated so a reader can disagree with it. What it settles: the instrument's two halves, and the reason the clock space stays priced as before (K-INST-360's reformulation does not become cheap). What it does not settle: whether a *combination* of cribs sharing phases recovers the stepping - each crib multiplies the surviving set rather than narrowing it unless phases coincide, and that coincidence rate has not been measured. related: EXP-719, K-INST-360 (reformulation, unchanged in price), K-INST-359, EXP-717.
+
+**K-INST-366** · `established`
+
+The soft repair does not blind a decoder that carries it: given the key and nothing else about
+the fires, a DP whose state is (key drift, last emitted plaintext) recovers 99.9 per cent of a 4
+000-rune plant at s = 0.807 (3 996 of 4 000), against 7.5 per cent for the same decode assuming
+one key advance per printed position. The fire condition is read entirely from the ciphertext -
+a fire is possible only where the unadvanced key would have printed the previous symbol.
+
+- reproduces: `analysis/lane_808_repair_decode.py`, `analysis/lane_808_repair_decode.json`, `docs/ELEPHANT-MAP.md`
+- boundary: Why established. A plant with a known answer, a baseline that differs in exactly one variable (whether the drift is in the state), and character accuracy against the truth. What it settles: the reason the drift decoders recover 2 to 4 per cent is that they do not carry the fire state, not that the construction is unreadable - so the decoder item is an instrument that now exists, and the remaining obstacle is the key. What it does not settle: recovery with the key unknown, which is the priced problem, and whether the DP's 99.9 per cent survives a wrong key being ranked above the right one (it is a search, not a certificate). related: EXP-728, K-INST-364, K-STAT-40, EXP-614.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

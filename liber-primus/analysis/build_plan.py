@@ -129,10 +129,12 @@ def render(items):
               "| item | hours | score |", "|---|---|---|"]
     for it in sorted(reading, key=lambda r: (-r["score"], r["id"])):
         lines.append("| `%s` | %.1f | %.2f |" % (it["id"], it["hours"], it["score"]))
-    lines += ["", "**The tie-break is interpretability, not cost.** A clock-space or pad sweep returns a negative that only means something if ",
-              "the decoder can see the construction it swept; today it cannot - the drift decoders recover 2 % and 4 % of a plant ",
-              "(EXP-614). So `P1-DECODER` is worked before the sweeps below it, even though it costs more hours per point of weight: it is the ",
-              "item that makes the others' negatives readable. Everything else keeps the cost order above.", "",
+    lines += ["", "**The tie-break that used to be interpretability has been spent, by measurement.** A clock-space or pad sweep returns a negative "
+              "that only means something if the decoder can see the construction it swept. That was open when this section first said so - the "
+              "drift decoders recovered 2 and 4 per cent of a plant (EXP-614) - and it closed on 2026-12-15: a DP carrying (key drift, last "
+              "emitted symbol) reads 99.9 per cent of a plant once the key is known, against 7.5 per cent for the same decode without that state "
+              "(EXP-728, K-INST-366). So no item has to precede the sweeps any more, and the obstacle the sweeps address - the key - is exactly "
+              "what is left. The order above is therefore cost per point of weight, with no interpretability override.", "",
               "The techniques that make each row cheaper, separated into what has been measured on this host and what is only reported",
               "elsewhere, are kept in [`OPTIMIZATIONS.md`](OPTIMIZATIONS.md). The rule they encode is the one this plan is built on: measure",
               "whether the work is worth doing before measuring how fast it can be done.", ""]

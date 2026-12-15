@@ -7,7 +7,7 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
 | 1 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
-| 2 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
+| 2 | `P13-KEYSEARCH` | 6.0 | 0.50 | maybe | estimate |
 | 3 | `P6-C17` | 3.0 | 0.33 | no | estimate |
 | 4 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
 | 5 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
@@ -28,13 +28,10 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | item | hours | score |
 |---|---|---|
 | `P11-LEAN` | 0.5 | 4.00 |
-| `P1-DECODER` | 8.0 | 0.38 |
+| `P13-KEYSEARCH` | 6.0 | 0.50 |
 | `P10-GPU` | 12.0 | 0.17 |
 
-**The tie-break is interpretability, not cost.** A clock-space or pad sweep returns a negative that only means something if 
-the decoder can see the construction it swept; today it cannot - the drift decoders recover 2 % and 4 % of a plant 
-(EXP-614). So `P1-DECODER` is worked before the sweeps below it, even though it costs more hours per point of weight: it is the 
-item that makes the others' negatives readable. Everything else keeps the cost order above.
+**The tie-break that used to be interpretability has been spent, by measurement.** A clock-space or pad sweep returns a negative that only means something if the decoder can see the construction it swept. That was open when this section first said so - the drift decoders recovered 2 and 4 per cent of a plant (EXP-614) - and it closed on 2026-12-15: a DP carrying (key drift, last emitted symbol) reads 99.9 per cent of a plant once the key is known, against 7.5 per cent for the same decode without that state (EXP-728, K-INST-366). So no item has to precede the sweeps any more, and the obstacle the sweeps address - the key - is exactly what is left. The order above is therefore cost per point of weight, with no interpretability override.
 
 The techniques that make each row cheaper, separated into what has been measured on this host and what is only reported
 elsewhere, are kept in [`OPTIMIZATIONS.md`](OPTIMIZATIONS.md). The rule they encode is the one this plan is built on: measure
@@ -55,6 +52,7 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P11-LEAN` | 0.5 h | Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does not, the queue is wrong about the cost and should be re-ordered. 30 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
+| `P13-KEYSEARCH` | 6.0 h | Time the Python DP on one key page and multiply by the clock space; if a C port is needed to make the lane cheaper than the 1 742-hour full decode, say so before starting. 20 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
 | `P10-GPU` | 12.0 h | Price one card: take the CPU offsets/s measured in this repository, scale by the published bandwidth-bound rate on the same prefilter, and compare the rental cost of that wall clock with the cost of waiting on the CPU. 15 min once a device can be priced. |
 
@@ -82,22 +80,21 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`, `analysis/lane_794_lean_loop.py`
 
-## 2. Decoder power under the constructions the Lean core leaves standing (V-DELETE / V-SILENT / V-TWOLAYER)
+## 2. Run the repair-aware DP over the priced key spaces, screened by the fire count
 
-**What it buys.** The only item here whose failure mode is 'our instrument cannot see it' rather than 'the space is empty'. strict-keyskip is excluded by theorem, so the answer lives in these constructions or in no construction; the drift decoders built for them recover 2 % and 4 % of a plant while scoring at or above real English (EXP-614), which is a blind instrument, not a negative result.
+**What it buys.** Turns the clock space and the MT seed families from 'cannot be read even if swept' into 'can be read, and rejected cheaply when wrong': the DP reads a plant at 99.9 per cent given a key, and a candidate key whose implied fire count is far from 359 +- 19 at s = 0.807 is inconsistent before any language model is consulted.
 
-**Cost.** 8.0 h — estimate: scaffold from the existing beam plus drift DP, plant lane at three planted deletion rates, one adjudication; no from-scratch work
+**Cost.** 6.0 h — estimate: port the DP inner loop to C (it is 104 states per position), then run the clock key-pages and one MT family
 
-**The probe that decides it** (done). Run the shipped beam on a V-DELETE plant at three deletion rates and read the recovery. If recovery is at chance, the decoder is the entire problem and the lane is worth its hours; if it recovers, the reason the sweeps came back null is elsewhere. 15 min.
+**The probe that decides it** (pending). Time the Python DP on one key page and multiply by the clock space; if a C port is needed to make the lane cheaper than the 1 742-hour full decode, say so before starting. 20 min.
 
 **How it gets cheaper.**
-- plant first: build the plant at the exact skip pattern and measure recovery before any corpus reading, so the lane cannot end in an uninterpretable number
-- do not write a decoder from scratch - the beam decoder, the repair Viterbi and the drift DP already exist; the missing piece is a calibrated ranking, which is a scorer change plus a plant
-- screen with the C/OpenMP kernel (1.2M keys/s) and decode only survivors in Python
-- share the trigram model per process and parallelise over plants, not inside a plant
-- cache the plant corpus once and reuse across rates
+- state is (key drift, last symbol) - 104 cells per position, not 29^n
+- screen on the fire count first: it costs one pass and rejects whole families
+- the DP is embarrassingly parallel over key candidates, so threads help linearly
+- plant-and-recover every port before pointing it at the corpus, as EXP-728 did
 
-**Evidence it rests on.** `analysis/lane_748_solved_control.json`, `lean/lp2/AXIOMS.txt`
+**Evidence it rests on.** `analysis/lane_808_repair_decode.json`, `analysis/lane_798_repair_screen.py`, `docs/ELEPHANT.md`
 
 ## 3. Independently verify upstream's C17 sealed-seed result (issue #31)
 

@@ -1,5 +1,5 @@
 {
- "written_at": "2026-12-15T07:17:52Z",
+ "written_at": "2026-12-15T07:38:00Z",
  "lanes": {
   "WEB": {
    "cursor": null,
@@ -14,7 +14,7 @@
    "workers": 12,
    "best_pmax": 7.670723299260088,
    "claim_bar": 7.6342,
-   "checkpoint_age_s": 6424.7,
+   "checkpoint_age_s": 7632.4,
    "candidate_file": true
   },
   "LEAN": {
@@ -32,7 +32,7 @@
   "workers": 12,
   "best_pmax": 7.670723299260088,
   "claim_bar": 7.6342,
-  "checkpoint_age_s": 6424.7,
+  "checkpoint_age_s": 7632.4,
   "candidate_file": true
  },
  "candidate_signature": {
@@ -41,13 +41,5 @@
   "pmax_ge_7": 11,
   "best_pmax": 7.3437
  },
- "decision": {
-  "id": "P1-DECODER",
-  "lane": "HARDWARE",
-  "score": 0.38,
-  "hours": 8.0,
-  "yields_reading": "maybe",
-  "probe": "Run the shipped beam on a V-DELETE plant at three deletion rates and read the recovery. If recovery is at chance, the decoder is the entire problem and the lane is worth its hours; if it recovers, the",
-  "probe_status": "done"
- }
+ "decision": null
 }

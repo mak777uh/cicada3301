@@ -6,9 +6,7 @@ Three kinds of research, three currencies, one decision. The program that writes
 
 ## The decision
 
-**`P1-DECODER`** - HARDWARE lane, 0.38 per hour, 8.0 h.
-
-> Run the shipped beam on a V-DELETE plant at three deletion rates and read the recovery. If recovery is at chance, the decoder is the entire problem and the lane is worth its hours; if it recovers, the
+**nothing is priced**: every pending row is waiting on a probe. Run the cheapest one below.
 
 The cheapest way to unpriced the board is `P11-LEAN` (0.5 h, LEAN lane): Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does no
 
@@ -29,7 +27,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | row | lane | score | hours | state |
 |---|---|---|---|---|
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | probe pending |
-| `P1-DECODER` | HARDWARE | 0.38 | 8.0 | priced |
+| `P13-KEYSEARCH` | UNASSIGNED | 0.50 | 6.0 | probe pending |
 | `P6-C17` | WEB | 0.33 | 3.0 | probe pending |
 | `P7-ROUNDS` | WEB | 0.25 | 2.0 | probe pending |
 | `P10-GPU` | HARDWARE | 0.17 | 12.0 | probe pending |
@@ -41,5 +39,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 372 established, 138 bounded, 34 open, 61 superseded.
+Ledger at this reading: 373 established, 138 bounded, 34 open, 61 superseded.
 
