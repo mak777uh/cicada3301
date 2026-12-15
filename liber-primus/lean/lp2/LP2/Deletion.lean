@@ -56,6 +56,32 @@ theorem delete_middle_conserves (a b c : A) (t : List A) (h : a ≠ c)
     · rw [ht] at hcon
       cases hcon
 
+/-- How many adjacent equal pairs a stream carries. Recursive rather than a zip-and-filter, so the counting
+    lemmas below are structural and a reader can check them line by line. -/
+def adjCount : List A → Nat
+  | [] => 0
+  | [_] => 0
+  | a :: b :: t => (if a = b then 1 else 0) + adjCount (b :: t)
+
+/-- One adjacent pair, then the rest of the stream: the structural lemma the count rests on. -/
+theorem adjCount_pair (a b : A) (t : List A) :
+    adjCount (a :: b :: t) = (if a = b then 1 else 0) + adjCount (b :: t) := by
+  cases t <;> rfl
+
+/-- **The count, not just the sign.** Deleting the middle symbol of a triple changes the number of adjacent equal
+    pairs by exactly the indicator of the two surviving neighbours being equal, minus the two pairs the deletion
+    destroyed. Stated as an identity, so it can be used in either direction:
+
+      count(a c t) + [a = b] + [b = c] = count(a b c t) + [a = c]
+
+    Read left to right it says what the deletion buys; right to left, what it costs. EXP-670 measured the sign and
+    the size of this on simulated plants; this is the same statement with no plant in it. -/
+theorem deletion_delta (a b c : A) (t : List A) :
+    adjCount (a :: c :: t) + (if a = b then 1 else 0) + (if b = c then 1 else 0)
+      = adjCount (a :: b :: c :: t) + (if a = c then 1 else 0) := by
+  rw [adjCount_pair a c t, adjCount_pair a b (c :: t), adjCount_pair b c t]
+  by_cases hab : a = b <;> by_cases hbc : b = c <;> by_cases hac : a = c <;> simp [hab, hbc, hac] <;> omega
+
 /-- Two decided examples, so the theorem is visibly about concrete streams rather than about prose. -/
 example : hasDoublet ([1, 2, 2, 5] : List Nat) = true := by decide
 

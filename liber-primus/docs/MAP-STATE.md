@@ -4,23 +4,30 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **563** — bounded 130, established 338, open 34, superseded 55, unverified 6
+claims: **566** — bounded 130, established 341, open 34, superseded 55, unverified 6
 
-experiments: **462**
+experiments: **465**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 9 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-294 — analysis/preflight.sh (changed)
-* K-INST-321 — analysis/preflight.sh (changed)
+* K-INST-309 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-319 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-319 — lean/lp2/README.md (changed)
+* K-INST-319 — docs/LEAN-AUDIT.md (changed)
+* K-INST-320 — lean/lp2/LP2/Main.lean (changed)
+* K-INST-320 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-321 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-321 — lean/lp2/README.md (changed)
+* K-INST-321 — docs/LEAN-AUDIT.md (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1987,6 +1994,15 @@ Drifted:
 * **K-INST-323** [established]: This project now caps its own CPU use at four workers (LP2_CPU_BUDGET) with long runs under nice -n 10, and analysis/check_cpu_budget.py refuses a launch that would exceed the cap or that starts on a machine whose load average is already above ten. The previous twelve-worker setting is withdrawn as a default on usability grounds, while the throughput plateau it was derived from (0.099 units/s at twelve, 0.100 at fifteen) stands as a measurement.
   * Why established. The behaviour is code with three verified cases - allow four, refuse twelve, allow two - and it runs in the preflight as a standing check rather than as advice in a document. What it corrects is a category error this project made twice in one day: a throughput measurement was treated as a permission. What it does not do: it cannot stop a run that is already inside the budget from being heavy, and it deliberately never kills a process, because stopping work is a decision rather than a check. related: EXP-676, docs/DEVICE-MATRIX.md (the same lesson applied per device).
   * evidence: `analysis/check_cpu_budget.py`*, `AGENTS.md`*, `analysis/preflight.sh`*
+* **K-INST-324** [established]: A certificate against LP2 has content only when the key is constrained: with a free key every 12 956-rune stream is compatible (any_plaintext_fits_corpus), so checkPeriodic fixes the period, is proved sound and complete, and decides the question the construction actually poses. Its first decided result is a negative on the real corpus - the identity reading under the C20 tier-1 cycle does not reproduce the printed stream.
+  * Why established. Both directions are theorems, the corpus instance is computed by the kernel over all 12 956 runes, and the vacuity of the unconstrained form is a proved statement rather than a caveat. Why bounded by what is owed: the tier-1 witness (1 881 runes plus the recovered key stream) is not embedded yet, so the checker's power on a genuine positive is argued from its completeness proof rather than exhibited. related: EXP-677, K-INST-320.
+  * evidence: `lean/lp2/LP2/Periodic.lean`*, `lean/lp2/AXIOMS.txt`*, `lean/lp2/README.md`*
+* **K-INST-325** [established]: V-SILENT cannot be excluded by its printed alphabet but can be priced: a printed doublet requires at least one hidden symbol between its halves, so LP2's 86 doublets require at least 86 hidden symbols - 0.664 % of the 12 955 adjacencies and 86 key advances that print nothing. The bound held over all 189 strict streams of length up to six on a three-symbol cipher alphabet, with the minimal witness and the accounting proved in Lean.
+  * Why established. The mechanism is proved on the smallest witness and the accounting identity is proved in general; the bound itself is exhaustive over short streams rather than proved for all lengths, and that difference is stated. What it buys: the silent class survives on a cheap price, and the corpus's deficit cannot be adduced as evidence for it - the opposite of the reading that motivated looking at silence. What it does not buy: any exclusion, and any statement about longer streams beyond what the exhaustive check covers. related: EXP-678, K-INST-319, K-INST-317.
+  * evidence: `lean/lp2/LP2/Silent.lean`*, `analysis/lane_766_silent_bound.py`*, `analysis/lane_766_silent_bound.json`*
+* **K-INST-326** [established]: Deletion has a counting law, not only a sign: count(a c t) + [a=b] + [b=c] = count(a b c t) + [a=c]. A deletion adds exactly one doublet when the surviving neighbours are equal and removes the two pairs it destroys, so EXP-670's measured excess is the special case of a stream that carried none.
+  * Why established. adjCount is structural, its pair-splitting lemma is rfl on both cases, and the identity is proved by rewriting and case analysis - kernel-only modulo propext. Why it matters beyond bookkeeping: the count is what turns 'deletion manufactures doublets' from a measured sign into arithmetic a reader can apply to any stream, including the corpus's own 86 in 12 955. The corollary that needed a hypothesis the file could not discharge was deleted rather than weakened. related: EXP-679, K-INST-317, EXP-670.
+  * evidence: `lean/lp2/LP2/Deletion.lean`*, `lean/lp2/AXIOMS.txt`*, `docs/LEAN-AUDIT.md`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4089,6 +4105,18 @@ Drifted:
   * method: The budget is an environment variable with a default of four workers and a load-average ceiling of ten. A gate reads /proc for known heavy scripts of this project, extracts the --nproc each declares, sums them against the budget, compares the machine's load average with the ceiling, and exits non-zero with a printed reason instead of launching. It is run by hand before a sweep and by the preflight as a standing check. It never terminates a process.
   * result: Three behaviours verified on the day it was written: with nothing of ours running and load 3.76 it allows up to four workers; --nproc 12 is refused with the budget and the remedy named; --nproc 2 is allowed. The twelve-worker setting that the throughput plateau recommended is no longer reachable by accident, which is the point - the plateau measurement stands as a measurement of throughput and is not withdrawn, but it never spoke to whether taking the machine is acceptable.
   * artifacts: `analysis/check_cpu_budget.py`
+* **EXP-677-PERIODIC-CERTIFICATE** [pass] Can a solution to LP2 be certified against the corpus in a form that is not vacuous - and if the free key makes every plaintext compatible, what is the constrained question that has content?
+  * method: checkPeriodic fixes a key period, builds the key from a committed cycle, encipherment-checks it against the stream, and is proved sound and complete so acceptance is a proof and no genuine certificate is refused. The unconstrained alternative was analysed first and rejected on the strength of any_plaintext_fits_corpus, which makes it accept any stream of the right length. A decided negative on the real corpus was then run: the identity reading of LP2 under the C20 tier-1 cycle.
+  * result: The constrained checker is in Lean with both directions proved and a period lemma; the decided negative holds on all 12 956 runes - the identity reading does not reproduce the corpus under [20, 23, 19, 24, 4, 10, 6, 3] - so a class of arguments is closed by computation. What is owed and named in the file: the tier-1 instance (1 881 runes with the recovered key stream), which would make the published reading machine-checked arithmetic rather than a hash of it.
+  * artifacts: `lean/lp2/LP2/Periodic.lean`
+* **EXP-678-SILENT-PRICE** [pass] Can V-SILENT be excluded by its printed alphabet, or does it have to be priced - and what does the corpus's doublet deficit cost a silent construction?
+  * method: V-SILENT prints only symbols below the alphabet threshold, so two equal printed runes can be neighbours exactly when a hidden symbol sat between them; the strict filter forbids the cipher stream itself from carrying adjacent equals. The minimal witness was proved in Lean (silent_one_hidden_joins), the accounting identity proved (silentPrint_accounts) and the no-hiding case (silentPrint_all_kept / _stream). The general bound was then checked exhaustively in Python: every stream of length up to six over a three-symbol cipher alphabet that carries no adjacent equal symbols, printed at a threshol…
+  * result: Not excluded, priced. 189 strict streams, zero counterexamples: printed doublets never exceed hidden symbols, so the corpus's 86 doublets require at least 86 hidden symbols - 0.664 % of adjacencies - and 86 key advances that print nothing. The class therefore stays admissible on a cheap price, and the corpus's deficit cannot be evidence for it. Two failures are recorded with the result: the strict-filter version of the claim is false without the filter hypothesis (keeping [0,0] hides nothing and prints a doublet), and a native_decide attempt at the exhaustive check exhausted memory, so the bo…
+  * artifacts: `analysis/lane_766_silent_bound.json`
+* **EXP-679-DELETION-COUNT** [pass] Does the deletion mechanism have a counting law, or only the sign that EXP-670 measured on plants?
+  * method: adjCount counts adjacent equal pairs by structural recursion; adjCount_pair splits one pair off; deletion_delta states the identity relating the triple with its middle removed to the full triple and the three pairwise indicators. Proved by rewriting the three structural lemmas and case-splitting the equalities.
+  * result: The law exists and it is an identity, not an inequality: count(a c t) + [a=b] + [b=c] = count(a b c t) + [a=c]. Read left to right it says what the deletion buys, right to left what it costs, and it contains EXP-670's measured sign as the special case of a stream that carried no doublet. The corollary that needed a hypothesis the file could not cheaply discharge was deleted rather than weakened.
+  * artifacts: `lean/lp2/LP2/Deletion.lean`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

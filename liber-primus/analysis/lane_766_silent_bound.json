@@ -1,0 +1,26 @@
+{
+ "streams_enumerated": 1092,
+ "strict_streams": 189,
+ "max_len": 6,
+ "alphabet": 3,
+ "threshold": 2,
+ "violations": [],
+ "violation_count": 0,
+ "tightest": {
+  "stream": [
+   0
+  ],
+  "kept": [
+   0
+  ],
+  "hidden": 0,
+  "doublets": 0
+ },
+ "corpus": {
+  "doublets": 86,
+  "adjacencies": 12955,
+  "hidden_symbols_required": 86,
+  "hidden_fraction_required": 0.00663836356619066
+ },
+ "verdict": "no counterexample among 189 strict streams: a printed doublet always costs at least one hidden symbol, so the corpus's 86 doublets require at least 86 hidden symbols (0.664 % of adjacencies). The silent class survives on that price, and the corpus's deficit cannot be evidence for it."
+}

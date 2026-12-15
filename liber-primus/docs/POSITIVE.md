@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 563 claims, 462 experiments.
+Records: 566 claims, 465 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4143,6 +4143,38 @@ is withdrawn as a default on usability grounds, while the throughput plateau it 
 
 - reproduces: `analysis/check_cpu_budget.py`, `AGENTS.md`, `analysis/preflight.sh`
 - boundary: Why established. The behaviour is code with three verified cases - allow four, refuse twelve, allow two - and it runs in the preflight as a standing check rather than as advice in a document. What it corrects is a category error this project made twice in one day: a throughput measurement was treated as a permission. What it does not do: it cannot stop a run that is already inside the budget from being heavy, and it deliberately never kills a process, because stopping work is a decision rather than a check. related: EXP-676, docs/DEVICE-MATRIX.md (the same lesson applied per device).
+
+**K-INST-324** · `established`
+
+A certificate against LP2 has content only when the key is constrained: with a free key every 12
+956-rune stream is compatible (any_plaintext_fits_corpus), so checkPeriodic fixes the period, is
+proved sound and complete, and decides the question the construction actually poses. Its first
+decided result is a negative on the real corpus - the identity reading under the C20 tier-1
+cycle does not reproduce the printed stream.
+
+- reproduces: `lean/lp2/LP2/Periodic.lean`, `lean/lp2/AXIOMS.txt`, `lean/lp2/README.md`
+- boundary: Why established. Both directions are theorems, the corpus instance is computed by the kernel over all 12 956 runes, and the vacuity of the unconstrained form is a proved statement rather than a caveat. Why bounded by what is owed: the tier-1 witness (1 881 runes plus the recovered key stream) is not embedded yet, so the checker's power on a genuine positive is argued from its completeness proof rather than exhibited. related: EXP-677, K-INST-320.
+
+**K-INST-325** · `established`
+
+V-SILENT cannot be excluded by its printed alphabet but can be priced: a printed doublet
+requires at least one hidden symbol between its halves, so LP2's 86 doublets require at least 86
+hidden symbols - 0.664 % of the 12 955 adjacencies and 86 key advances that print nothing. The
+bound held over all 189 strict streams of length up to six on a three-symbol cipher alphabet,
+with the minimal witness and the accounting proved in Lean.
+
+- reproduces: `lean/lp2/LP2/Silent.lean`, `analysis/lane_766_silent_bound.py`, `analysis/lane_766_silent_bound.json`
+- boundary: Why established. The mechanism is proved on the smallest witness and the accounting identity is proved in general; the bound itself is exhaustive over short streams rather than proved for all lengths, and that difference is stated. What it buys: the silent class survives on a cheap price, and the corpus's deficit cannot be adduced as evidence for it - the opposite of the reading that motivated looking at silence. What it does not buy: any exclusion, and any statement about longer streams beyond what the exhaustive check covers. related: EXP-678, K-INST-319, K-INST-317.
+
+**K-INST-326** · `established`
+
+Deletion has a counting law, not only a sign: count(a c t) + [a=b] + [b=c] = count(a b c t) +
+[a=c]. A deletion adds exactly one doublet when the surviving neighbours are equal and removes
+the two pairs it destroys, so EXP-670's measured excess is the special case of a stream that
+carried none.
+
+- reproduces: `lean/lp2/LP2/Deletion.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-AUDIT.md`
+- boundary: Why established. adjCount is structural, its pair-splitting lemma is rfl on both cases, and the identity is proved by rewriting and case analysis - kernel-only modulo propext. Why it matters beyond bookkeeping: the count is what turns 'deletion manufactures doublets' from a measured sign into arithmetic a reader can apply to any stream, including the corpus's own 86 in 12 955. The corollary that needed a hypothesis the file could not discharge was deleted rather than weakened. related: EXP-679, K-INST-317, EXP-670.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

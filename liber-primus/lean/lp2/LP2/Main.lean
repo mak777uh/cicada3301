@@ -27,6 +27,8 @@ import LP2.StrictOuter
 import LP2.Certificate
 import LP2.Deletion
 import LP2.SampleBound
+import LP2.Periodic
+import LP2.Silent
 
 namespace LP2
 
@@ -99,4 +101,13 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 #print axioms keyFor_length
 #print axioms key_for_plain
 #print axioms cnt_map_of_injective
+#print axioms adjCount_pair
+#print axioms deletion_delta
+#print axioms checkPeriodic_sound
+#print axioms checkPeriodic_complete
+#print axioms cycleSymbol_period
+#print axioms silentPrint_accounts
+#print axioms silentPrint_all_kept
+#print axioms silentPrint_all_kept_stream
+#print axioms silent_one_hidden_joins
 end LP2

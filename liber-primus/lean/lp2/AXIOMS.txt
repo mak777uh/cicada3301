@@ -1,4 +1,7 @@
+LP2.adjCount_pair : none
 LP2.any_plaintext_fits_corpus : Classical.choice, Quot.sound, corpus_all_lt._native.native_decide.ax_1_1, corpus_len._native.native_decide.ax_1_1, propext
+LP2.checkPeriodic_complete : Classical.choice, Quot.sound, propext
+LP2.checkPeriodic_sound : Classical.choice, Quot.sound, propext
 LP2.checkSolution_complete : Classical.choice, Quot.sound, propext
 LP2.checkSolution_sound : propext
 LP2.checkTriple_complete : propext
@@ -11,11 +14,13 @@ LP2.corpus_has_doublet : Classical.choice, Quot.sound, corpus_has_doublet._nativ
 LP2.corpus_is_thirty_five_times_short : none
 LP2.corpus_len : Classical.choice, Quot.sound, corpus_len._native.native_decide.ax_1_1, propext
 LP2.corpus_not_noAdj : Classical.choice, Quot.sound, corpus_has_doublet._native.native_decide.ax_1_1, propext
+LP2.cycleSymbol_period : propext
 LP2.dec_enc : Quot.sound, propext
 LP2.dec_of_enc : Quot.sound, propext
 LP2.delete_middle_conserves : Quot.sound, propext
 LP2.delete_middle_creates : Quot.sound, propext
 LP2.delete_middle_creates_iff : Quot.sound, propext
+LP2.deletion_delta : Quot.sound, propext
 LP2.diff_shift_invariant : Quot.sound, propext
 LP2.emit_ne : propext
 LP2.enc_keyFor : Quot.sound, propext
@@ -32,6 +37,10 @@ LP2.lag2_between_464600_and_464700 : none
 LP2.lag2_needs_more_for_five_sigma : none
 LP2.lag2_needs_more_than_the_book : none
 LP2.not_in_range : propext
+LP2.silentPrint_accounts : Quot.sound, propext
+LP2.silentPrint_all_kept : propext
+LP2.silentPrint_all_kept_stream : propext
+LP2.silent_one_hidden_joins : propext
 LP2.skipVal_shift_29 : skipVal_shift_29._native.native_decide.ax_1_1
 LP2.strictPrint_ne_of_doublet : propext
 LP2.strictPrint_noAdj : propext
