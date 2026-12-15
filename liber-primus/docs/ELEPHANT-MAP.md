@@ -93,6 +93,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E80 | one degree of freedom for s; lower-tail p for two max-z statistics; boundary doublets; per-rune counts; the missing bigram | 0.812884 = 0.807487/(1 - r); equal-match max z 2.124 with lower-tail p 0.005 (permutation arm 0.015) and contingency max z 8.316 with p 0.79; 0 doublets at 54 boundaries; per-rune chi2 27.7 on 28 df; the only absent adjacent bigram is BB; solved pages 2.771 % against the block's 0.664 % | page-aware filtered iid with the corpus's own page lengths, and a page-local permutation that fixes the monogram | statistics | any claim that the former fire count measured s independently; the audit's contingency hyper-flatness; a per-page restart of the repair; a rune-specific suppression |
 | E81 | 18 generator families x 2 index maps x both signs, read through the repaired decoder | 72 variants, 0 reads, best -4.7220 per rune against a read bar of -3.2 and a noise level of -4.41 | each family's own keystream applied to real plaintext must recover at rank 1 of 20 before its negative counts; 19 random keystreams per batch | statistics | base-29 Champernowne and Copeland-Erdos as keystreams; pi, e, phi, sqrt(2), sqrt(3), ln(2) in base 29; rule 30 as a symbol stream; xorshift32, KISS99, MWC1616; RC4 with six short keys and a 768-byte drop |
 | E82 | the parable's sentence sums recomputed from the canonical runes, then 15 documented integers x 6 derivations as keystreams through the repaired decoder | title 761 (17 runes), label 449, sentences 1259 / 1031 / 1229, product 1 595 277 641 - all five sums prime; read: best screen -4.6532, full -4.7237, 0 of 90 streams read | each stream's own plant must recover real plaintext at rank 1 of 20 before its negative counts (all 90 did); bars from lane_858: genuine read -2.89, noise -4.41 | statistics | 761, 1259, 1031, 1229, their sum, their product and its reversal as PRNG seeds, decimal digits, base-29 digits or cumulated steps |
+| E83 | the pass rate of the p < 26 gate for a true key, on English-in-runes plants, as a function of passage length | 0 whole passes at 600 runes; 0.278 reaching 48; median death at rune 23; 46.2 % dead by rune 20; length sweep 0.277 (38) / 0.280 (48) / 0.087 (100) / 0.000 (300, 600). Latin control 200 of 200 | the same protocol with a Latin-alphabet plant, which the gate cannot fire on, and the auditor's independent run (70/1000 whole, 317/1000 to 48) | instrument | treating any negative from a p < 26 screen as evidence about a key, for any passage longer than about a hundred runes |
 
 ## The surviving families, and which rows bear on each
 
@@ -189,14 +190,15 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E80** (statistics): put a lower-tail p beside every max z the view reports, and read the two anomalous arms at higher draw counts
 - **E81** (statistics): price the two remaining families only after the five whole-book read families are re-read (P19)
 - **E82** (statistics): re-read the thirteen arithmetic sequences of E42 with the repaired decoder (P19), since they share the voided gate
+- **E83** (instrument): carry the length-dependent pass rate in the brief, so no future reader quotes 'power 0' as if the screen were noise
 
 ## Rows that are about the instruments, not the cipher
 
-Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-43), E32 (K-STAT-43), E33 (K-INST-371), E34 (K-INST-378), E37 (-), E40 (K-INST-377), E41 (K-INST-378), E54 (K-INST-385), E55 (K-INST-386), E56 (K-INST-387), E58 (K-INST-388), E60 (K-INST-389), E61 (K-INST-390), E79 (K-STAT-68).
+Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-43), E32 (K-STAT-43), E33 (K-INST-371), E34 (K-INST-378), E37 (-), E40 (K-INST-377), E41 (K-INST-378), E54 (K-INST-385), E55 (K-INST-386), E56 (K-INST-387), E58 (K-INST-388), E60 (K-INST-389), E61 (K-INST-390), E79 (K-STAT-68), E83 (K-STAT-75).
 
 ## Debt: experiments recorded since 2026-12-15 with no row
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 81 observations, 89 claims cited, 20 instruments, 28 experiments exempt with a written reason.
+Rows: 82 observations, 93 claims cited, 21 instruments, 28 experiments exempt with a written reason.
 

@@ -35,6 +35,7 @@ TITLES = {
     "A1": "Audit 1 - 2026-12-10, five findings, all five accepted",
     "A2": "Audit 2 - 2026-12-16, four findings, one of which took a claim away",
     "A3": "Audit 3 - 2026-12-17, F1-F8, the instrument audit",
+    "A4": "Audit 4 - 2026-12-17, the same defect found independently, plus two self-corrections by the auditor",
 }
 VERDICT_ORDER = ["confirmed", "partly", "refuted", "executed", "accepted", "open"]
 

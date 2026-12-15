@@ -1,0 +1,84 @@
+{
+ "draws": 1000,
+ "len": 600,
+ "drift": 520,
+ "lanes": {
+  "lane_836_cap3": {
+   "whole_pass": 0,
+   "whole_pass_rate": 0.0,
+   "reach_48": 278,
+   "reach_48_rate": 0.278,
+   "stop_median": 23,
+   "stop_mean": 37.6,
+   "stop_le_20": 462,
+   "stop_le_20_rate": 0.462,
+   "forbidden_share_mean": 0.0354,
+   "auditor": {
+    "whole_pass": 70,
+    "of": 1000,
+    "reach_48": 317,
+    "half_by_rune_20": true
+   }
+  },
+  "lane_816_cap2": {
+   "whole_pass": 0,
+   "whole_pass_rate": 0.0,
+   "reach_48": 0,
+   "reach_48_rate": 0.0,
+   "stop_median": -1
+  }
+ },
+ "latin_contrast": {
+  "draws": 200,
+  "whole_pass": 200,
+  "note": "the plant every lane in this tree actually used: 26 symbols, so the gate never fires"
+ },
+ "sentence": {
+  "text": "WELCOMEPILGRIMTOTHEGREATJOURNEYTOWARDTHEENDOFALLTHNGS",
+  "runes": 48,
+  "forbidden_runes": [
+   20,
+   28
+  ],
+  "old_gate": {
+   "finite": false,
+   "stop": 20
+  },
+  "repaired_decoder": {
+   "finite": true,
+   "score_per_rune": -2.821
+  }
+ },
+ "by_length": {
+  "38": {
+   "draws": 300,
+   "whole_pass": 83,
+   "whole_pass_rate": 0.277
+  },
+  "48": {
+   "draws": 300,
+   "whole_pass": 84,
+   "whole_pass_rate": 0.28
+  },
+  "100": {
+   "draws": 300,
+   "whole_pass": 26,
+   "whole_pass_rate": 0.087
+  },
+  "300": {
+   "draws": 300,
+   "whole_pass": 0,
+   "whole_pass_rate": 0.0
+  },
+  "600": {
+   "draws": 300,
+   "whole_pass": 0,
+   "whole_pass_rate": 0.0
+  }
+ },
+ "verdict": {
+  "effective_power_of_the_old_gate": 0.0,
+  "reading": "a family of N keys screened by this gate loses a true member with probability 1.000 per candidate, so its negative means 'this gate did not pass it', not 'this key is not it'",
+  "correction_to_K_STAT_68": "K-STAT-68 said 'no power'; measured power is 0.00 whole-pass and 0.28 to 48 runes, which is worse than noise for our purpose - the gate is biased against the truth"
+ }
+}

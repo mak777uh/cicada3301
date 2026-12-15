@@ -4,23 +4,29 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **686** — bounded 147, established 414, open 51, superseded 68, unverified 6
+claims: **690** — bounded 147, established 417, open 52, superseded 68, unverified 6
 
-experiments: **572**
+experiments: **573**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 8 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-COR-06 — analysis/lane_199_parable_arithmetic.py (changed)
-* K-STR-05 — analysis/lane_199_parable_arithmetic.py (changed)
+* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-396 — analysis/audit-register.jsonl (changed)
+* K-EXT-25 — analysis/audit-register.jsonl (changed)
+* K-EXT-26 — analysis/audit-register.jsonl (changed)
+* K-EXT-27 — analysis/audit-register.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -477,6 +483,8 @@ Drifted:
   * machine-rendered, no text layer; page masters available locally; recovery of the *source* (PS/TeX/PDF) is the highest-value external door
 * **K-EXT-06**: Cicada's own signed messages (key `7A35090F`)
   * the only channel through which a true external pad could be published
+* **K-EXT-27**: The auditor's payload-as-key-material experiment cannot be verified here: the 256-byte block is not transcribed in this tree
+  * They ran 6 656 checks (32 variants of the disputed bytes x two SHA-256 expansions x both signs x page starts) and report no convincing read, with their own caveats: no key skips assumed, the key starting at the page boundary. It cannot be reproduced here because the block is a page image and this tree has never transcribed its bytes; `lane_256` tested the payload only as a *cyclic* key through its lag fingerprint, which is a different derivation. So this is external work, unverified, and the gap it exposes is ours: without the bytes there is no way to test any derivation from them. `P23-PAYLO…
 * **K-GEN-02**: glibc, other state-generation conventions
   * 0 % · —
 * **K-GEN-08**: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
@@ -1073,6 +1081,9 @@ Drifted:
 * **K-STAT-74** [bounded]: The documented integers read nothing as key material, and neither do the parable's own numbers: 90 derivations, 0 reads, every plant certified
   * `E46` reported 71 candidates and 0 survivors, but it read through `lane_829`, which inherits `lane_816`'s `p < 26` gate and its Latin-order model - the defect of `K-STAT-68` - so the negative was measured by a decoder with no power against the corpus, and its list did not carry the parable's numbers at all (3301, 509, 503, 845145127, 1033, 761, 167, 2 143 909 608 and the puzzle years). Re-read here with `lane_859`'s repaired decoder: 15 integers (the title's 761, the three sentence sums 1259/1031/1229, their sum 3519, their product 1 595 277 641, its reversal 1 467 725 951, the label's 449, p…
   * evidence: `analysis/lane_862_instar_numbers.py`*, `analysis/lane_862_instar_numbers.json`*
+* **K-STAT-75** [established]: The old gate's pass rate for a true key was 0.28 on a one-sentence passage, 0.087 at 100 runes and 0 at 300 or more: biased against the truth, not noisy
+  * An external auditor ran this experiment independently and published 70 whole passes in 1000, half the failures by rune 20, and 317 of 1000 fragments reaching 48 runes. Reproduced here on this tree's instruments (`lane_863`): 1000 plants of English-in-runes, 3.54 % forbidden values by construction, enciphered under a known keystream with the repair and fed back to `lane_836`'s cap-3 drift DP - 0 whole passes at 600 runes, 0.278 reaching 48 runes, median death at rune 23, 46.2 % dead by rune 20, which is the auditor's 'half by rune 20' and their 0.317. The length sweep explains why two honest m…
+  * evidence: `analysis/lane_863_gate_pass_rate.py`*, `analysis/lane_863_gate_pass_rate.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -2504,6 +2515,15 @@ Drifted:
 * **K-EXT-24** [established]: The parable's own arithmetic is verified from our transcription: the title sums to 761 and the three sentences to 1259, 1031 and 1229, five primes whose product is 1 595 277 641
   * The claim reached this project from the Uncovering Cicada wiki and is recorded as external data with its check rather than with its URL. Recomputed from `data/krisyotam_runes.txt` alone, with Gematria Primus prime values and the sentence rule of `K-COR-12` (a line break splits a word and carries no marker, so the printed lines are an artefact of layout): THE INSTAR EMERGENCE = 761 over 17 runes; PARABLE = 449, which the sentence sums exclude and which is why a naive sum of the first printed line reads 1708; sentence 1 LICE THE INSTAR TUNNELNG TO THE SURFACE = 1259; sentence 2 WE MUST SHED OUR…
   * evidence: `analysis/lane_862_instar_numbers.py`*, `analysis/lane_862_instar_numbers.json`*
+* **K-EXT-25** [established]: The gate defect was found independently by a fourth external reader, and their numbers reproduce here
+  * Recorded as external data with the check rather than with a link: their 70 whole passes in 1000, their 'half by rune 20' and their 317 of 1000 reaching 48 runes all reappear in `K-STAT-75`'s measurement (0.28 to 48, 46.2 % dead by 20, median 23), with the length dependence made explicit. That two readers who never shared code reached the same diagnosis - the alphabet, not the key - is the strongest form of corroboration this project has had for a defect in its own instrument.
+  * evidence: `analysis/lane_863_gate_pass_rate.json`*, `analysis/audit-register.jsonl`*
+* **K-EXT-26** [established]: The auditor withdrew their own HMAC negative: it was run in a 26-letter representation, so HMAC keys remain untested on the corpus's real alphabet
+  * A self-correction, recorded because it changes a status rather than adding a fact. Their earlier HMAC search used `A=0..Z=25` for the plaintext, which is the same mismatch `K-STAT-68` names, so its negative measured an artificial representation and does not exclude those keys for Gematria runes. `P17-HMAC` is therefore open on both sides: our own hash screen (`E71`) reads through the gated decoder and is void as a negative (`P19`), and the auditor's independent search is void for the representation. The protocol in `P17` stands; what is missing is a run in the corpus's own alphabet.
+  * evidence: `analysis/audit-register.jsonl`*, `analysis/lane_858_alphabet_power.json`*
+* **K-EXT-27** [open]: The auditor's payload-as-key-material experiment cannot be verified here: the 256-byte block is not transcribed in this tree
+  * They ran 6 656 checks (32 variants of the disputed bytes x two SHA-256 expansions x both signs x page starts) and report no convincing read, with their own caveats: no key skips assumed, the key starting at the page boundary. It cannot be reproduced here because the block is a page image and this tree has never transcribed its bytes; `lane_256` tested the payload only as a *cyclic* key through its lag fingerprint, which is a different derivation. So this is external work, unverified, and the gap it exposes is ours: without the bytes there is no way to test any derivation from them. `P23-PAYLO…
+  * evidence: `analysis/lane_256_payload_period.py`*, `analysis/audit-register.jsonl`*
 
 ### 10. Unknowns that gate everything else
 
@@ -5001,6 +5021,10 @@ Drifted:
   * method: the parable's sentence sums and the title's sum recomputed from the canonical runes under the sentence rule; then 15 documented integers x 6 derivations (MT19937, xorshift32, KISS99, decimal digits, base-29 digits, digits as cumulated steps), each read through lane_859's repaired decoder with its own plant behind it
   * result: arithmetic reproduces exactly: title 761, label 449, sentences 1259/1031/1229, product 1595277641 (wiki: 1595277641), reversal 1467725951. All five numbers are prime; the product is their product and therefore composite. Read: best screen -4.6532 per rune, full read -4.7237, against a genuine read at -2.89 and a read bar of -3.2; every one of the 90 plants recovers at rank 1 of 20.
   * artifacts: `analysis/lane_862_instar_numbers.py`, `analysis/lane_862_instar_numbers.json`
+* **EXP-789-GATE-PASS-RATE** [pass] What pass rate did the p < 26 gate give a true key on realistic runic plaintext, and how does it depend on length?
+  * method: 1000 plants of English-in-runes enciphered under a known keystream with the repair, the same keystream fed back to lane_836's cap-3 drift DP and to lane_816's cap-2 decoder; a Latin-alphabet control; the auditor's own sentence; and a length sweep at 38/48/100/300/600 runes, 300 draws each
+  * result: cap-3 gate: whole pass 0 of 1000 at 600 runes, 27.8 % reaching 48, median death at rune 23, 46.2 % dead by rune 20. Length sweep: {'38': 0.277, '48': 0.28, '100': 0.087, '300': 0.0, '600': 0.0}. Latin control: 200 of 200 whole. The auditor's sentence dies at rune 20 on a forbidden EA and reads at -2.821 per rune under the repaired decoder.
+  * artifacts: `analysis/lane_863_gate_pass_rate.py`, `analysis/lane_863_gate_pass_rate.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

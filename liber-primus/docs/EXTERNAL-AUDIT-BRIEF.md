@@ -217,7 +217,10 @@ External OTP (information-theoretically indistinguishable from a derived key), a
   runes (plant: 54). Six lanes are built on that decoder (841 keytexts, 847 quagmires, 848 alphabet integers, 850 clock, 851 clock null, 852
   hash keys) and their plants were built from `letters(...)`, i.e. in an alphabet the book does not have. A matched rune-space model separates
   the same plaintext from noise by **1.86 nats per rune**, and with the gate opened the true key ranks 1 of 201 (`lane_858`, `lane_859`).
-  **A plant must be built in the alphabet the corpus actually uses.**
+  **A plant must be built in the alphabet the corpus actually uses.** The gate's pass rate for a *true* key is length-dependent and was
+  measured (`K-STAT-75`): **0.28** on a one-sentence passage, **0.087** at 100 runes, **0.000** at 300 and above; median death at rune 23,
+  46 % dead by rune 20. It is biased against the truth rather than noisy, so a negative from such a screen means "this gate did not pass
+  it", never "this key is not it".
 - **Unnamed transition states** (`K-INST-396`). `skip_by_two` — a rejection that burns two draws — reproduces the corpus's doublet rate and is
   named nowhere: the string occurs **0** times in `map-ledger.jsonl`, `elephant.jsonl` and `plan-by-impact.jsonl`. Every negative whose
   legality rule assumes one key advance per position is therefore a statement about one corner of the transition space.

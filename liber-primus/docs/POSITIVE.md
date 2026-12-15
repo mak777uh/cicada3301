@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 686 claims, 572 experiments.
+Records: 690 claims, 573 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1275,6 +1275,14 @@ The documented integers read nothing as key material, and neither do the parable
 
 - reproduces: `analysis/lane_862_instar_numbers.py`, `analysis/lane_862_instar_numbers.json`
 - boundary: `E46` reported 71 candidates and 0 survivors, but it read through `lane_829`, which inherits `lane_816`'s `p < 26` gate and its Latin-order model - the defect of `K-STAT-68` - so the negative was measured by a decoder with no power against the corpus, and its list did not carry the parable's numbers at all (3301, 509, 503, 845145127, 1033, 761, 167, 2 143 909 608 and the puzzle years). Re-read here with `lane_859`'s repaired decoder: 15 integers (the title's 761, the three sentence sums 1259/1031/1229, their sum 3519, their product 1 595 277 641, its reversal 1 467 725 951, the label's 449, plus 3301, 509, 503, 845145127, 1033, 167, 2 143 909 608) x 6 derivations (MT19937, xorshift32, KISS99, decimal digits, base-29 digits, digits as cumulated steps) = 90 streams. Best screen -4.6532 per rune, full read -4.7237, against a genuine read at about -2.89 and noise at -4.41; no stream reads. Every candidate's own plant recovers at rank 1 of 20, so the negative has power this time.
+
+**K-STAT-75** · `established`
+
+The old gate's pass rate for a true key was 0.28 on a one-sentence passage, 0.087 at 100 runes
+and 0 at 300 or more: biased against the truth, not noisy
+
+- reproduces: `analysis/lane_863_gate_pass_rate.py`, `analysis/lane_863_gate_pass_rate.json`
+- boundary: An external auditor ran this experiment independently and published 70 whole passes in 1000, half the failures by rune 20, and 317 of 1000 fragments reaching 48 runes. Reproduced here on this tree's instruments (`lane_863`): 1000 plants of English-in-runes, 3.54 % forbidden values by construction, enciphered under a known keystream with the repair and fed back to `lane_836`'s cap-3 drift DP - 0 whole passes at 600 runes, 0.278 reaching 48 runes, median death at rune 23, 46.2 % dead by rune 20, which is the auditor's 'half by rune 20' and their 0.317. The length sweep explains why two honest measurements gave different numbers: 0.277 at 38 runes, 0.280 at 48, 0.087 at 100, 0.000 at 300 and 600 (300 draws each). The Latin control passes 200 of 200, which is the plant every lane in this tree used and the reason the defect never showed. So `K-STAT-68`'s 'no power' is directionally right and quantitatively wrong: the gate is biased against the true key with a rate that depends on the passage length, and a negative from it means 'this gate did not pass it', never 'this key is not it'.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5398,6 +5406,22 @@ three sentences to 1259, 1031 and 1229, five primes whose product is 1 595 277 6
 
 - reproduces: `analysis/lane_862_instar_numbers.py`, `analysis/lane_862_instar_numbers.json`
 - boundary: The claim reached this project from the Uncovering Cicada wiki and is recorded as external data with its check rather than with its URL. Recomputed from `data/krisyotam_runes.txt` alone, with Gematria Primus prime values and the sentence rule of `K-COR-12` (a line break splits a word and carries no marker, so the printed lines are an artefact of layout): THE INSTAR EMERGENCE = 761 over 17 runes; PARABLE = 449, which the sentence sums exclude and which is why a naive sum of the first printed line reads 1708; sentence 1 LICE THE INSTAR TUNNELNG TO THE SURFACE = 1259; sentence 2 WE MUST SHED OUR OWN CIRCUMFERENCES = 1031; sentence 3 FIND THE DIVUINITY WITHIN AND EMERGE = 1229; product 9 = 1 595 277 641, matching the wiki. All five are prime - probability about 6.6e-5 if the word choices were not engineered - and the product is composite by construction, while its decimal reversal 1 467 725 951 is prime. `lane_199`'s docstring said the product was prime and `lane_862` corrects it.
+
+**K-EXT-25** · `established`
+
+The gate defect was found independently by a fourth external reader, and their numbers reproduce
+here
+
+- reproduces: `analysis/lane_863_gate_pass_rate.json`, `analysis/audit-register.jsonl`
+- boundary: Recorded as external data with the check rather than with a link: their 70 whole passes in 1000, their 'half by rune 20' and their 317 of 1000 reaching 48 runes all reappear in `K-STAT-75`'s measurement (0.28 to 48, 46.2 % dead by 20, median 23), with the length dependence made explicit. That two readers who never shared code reached the same diagnosis - the alphabet, not the key - is the strongest form of corroboration this project has had for a defect in its own instrument.
+
+**K-EXT-26** · `established`
+
+The auditor withdrew their own HMAC negative: it was run in a 26-letter representation, so HMAC
+keys remain untested on the corpus's real alphabet
+
+- reproduces: `analysis/audit-register.jsonl`, `analysis/lane_858_alphabet_power.json`
+- boundary: A self-correction, recorded because it changes a status rather than adding a fact. Their earlier HMAC search used `A=0..Z=25` for the plaintext, which is the same mismatch `K-STAT-68` names, so its negative measured an artificial representation and does not exclude those keys for Gematria runes. `P17-HMAC` is therefore open on both sides: our own hash screen (`E71`) reads through the gated decoder and is void as a negative (`P19`), and the auditor's independent search is void for the representation. The protocol in `P17` stands; what is missing is a run in the corpus's own alphabet.
 
 ## audit flags
 

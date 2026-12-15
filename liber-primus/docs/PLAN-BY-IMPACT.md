@@ -15,12 +15,13 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 7 | `P20-LOWER-TAIL-GATE` | 1.5 | 2.00 | no | estimate |
 | 8 | `P21-FRONTDOOR-STALENESS` | 1.5 | 1.33 | no | estimate |
 | 9 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 | maybe | estimate |
-| 10 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
-| 11 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
-| 12 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 13 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 14 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 15 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 10 | `P23-PAYLOAD-BYTES` | 3.0 | 1.00 | maybe | estimate |
+| 11 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
+| 12 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
+| 13 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 14 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 15 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 16 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -43,6 +44,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | `P14-CHAIN` | 1.0 | 3.00 |
 | `P15-OLP` | 0.5 | 2.00 |
 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 |
+| `P23-PAYLOAD-BYTES` | 3.0 | 1.00 |
 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 |
 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 |
 | `P10-GPU` | 12.0 | 0.17 |
@@ -72,6 +74,7 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P18-AUTOKEY-BEAM` | 3.0 h | Decode the audit's plant with beam 10^3 and 10^4 and report recovery; if 10^4 does not recover it, the lane is not worth its hours. 20 min. |
 | `P22-JAVA-LCG-SELFREF` | 3.0 h | run the LCG family alone (three constants, no string hash) through lane_859's decoder with its own plant. 30 min. |
+| `P23-PAYLOAD-BYTES` | 3.0 h | transcribe the first 32 bytes, publish them with the image crop, and check the reading against the site's own published table if one exists. 40 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P19-ALPHABET-RE-READ` | 5.0 h | re-read the quagmire family (98 alphabets x 104 keys) with the repaired decoder and its own plant; if the plant certifies and nothing reads, the family is closed honestly. 25 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
@@ -220,7 +223,22 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_856_audit2.json`, `analysis/lane_853_autokey.py`, `analysis/lane_855_tail_groundtruth.py`
 
-## 10. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
+## 10. Transcribe the 256-byte block from the page image, then test derivations from it with the repaired decoder
+
+**What it buys.** Every claim about the payload's role in this tree rests on its lag fingerprint (`lane_256`) because its bytes were never transcribed; a fourth auditor's 6 656-check experiment on hash expansions of it therefore cannot be checked here. Without the bytes, no derivation from the payload - hash expansion, seed, alphabet, code table - is testable at all.
+
+**Cost.** 3.0 h — two readings of the page image by different people, cross-checked byte by byte, then one lane through the certified decoder
+
+**The probe that decides it** (pending). transcribe the first 32 bytes, publish them with the image crop, and check the reading against the site's own published table if one exists. 40 min.
+
+**How it gets cheaper.**
+- read the image twice independently and record every disputed byte rather than a verdict
+- reuse the auditor's 32 variants as the disputed-byte set
+- test expansions with lane_859.score_batch
+
+**Evidence it rests on.** `analysis/lane_256_payload_period.py`, `analysis/audit-register.jsonl`
+
+## 11. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
 
 **What it buys.** The third audit names both and neither is a small addition to an existing lane: the LCG needs the exact three-way combination Java uses and the string hash needs a seed pack assembled from the book's own text, gematria sums, the onion address, the PGP fingerprint and the koan phrases. Recording them as priced work rather than as a half-built sweep is the discipline two audits were spent learning.
 
@@ -234,7 +252,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_861_new_families.py`, `analysis/audit-register.jsonl`
 
-## 11. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
+## 12. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
 
 **What it buys.** K-STAT-68 shows the clock, quagmire, alphabet-integer and hash screens (and the keytext screen, already re-read and still empty) measured a decoder that returns -inf on its own true key. Their negatives are therefore not negatives. The repair exists and is certified (lane_859: plant rank 1 of 61), so what is owed is compute: the same families through lane_859.score_batch with plants rebuilt from solved-page runes rather than from letters().
 
@@ -249,7 +267,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_858_alphabet_power.json`, `analysis/lane_859_repaired_read.json`, `analysis/audit-register.jsonl`
 
-## 12. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 13. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -262,7 +280,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 13. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 14. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -275,7 +293,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 14. A GPU pass over the keystream spaces, if a device is ever attached
+## 15. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -292,7 +310,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 15. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 16. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

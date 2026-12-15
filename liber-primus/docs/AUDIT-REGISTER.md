@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**41 claims from 3 audits.** confirmed 33, partly 3, refuted 2, executed 2, accepted 1. By state: 32 closed, 9 open.
+**47 claims from 4 audits.** confirmed 38, partly 3, refuted 2, executed 2, accepted 1. By state: 34 closed, 13 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -65,6 +65,17 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A3-30 | xorshift32, KISS and MWC are not enumerated | **confirmed** | K-STAT-73: xorshift32 -4.7406, kiss99 -4.7496, mwc1616 -4.7433, plants rank 1 | lane_861 |
 | A3-31 | Java's 48-bit LCG with String.hashCode and a self-referential seed pack are not enumerated | **confirmed** | neither is a small addition to lane_861, and a half-built sweep is the negative this tree spent two audits learning not to publish | priced, not run: P22 |
 | A3-32 | the elephant layer regressed relative to round18/L7 and the shortest path is instrument repair (F1 -> F3 -> F2), not a new sweep | **confirmed** | F1, F3, F2-07, F2-09 all confirmed by computation or by counting occurrences in the tree; the six-lane blast radius is real | the plan's first row is the instrument, not an enumeration |
+
+## Audit 4 - 2026-12-17, the same defect found independently, plus two self-corrections by the auditor
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A4-01 | the project's filter passes a true key on realistic runic plaintext only 70 times in 1000, and 317 of 1000 reach 48 runes | **confirmed** | K-STAT-75 reproduces it: 0.278 to 48 runes, 46.2 % dead by rune 20, median death 23, and a length sweep 0.28 at 48 runes falling to 0 at 300 | lane_863 |
+| A4-02 | the cause is the 0-25 plaintext gate, since 26/27/28 are the real runes Y, IA and EA | **confirmed** | K-STAT-68: 4.58 % of genuine plaintext is forbidden; the auditor's own sentence dies at rune 20 on an EA and reads at -2.821 under the repaired decoder | already recorded; the auditor's independent route corroborates it |
+| A4-03 | this puts the negatives of lane_850, lane_852 and other p < 26 screens in question for real runic plaintext | **confirmed** | K-STAT-68 and K-INST-398: eight lanes carry the gate, and E42/E46 inherit it through lane_816 | P19 prices the re-read; E46's is done |
+| A4-04 | their own earlier HMAC negative is void because it used A=0..Z=25 rather than Gematria | **confirmed** | K-EXT-26: a self-correction, which changes P17-HMAC's status from 'negative exists' to 'untested in the real alphabet' | P17-HMAC open on both sides |
+| A4-05 | the 256-byte block as key material: 6 656 checks, nothing convincing, best worse than a random-data control | **cannot verify** | K-EXT-27: the block is a page image and is not transcribed here; lane_256 tested only its lag fingerprint as a cyclic key | P23-PAYLOAD-BYTES prices the transcription so the derivation can be run |
+| A4-06 | the shortest path is to replace p < 26 with a model over all 29 runes trained on solved Liber Primus text, then re-read the families the old filter rejected | **confirmed** | the repaired decoder does exactly this (K-STAT-68, lane_859: plant rank 1 of 61, keytext family re-read), and P19 carries the remaining five families | executed in part; P19 continues it |
 
 ## What the register is for
 
