@@ -1,7 +1,7 @@
 {
  "claims": {
   "established": 376,
-  "superseded": 61,
+  "superseded": 62,
   "bounded": 140,
   "unverified": 6,
   "open": 34
@@ -76,7 +76,7 @@
   "K-STAT-20",
   "K-STAT-27",
   "K-STAT-39",
-  "K-STAT-42"
+  "K-STAT-43"
  ],
  "reopened_count": 70,
  "excluded": [

@@ -1,0 +1,47 @@
+{
+ "generator": {
+  "runes": 12956,
+  "supp": 0.807
+ },
+ "corpus": {
+  "rate": 0.00667,
+  "sigma": 0.000715
+ },
+ "arms": {
+  "suppress_only": {
+   "runes": 12956,
+   "doublet_rate": 0.00625,
+   "sigma_vs_corpus": -0.6,
+   "max_abs_lag_z": 40.76
+  },
+  "suppress_then_permute10": {
+   "runes": 12956,
+   "doublet_rate": 0.00849,
+   "sigma_vs_corpus": 2.5,
+   "max_abs_lag_z": 32.24
+  },
+  "permute10_then_suppress": {
+   "runes": 12956,
+   "doublet_rate": 0.00602,
+   "sigma_vs_corpus": -0.9,
+   "max_abs_lag_z": 41.88
+  },
+  "permute1_then_suppress": {
+   "runes": 12956,
+   "doublet_rate": 0.00587,
+   "sigma_vs_corpus": -1.1,
+   "max_abs_lag_z": 42.65
+  },
+  "mask_then_suppress": {
+   "runes": 7774,
+   "doublet_rate": 0.00592,
+   "sigma_vs_corpus": -1.1,
+   "max_abs_lag_z": 32.83
+  }
+ },
+ "verdict": {
+  "statement": "The order of operations decides whether the deficit can see disorder at all. With the permutation last, the doublet rate leaves the corpus's range at 2.5 sigma; with the permutation first and the thinning second, the same disorder is invisible: 0.00602, 0.00587 and 0.00592 against the reference's 0.00625, i.e. -0.9, -1.1, -1.1 sigma. So the exclusion I posted is a statement about the *last* operation on the printed runes, and not about the structural family in general - a construction that rearranges and then thins is untouched by every statistic this tree has.",
+  "what_it_settles": "Which exclusions the deficit actually buys: everything that happens after the thinning, and nothing that happens before it. That narrows my own claim by a large factor and moves the pre-suppression family into the space that only a key hypothesis can test.",
+  "caveat": "The permutation is block-based on one generator; a permute-then-thin construction also has to be readable to matter, which is the readability stage the other threads already impose. The point is about what the evidence can see, not about what a solver should assume."
+ }
+}

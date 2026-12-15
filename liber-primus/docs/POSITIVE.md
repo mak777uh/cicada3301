@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 617 claims, 519 experiments.
+Records: 618 claims, 520 experiments.
 
 ## 0. Recorded by experiments
 
@@ -916,18 +916,18 @@ periodic keys, and at ~3 sigma it is blind only beyond a period of about 56 symb
 - reproduces: `analysis/lane_813_ioc_blind.json`, `analysis/lane_811_repaired_periods.json`, `analysis/lane_808_repair_decode.json`
 - boundary: This corrects my own premise, recorded so the correction is not lost: the sweep of repaired periodic keys was launched as an exclusion of a class I had argued the statistics could not see, and the measurement says the statistics could see it. What the sweep then is: an independent, exhaustive confirmation for periods 1 to 4 (K-INST-369), and a delimitation of where the lag profile stops working, which is the part that matters for what to try next. Numbers: P(fire) = 0.0277 from 359 fires over 12 956 positions; the null standard deviation of the equal-pair fraction is 29 sqrt(q(1-q)/(n-p)) with q = 1/29; a 3-sigma threshold on the measured 0.686 signal gives the 56-symbol bound. Not covered: periods between that bound and the corpus length, where the test is blind and only the doublet structure remains as evidence. related: EXP-730, EXP-731, K-STAT-21, K-INST-369.
 
-**K-STAT-42** · `established`
+**K-STAT-43** · `established`
 
-LP2's doublet deficit, not its flatness, is what excludes every position-selecting or position-
-permuting construction. On a stream carrying the same suppression, a width-5 columnar read
-raises the doublet rate from 0.667 to 3.605 per cent (41.1 sigma over 12 955 pairs) and a
-stride-3 walk to 3.173 per cent (35.0 sigma), while the lag profile stays at noise (max |z| 1.82
-and 2.17 over lags 1 to 40). The block-permutation dose-response puts the tolerable loss of
-adjacency at about 12 per cent: past that the rate exceeds the corpus's 0.882 per cent ceiling
-at 3 sigma.
+The doublet deficit excludes disorder applied after the thinning and is blind to disorder
+applied before it: on one generator, suppress-then-permute gives 0.849 per cent (+2.5 sigma
+against the corpus), while permute-then-suppress, a full shuffle then suppress and a fixed-phase
+mask then suppress all sit at 0.587 to 0.602 per cent (-0.9 to -1.1 sigma), indistinguishable
+from suppress-only at 0.625 per cent. So the corpus's statistics are consistent with *any* base
+stream that was rearranged and then thinned, which is the family a puzzle ending in a
+statistical clean-up would produce.
 
-- reproduces: `analysis/lane_814_structure_power.py`, `analysis/lane_814_structure_power.json`
-- boundary: Why established. The dose-response is monotone and measured on the same generator, the two named transforms are measured in the same file, and the statistic that carries the power is identified rather than assumed - the reason is structural, since suppression is a property of adjacency and a permutation destroys adjacency. What it changes. The project's summary was that the corpus is flat everywhere and that this flatness is the evidence against structural hypotheses; the flatness has no power here, and the deficit excludes the family at 35 to 41 sigma. So the one broken symmetry does two jobs: it is the only carrier of information and the only instrument with power over the structural class. Not covered: disorder that preserves most adjacencies (below ~12 per cent loss), which this bound cannot see; whether the corpus's own per-page structure is consistent with the bound; and other generators for the same dose-response.
+- reproduces: `analysis/lane_815_order_of_operations.py`, `analysis/lane_815_order_of_operations.json`, `analysis/lane_814_structure_power.json`
+- boundary: This supersedes K-STAT-42, whose arithmetic was right and whose scope was not: the 35-to-41-sigma exclusion of columnar reads and strides holds for those transforms as the last operation on the printed runes, not for the structural family in general. The reason is the same one that made the lag profile blind in the first place - a permutation of an iid stream is an iid stream - applied to the thinning instead of to the cipher. Consequences: (a) the pre-thinning family moves into the space that only a key or hidden-state hypothesis can test, which is what the repair-aware decoder is for; (b) it explains why the deficit is the only anomaly: it is the trace of the last operation, and everything before it is invisible by construction. Not covered: constructions whose disorder is applied after the thinning and is smaller than the ~12 per cent adjacency budget (K-STAT-42's dose-response still stands for those), and any construction that is unreadable even with its hidden state, which is C17's readability stage rather than a statistical question. related: EXP-735, EXP-736, K-STAT-41.
 
 ## 2. The doublet deficit and what repairs it
 
