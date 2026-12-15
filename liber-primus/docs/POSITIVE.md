@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 705 claims, 577 experiments.
+Records: 707 claims, 577 experiments.
 
 ## 0. Recorded by experiments
 
@@ -5350,6 +5350,25 @@ half (z = +3.82) rather than the second (z = +1.36).
 
 - reproduces: `analysis/lane_751_doublet_ordering_controls.py`, `analysis/lane_751_doublet_ordering_controls.json`, `analysis/lane_752_doublet_ordering_robustness.json`, `analysis/lane_750_doublet_change_points.json`
 - boundary: What is new here and what is not. Not new: that a single global coin is excluded as a complete mechanism - K-INST-142 measured per-block doublet rates from 0.232 % to 1.004 % with chi-square 301 on 9 df, which states the same fact directly and more strongly, so the 2026-12 impact note's headline is a second statistic on an established fact, not a new exclusion. New: the ordering of the gaps, measured against four nested nulls (global coin, 10-block coin, page-fitted coin, in-place permutation) with outlier-robust and model-free statistics. What that measurement supports: a residual that is suggestive at 2.4-3.1 sigma depending on the null and disappears under the combination of honest page heterogeneity and capping, plus a first-half concentration that is more consistent with one dense region than with a book-wide regime. Not covered: rejection strength varying within a page, modulation by key or plaintext structure, and regional transcription quality. In particular the note's inference that this 'leans towards key structure rather than an output filter' is not supported by anything measured here: a page-level rate difference is equally consistent with pages carrying different content. Reopens to established if a longer stream of the same statistics is available (EXP-657 puts the requirement at about 344 doublets) or if a fixed covariate predicts the local rate with one degree of freedom.
+
+## 9. External results and what the field has already established
+
+**K-EXT-30** · `established`
+
+The blind LP1 calibration closes the standing caveat on every LP2 negative here: our screen can
+rediscover Cicada's own constructions from 60 unlabelled runes, verified by the maintainer on
+two fresh seeds
+
+- reproduces: `analysis/lane_811_repaired_periods.json`, `analysis/lane_813_ioc_blind.json`
+- boundary: On 2026-12-15 the public ledger graded our challenge entry on two fresh maintainer seeds, neither of them in our reported set: seed 16677930011475692482 and seed 2048226524169118358, window 60, 12 of 12 keys recovered with mean longest-common-subsequence 1.000, 9.6 s of a 900 s budget, and 12 of 12 again at windows 120 and 0; per class at window 60 plain shift 5/5, atbash 3/3, keyed Vigenere with the F interrupter 3/3, arithmetic keystream 1/1. Recorded as `R49-C21-BLIND-LP1` with the code at `challenges/examples/c21_blind_yao/`. The maintainer states the consequence better than we have: 'every LP2 negative in the ledger rested on pipelines that were handed the key, and the standing caveat was that nobody had shown the tooling could rediscover Cicada's own methods blind. That caveat is now closed by a committed, reproducible pipeline.' So the negatives of this tree are no longer discountable as never calibrated end to end - which is the one form of doubt that a negative can still answer, and it has been answered. What it does not do: it says nothing about a construction outside the four LP1 classes, and those are precisely what the ledger's open column contains.
+
+**K-EXT-31** · `established`
+
+Three further results were adjudicated the same day: the reach bound on lag screens, the period
+5 exhaustion, and the exclusion of the sixth root of the lag-6 map
+
+- reproduces: `analysis/lane_811_repaired_periods.json`, `analysis/lane_813_ioc_blind.json`
+- boundary: The same set of comments records three acceptances with their reasoning. (1) **The reach bound.** Our claim that the lag-family negatives cover repaired periodic keys out to about 57 symbols and are blind above it was accepted as the measured statement, with the maintainer re-deriving the arithmetic: fires at 2.77 % of positions mean phases agree over a gap p with probability (1 - 0.0277)^p, and 0.686 * (1 - 0.0277)^57 = 0.139, the 3 sigma threshold, so p =< 57 is the right order-of-magnitude reach - simultaneously a strengthening (repaired periodics up to 57 were covered all along, which no one had shown) and a ceiling. (2) **Periods 1-4 exhausted** with 732 540 keys, 0 survivors, plants decoded first, with period 5 to follow. (3) **The lag-6 map.** F(x) = (24 - 2x) mod 29 is a 28-cycle plus the fixed point 8, a 28-cycle is an odd permutation, and sign(G^6) = sign(G)^6 = +1, so no G has G^6 = F; independently, a 28-cycle under a sixth power would need a cycle of length L = 28d with gcd(L, 6) = d, and the only candidate that fits in 29 symbols is L = 28 with gcd 2, so the exclusion is doubly watertight. Recorded in their hall of fame and closed as adjudicated-confirmed, with the scope we asked for: an intermittent repair, a position- dependent step or hidden state are untouched, and no plaintext is implied either way. **What is on offer and not taken:** a credited row for the reach bound and one for the period =< 5 exhaustion, conditional on us PR-ing `lane_811_repaired_periods.py` and `lane_813_ioc_blind.py` into the public tree with their artifacts. That is a publication, so it waits for the owner of this tree to say so.
 
 ## 9. Instruments and discipline
 

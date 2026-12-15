@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **705** — bounded 151, established 426, open 52, superseded 70, unverified 6
+claims: **707** — bounded 151, established 428, open 52, superseded 70, unverified 6
 
 experiments: **577**
 
@@ -2511,6 +2511,15 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-305** [bounded]: Doublet gaps in LP2 are serially ordered beyond a constant rejection coin (Pearson ac1 +0.384, Spearman +0.270; z = +3.97 against 300 constant-coin chains, 0 reach, p = 0.0033), but the ordering residue is not established: winsorising the gaps and fitting the null per page rather than per 10-block section leave 1.9-2.4 sigma, the model-free ordinal test is not significant (49 of 84 pairs against 41.5 expected, permutation p = 0.063), and the excess sits in the first half (z = +3.82) rather than the second (z = +1.36).
   * What is new here and what is not. Not new: that a single global coin is excluded as a complete mechanism - K-INST-142 measured per-block doublet rates from 0.232 % to 1.004 % with chi-square 301 on 9 df, which states the same fact directly and more strongly, so the 2026-12 impact note's headline is a second statistic on an established fact, not a new exclusion. New: the ordering of the gaps, measured against four nested nulls (global coin, 10-block coin, page-fitted coin, in-place permutation) with outlier-robust and model-free statistics. What that measurement supports: a residual that is su…
   * evidence: `analysis/lane_751_doublet_ordering_controls.py`*, `analysis/lane_751_doublet_ordering_controls.json`*, `analysis/lane_752_doublet_ordering_robustness.json`*, `analysis/lane_750_doublet_change_points.json`*
+
+### 9. External results and what the field has already established
+
+* **K-EXT-30** [established]: The blind LP1 calibration closes the standing caveat on every LP2 negative here: our screen can rediscover Cicada's own constructions from 60 unlabelled runes, verified by the maintainer on two fresh seeds
+  * On 2026-12-15 the public ledger graded our challenge entry on two fresh maintainer seeds, neither of them in our reported set: seed 16677930011475692482 and seed 2048226524169118358, window 60, 12 of 12 keys recovered with mean longest-common-subsequence 1.000, 9.6 s of a 900 s budget, and 12 of 12 again at windows 120 and 0; per class at window 60 plain shift 5/5, atbash 3/3, keyed Vigenere with the F interrupter 3/3, arithmetic keystream 1/1. Recorded as `R49-C21-BLIND-LP1` with the code at `challenges/examples/c21_blind_yao/`. The maintainer states the consequence better than we have: 'eve…
+  * evidence: `analysis/lane_811_repaired_periods.json`*, `analysis/lane_813_ioc_blind.json`*
+* **K-EXT-31** [established]: Three further results were adjudicated the same day: the reach bound on lag screens, the period 5 exhaustion, and the exclusion of the sixth root of the lag-6 map
+  * The same set of comments records three acceptances with their reasoning. (1) **The reach bound.** Our claim that the lag-family negatives cover repaired periodic keys out to about 57 symbols and are blind above it was accepted as the measured statement, with the maintainer re-deriving the arithmetic: fires at 2.77 % of positions mean phases agree over a gap p with probability (1 - 0.0277)^p, and 0.686 * (1 - 0.0277)^57 = 0.139, the 3 sigma threshold, so p =< 57 is the right order-of-magnitude reach - simultaneously a strengthening (repaired periodics up to 57 were covered all along, which no …
+  * evidence: `analysis/lane_811_repaired_periods.json`*, `analysis/lane_813_ioc_blind.json`*
 
 ### 9. Instruments and discipline
 

@@ -189,6 +189,15 @@ Chain reading (§3.6, confirmed with χ² 801.4/784); image key hunt closed publ
 697 000 candidates, all negative); 1.24 billion decoder tests with 46/76 lanes null; a shared machine-checked ledger with distributed shards
 (`open-liber-primus`). See `docs/ELEPHANT-AUDIT-2026-12-16.md` §6a.
 
+**And the doubt that used to sit under every negative is now closed (2026-12-15, `K-EXT-30`).** Every screen in this tree was handed the key when it
+was calibrated, so a reader could always ask whether the tooling could find a construction it was not told about. The public ledger graded our blind
+entry on two maintainer seeds outside the set we had reported: 12 of 12 keys recovered from 60 unlabelled runes, mean longest-common-subsequence
+1.000, 9.6 s of a 900 s budget, and the same at windows 120 and 0, across all four LP1 method classes (shift 5/5, atbash 3/3, keyed Vigenère with
+the interrupter 3/3, arithmetic keystream 1/1), recorded as `R49-C21-BLIND-LP1`. Three further results were adjudicated the same day (`K-EXT-31`):
+the reach bound on the lag screens (0.686·(1−0.0277)^57 = 0.139, so p ≲ 57), the exhaustion of periods 1–4 at 732 540 keys with 0 survivors, and the
+group-theoretic exclusion of the sixth root of the lag-6 map, confirmed twice over by parity and by cycle type. What that does **not** cover: a
+construction outside those four classes, which is what section 5.1 lists as open.
+
 ### 4.6 No seam: the book is one object in every channel the ciphertext exposes
 We asked whether the 12 956 runes are one piece or several, because if the enciphering changed anywhere the boundary would be the most valuable
 fact in the file. Four channels, each with a null and with plants (`K-STAT-79`, `K-STAT-80`, `K-STAT-81`, `lane_867`-`lane_875`):
