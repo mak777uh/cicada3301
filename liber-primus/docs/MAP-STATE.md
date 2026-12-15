@@ -6,7 +6,7 @@ _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pi
 
 claims: **616** — bounded 140, established 375, open 34, superseded 61, unverified 6
 
-experiments: **517**
+experiments: **518**
 
 ## Frontier
 
@@ -4499,6 +4499,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: One plant, one key, two arms that differ only in the suppression: s = 0 and s = 0.807. Measured IoC at lags 1, 2, 3, 4, 8, 12, 20 and the doublet rate in each arm.
   * result: Unrepaired: lag-4 IoC x29 1.749, doublets 3.867 per cent. Repaired: lag-4 IoC x29 1.686, doublets 0.741 per cent. The repair removes the doublets and keeps 89 per cent of the lag-4 signal, because the drift is sticky over a gap of 4.
   * artifacts: `analysis/lane_813_ioc_blind.py`
+* **EXP-734-PERIOD5-STOPPED** [inconclusive] Does the per-key cost of the repair-aware screen grow slowly enough with the period to make period 5 cheap?
+  * method: Ran the period-5 arm (20 511 149 keys) of analysis/lane_811_repaired_periods.py in the background on the same host, with the round-27 sweep holding twelve of sixteen threads, and priced it from the measured period-4 rate of 65.6 microseconds per key.
+  * result: Projection 22 minutes; 45 minutes elapsed with no completion, so at least 2.0x the projection. Stopped rather than continued: period 5 sits inside the range the lag profile already excludes (below about 57 symbols, K-STAT-41), so the arm was confirmation, not new information, and it was holding the machine against the checks that guard the record. Per-period growth is therefore bounded by 4 to 5 being a factor the 29x key count does not amortise.
+  * artifacts: `analysis/lane_811_repaired_periods.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
