@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **628** — bounded 142, established 382, open 34, superseded 64, unverified 6
+claims: **629** — bounded 142, established 383, open 34, superseded 64, unverified 6
 
-experiments: **535**
+experiments: **536**
 
 ## Frontier
 
@@ -915,6 +915,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-45** [established]: The book is its own control group, and the deficit is 3.6 times rather than 5.2 times: eleven pages solved by substitution or a fixed shift carry 61 doublets in 2 573 adjacent pairs (2.371 per cent, z -3.00 against 1/29), the single page solved with a varying additive key (03.jpg, Vigenere DIVINITY) carries 14 in 393 (3.562 per cent, z +0.12, indistinguishable from iid), and the unsolved pages carry 86 in 12 901 (0.667 per cent). A monoalphabetic map preserves the plaintext's own double letters, an additive key with a varying stream destroys them, and the unsolved pages sit below both - so th…
   * Why established: the comparison is within the book, at the same alphabet, the same transliteration and the same scribal conventions, so it removes the objection that the external English text (K-INST-355's 389 doublets) is not the register this book is written in. What it changes: the deficit's size is no longer '5.2x below iid' but '3.6x below this book's own substitution pages', which is the number a solver should hold, and the two-group split is the sharpest statement the record has of why an additive key cannot be read from doublets at all. What it does not do: it does not test the interr…
   * evidence: `analysis/lane_827_solved_pages_doublets.py`*, `analysis/lane_827_solved_pages_doublets.json`*
+* **K-STAT-46** [established]: The deficit is not carried by printed null runes. The book documents F as its only null, so an insertion mechanism would have to print one extra F per suppressed repeat - 837 F on this transcription - while the measured count is 493 against a uniform expectation of 478.4 +- 21.5, z +0.68. That excludes the documented null as the carrier at z -16.0, and leaves room for at most 58 of the 359 suppressions (16 per cent) at two sigma above the measured count. The unigram chi-square is 27.67 on 28 df and one page in sixty exceeds expectation by two sigma, so the effect is not hiding page-locally ei…
+  * Why established: the two accounts of the suppression differ in one observable - the marginal - and the marginal is measured to a precision of 21.5 runes, which is nine times smaller than the effect the insertion model predicts. This is also the first time the documented interrupter rule has been priced against the deficit instead of being assumed to explain it: the rule says a null F is dropped from the plaintext and does not advance the key, and if that F were *printed* the corpus would show 837 of them. What it leaves standing, and it is most of the space: a symbol that is dropped rather th…
+  * evidence: `analysis/lane_828_f_rune_budget.py`*, `analysis/lane_828_f_rune_budget.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4617,6 +4620,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: analysis/lane_827_solved_pages_doublets.py: parse data/scream314_lp.md, keep the sections that document a key (a section whose key note is '?' carries an 'Outguessing yields garbage' note, not a plaintext, and is an unsolved page), count adjacent equal runes per page and pooled, and compare with 1/29, with the unsolved corpus's 86/12 901, and between the additive and substitution groups.
   * result: 12 solved pages on the book's own transcription: 2978 runes, 75 doublets in 2966 adjacent pairs = 2.529 per cent. Split by the kind of key the page documents, the two groups separate cleanly: the one varying additive key (03.jpg, Vigenere DIVINITY) gives 14/393 = 3.562 per cent (z +0.12 against 1/29, i.e. indistinguishable from iid), while the eleven substitution and fixed-shift pages give 61/2573 = 2.371 per cent (z -3.00), which is the plaintext's own doublet rate carried through a monoalphabetic map. The unsolved pages give 86/12 901 = 0.667 per cent, 3.6x below the substitution group. Eve…
   * artifacts: `analysis/lane_827_solved_pages_doublets.py`
+* **EXP-752-F-RUNE-BUDGET** [pass] Is the deficit carried by printed null runes - the mechanism the book itself documents - or by a mechanism that prints nothing at all?
+  * method: analysis/lane_828_f_rune_budget.py: count every rune of the 13 875-rune unsolved corpus transcribed by lane 277, compare the F rune's count with the uniform expectation and with the insertion model's prediction (uniform expectation plus the 359 suppressed repeats), report the unigram chi-square and the per-page F z-scores.
+  * result: 13875 runes, 60 pages: uniform expectation for any one rune is 478.4 +- 21.5, and the F rune (index 0) is measured at 493, z +0.68 - indistinguishable from uniform. The insertion model, in which the documented null rune carries the deficit, needs 837 F and is excluded at z -16.03. The room left for printed nulls is at most 58 of the 359 suppressed repeats (16 per cent). Unigram chi-square 27.67 on 28 df; per-page F z median -0.05, and 1 of 60 pages sit above expectation by more than two sigma.
+  * artifacts: `analysis/lane_828_f_rune_budget.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

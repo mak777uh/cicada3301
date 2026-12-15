@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 628 claims, 535 experiments.
+Records: 629 claims, 536 experiments.
 
 ## 0. Recorded by experiments
 
@@ -956,6 +956,19 @@ come from a mechanism acting on the printed stream.
 
 - reproduces: `analysis/lane_827_solved_pages_doublets.py`, `analysis/lane_827_solved_pages_doublets.json`
 - boundary: Why established: the comparison is within the book, at the same alphabet, the same transliteration and the same scribal conventions, so it removes the objection that the external English text (K-INST-355's 389 doublets) is not the register this book is written in. What it changes: the deficit's size is no longer '5.2x below iid' but '3.6x below this book's own substitution pages', which is the number a solver should hold, and the two-group split is the sharpest statement the record has of why an additive key cannot be read from doublets at all. What it does not do: it does not test the interrupter rule, because the transcription contains zero F runes on every solved page - the nulls were removed before transcription - so K-OPEN-09 stays open and now has a precise requirement: the page masters, not the transcription. Nor does it separate 'a mechanism rejects repeats' from 'the plaintext avoids repeats': both produce 0.667 per cent, and the corpus cannot tell them apart, which is the boundary the fire model has always had.
+
+**K-STAT-46** · `established`
+
+The deficit is not carried by printed null runes. The book documents F as its only null, so an
+insertion mechanism would have to print one extra F per suppressed repeat - 837 F on this
+transcription - while the measured count is 493 against a uniform expectation of 478.4 +- 21.5,
+z +0.68. That excludes the documented null as the carrier at z -16.0, and leaves room for at
+most 58 of the 359 suppressions (16 per cent) at two sigma above the measured count. The unigram
+chi-square is 27.67 on 28 df and one page in sixty exceeds expectation by two sigma, so the
+effect is not hiding page-locally either.
+
+- reproduces: `analysis/lane_828_f_rune_budget.py`, `analysis/lane_828_f_rune_budget.json`
+- boundary: Why established: the two accounts of the suppression differ in one observable - the marginal - and the marginal is measured to a precision of 21.5 runes, which is nine times smaller than the effect the insertion model predicts. This is also the first time the documented interrupter rule has been priced against the deficit instead of being assumed to explain it: the rule says a null F is dropped from the plaintext and does not advance the key, and if that F were *printed* the corpus would show 837 of them. What it leaves standing, and it is most of the space: a symbol that is dropped rather than printed - the V-SILENT and V-DELETE classes - is invisible here, since it never enters the marginal, and Silent.lean's bound (a printed doublet costs at least one hidden symbol) is the only constraint on those. What it also does not say: that the solved pages' null rule is wrong. It says the rule cannot be what bends the corpus's doublet count, so the rule and the deficit are two facts rather than one.
 
 ## 2. The doublet deficit and what repairs it
 

@@ -1,0 +1,466 @@
+{
+ "corpus_runes": 13875,
+ "pages": 60,
+ "expected_per_rune": 478.45,
+ "sd": 21.493,
+ "F_observed": 493,
+ "z_vs_uniform": 0.68,
+ "insertion_prediction": 837.4,
+ "z_vs_insertion": -16.03,
+ "chi2_unigram": 27.67,
+ "df": 28,
+ "fires_assumed": 359,
+ "counts": [
+  493,
+  488,
+  478,
+  476,
+  470,
+  490,
+  457,
+  446,
+  427,
+  470,
+  502,
+  485,
+  428,
+  499,
+  486,
+  458,
+  460,
+  472,
+  468,
+  493,
+  492,
+  474,
+  506,
+  467,
+  510,
+  486,
+  481,
+  510,
+  503
+ ],
+ "per_page": [
+  {
+   "page": 2,
+   "runes": 251,
+   "F": 14,
+   "expected": 8.7,
+   "z": 1.85
+  },
+  {
+   "page": 3,
+   "runes": 264,
+   "F": 11,
+   "expected": 9.1,
+   "z": 0.64
+  },
+  {
+   "page": 13,
+   "runes": 226,
+   "F": 5,
+   "expected": 7.8,
+   "z": -1.02
+  },
+  {
+   "page": 14,
+   "runes": 93,
+   "F": 0,
+   "expected": 3.2,
+   "z": -1.82
+  },
+  {
+   "page": 16,
+   "runes": 262,
+   "F": 14,
+   "expected": 9.0,
+   "z": 1.68
+  },
+  {
+   "page": 17,
+   "runes": 266,
+   "F": 13,
+   "expected": 9.2,
+   "z": 1.29
+  },
+  {
+   "page": 18,
+   "runes": 201,
+   "F": 7,
+   "expected": 6.9,
+   "z": 0.03
+  },
+  {
+   "page": 19,
+   "runes": 217,
+   "F": 7,
+   "expected": 7.5,
+   "z": -0.18
+  },
+  {
+   "page": 20,
+   "runes": 261,
+   "F": 7,
+   "expected": 9.0,
+   "z": -0.68
+  },
+  {
+   "page": 21,
+   "runes": 263,
+   "F": 8,
+   "expected": 9.1,
+   "z": -0.36
+  },
+  {
+   "page": 22,
+   "runes": 196,
+   "F": 3,
+   "expected": 6.8,
+   "z": -1.47
+  },
+  {
+   "page": 23,
+   "runes": 208,
+   "F": 1,
+   "expected": 7.2,
+   "z": -2.35
+  },
+  {
+   "page": 24,
+   "runes": 255,
+   "F": 8,
+   "expected": 8.8,
+   "z": -0.27
+  },
+  {
+   "page": 25,
+   "runes": 268,
+   "F": 11,
+   "expected": 9.2,
+   "z": 0.59
+  },
+  {
+   "page": 26,
+   "runes": 263,
+   "F": 7,
+   "expected": 9.1,
+   "z": -0.7
+  },
+  {
+   "page": 27,
+   "runes": 273,
+   "F": 14,
+   "expected": 9.4,
+   "z": 1.52
+  },
+  {
+   "page": 28,
+   "runes": 261,
+   "F": 12,
+   "expected": 9.0,
+   "z": 1.02
+  },
+  {
+   "page": 29,
+   "runes": 272,
+   "F": 12,
+   "expected": 9.4,
+   "z": 0.87
+  },
+  {
+   "page": 30,
+   "runes": 137,
+   "F": 2,
+   "expected": 4.7,
+   "z": -1.28
+  },
+  {
+   "page": 31,
+   "runes": 159,
+   "F": 7,
+   "expected": 5.5,
+   "z": 0.66
+  },
+  {
+   "page": 32,
+   "runes": 267,
+   "F": 10,
+   "expected": 9.2,
+   "z": 0.27
+  },
+  {
+   "page": 33,
+   "runes": 273,
+   "F": 12,
+   "expected": 9.4,
+   "z": 0.86
+  },
+  {
+   "page": 34,
+   "runes": 260,
+   "F": 10,
+   "expected": 9.0,
+   "z": 0.35
+  },
+  {
+   "page": 35,
+   "runes": 271,
+   "F": 12,
+   "expected": 9.3,
+   "z": 0.88
+  },
+  {
+   "page": 36,
+   "runes": 269,
+   "F": 7,
+   "expected": 9.3,
+   "z": -0.76
+  },
+  {
+   "page": 37,
+   "runes": 273,
+   "F": 8,
+   "expected": 9.4,
+   "z": -0.47
+  },
+  {
+   "page": 38,
+   "runes": 131,
+   "F": 6,
+   "expected": 4.5,
+   "z": 0.71
+  },
+  {
+   "page": 39,
+   "runes": 213,
+   "F": 7,
+   "expected": 7.3,
+   "z": -0.13
+  },
+  {
+   "page": 40,
+   "runes": 270,
+   "F": 12,
+   "expected": 9.3,
+   "z": 0.9
+  },
+  {
+   "page": 41,
+   "runes": 273,
+   "F": 9,
+   "expected": 9.4,
+   "z": -0.14
+  },
+  {
+   "page": 42,
+   "runes": 265,
+   "F": 9,
+   "expected": 9.1,
+   "z": -0.05
+  },
+  {
+   "page": 43,
+   "runes": 234,
+   "F": 11,
+   "expected": 8.1,
+   "z": 1.05
+  },
+  {
+   "page": 44,
+   "runes": 269,
+   "F": 12,
+   "expected": 9.3,
+   "z": 0.91
+  },
+  {
+   "page": 45,
+   "runes": 277,
+   "F": 8,
+   "expected": 9.6,
+   "z": -0.51
+  },
+  {
+   "page": 46,
+   "runes": 263,
+   "F": 8,
+   "expected": 9.1,
+   "z": -0.36
+  },
+  {
+   "page": 47,
+   "runes": 269,
+   "F": 9,
+   "expected": 9.3,
+   "z": -0.09
+  },
+  {
+   "page": 48,
+   "runes": 121,
+   "F": 4,
+   "expected": 4.2,
+   "z": -0.09
+  },
+  {
+   "page": 49,
+   "runes": 214,
+   "F": 9,
+   "expected": 7.4,
+   "z": 0.61
+  },
+  {
+   "page": 50,
+   "runes": 261,
+   "F": 6,
+   "expected": 9.0,
+   "z": -1.02
+  },
+  {
+   "page": 51,
+   "runes": 271,
+   "F": 4,
+   "expected": 9.3,
+   "z": -1.78
+  },
+  {
+   "page": 52,
+   "runes": 238,
+   "F": 8,
+   "expected": 8.2,
+   "z": -0.07
+  },
+  {
+   "page": 53,
+   "runes": 228,
+   "F": 6,
+   "expected": 7.9,
+   "z": -0.68
+  },
+  {
+   "page": 54,
+   "runes": 228,
+   "F": 3,
+   "expected": 7.9,
+   "z": -1.76
+  },
+  {
+   "page": 55,
+   "runes": 240,
+   "F": 4,
+   "expected": 8.3,
+   "z": -1.51
+  },
+  {
+   "page": 56,
+   "runes": 231,
+   "F": 10,
+   "expected": 8.0,
+   "z": 0.73
+  },
+  {
+   "page": 57,
+   "runes": 273,
+   "F": 11,
+   "expected": 9.4,
+   "z": 0.53
+  },
+  {
+   "page": 58,
+   "runes": 272,
+   "F": 14,
+   "expected": 9.4,
+   "z": 1.54
+  },
+  {
+   "page": 59,
+   "runes": 274,
+   "F": 17,
+   "expected": 9.4,
+   "z": 2.5
+  },
+  {
+   "page": 60,
+   "runes": 273,
+   "F": 12,
+   "expected": 9.4,
+   "z": 0.86
+  },
+  {
+   "page": 61,
+   "runes": 270,
+   "F": 8,
+   "expected": 9.3,
+   "z": -0.44
+  },
+  {
+   "page": 62,
+   "runes": 270,
+   "F": 9,
+   "expected": 9.3,
+   "z": -0.1
+  },
+  {
+   "page": 63,
+   "runes": 274,
+   "F": 9,
+   "expected": 9.4,
+   "z": -0.15
+  },
+  {
+   "page": 64,
+   "runes": 271,
+   "F": 14,
+   "expected": 9.3,
+   "z": 1.55
+  },
+  {
+   "page": 65,
+   "runes": 66,
+   "F": 2,
+   "expected": 2.3,
+   "z": -0.19
+  },
+  {
+   "page": 67,
+   "runes": 92,
+   "F": 4,
+   "expected": 3.2,
+   "z": 0.47
+  },
+  {
+   "page": 68,
+   "runes": 263,
+   "F": 10,
+   "expected": 9.1,
+   "z": 0.31
+  },
+  {
+   "page": 69,
+   "runes": 179,
+   "F": 5,
+   "expected": 6.2,
+   "z": -0.48
+  },
+  {
+   "page": 70,
+   "runes": 232,
+   "F": 3,
+   "expected": 8.0,
+   "z": -1.8
+  },
+  {
+   "page": 71,
+   "runes": 76,
+   "F": 3,
+   "expected": 2.6,
+   "z": 0.24
+  },
+  {
+   "page": 72,
+   "runes": 85,
+   "F": 5,
+   "expected": 2.9,
+   "z": 1.23
+  }
+ ]
+}
