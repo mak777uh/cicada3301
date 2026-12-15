@@ -1,10 +1,10 @@
 {
  "claims": {
-  "established": 383,
-  "superseded": 64,
+  "established": 384,
+  "superseded": 65,
   "bounded": 142,
   "unverified": 6,
-  "open": 35
+  "open": 34
  },
  "reopened_block": [
   "K-COR-16",
@@ -69,6 +69,7 @@
   "K-INST-356",
   "K-INST-358",
   "K-INST-379",
+  "K-INST-380",
   "K-INST-66",
   "K-INST-76",
   "K-INST-88",
@@ -80,7 +81,7 @@
   "K-STAT-43",
   "K-STAT-45"
  ],
- "reopened_count": 72,
+ "reopened_count": 73,
  "excluded": [
   {
    "class": "Monoalphabetic substitution, any key",
@@ -196,6 +197,6 @@
    "prior": "cannot be excluded"
   }
  ],
- "theorems": 55,
+ "theorems": 62,
  "doc": "docs/CLOSURE-MAP.md"
 }

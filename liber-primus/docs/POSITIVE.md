@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 630 claims, 536 experiments.
+Records: 631 claims, 537 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3374,6 +3374,19 @@ spread evenly across block pairs rather than carried by one passage.
 
 - reproduces: `analysis/lane_588_shuffle_null.json`, `analysis/lane_586_lag365.json`, `analysis/lane_587_lag365_localise.json`
 - boundary: Recorded because the tempting reading is the wrong one and three of the four tests encouraged it. Lag 365 passed the sharpness test, passed the both-halves test, and beat 400 of 400 independent-key plants - and it is still nothing, because all three of those tests share one blind spot: they treat the 12 076 pairs at lag 365 as 12 076 independent observations, while in fact they come from 54 blocks and the statistic between two blocks depends on their marginals through sum_v pi1(v) pi2(v). The correction is not a formula but a null: shuffle each block within itself, which holds every marginal fixed while destroying any relation the enciphering created. It moves the whole-screen threshold from 3.02 to 3.74 - 0.72 of a z - and that is exactly the gap the spike lived in. Established rather than bounded because the statement is about the corpus and its own shuffles, with no external model assumed.
+
+**K-INST-380** · `established`
+
+A silent printer fed a stream with no adjacent equal symbols cannot print more adjacent equal
+pairs than it hides, for lists of any length: `silent_print_doublets_le_hidden` is in the
+kernel. The proof carries the count as a recursion (`dbl last l`) rather than as an annotation
+of the output, so the two seam facts do all the work - the input is adjacent-free, and a printed
+symbol with nothing hidden since is the input's own predecessor - and the hidden symbols enter
+as the recursion's own argument. This closes the statement Silent.lean decided only over 243
+five-symbol streams and names the reason it could not do more.
+
+- reproduces: `lean/lp2/LP2/SilentBound.lean`, `lean/lp2/AXIOMS.txt`
+- boundary: Why established: proven for arbitrary lists, no plant, no length bound, no decidability beyond the alphabet's own equality. What it changes in the record: the silent class's budget stops being an estimate. K-STAT-46 showed a printed null rune cannot carry the corpus's deficit (at most 58 of the 359 suppressions at two sigma), which leaves exactly the class this theorem covers, and the theorem now says what that class costs: the corpus's 86 doublets require at least 86 hidden symbols, at least 0.66 per cent of its 12 956 positions, whatever the key and whatever the plaintext. What it does not do: it says nothing about how many symbols a particular page could have hidden before its length contradicts a known plaintext length - that is arithmetic on the corpus and belongs in a lane - and it does not touch the rejection model the screens carry, where nothing is printed at all. Cost of the attempt, for the record: the annotation route named in K-OPEN-25 was half a day of kernel wrestling; this route was four build iterations, and the obstruction both times was Lean's treatment of projections and decidability instances rather than the mathematics.
 
 ## 4. Refuted
 

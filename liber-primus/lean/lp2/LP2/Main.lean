@@ -30,6 +30,7 @@ import LP2.Deletion
 import LP2.SampleBound
 import LP2.Periodic
 import LP2.Silent
+import LP2.SilentBound
 
 namespace LP2
 
@@ -117,4 +118,7 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 #print axioms silentPrint_all_kept
 #print axioms silentPrint_all_kept_stream
 #print axioms silent_one_hidden_joins
+#print axioms dbl_eq_adjCount
+#print axioms dbl_le_hidden
+#print axioms silent_print_doublets_le_hidden
 end LP2

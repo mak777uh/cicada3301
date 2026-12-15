@@ -18,6 +18,8 @@ LP2.corpus_is_thirty_five_times_short : none
 LP2.corpus_len : Classical.choice, Quot.sound, corpus_len._native.native_decide.ax_1_1, propext
 LP2.corpus_not_noAdj : Classical.choice, Quot.sound, corpus_has_doublet._native.native_decide.ax_1_1, propext
 LP2.cycleSymbol_period : propext
+LP2.dbl_eq_adjCount : Quot.sound, propext
+LP2.dbl_le_hidden : Classical.choice, Quot.sound, propext
 LP2.dec_enc : Quot.sound, propext
 LP2.dec_of_enc : Quot.sound, propext
 LP2.delete_middle_conserves : Quot.sound, propext
@@ -47,6 +49,7 @@ LP2.silentPrint_accounts : Quot.sound, propext
 LP2.silentPrint_all_kept : propext
 LP2.silentPrint_all_kept_stream : propext
 LP2.silent_one_hidden_joins : propext
+LP2.silent_print_doublets_le_hidden : Classical.choice, Quot.sound, propext
 LP2.skipVal_shift_29 : skipVal_shift_29._native.native_decide.ax_1_1
 LP2.strictPrint_ne_of_doublet : propext
 LP2.strictPrint_noAdj : propext
