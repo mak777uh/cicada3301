@@ -42,9 +42,33 @@ DECOYS = 24
 PENALTY = math.log(1e-4)
 
 
+def english_source():
+    """The English text the model and the plants are drawn from, with a committed fallback.
+
+    `data/kjv.txt` is 4.4 MB and deliberately not committed (see .gitignore), which meant every lane that calls `english()` failed in a fresh
+    clone - the external audit of 2026-12-16 found exactly that (`K-AUD-04`). The fallbacks are committed public-domain English Bibles, so the
+    language model is the same kind of text; the chosen path is printed so an artifact never hides which source produced its numbers.
+    """
+    import sys
+    candidates = [KJV,
+                  os.path.join(ROOT, "data", "keys", "armada19", "bible_douay_rheims.txt"),
+                  os.path.join(ROOT, "data", "keys", "armada19", "tyndale_new_testament.txt"),
+                  os.path.join(ROOT, "data", "keys", "armada18", "kjb_ecclesiastes.txt")]
+    for path in candidates:
+        if os.path.exists(path):
+            if path != KJV:
+                sys.stderr.write("note: data/kjv.txt absent, using %s as the English source\n"
+                                 % os.path.relpath(path, ROOT))
+            return path
+    raise SystemExit("no English source: data/kjv.txt and every committed fallback are missing")
+
+
 def english(n):
-    txt = open(KJV, encoding="utf-8", errors="ignore").read()
-    return [ord(c) - 97 for c in txt.lower() if "a" <= c <= "z"][:n]
+    txt = open(english_source(), encoding="utf-8", errors="ignore").read()
+    idx = [ord(c) - 97 for c in txt.lower() if "a" <= c <= "z"]
+    if len(idx) < n:                      # a short fallback is tiled rather than silently truncated
+        idx = (idx * (n // max(len(idx), 1) + 1))
+    return idx[:n]
 
 
 def trigram_model(text):

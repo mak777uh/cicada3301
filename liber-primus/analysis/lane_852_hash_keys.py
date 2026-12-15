@@ -87,10 +87,18 @@ def main():
 
     keys = list(PUZZLE)
     p = os.path.join(ROOT, "data", "words_top10k.txt")
-    if os.path.exists(p):
-        words = [w.strip().lower() for w in io.open(p, encoding="utf-8", errors="ignore") if w.strip()]
-        keys += [w for w in words if w.isalpha() and 3 <= len(w) <= 24][:args.words]
+    if not os.path.exists(p):
+        raise SystemExit("data/words_top10k.txt is missing: this lane's coverage is a function of the word list, so it fails closed "
+                         "rather than screening a smaller family than its name claims (raised after the external audit of 2026-12-16, K-AUD-04).")
+    words = [w.strip().lower() for w in io.open(p, encoding="utf-8", errors="ignore") if w.strip()]
+    usable = [w for w in words if w.isalpha() and 3 <= len(w) <= 24]
+    if len(usable) < args.words:
+        raise SystemExit("only %d usable words in data/words_top10k.txt, %d requested: the family would silently shrink (K-AUD-04)."
+                         % (len(usable), args.words))
+    keys += usable[:args.words]
     keys = list(dict.fromkeys(keys))
+    if len(keys) < args.words // 2:
+        raise SystemExit("deduplication left %d keys of %d requested: coverage is not what the JSON claims." % (len(keys), args.words))
     print("%d keys x 4 constructions = %d keystreams; prefix %d, bar %d" % (len(keys), len(keys) * 4, PREFIX, BAR),
           flush=True)
 

@@ -31,11 +31,19 @@ repeats its predecessor: **86 adjacent repeats in 12 955 pairs = 0.6638 % agains
 (z = −17.3 against an iid null). Everything else is flat: IoC×29 = 0.99987, entropy 4.8565 of 4.858 bits, no 3-in-a-row repeats, 840 of 841
 distinct 2-grams present, lag profile 2–64 flat at 0.02982–0.03773.
 
-One model reproduces all of it: `c_i = (p_i + k_i) mod 29`, where if the redraw would repeat the previous printed rune the encoder advances the
-keystream and re-enciphers — with probability **s = 0.813** (independent estimate from the fire count: 0.807 ± 0.038). The deficit therefore
-belongs to the **encoder's filter, not to the key**. That single sentence invalidates every earlier negative in this tree that used the doublet
-rate to exclude a keystream family, and 101 claims are flagged as resting on it (`voids.claims_resting_on_the_doublet_statistic` in
+One description reproduces all of it: `c_i = (p_i + k_i) mod 29`, where if the redraw would repeat the previous printed rune the encoder
+advances the keystream and re-enciphers — with probability **s = 0.813** (`s = (1 − 29r)/(1 − r)` at `r = 86/12 955`, unbounded-redraw
+convention; the one-shot convention gives `1 − 29r = 0.807`). **It is a description, not an identification:** a chain cipher whose increments are
+0 with probability `r` and uniform otherwise reproduces every observable, and on the same English plaintext it yields 74 doublets where the repair
+model yields 94 and the corpus has 86 (χ² 27.6 / 21.6 / 26.4). No statistic on the ciphertext selects between them ([K-STAT-60]). That single
+distinction — deficit as a *description* of the encoder — invalidates every earlier negative in this tree that used the doublet rate to exclude a
+keystream family, and 101 claims are flagged as resting on it (`voids.claims_resting_on_the_doublet_statistic` in
 `analysis/elephant-view.json`).
+
+Three quantities have been conflated in our own documents and are now separated ([K-STAT-59]): the **suppressed repeats** (`445 − 86 = 360.7`,
+derived, not observed), the **positions carrying at least one redraw** (363.1 expected; 353 simulated), and the **total redraws** (373.6 expected;
+364 simulated). The two estimates of `s` that earlier read as "two routes agree" are one measurement through two formulas — an earlier version of
+this brief called them independent and was wrong.
 
 Consequence, and it is the sharpest thing here: under this model the keystream is indistinguishable from a one-time pad (§4.3), so no
 statistical attack can succeed. The book is either unbreakable or **derivable**, and only a named derivation can break it. That is where the
@@ -162,7 +170,7 @@ derivable.
 | Keyed alphabets (Quagmire/Gromark) | E67/E68 | 98 alphabets × 104 keys, 0 read; plants 100 % |
 | Hash-keyed keystreams (20 076) | E71 | 0 reach the corpus; null 344 ≥ bar vs 310 |
 | Autokey: ciphertext, and plaintext at lags 1–2 | E72 | closed form, 871 decodes; best read 198 of 12 956, at or below the null (43/56/90 at 26 values, 99/100/136 at 27, 83/279/298 at 28); plants recovered with agreement 1.0000 |
-| `π(n)` as keystream, under any alphabet | E69 | fire budget: 1 105 fires vs 359 |
+| `π(n)` as keystream, under any alphabet | E69 | forced repeats: 343–365 over 29 offsets × 2 signs against 86 in the corpus (random keystream: 7–25); no decoder needed |
 | Number-theoretic streams as symbols | E42 | 0 of 13 with repair and plants |
 | Printed integers as seeds | E46 | 71 candidates, 0 |
 | Layouts 13/17/41/79/503/509 | E48 | no lag/affine relation beyond the shuffled null |
@@ -198,6 +206,12 @@ External OTP (information-theoretically indistinguishable from a derived key), a
 - **Conventions without alignment.** Four different definitions of "the corpus" and three different doublet counts circulated at once.
 - **Bars without nulls.** A threshold with no same-size null is decoration; we shipped one such bar and had to correct it (`K-INST-394` →
   `K-INST-395`).
+- **False independence.** Two estimates that agree because they are functions of the same 86 doublets were once reported as two routes; an
+  external audit caught it and the tree now separates the three fire quantities ([K-STAT-59]).
+- **A one-simulation exclusion.** `π(n)` was excluded from a single simulated fire count with a decoder whose plant had died at position 787; the
+  conclusion survives, but only because it is now carried by an arithmetic bound on forced repeats ([K-STAT-61]).
+- **Inputs that were not committed.** `data/kjv.txt` is untracked by design, and every lane that read it failed in a fresh clone. The fix is a
+  committed fallback plus `data/MANIFEST.md` with SHA-256 for each input, and a word list that fails closed instead of shrinking silently.
 
 ### 5.4 The pattern we require
 `plant → power → family → null`. If you send us a negative without a plant and a null, we will not record it, and we will say why.

@@ -31,18 +31,20 @@
   "model": "c_i = (p_i + k_i) mod 29, and if c_i = c_(i-1) then with probability s the keystream advances and c_i is redrawn",
   "free_parameters": 1,
   "parameter": 0.8129,
-  "independent_check": {
-   "source": "K-STAT-23 / K-STAT-41 fire count",
+  "same_counter_other_formula": {
    "value": 0.807,
-   "tolerance": 0.038
+   "tolerance": 0.038,
+   "source": "K-STAT-23 / K-STAT-41, as 1 - observed/expected doublets",
+   "honesty": "NOT an independent check: this value and the parameter above are two monotone functions of the same 86 doublets, so they agree by construction. The external audit of 2026-12-16 caught this and it is correct (K-STAT-59)."
   },
-  "consequence": "the doublet deficit belongs to the encoder's filter, not to the key"
+  "observational_status": "a description, not an identification: a chain cipher with a zero increment of probability r and uniform increments otherwise reproduces every statistic of the ciphertext at r = 86/12955, so no test on the text selects between the readings (K-STAT-52, K-STAT-53, K-STAT-59)",
+  "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1230,
-  "claims": 664,
+  "records": 1235,
+  "claims": 668,
   "by_epistemic": {
-   "established": 399,
+   "established": 403,
    "superseded": 67,
    "bounded": 141,
    "unverified": 6,
@@ -202,7 +204,7 @@
    "K-STR-08"
   ],
   "claims_resting_on_the_doublet_statistic": {
-   "count": 101,
+   "count": 103,
    "ids": [
     "K-AUD-01",
     "K-AUD-04",
@@ -248,13 +250,14 @@
   }
  },
  "rows": {
-  "count": 71,
+  "count": 72,
   "by_argument": {
    "statistic": 29,
-   "theorem": 9,
+   "theorem": 8,
    "instrument": 19,
    "coverage": 8,
-   "data": 6
+   "data": 7,
+   "theorem (forced repeats)": 1
   }
  },
  "plan": {
@@ -265,6 +268,13 @@
     "hours": 0.4,
     "probe_status": "done",
     "hours_basis": "measured 2026-12-16: the loader fix is one page list (K-COR-87), the keytext library screened 86 texts in 19 s under the old loader (K-INST-371), the arithmetic and integer families are of that order, and the clock space"
+   },
+   {
+    "id": "P17-HMAC",
+    "score": 5.0,
+    "hours": 0.4,
+    "probe_status": "pending",
+    "hours_basis": "measured: the hash lane screened 20 076 keystreams and read every survivor whole in under a minute"
    },
    {
     "id": "P2-MARSAGLIA",
@@ -286,15 +296,8 @@
     "hours": 0.5,
     "probe_status": "done",
     "hours_basis": "measured: the core builds in seconds and the loop regenerates docs/LEAN-LOOP.md in under a second"
-   },
-   {
-    "id": "P13-KEYSEARCH",
-    "score": 3.0,
-    "hours": 1.0,
-    "probe_status": "done",
-    "hours_basis": "measured 2026-12-16: the screen is 0.020 s per candidate key at cap 3 and 0.017 s at cap 1 (EXP-762), so the clock space is 0.61 h on twelve threads instead of 0.54 - the one-fire restriction this row's hour was meant to"
    }
   ],
-  "items": 12
+  "items": 13
  }
 }

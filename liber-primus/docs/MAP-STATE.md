@@ -4,19 +4,28 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **664** — bounded 141, established 399, open 51, superseded 67, unverified 6
+claims: **668** — bounded 141, established 403, open 51, superseded 67, unverified 6
 
-experiments: **566**
+experiments: **567**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 7 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-367 — analysis/lane_834_fire_multiplicity.py (changed)
+* K-INST-385 — analysis/lane_834_fire_multiplicity.py (changed)
+* K-STAT-57 — analysis/lane_852_hash_keys.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1013,6 +1022,15 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-58** [established]: Autokey is excluded, and by enumeration rather than by a screen: ciphertext autokey makes the plaintext the step stream (iid uniform, K-STAT-55), and plaintext autokey at lags 1 and 2 has 29 and 841 free parameters, whose best decode reads 198 runes of 12 956 - at or below what 40 random corpora reach under the same procedure. Plants read the whole corpus with agreement 1.0000, so the recurrence is sound and the corpus simply does not satisfy it.
   * Why this class was worth its minutes. Autokey was the one live family whose parameter count is small enough to enumerate, and the ledger had carried it as 'not excluded' for days because it looked like a search problem. It is not: p_i = c_i - p_(i-1) (or - p_(i-2)) computes the whole plaintext from the start values, so the family costs 871 decodes and no decoder. The negative is carried by the plaintext-alphabet constraint - the same constraint that makes the clock sweep cheap (OPT-09) - and the null is the same procedure on random text, which is what keeps a 26-rune chance read from being re…
   * evidence: `analysis/lane_853_autokey.py`*, `analysis/lane_853_autokey.json`*
+* **K-STAT-59** [established]: The two estimates of the filter strength are not independent: both are monotone functions of the same 86 doublets, so the 0.807 the ledger called a check and the 0.8129 it called the fit agree by construction. Three quantities had been conflated and are now separated: the suppressed repeats (445 - 86 = 360.7, derived), the positions carrying at least one redraw (363.1 expected, 353 simulated) and the total redraws (373.6 expected, 364 simulated).
+  * Found by the external audit of 2026-12-16 (K-AUD-02) and confirmed here by reading lane_828, where FIRES = 359 is written as '445 expected equal pairs at 1/29 minus 86 observed'. elephant_view.py called this an independent check and now records it as the same counter through another formula. What survives unchanged: the parameter value, its tolerance, and every screen that used it - the error was in the claim of independence, not in the arithmetic. related: K-STAT-23, K-STAT-41, K-STAT-51.
+  * evidence: `analysis/lane_854_audit_response.py`*, `analysis/lane_854_audit_response.json`*
+* **K-STAT-60** [established]: The mechanism is not identifiable from the ciphertext. A chain cipher whose increments are 0 with probability r = 86/12955 and uniform on 1..28 otherwise reproduces every statistic this tree measures; run on the same English plaintext it yields 74 doublets against the repair model's 94 and the corpus's 86, with chi-square 27.6 / 21.6 / 26.4 and IoC x29 0.99997 / 0.99950 / 0.99987. The repair model is therefore a description that fits, not an identification.
+  * Accepted from the external audit (K-AUD-01) and verified by simulation rather than by argument. The consequence for this tree is wording, not arithmetic: 'the deficit belongs to the filter' becomes 'on this description the deficit is placed in the filter', and the OTP statement becomes conditional on the description. K-STAT-51's statistics stand; its identification language is superseded by this sentence. related: K-STAT-51, K-STAT-52, K-STAT-53, K-STAT-59.
+  * evidence: `analysis/lane_854_audit_response.py`*, `analysis/lane_854_audit_response.json`*
+* **K-STAT-61** [established]: pi(n) is excluded by a bound that needs no decoder: a printed repeat is forced wherever the plaintext repeats across two positions where the keystream does not change. For pi(n) that count is 343-365 over all 29 offsets and both signs (mean 353.6), against 86 repeats in the corpus, while a random keystream forces 7-25. Any cap, drift budget or alphabet leaves the forced count unchanged.
+  * This replaces the argument of K-STAT-56, which the external audit correctly found too weak: that lane excluded pi(n) from one simulated fire count with one alignment and a decoder whose plant had died at position 787 (K-AUD-03). The forced-repeat count is an arithmetic consequence of the keystream's shape and the plaintext's repeat rate, so it does not depend on the screen at all. related: K-STAT-56, K-STAT-51, E69.
+  * evidence: `analysis/lane_854_audit_response.py`*, `analysis/lane_854_audit_response.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -2420,6 +2438,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-EXT-21** [bounded]: The community's shared ledger keeps a topic for secret alphabets (Quagmire, Gromark, keyed alphabets) and rules out the typical cases: a swap after an independent key changes nothing about repeated neighbours, a repeating key of 1-20 runes under a secret alphabet is ruled out, and so are digit keys under one. What it leaves open is a secret alphabet applied *before* the key, chosen so that a plaintext step becomes rare, together with a matching key - which is the same wall this tree's new lane ends at (K-INST-392).
   * External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, topics/mixed-alphabets.md, read 2026-12-16. Their argument for the after-key case is the same injectivity argument as K-STAT-20; their open case is the one that matters, and their planned searches (812 affine swaps per section, five block swaps under four number streams) overlap this tree's K-STAT-48 and the new K-INST-392 without covering it.
   * evidence: `analysis/lane_847_quagmire.json`*
+* **K-EXT-22** [established]: An external audit (an agent working from a fresh clone on 2026-12-16, findings K-AUD-01..05) checked this tree and was right about four of five things: the fire count is not an independent estimate, the mechanism is not identifiable from the ciphertext, E69's exclusion of pi(n) rested on one simulation with an unestablished decoder, and the public copy could not reproduce the lanes because data/kjv.txt is not committed. All four are now fixed or restated (K-STAT-59, K-STAT-60, K-STAT-61, data/MANIFEST.md plus a fail-closed word list); the fifth, that HMAC-SHA256 was never in the hash family, …
+  * Recorded as data with its disposition, because an audit that is not answered in the ledger leaves the error in circulation. The audit's own copy was HEAD ebe6176 rather than the 67c7fe9 it asked for, and its preflight was red for input reasons - which is itself the finding K-AUD-04 names.
+  * evidence: `analysis/lane_854_audit_response.py`*
 
 ### 10. Unknowns that gate everything else
 
@@ -4893,6 +4914,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: analysis/lane_853_autokey.py: for each variant the plaintext is computed by its own recurrence from every admissible start (1 for ciphertext autokey, 29 at lag 1, 841 at lag 2), judged by how far it stays inside the plaintext alphabet at three sizes (26, 27, 28 values) and by a 26x26 bigram score, with the identical procedure run on 40 random corpora as the null and two plants enciphered by autokey to prove the recurrence reads a plant exactly.
   * result: Autokey is decidable, not searchable: 1 + 29 + 841 decodes cover the family. Best read over all of them is 198 of 12 956 runes, and every configuration stays at or below the maximum the same procedure reaches on 40 random corpora (letters 43/56/90, letters+space 99/100/136, letters+space+1 83/279/298 against the corpus's 12/26/74, 30/63/144 and 46/198/144). Plants are recovered exactly: lag 1 and lag 2 both read 12 956/12 956 with agreement 1.0000, so the recurrence is not the reason the corpus fails. Ciphertext autokey is closed by argument as well: its plaintext is the step stream, which K-…
   * artifacts: `analysis/lane_853_autokey.py`, `analysis/lane_853_autokey.json`
+* **EXP-783-AUDIT-RESPONSE** [pass] Are the external audit's three substantive objections to this tree correct - the fire count's independence, the identifiability of the mechanism, and the exclusion of pi(n) - and what does arithmetic say about each?
+  * method: analysis/lane_854_audit_response.py: (A) the three fire quantities from the encoder at the corpus's own suppression and from their closed forms; (B) the chain law's transition matrix against the repair law's, and both generative models run on the same English plaintext for four observables; (C) forced printed repeats for pi(n) - positions where the plaintext repeats across an unchanged keystream - over all 29 offsets and both signs, with a random keystream as control.
+  * result: Three findings checked by computation. Fires: 445 - 86 = 360.7 is derived, not observed; simulated at the corpus's own s the encoder produces 353 positions with a fire and 364 total fires against closed forms 363.1 and 373.6. Identifiability: a chain law with increment 0 at probability r reproduces every observable - on English it gives 74 doublets against the repair model's 94 and the corpus's 86 (chi2 27.6 / 21.6 / 26.4, IoC x29 0.99997 / 0.99950 / 0.99987). pi(n): forced repeats over 29 offsets and both signs are 343-365 (mean 353.6) against 86 in the corpus, with a random keystream giving…
+  * artifacts: `analysis/lane_854_audit_response.py`, `analysis/lane_854_audit_response.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

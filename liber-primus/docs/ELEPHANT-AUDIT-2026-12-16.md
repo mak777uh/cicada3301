@@ -234,6 +234,30 @@ The live list is now two classes and an admission: the filter's repair (V-DELETE
 possibility that the derivation is something nobody has named. Autokey *inside* the repair rule is not on the list as excluded — it is not even
 defined, since a repair advances a keystream index and autokey has none, and that model is now an explicit invitation to outside readers.
 
+## 6g. An external audit was run against this tree, and it was right about four things (`E73`)
+
+An outside agent worked from a fresh clone on 2026-12-16 and produced five findings. Writing the disposition down is the point: a correction
+that is not in the ledger did not happen.
+
+- **The fire count was not an independent estimate** (`K-AUD-02` → **K-STAT-59**). `lane_828` computes 359 as *445 expected equal pairs minus 86
+  observed*, so `0.807` and `0.8129` are one measurement through two formulas, and `elephant_view.py` called it a check. It no longer does. Three
+  quantities had also been conflated: suppressed repeats **360.7** (derived), positions with at least one redraw **363.1 expected / 353
+  simulated**, total redraws **373.6 expected / 364 simulated**.
+- **The mechanism is not identifiable from the ciphertext** (`K-AUD-01` → **K-STAT-60**). A chain cipher with increment 0 at probability
+  `r = 86/12 955` reproduces every observable; on the same English plaintext it gives **74** doublets where the repair model gives **94** and the
+  corpus has **86** (χ² 27.6 / 21.6 / 26.4, IoC×29 0.99997 / 0.99950 / 0.99987). The repair model is a description, not an identification.
+- **The `π(n)` exclusion rested on one simulation with an unestablished decoder** (`K-AUD-03`) — and the conclusion now stands on arithmetic
+  instead (**K-STAT-61**): a printed repeat is *forced* wherever the plaintext repeats across an unchanged keystream. For `π(n)` that is
+  **343–365** over 29 offsets and both signs against **86**, with a random keystream forcing **7–25**. No cap, drift or alphabet changes it.
+- **The public copy could not reproduce the lanes** (`K-AUD-04`). `data/kjv.txt` is untracked by design, and every lane calling
+  `l834.english()` died in a fresh clone; `lane_852` silently shrank its word set. Fixed: a committed Bible fallback that prints its source,
+  a fail-closed word list, and `data/MANIFEST.md` with the SHA-256 of every input.
+- **HMAC-SHA256 was never in the hash family** (`K-AUD-05`) — accepted as work, recorded as `P17-HMAC` with the audit's protocol as its
+  requirement.
+
+What the audit did not overturn: the corpus, the deficit, the uniform marginals, the clock closure, the keytext, alphabet, hash and autokey
+exclusions. What it did change is the tree's *voice* about the filter, and that change is worth more than a number.
+
 ## 7. Audit of the audit
 
 

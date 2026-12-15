@@ -126,8 +126,16 @@ def build():
             "model": "c_i = (p_i + k_i) mod 29, and if c_i = c_(i-1) then with probability s the keystream advances and c_i is redrawn",
             "free_parameters": 1,
             "parameter": corpus["filter_strength"],
-            "independent_check": {"source": "K-STAT-23 / K-STAT-41 fire count", "value": S_FIT_LEDGER, "tolerance": S_FIT_TOL},
-            "consequence": "the doublet deficit belongs to the encoder's filter, not to the key",
+            "same_counter_other_formula": {
+                "value": S_FIT_LEDGER, "tolerance": S_FIT_TOL,
+                "source": "K-STAT-23 / K-STAT-41, as 1 - observed/expected doublets",
+                "honesty": "NOT an independent check: this value and the parameter above are two monotone functions of the same 86 "
+                           "doublets, so they agree by construction. The external audit of 2026-12-16 caught this and it is correct "
+                           "(K-STAT-59)."},
+            "observational_status": "a description, not an identification: a chain cipher with a zero increment of probability r and "
+                                    "uniform increments otherwise reproduces every statistic of the ciphertext at r = 86/12955, so no test on "
+                                    "the text selects between the readings (K-STAT-52, K-STAT-53, K-STAT-59)",
+            "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key",
         },
         "ledger": {"records": len(cl), "claims": len(claims), "by_epistemic": by_ep,
                    "superseded": superseded, "superseded_count": len(superseded)},

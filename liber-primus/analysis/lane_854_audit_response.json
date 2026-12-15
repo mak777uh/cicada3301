@@ -1,0 +1,68 @@
+{
+ "corpus": {
+  "runes": 12956,
+  "doublets": 86,
+  "r": 0.00663836356619066,
+  "s_unbounded": 0.8128836739451394,
+  "s_one_shot": 0.8074874565804708
+ },
+ "fires": {
+  "expected_equal_pairs": 446.7241379310345,
+  "derived_suppressed": 360.7241379310345,
+  "derived_suppressed_is_a_function_of_d": true,
+  "simulated_positions_with_fire": 353.0,
+  "simulated_total_fires": 364.5,
+  "simulated_doublets": 90.5,
+  "closed_form_positions_with_fire": 363.1347584813545,
+  "closed_form_total_fires": 373.60714285714283
+ },
+ "identifiability": {
+  "chain_diagonal": 0.00663836356619066,
+  "chain_off": 0.035477201301207476,
+  "additive_oneshot_diagonal_brief_s": 0.0075985151197940776,
+  "additive_oneshot_diagonal_tree_s": 0.007418855088627936,
+  "note": "both families reproduce the same doublet rate, uniform marginals and flat lag profile; the plaintext is not observable, so no statistic on the ciphertext selects between them - the audit's point stands"
+ },
+ "forced_repeats": {
+  "pi_n": {
+   "max": 365,
+   "min": 343,
+   "mean": 353.62068965517244,
+   "offsets": 29,
+   "signs": 2
+  },
+  "random": {
+   "max": 25,
+   "min": 7,
+   "mean": 14.551724137931034,
+   "offsets": 29,
+   "signs": 2
+  }
+ },
+ "models": {
+  "chain_r": 0.00663836356619066,
+  "additive_oneshot_s": 0.8363262943154876,
+  "chain_stats": {
+   "doublets": 74,
+   "doublet_rate": 0.005712080277884986,
+   "chi2_uniform": 27.57039209632602,
+   "ioc_x29": 0.9999668384481919,
+   "lag1_equal": 0.033117183881426586
+  },
+  "additive_stats": {
+   "doublets": 94,
+   "doublet_rate": 0.007255885758394442,
+   "chi2_uniform": 21.58505711639395,
+   "ioc_x29": 0.9995048288009567,
+   "lag1_equal": 0.0349698934691987
+  },
+  "corpus_stats": {
+   "doublets": 86,
+   "doublet_rate": 0.00663836356619066,
+   "chi2_uniform": 26.361685705464648,
+   "ioc_x29": 0.9998735380706649,
+   "lag1_equal": 0.034043538675312644
+  }
+ },
+ "verdict": "Fire count: the audit is right - 445 - 86 is a function of the doublet count, so s and 'fires' are one measurement through two formulas. The encoder produces 353 positions with a fire and 364 total fires at the corpus's own s, against the closed forms 363 and 374, so the ledger should quote positions, total fires and suppressed repeats as three separate quantities. Identifiability: the chain law and the repair law coincide on every statistic of the ciphertext, so the mechanism is not identifiable from the distribution and the ledger's language must say description rather than model. pi(n): the forced-repeat count over all offsets and both signs is 365 at most, against 86 in the corpus - so pi(n) is excluded without a decoder, cap or drift."
+}

@@ -10,7 +10,7 @@ Three kinds of research, three currencies, one decision. The program that writes
 
 > Load the corpus through the fixed page list, assert 12 956 runes and 86 doublets, then re-run one cheap family (the keytexts) end to end. 10 min.
 
-The cheapest way to unpriced the board is `P15-OLP` (0.5 h, UNASSIGNED lane): Fetch their facts page and diff its claim list against ours. 20 min.
+The cheapest way to unpriced the board is `P17-HMAC` (0.4 h, UNASSIGNED lane): Check HMAC-SHA256 output against hmac.new for three keys and confirm a plant reads 12 956/12 956. 10 min.
 
 ## The three lanes, as the artifacts report them
 
@@ -29,6 +29,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | row | lane | score | hours | state |
 |---|---|---|---|---|
 | `P0-CORPUS` | UNASSIGNED | 7.50 | 0.4 | priced |
+| `P17-HMAC` | UNASSIGNED | 5.00 | 0.4 | probe pending |
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | priced |
 | `P13-KEYSEARCH` | UNASSIGNED | 3.00 | 1.0 | priced |
 | `P14-CHAIN` | UNASSIGNED | 3.00 | 1.0 | priced |
@@ -43,5 +44,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 399 established, 141 bounded, 51 open, 67 superseded.
+Ledger at this reading: 403 established, 141 bounded, 51 open, 67 superseded.
 

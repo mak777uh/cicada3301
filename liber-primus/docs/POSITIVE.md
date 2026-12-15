@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 664 claims, 566 experiments.
+Records: 668 claims, 567 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1152,6 +1152,39 @@ random corpora reach under the same procedure. Plants read the whole corpus with
 
 - reproduces: `analysis/lane_853_autokey.py`, `analysis/lane_853_autokey.json`
 - boundary: Why this class was worth its minutes. Autokey was the one live family whose parameter count is small enough to enumerate, and the ledger had carried it as 'not excluded' for days because it looked like a search problem. It is not: p_i = c_i - p_(i-1) (or - p_(i-2)) computes the whole plaintext from the start values, so the family costs 871 decodes and no decoder. The negative is carried by the plaintext-alphabet constraint - the same constraint that makes the clock sweep cheap (OPT-09) - and the null is the same procedure on random text, which is what keeps a 26-rune chance read from being reported as a hit. What this does not cover: autokey composed with the repair rule, where 'advancing the key' has no index to advance, so that composition needs its own model before it can be tested. related: K-STAT-55, K-STAT-53, K-INST-395, K-STAT-57.
+
+**K-STAT-59** · `established`
+
+The two estimates of the filter strength are not independent: both are monotone functions of the
+same 86 doublets, so the 0.807 the ledger called a check and the 0.8129 it called the fit agree
+by construction. Three quantities had been conflated and are now separated: the suppressed
+repeats (445 - 86 = 360.7, derived), the positions carrying at least one redraw (363.1 expected,
+353 simulated) and the total redraws (373.6 expected, 364 simulated).
+
+- reproduces: `analysis/lane_854_audit_response.py`, `analysis/lane_854_audit_response.json`
+- boundary: Found by the external audit of 2026-12-16 (K-AUD-02) and confirmed here by reading lane_828, where FIRES = 359 is written as '445 expected equal pairs at 1/29 minus 86 observed'. elephant_view.py called this an independent check and now records it as the same counter through another formula. What survives unchanged: the parameter value, its tolerance, and every screen that used it - the error was in the claim of independence, not in the arithmetic. related: K-STAT-23, K-STAT-41, K-STAT-51.
+
+**K-STAT-60** · `established`
+
+The mechanism is not identifiable from the ciphertext. A chain cipher whose increments are 0
+with probability r = 86/12955 and uniform on 1..28 otherwise reproduces every statistic this
+tree measures; run on the same English plaintext it yields 74 doublets against the repair
+model's 94 and the corpus's 86, with chi-square 27.6 / 21.6 / 26.4 and IoC x29 0.99997 / 0.99950
+/ 0.99987. The repair model is therefore a description that fits, not an identification.
+
+- reproduces: `analysis/lane_854_audit_response.py`, `analysis/lane_854_audit_response.json`
+- boundary: Accepted from the external audit (K-AUD-01) and verified by simulation rather than by argument. The consequence for this tree is wording, not arithmetic: 'the deficit belongs to the filter' becomes 'on this description the deficit is placed in the filter', and the OTP statement becomes conditional on the description. K-STAT-51's statistics stand; its identification language is superseded by this sentence. related: K-STAT-51, K-STAT-52, K-STAT-53, K-STAT-59.
+
+**K-STAT-61** · `established`
+
+pi(n) is excluded by a bound that needs no decoder: a printed repeat is forced wherever the
+plaintext repeats across two positions where the keystream does not change. For pi(n) that count
+is 343-365 over all 29 offsets and both signs (mean 353.6), against 86 repeats in the corpus,
+while a random keystream forces 7-25. Any cap, drift budget or alphabet leaves the forced count
+unchanged.
+
+- reproduces: `analysis/lane_854_audit_response.py`, `analysis/lane_854_audit_response.json`
+- boundary: This replaces the argument of K-STAT-56, which the external audit correctly found too weak: that lane excluded pi(n) from one simulated fire count with one alignment and a decoder whose plant had died at position 787 (K-AUD-03). The forced-repeat count is an arithmetic consequence of the keystream's shape and the plaintext's repeat rate, so it does not depend on the screen at all. related: K-STAT-56, K-STAT-51, E69.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5201,6 +5234,19 @@ same wall this tree's new lane ends at (K-INST-392).
 
 - reproduces: `analysis/lane_847_quagmire.json`
 - boundary: External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, topics/mixed-alphabets.md, read 2026-12-16. Their argument for the after-key case is the same injectivity argument as K-STAT-20; their open case is the one that matters, and their planned searches (812 affine swaps per section, five block swaps under four number streams) overlap this tree's K-STAT-48 and the new K-INST-392 without covering it.
+
+**K-EXT-22** · `established`
+
+An external audit (an agent working from a fresh clone on 2026-12-16, findings K-AUD-01..05)
+checked this tree and was right about four of five things: the fire count is not an independent
+estimate, the mechanism is not identifiable from the ciphertext, E69's exclusion of pi(n) rested
+on one simulation with an unestablished decoder, and the public copy could not reproduce the
+lanes because data/kjv.txt is not committed. All four are now fixed or restated (K-STAT-59,
+K-STAT-60, K-STAT-61, data/MANIFEST.md plus a fail-closed word list); the fifth, that HMAC-
+SHA256 was never in the hash family, is recorded as plan row P17-HMAC.
+
+- reproduces: `analysis/lane_854_audit_response.py`
+- boundary: Recorded as data with its disposition, because an audit that is not answered in the ledger leaves the error in circulation. The audit's own copy was HEAD ebe6176 rather than the 67c7fe9 it asked for, and its preflight was red for input reasons - which is itself the finding K-AUD-04 names.
 
 ## audit flags
 
