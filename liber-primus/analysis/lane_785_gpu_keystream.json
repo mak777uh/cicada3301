@@ -1,0 +1,15 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+ "sms": 40,
+ "parity": {
+  "checked": 200,
+  "identical": 200
+ },
+ "batch": 2000000,
+ "seconds": 0.14368510246276855,
+ "seeds_per_s": 13919327.513569033,
+ "cpu_stage_rate": 70112.0,
+ "speedup_stage": 198.52988808718953,
+ "cpu_full_rate_8t": 13271.0,
+ "verdict": "The GPU produces the keystream bit-exactly - all 200 checked seeds identical to the reference - at 13919328 seeds/s, which is 199x the CPU's rate for the same stage. That settles the toolchain and the parity question, and it also settles that the stage is worth almost nothing: the keystream is 2.4 % of stage A, so moving it alone would take the sweep from 13 271 to 13 600 seeds/s. The beam is the whole optimisation, and the GPU has to be given the beam to matter - for which this kernel is the working half of the plumbing rather than a speedup."
+}

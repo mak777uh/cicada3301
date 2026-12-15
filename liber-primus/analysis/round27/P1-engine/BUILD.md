@@ -45,11 +45,27 @@ All doubles in `engine.dat` are Python `repr` strings; C `strtod` reconstructs
 bit-identical values. `grind27`, `engine.dat`, `panel_lm.f32` are all regenerable —
 gitignore them; commit the sources (`grind27.c`, `export_data.py`, this file).
 
-## The sweep (unattended, resumable)
+## The sweep (unattended, resumable) — launched through the gate, never by hand
+
+```bash
+python3 analysis/launch.py --task stage_a_screen --resume-sweep --dry      # decide first
+python3 analysis/launch.py --task stage_a_screen --resume-sweep \
+    --exec-prefix analysis/round27/P1-engine -- extra ./grind27 --plan ../sweep_plan.json --run-dir run
+```
+
+`analysis/launch.py` measures this host's CPU stage and the GPU keystream kernel, composes them by Amdahl for the task, prints the projected
+wall time and the ceiling a port would reach, slices anything over the budget into resumable `--seconds` runs, and logs the decision with its
+arithmetic to `analysis/run-plan.jsonl`. `--resume-sweep` takes **both** the remaining seed count and the worker count from
+`run/STATUS.json`: the bands are a function of the worker count, so a resume under a different `--threads` silently drops the tail bands
+(coverage regressed 0.4414 → 0.2956 on 2026-12-15; the engine now exits 3 and the gate cannot ask for it). The bypass check
+`analysis/check_launch_gate.py` fails preflight if any script starts the sweep without the gate. Measured on this host: **91.6k seeds/s @6
+threads**, MT keystream alone 183 965/s (**9.2%** of a unit; beam + panel is the other 90.8%), GPU keystream bit-exact at 3.05M–13.9M/s —
+17–75× that stage but only **1.09×** the whole task, which is why the gate reports the ceiling instead of porting something that would not
+pay.
 
 ```bash
 mkdir -p run
-nohup ./grind27 --plan ../sweep_plan.json --run-dir run > run/grind.log 2>&1 &
+nohup ./grind27 --plan ../sweep_plan.json --run-dir run > run/grind.log 2>&1 &   # only from inside launch.py
 ```
 
 * Executes the plan's lanes **sequentially** (S1 then S2 …), each split into 6 contiguous

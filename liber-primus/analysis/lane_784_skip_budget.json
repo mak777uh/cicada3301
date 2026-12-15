@@ -1,0 +1,530 @@
+{
+ "supp": 0.827,
+ "seeds": [
+  2000000,
+  2000001,
+  2000002,
+  2000003,
+  2000004,
+  2000005,
+  2000006,
+  2000007,
+  2000008,
+  2000009,
+  2000010,
+  2000011,
+  2000012,
+  2000013,
+  2000014,
+  2000015,
+  2000016,
+  2000017,
+  2000018,
+  2000019
+ ],
+ "budgets": [
+  3,
+  8,
+  16,
+  24
+ ],
+ "rows": [
+  {
+   "seed": 2000000,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000001,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000002,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000003,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000004,
+   "max_run": 0,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000005,
+   "max_run": 2,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000006,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000007,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000008,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000009,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000010,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000011,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000012,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000013,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000014,
+   "max_run": 2,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000015,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000016,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000017,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000018,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  },
+  {
+   "seed": 2000019,
+   "max_run": 1,
+   "positions_over_3": 0,
+   "budgets": {
+    "3": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "8": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "16": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    },
+    "24": {
+     "recovered": true,
+     "pmax": 17.93115850976196
+    }
+   }
+  }
+ ],
+ "summary": {
+  "3": {
+   "recovered": 20,
+   "of": 20,
+   "pmax_mean": 17.93115850976196,
+   "pmax_max": 17.93115850976196,
+   "above_bar": 20
+  },
+  "8": {
+   "recovered": 20,
+   "of": 20,
+   "pmax_mean": 17.93115850976196,
+   "pmax_max": 17.93115850976196,
+   "above_bar": 20
+  },
+  "16": {
+   "recovered": 20,
+   "of": 20,
+   "pmax_mean": 17.93115850976196,
+   "pmax_max": 17.93115850976196,
+   "above_bar": 20
+  },
+  "24": {
+   "recovered": 20,
+   "of": 20,
+   "pmax_mean": 17.93115850976196,
+   "pmax_max": 17.93115850976196,
+   "above_bar": 20
+  }
+ },
+ "max_runs_observed": [
+  0,
+  1,
+  2
+ ],
+ "cand_bar": 5.0,
+ "verdict": "The budget in flight is sufficient. At supp 0.827 the longest rejection run observed is 2 draws, and recovery is 20/20 at max_skip 3, 20/20 at 8, 20/20 at 16 and 20/20 at 24 - so a decoder with budget 3 already represents the encoder the deficit implies, and the sweep's transition model is not the obstacle it could have been."
+}

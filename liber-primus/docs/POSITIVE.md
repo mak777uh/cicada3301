@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 579 claims, 482 experiments.
+Records: 582 claims, 485 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4324,6 +4324,40 @@ faithful six-thread resume advanced coverage 0.441384 -> 0.443146 with best pmax
 
 - reproduces: `analysis/round27/P1-engine/grind27.c`, `analysis/round27/P1-engine/THREADS-4-RESET-EVIDENCE-STATUS.json`, `analysis/round27/P1-engine/run/STATUS.json`
 - boundary: Why established. The failure was produced, its effect measured against the committed checkpoint, and the record restored from git before any change was made - then the guard was tested in both branches rather than assumed. What it settles: a class of silent partial coverage in the sweep, which is the same failure mode as the December hit-counter desync - an instrument that reports health while losing state. What it does not settle: whether any earlier run in the project's history moved between thread counts; the guard prevents the future and does not audit the past, and the audit would need each lane's STATUS history. related: EXP-696, K-INST-337, ROUND27-S2-FLAG-RESOLUTION.
+
+**K-INST-340** · `established`
+
+The sweep's skip budget is not a limitation: the rejections of the encoder the deficit implies
+continue with probability supp/29 = 0.029, not 1 - supp, so runs longer than two draws are rare,
+the longest observed over twenty plants is two, and recovery of the enciphered plaintext is
+20/20 at max_skip 3, 8, 16 and 24 alike. Both relations in flight can represent the construction
+that matches the corpus.
+
+- reproduces: `analysis/lane_784_skip_budget.py`, `analysis/lane_784_skip_budget.json`
+- boundary: Why established. The plant uses the project's own encipher_keyskip at the measured strength and records the runs rather than modelling them; the decode is run at four budgets with the plaintext compared to the input, so the claim rests on recovery rather than on a formula. What it settles: a candidate instrument defect, negatively - the transition model is not the obstacle, and the search's limits lie in the key space, the scoring register, or the object. It also corrects an error of reasoning worth recording: the first estimate took the continuation probability to be 1 - supp, which would have put both lanes below the true run length and motivated a decoder rebuild that would have bought nothing. What it does not settle: whether a larger budget changes anything at all - 16 and 24 were tried and behave identically to 3, which is the measurement, not an assumption. related: EXP-697, K-INST-328, K-INST-335, K-INST-338.
+
+**K-INST-341** · `established`
+
+On this host the stage-A screen spends 9.2% of a seed on keystream and 90.8% on the beam plus
+the nine-register panel, so the keystream is the one stage with a usable GPU port and porting it
+perfectly buys 1.09x the task: CPU 16 886/s single-thread and 92 911/s at six against 183 965/s
+for keystream alone, and a bit-exact CuPy kernel at 3.05M-13.9M/s. The overall ceiling, if the
+binding stage reached the fastest measured rate anywhere, is 139x.
+
+- reproduces: `analysis/lane_785_gpu_keystream.py`, `analysis/lane_785_gpu_keystream.json`, `analysis/device-rates.json`, `analysis/launch.py`
+- boundary: Why established. Each weight is a measured rate, not an estimate: the unit is the engine's own bench and the split is the difference between that and a single-thread build of the generator with the beam and panel stripped out. The GPU figure comes from a kernel whose output is compared against the C generator element-wise on 200 seeds, so it is the same stream and not a lookalike. What it settles: where the work is, which decides what is worth writing - and it retires the assumption that a GPU port of the obvious stage would change the schedule. What it does not settle: whether the beam and panel can be ported at all. The 139x figure is a ceiling computed from the fastest measured stage, not a plan; reaching it needs a warp-cooperative beam with the panel reduction fused, which is a rewrite and is not estimated here. related: EXP-698, K-INST-339, K-INST-340.
+
+**K-INST-342** · `established`
+
+No long run may now start unmeasured: analysis/launch.py measures the stages on this host,
+composes the task by Amdahl, projects the wall time and the port ceiling, slices anything over
+900 s into resumable runs and logs the arithmetic to analysis/run-plan.jsonl;
+analysis/check_launch_gate.py fails preflight if a script starts the sweep without the gate or
+if a logged decision lacks a projection or a slice, and --resume-sweep takes both the remaining
+seeds and the worker count from run/STATUS.json.
+
+- reproduces: `analysis/launch.py`, `analysis/check_launch_gate.py`, `tests/test_launch_gate.py`, `analysis/run-plan.jsonl`, `analysis/preflight.sh`
+- boundary: Why established. The gate has been run: it projects 6.65 h for the remaining 2.39e9 seeds at the checkpoint's six threads and slices into 27 runs. The check has been run in both directions - on the tree, where it passes, and on temporary files, where ten tests pass and five of them assert refusal (direct --plan call, --mode sweep spelling, record without a projection, over budget without a slice, absent log). What it settles: the failure that produced this - a sweep started before anything was measured, at a cost of hours - is now a preflight failure rather than an operator's lapse, and the thread-count trap is unreachable because the gate derives the count from the checkpoint. What it does not settle: whether every long run in the project's past would have passed it; the check governs the tree from now on and does not audit history. related: EXP-699, K-INST-339, K-INST-341.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

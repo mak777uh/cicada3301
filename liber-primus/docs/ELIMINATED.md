@@ -821,5 +821,14 @@ that reacts to the previously emitted rune
 - **EXP-696-RESUME-THREADS-MISMATCH** — What happens when a sweep lane is resumed with a different thread count than the one its checkpoint was
 written with?
   → A silent coverage hole
+- **EXP-697-SKIP-BUDGET** — Can the decoders in flight represent the encoder that the doublet deficit implies, or is their skip budget
+below the true run length of that encoder's rejections?
+  → The budget is sufficient, and the reasoning that doubted it was wrong
+- **EXP-698-DEVICE-MATRIX** — For each stage of the stage-A screen, which device on this host runs it fastest, and what does moving that
+stage buy the whole task?
+  → The port everyone wants is the small part
+- **EXP-699-LAUNCH-GATE** — Can the rule 'measure the devices before starting a long run, and slice what exceeds the budget' be enforced
+mechanically instead of by whoever remembers?
+  → The rule is now enforced, in both directions
 
-Total: 232 eliminated or failed.
+Total: 235 eliminated or failed.

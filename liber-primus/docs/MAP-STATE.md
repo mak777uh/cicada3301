@@ -4,23 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **579** — bounded 132, established 352, open 34, superseded 55, unverified 6
+claims: **582** — bounded 132, established 355, open 34, superseded 55, unverified 6
 
-experiments: **482**
+experiments: **485**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-EX-49 — analysis/round27/P1-engine/run/STATUS.json (changed)
-* K-EX-49 — analysis/round27/P1-engine/grind27.c (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2039,6 +2035,15 @@ Drifted:
 * **K-INST-339** [established]: Resuming a grind27 lane with a thread count different from its checkpoint silently drops the tail bands: four threads against a six-worker STATUS restored workers 0-3, printed 'resumed', reported coverage 0.2956 where the true figure was 0.4414, and left seeds 2.86e9-4.29e9 uncovered. The engine now refuses a mismatch (exit 3) and names the count to re-run with; a faithful six-thread resume advanced coverage 0.441384 -> 0.443146 with best pmax unchanged.
   * Why established. The failure was produced, its effect measured against the committed checkpoint, and the record restored from git before any change was made - then the guard was tested in both branches rather than assumed. What it settles: a class of silent partial coverage in the sweep, which is the same failure mode as the December hit-counter desync - an instrument that reports health while losing state. What it does not settle: whether any earlier run in the project's history moved between thread counts; the guard prevents the future and does not audit the past, and the audit would need e…
   * evidence: `analysis/round27/P1-engine/grind27.c`*, `analysis/round27/P1-engine/THREADS-4-RESET-EVIDENCE-STATUS.json`*, `analysis/round27/P1-engine/run/STATUS.json`*
+* **K-INST-340** [established]: The sweep's skip budget is not a limitation: the rejections of the encoder the deficit implies continue with probability supp/29 = 0.029, not 1 - supp, so runs longer than two draws are rare, the longest observed over twenty plants is two, and recovery of the enciphered plaintext is 20/20 at max_skip 3, 8, 16 and 24 alike. Both relations in flight can represent the construction that matches the corpus.
+  * Why established. The plant uses the project's own encipher_keyskip at the measured strength and records the runs rather than modelling them; the decode is run at four budgets with the plaintext compared to the input, so the claim rests on recovery rather than on a formula. What it settles: a candidate instrument defect, negatively - the transition model is not the obstacle, and the search's limits lie in the key space, the scoring register, or the object. It also corrects an error of reasoning worth recording: the first estimate took the continuation probability to be 1 - supp, which would ha…
+  * evidence: `analysis/lane_784_skip_budget.py`*, `analysis/lane_784_skip_budget.json`*
+* **K-INST-341** [established]: On this host the stage-A screen spends 9.2% of a seed on keystream and 90.8% on the beam plus the nine-register panel, so the keystream is the one stage with a usable GPU port and porting it perfectly buys 1.09x the task: CPU 16 886/s single-thread and 92 911/s at six against 183 965/s for keystream alone, and a bit-exact CuPy kernel at 3.05M-13.9M/s. The overall ceiling, if the binding stage reached the fastest measured rate anywhere, is 139x.
+  * Why established. Each weight is a measured rate, not an estimate: the unit is the engine's own bench and the split is the difference between that and a single-thread build of the generator with the beam and panel stripped out. The GPU figure comes from a kernel whose output is compared against the C generator element-wise on 200 seeds, so it is the same stream and not a lookalike. What it settles: where the work is, which decides what is worth writing - and it retires the assumption that a GPU port of the obvious stage would change the schedule. What it does not settle: whether the beam and p…
+  * evidence: `analysis/lane_785_gpu_keystream.py`*, `analysis/lane_785_gpu_keystream.json`*, `analysis/device-rates.json`*, `analysis/launch.py`*
+* **K-INST-342** [established]: No long run may now start unmeasured: analysis/launch.py measures the stages on this host, composes the task by Amdahl, projects the wall time and the port ceiling, slices anything over 900 s into resumable runs and logs the arithmetic to analysis/run-plan.jsonl; analysis/check_launch_gate.py fails preflight if a script starts the sweep without the gate or if a logged decision lacks a projection or a slice, and --resume-sweep takes both the remaining seeds and the worker count from run/STATUS.json.
+  * Why established. The gate has been run: it projects 6.65 h for the remaining 2.39e9 seeds at the checkpoint's six threads and slices into 27 runs. The check has been run in both directions - on the tree, where it passes, and on temporary files, where ten tests pass and five of them assert refusal (direct --plan call, --mode sweep spelling, record without a projection, over budget without a slice, absent log). What it settles: the failure that produced this - a sweep started before anything was measured, at a cost of hours - is now a preflight failure rather than an operator's lapse, and the t…
+  * evidence: `analysis/launch.py`*, `analysis/check_launch_gate.py`*, `tests/test_launch_gate.py`*, `analysis/run-plan.jsonl`*, `analysis/preflight.sh`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4221,6 +4226,18 @@ Drifted:
   * method: Revive S2 at four threads against the six-worker STATUS record, then read the resulting coverage and worker list; restore the record from git and keep the clobbered copy as evidence; install a guard in load_lane_state that counts the recorded workers and refuses a mismatch; then test both branches - refusal at four threads, and a faithful ninety-second resume at six.
   * result: A silent coverage hole. Four threads restored workers 0-3 only, printed 'resumed', reported coverage 0.2956 against the true 0.4414, and left the two tail bands (seeds 2.86e9-4.29e9) uncovered. The guard now refuses with exit 3 and the instruction to re-run at the recorded count; the faithful six-thread resume advanced coverage 0.441384 -> 0.443146 (1 903 297 006 seeds) in 90 s at ~84k seeds/s, with best pmax unchanged at 7.670723 @ 35563892.
   * artifacts: `analysis/round27/P1-engine/THREADS-4-RESET-EVIDENCE-STATUS.json`
+* **EXP-697-SKIP-BUDGET** [negative] Can the decoders in flight represent the encoder that the doublet deficit implies, or is their skip budget below the true run length of that encoder's rejections?
+  * method: Twenty seeds enciphered under the rig's own encipher_keyskip at supp 0.827 on a 120-rune plaintext, recording every skip run; each ciphertext then decoded with max_skip 3, 8, 16 and 24 and the plaintext compared against the input, with pmax recorded.
+  * result: The budget is sufficient, and the reasoning that doubted it was wrong. A rejection continues only when the next draw also hits the previous rune, so the continuation probability is supp/29 = 0.029 rather than 0.83; the longest run observed is two draws and recovery is 20/20 at every budget tried, pmax 17.93 against the 5.0 bar. So max_skip 3 already represents the encoder, neither lane in flight is budget-limited, and no budget increase is worth doing.
+  * artifacts: `analysis/lane_784_skip_budget.json`
+* **EXP-698-DEVICE-MATRIX** [negative] For each stage of the stage-A screen, which device on this host runs it fastest, and what does moving that stage buy the whole task?
+  * method: The engine's own --bench at 1/6/12/16 threads for the full pipeline; a single-thread build of the keystream generator alone (mt_only) to split the unit into its stages by difference; a CuPy RawKernel reproducing MT19937 plus the mod-29 reduction, checked seed-for-seed against the C generator on 200 seeds and timed; and a rebuild under -flto -fno-plt -mtune=native to see whether compiler work substitutes for any of it.
+  * result: The port everyone wants is the small part. CPU full pipeline: 16 886/s (1 thread), 92 911/s (6), 148 720/s (12), 147 841/s (16) - a plateau at twelve, so the box bounds it. Keystream alone is 183 965/s on one thread = 9.2% of a unit, leaving beam plus nine-register panel at 90.8%. The GPU keystream is bit-exact 200/200 at 3.05M-13.9M/s, i.e. 17-75x that stage and 1.09x the task by Amdahl. Compiler flags changed nothing (91k against 91k). The ceiling if the binding stage ran at the fastest measured rate on any device is 139x, which is what a warp-cooperative beam port would have to approach to…
+  * artifacts: `analysis/lane_785_gpu_keystream.json`
+* **EXP-699-LAUNCH-GATE** [negative] Can the rule 'measure the devices before starting a long run, and slice what exceeds the budget' be enforced mechanically instead of by whoever remembers?
+  * method: analysis/launch.py: measure the stages it knows on this host, compose them by Amdahl per task, print the projection and the port ceiling, slice anything over the budget into resumable --seconds runs, log the decision with its arithmetic to analysis/run-plan.jsonl. analysis/check_launch_gate.py refuses preflight when any script under analysis/ starts the sweep without the gate and when any logged decision lacks a projection or a slice. tests/test_launch_gate.py exercises the failing direction of both halves on temporary files. --resume-sweep reads the remaining seeds and the worker count from …
+  * result: The rule is now enforced, in both directions. The gate on this resume projects 6.65 h for the 2.39e9 remaining seeds at six threads, reports the 139x ceiling, and slices into 27 runs of 900 s; the six threads come from the checkpoint, so the morning's regression (a resume at four threads silently dropping the tail bands) cannot be asked for. Ten tests pass, five of them asserting refusal: a direct --plan call is caught, the --mode sweep spelling is caught, a record without a projection or over budget without a slice is rejected, and an absent log fails rather than passing vacuously.
+  * artifacts: `analysis/run-plan.jsonl`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

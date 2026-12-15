@@ -48,6 +48,8 @@ run "generated indexes current"        python3 analysis/build_indexes.py --check
 run "impact plan current"              python3 analysis/build_plan.py --check
 run "probe gate fails closed"          python3 tests/test_probe_gate.py
 run "device matrix current"          python3 analysis/device_matrix.py --check
+run "launch gate fails closed"       python3 tests/test_launch_gate.py
+run "no run bypasses the gate"       python3 analysis/check_launch_gate.py
 
 rm -f "$log"
 if [ "$fail" -eq 0 ]; then
