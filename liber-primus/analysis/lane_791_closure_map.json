@@ -1,6 +1,6 @@
 {
  "claims": {
-  "established": 381,
+  "established": 382,
   "superseded": 64,
   "bounded": 142,
   "unverified": 6,
@@ -77,9 +77,10 @@
   "K-STAT-20",
   "K-STAT-27",
   "K-STAT-39",
-  "K-STAT-43"
+  "K-STAT-43",
+  "K-STAT-45"
  ],
- "reopened_count": 71,
+ "reopened_count": 72,
  "excluded": [
   {
    "class": "Monoalphabetic substitution, any key",

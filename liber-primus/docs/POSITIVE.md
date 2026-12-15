@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 627 claims, 534 experiments.
+Records: 628 claims, 535 experiments.
 
 ## 0. Recorded by experiments
 
@@ -942,6 +942,20 @@ measured law of the object.
 
 - reproduces: `analysis/lane_254c_null.py`, `analysis/lane_821_lag6_affine_max.py`, `analysis/lane_821.json`
 - boundary: Why established: both statistics are decided by their own nulls rather than by a threshold, and the two nulls are the ones the earlier lanes named and did not run - the global shuffle that keeps the multiset, the word lengths and the absence of replacement (EXP-743, the gap EXP-254-LAGS wrote itself), and the maximum over the family rather than the per-relation expectation (EXP-744), which is the difference between 'an affine law exists' and 'an affine relation was chosen after looking at 812'. What this corrects is our own record as much as theirs: EXP-254-LAGS reproduced the lag-5 excess at z +3.61 against a within-word shuffle and explained the inflation in prose; the number under the right null is +1.63. What it does not do: it does not show their transcription, their page set or their S weighting are wrong, and it does not exclude a within-word structure that is not a lag or an affine relation - only the two they name, at the lags they name, on our transcription of the same 12 956 runes. Their affinely top family (y = 18 + 3x, y = 1 + 21x, y = 19 + 7x) sits at +2.8..+3.2, which is where 812 relations are expected to reach, so nothing there either.
+
+**K-STAT-45** · `established`
+
+The book is its own control group, and the deficit is 3.6 times rather than 5.2 times: eleven
+pages solved by substitution or a fixed shift carry 61 doublets in 2 573 adjacent pairs (2.371
+per cent, z -3.00 against 1/29), the single page solved with a varying additive key (03.jpg,
+Vigenere DIVINITY) carries 14 in 393 (3.562 per cent, z +0.12, indistinguishable from iid), and
+the unsolved pages carry 86 in 12 901 (0.667 per cent). A monoalphabetic map preserves the
+plaintext's own double letters, an additive key with a varying stream destroys them, and the
+unsolved pages sit below both - so the deficit cannot be a property of the plaintext and must
+come from a mechanism acting on the printed stream.
+
+- reproduces: `analysis/lane_827_solved_pages_doublets.py`, `analysis/lane_827_solved_pages_doublets.json`
+- boundary: Why established: the comparison is within the book, at the same alphabet, the same transliteration and the same scribal conventions, so it removes the objection that the external English text (K-INST-355's 389 doublets) is not the register this book is written in. What it changes: the deficit's size is no longer '5.2x below iid' but '3.6x below this book's own substitution pages', which is the number a solver should hold, and the two-group split is the sharpest statement the record has of why an additive key cannot be read from doublets at all. What it does not do: it does not test the interrupter rule, because the transcription contains zero F runes on every solved page - the nulls were removed before transcription - so K-OPEN-09 stays open and now has a precise requirement: the page masters, not the transcription. Nor does it separate 'a mechanism rejects repeats' from 'the plaintext avoids repeats': both produce 0.667 per cent, and the corpus cannot tell them apart, which is the boundary the fire model has always had.
 
 ## 2. The doublet deficit and what repairs it
 

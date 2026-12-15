@@ -53,6 +53,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E40 | the multiplicity of fires at a position in a plant built from a uniform keystream, against the cap the drift DP allows | mt {1: 344, 2: 14, 3: 0}; sha256 {1: 370, 2: 5, 3: 1 at position 14}; drand48 {1: 339, 2: 9, 3: 1 at position 7288}; ratios 344/29 = 11.9 and 14/29 = 0.48; at cap 3: mt 64:1897 256:0 1024:0 full:0; sha256 64:1941 256:0 1024:0 full:0; drand48 64:1938 256:0 1024:0 full:0, 0 survivors over 1,336,959 timestamps | the chain law of K-INST-376, which predicts the multiplicity ratio of 29 per step rather than supplying a threshold | instrument | the reading that the failing plants were wrong: the plants were right and the cap was two, so the first clock sweep's negative was unreadable rather than wrong |
 | E41 | the longest run of equal symbols in each candidate keystream, against the number of fires the screen allows at a position | 97 texts, longest runs {'2': 8, '3': 46, '4': 24, '5': 9, '6': 5, '7': 3, '8': 1, '10': 1}; at exact caps, 0 of 86 straight and 0 of 2838 derived candidates survive, median death at rune 17 | the same screens' plant-and-recover at the plant's own cap, and the identity multiplicity = length of the equal run | instrument | the reading that the keytext negative was an artefact of the decoder's fire budget: at the cap each candidate requires, every one of them is rejected within a few dozen runes; any construction that uses one of these texts, straight or in the tested derivations, as a keystream at any multiplicity its own runs allow |
 | E42 | thirteen arithmetic sequences used position-for-position as the keystream, at each sequence's own fire cap | 0 of 13 survive; median death at rune 1; 13 of 13 read their own plant at full length | plant-and-recover with the same sequence, plus the 0.43 per cent base rate of uniform random keystreams reaching 64 runes (1 897 of 445 653 in the clock sweep) | statistic | a keystream taken literally from primes, prime gaps, prime digits, Fibonacci, Lucas, n^2, n^3, pi, e, sqrt2, the Mersenne exponents or 1/3301, in base 29 or mod 29, starting at the first term; the reading of the primeness motif as 'the key is 3301' or 'the period is 13 or 17' in the sense of a repeating sequence of these numbers |
+| E43 | adjacent equal runes on the twelve solved pages whose key is documented, split by the kind of key | substitution or fixed shift 61/2 573 = 2.371 per cent (z -3.00); varying additive key 14/393 = 3.562 per cent (z +0.12); unsolved pages 86/12 901 = 0.667 per cent | 1/29 on the same pair counts, and the two solved groups against each other - the book's own plaintext as written, rather than an external English text | statistic | the objection that the external English reference overstates the plaintext's doublet rate: the book's own substitution pages give 2.371 per cent, and the corpus is still 3.6x below it; a reading in which the deficit is a property of the plaintext register rather than of the mechanism, since 03.jpg shows an additive key erasing the plaintext's doublets to the iid rate |
 
 ## The surviving families, and which rows bear on each
 
@@ -60,10 +61,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42 | 27 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42 | 27 |
-| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40, E41, E42 | 24 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37, E38, E39, E40, E41, E42 | 20 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43 | 28 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43 | 28 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43 | 25 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43 | 21 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -109,6 +110,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E40** (instrument): measure the corpus's fire multiplicity directly: if a decode exists at all, the positions that fire twice must be where the key repeats, and the count of them is fixed by the deficit at ~12 - which is a constraint the screens can use before any language model is consulted
 - **E41** (instrument): set the cap from the material in every remaining screen - the clock families are uniform 29-ary, so they need three (K-INST-377), text keystreams need their own run length, and generated keystreams need the run length of the generator
 - **E42** (statistic): extend the sample where the motif names structure rather than a sequence: 509 x 503 as a transposition grid, 13 and 17 as column counts, and the 41 x 79 factorisation of the corpus length as a layout - all of which are positional hypotheses the current screen does not model
+- **E43** (statistic): transcribe the five solved pages from the page masters with their F runes intact (lane 185's segmentation already exists), which is the only route to testing the null rule directly - and the only place in this book where the mechanism can be compared with a known plaintext at the rune
 
 ## Rows that are about the instruments, not the cipher
 
@@ -118,5 +120,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 41 observations, 39 claims cited, 13 instruments, 28 experiments exempt with a written reason.
+Rows: 42 observations, 40 claims cited, 13 instruments, 28 experiments exempt with a written reason.
 
