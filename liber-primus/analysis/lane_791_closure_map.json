@@ -1,6 +1,6 @@
 {
  "claims": {
-  "established": 388,
+  "established": 389,
   "superseded": 65,
   "bounded": 143,
   "unverified": 6,
@@ -71,6 +71,7 @@
   "K-INST-379",
   "K-INST-380",
   "K-INST-381",
+  "K-INST-383",
   "K-INST-66",
   "K-INST-76",
   "K-INST-88",
@@ -82,7 +83,7 @@
   "K-STAT-43",
   "K-STAT-45"
  ],
- "reopened_count": 74,
+ "reopened_count": 75,
  "excluded": [
   {
    "class": "Monoalphabetic substitution, any key",
@@ -198,6 +199,6 @@
    "prior": "cannot be excluded"
   }
  ],
- "theorems": 70,
+ "theorems": 74,
  "doc": "docs/CLOSURE-MAP.md"
 }

@@ -18,7 +18,7 @@ The cheapest way to unpriced the board is `P7-ROUNDS` (2.0 h, WEB lane): Generat
 |---|---|---|
 | WEB | network attention | cursor none recorded, unread: unknown |
 | HARDWARE | machine time | a sweep is running (lane S2, exact); its live coverage, rate and candidate counts are in `analysis/cycle-state.json`, which is regenerated every cycle rather than checked |
-| LEAN | seconds | 4 excluded classes rest on a theorem, 69 theorems and lemmas, 69 with a pinned footprint |
+| LEAN | seconds | 4 excluded classes rest on a theorem, 73 theorems and lemmas, 73 with a pinned footprint |
 
 ## What the hardware lane is telling the theorem lane
 
@@ -41,5 +41,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 388 established, 143 bounded, 34 open, 65 superseded.
+Ledger at this reading: 389 established, 143 bounded, 34 open, 65 superseded.
 

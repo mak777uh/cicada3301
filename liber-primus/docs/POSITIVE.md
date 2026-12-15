@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 636 claims, 542 experiments.
+Records: 637 claims, 543 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3446,6 +3446,18 @@ kernel-only.
 
 - reproduces: `lean/lp2/LP2/DeletionIter.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`
 - boundary: Why the definition changed, because it is the reusable part: with a fixed prefix outside the induction, `adjCount (a :: l')` and `adjCount (a :: l)` can differ by one even when the tails are identical and the same elements were removed, since the pair straddling the junction is decided by the head - so a `Sublist` induction cannot assume the prefix away, and the file said so instead of guessing. Carrying the junction inside `adjCountFrom` removes the obstruction: in the shared-head case both sides begin with the same symbol and the junction term is literally the same number, and in the skipped-head case the junction and the head slack cost two, which is exactly what the excess element is allowed. The bound is stated additively (`c l + 2 * l'.length ≤ c l' + 2 * l.length`) because Nat subtraction costs more arithmetic than it explains. What it changes downstream: `docs/LEAN-LOOP.md` now carries both rows, the one-position floor at 303 positions (2.34 per cent) and the chain floor at 152 (1.17-1.29 per cent depending on the English text used), and the live V-DELETE/repair fit at 2.78 per cent of positions passes the floor by a factor 2.4 - so the class is constrained, not excluded, and a fit below 1.17 per cent would be excluded by arithmetic. What it does not do: it bounds how much a chain *can* destroy, not how much a given rule *does* destroy, so the floor stays a floor until someone proves the matching lower bound for a specific rule.
+
+**K-INST-383** · `established`
+
+Silence is not a cheaper route to the deficit than deletion: hiding d symbols moves the number
+of adjacent equal pairs by at most 2d, so reaching the corpus's 86 doublets from the 389 English
+of its length carries needs at least 152 hidden positions - 1.17 per cent of 12 956 - the same
+floor a deletion chain faces. The proof is a corollary rather than a second induction: the
+printed stream of a silent mechanism is the filtered stream, a filter is a sublist, and the
+k-fold deletion bound already says what a sublist costs.
+
+- reproduces: `lean/lp2/LP2/SilentJoin.lean`, `lean/lp2/AXIOMS.txt`
+- boundary: Why this is a corollary and not the lemma the queue named. The queue asked for a count version of the join rule - 'a hidden join prints a doublet exactly when its neighbours agree' - because the local theorem could not be lifted by a fold. It does not have to be: `silentPrint_eq_filter` identifies the mechanism with `List.filter`, which is the general fact the local theorem was approximating, and `List.filter_sublist` hands the question to E50's bound. Four theorems, footprints propext (the identity) and propext plus Quot.sound (the three with Nat arithmetic). What it changes: the map's V-SILENT and V-DELETE rows now share one arithmetic test at 152 positions instead of two loose bounds, and any silent fit below 1.17 per cent of positions is excluded by arithmetic. What it does not do: the bound is on what silence can *destroy*; the other direction - printed doublets are at most one per hidden run, not one per hidden symbol - is the sharper bookkeeping that needs positions, and it stays in the queue rather than being claimed here.
 
 ## 4. Refuted
 

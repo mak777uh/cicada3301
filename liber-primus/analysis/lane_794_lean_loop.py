@@ -63,9 +63,12 @@ NEXT = [
      "the queue's first entry, and it closed in one sitting - the argument for the queue's order. What remains for this class is "
      "the other direction: that d deletions chosen by a *rule* rather than adversarially destroy close to d repeats, which would turn "
      "the 1.17 per cent incidence from a floor into an estimate"),
-    ("V-SILENT", "`silentPrint_join_bound` — a hidden join prints a doublet exactly when its neighbours agree",
-     "`silent_one_hidden_joins` gives the local fact; the count version would bound how much of the corpus's deficit a threshold can "
-     "explain, which is the same shape of argument that closed substitution"),
+    ("V-SILENT", "`silentPrint_join_bound` — **proved** in `LP2/SilentJoin.lean`: silence is a filter, so a sublist bound "
+     "gives it the same 2d as deletion, and `silent_incidence` puts it at the same 152-position floor",
+     "the queue's second entry, and it closed as a corollary rather than a second induction: `silentPrint_eq_filter` shows "
+     "the printed stream is `l.filter p`, `List.filter_sublist` makes that a sublist, and E50's k-fold bound does the rest. "
+     "What remains is the other side of the same count - printed doublets at most one per hidden *run* rather than one per "
+     "hidden symbol - which needs positions and would tighten what a threshold can produce, not what it can destroy"),
     ("V-TWOLAYER", "`adjCount_comp` — the count after two constructions, as a function of each",
      "composition is the one place where the proved pieces do not yet combine: substitution is exactly neutral, deletion is bounded, "
      "and two applications of a bounded map is a bounded map only if the bound is stated in the right variable"),

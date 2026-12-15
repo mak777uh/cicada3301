@@ -4,33 +4,31 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **636** — bounded 143, established 388, open 34, superseded 65, unverified 6
+claims: **637** — bounded 143, established 389, open 34, superseded 65, unverified 6
 
-experiments: **542**
+experiments: **543**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 20 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 21 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
 * K-INST-309 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/probe-log.jsonl (changed)
 * K-INST-319 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-319 — lean/lp2/README.md (changed)
 * K-INST-320 — lean/lp2/LP2/Main.lean (changed)
 * K-INST-320 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-321 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-321 — lean/lp2/README.md (changed)
 * K-INST-324 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-324 — lean/lp2/README.md (changed)
 * K-INST-326 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-356 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-356 — docs/LEAN-LOOP.md (changed)
 * K-INST-357 — docs/LEAN-LOOP.md (changed)
@@ -38,7 +36,10 @@ Drifted:
 * K-INST-362 — docs/LEAN-LOOP.md (changed)
 * K-INST-363 — docs/LEAN-LOOP.md (changed)
 * K-INST-376 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-376 — lean/lp2/README.md (changed)
 * K-INST-380 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-382 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-382 — docs/LEAN-LOOP.md (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1718,6 +1719,9 @@ Drifted:
 * **K-INST-382** [established]: The k-fold deletion bound is proved: a chain of d deletions moves the number of adjacent equal pairs by at most 2d. With the corpus at 86 doublets and English of its length at 389, a deletion or silence mechanism must destroy 303 of them, so it must touch at least 152 of the 12 956 positions - an incidence floor of 1.17 per cent, half of what the one-deletion bound allowed. The proof needs a new definition rather than a longer induction: counting the junction to a prefix inside the count (`adjCountFrom`) makes the shared-head case of the `Sublist` induction cancel, which is the obstruction `D…
   * Why the definition changed, because it is the reusable part: with a fixed prefix outside the induction, `adjCount (a :: l')` and `adjCount (a :: l)` can differ by one even when the tails are identical and the same elements were removed, since the pair straddling the junction is decided by the head - so a `Sublist` induction cannot assume the prefix away, and the file said so instead of guessing. Carrying the junction inside `adjCountFrom` removes the obstruction: in the shared-head case both sides begin with the same symbol and the junction term is literally the same number, and in the skippe…
   * evidence: `lean/lp2/LP2/DeletionIter.lean`*, `lean/lp2/AXIOMS.txt`*, `docs/LEAN-LOOP.md`*
+* **K-INST-383** [established]: Silence is not a cheaper route to the deficit than deletion: hiding d symbols moves the number of adjacent equal pairs by at most 2d, so reaching the corpus's 86 doublets from the 389 English of its length carries needs at least 152 hidden positions - 1.17 per cent of 12 956 - the same floor a deletion chain faces. The proof is a corollary rather than a second induction: the printed stream of a silent mechanism is the filtered stream, a filter is a sublist, and the k-fold deletion bound already says what a sublist costs.
+  * Why this is a corollary and not the lemma the queue named. The queue asked for a count version of the join rule - 'a hidden join prints a doublet exactly when its neighbours agree' - because the local theorem could not be lifted by a fold. It does not have to be: `silentPrint_eq_filter` identifies the mechanism with `List.filter`, which is the general fact the local theorem was approximating, and `List.filter_sublist` hands the question to E50's bound. Four theorems, footprints propext (the identity) and propext plus Quot.sound (the three with Nat arithmetic). What it changes: the map's V-SIL…
+  * evidence: `lean/lp2/LP2/SilentJoin.lean`*, `lean/lp2/AXIOMS.txt`*
 * **K-OPEN-25** [superseded]: The general silent bound - a printer that hides symbols cannot print more adjacent equal pairs than it hides, for an input with no adjacent equal symbols - is still not in the kernel. Silent.lean decides it on 243 five-symbol streams and names it as the next step; this cycle's attempt proved the annotation lemmas (annot_printed, annot_hidden, annot_first_gap) and then stalled on the case split, because a zero gap in the first pair of the tail is not syntactically the tail's front gap and every branch becomes a projection rewrite. The module was reverted rather than committed with a hole, and …
   * Why open rather than bounded: nothing about the cipher is in doubt here - the bound is what makes the silent class's budget arithmetic a theorem instead of an estimate, and K-STAT-46 is the reason it now matters, since it excluded a printed null rune and left exactly this class standing. The next attempt is specified: a `dbl last l` recursion that carries the previous printed symbol and the hidden count as its own arguments, whose invariant is 'a printed symbol with nothing hidden since is the previous input symbol', so the doublet indicator is zero exactly where NoAdj forbids it and no annot…
   * evidence: `lean/lp2/LP2/Silent.lean`*
@@ -4695,6 +4699,10 @@ Drifted:
   * method: lean/lp2/LP2/DeletionIter.lean: the count of adjacent equal pairs recomputed as `adjCountFrom`, which makes the junction to a prefix part of the counted object, and the k-fold bound proved by induction on the `List.Sublist` relation itself; checked by the kernel, footprint read out of `#print axioms` and pinned in `AXIOMS.txt`.
   * result: `LP2/DeletionIter.lean` proves the queue's first lemma, and the proof needs a new definition rather than a longer induction: `adjCountFrom prev l` counts the junction to a prefix inside the counted object, so the shared-head case of a `Sublist` induction has the same junction on both sides and that term cancels. Theorems: adjCountFrom_sublist_bound (adjCountFrom prev l + 2 * l'.length ≤ adjCountFrom prev l' + 2 * l.length for l' a sublist of l), adjCount_delete_iter (the same for the plain count), delete_iter_incidence (adjCount l = 389 and adjCount l' = 86 force l.length - l'.length ≥ 152). …
   * artifacts: `lean/lp2/LP2/DeletionIter.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`
+* **EXP-759-SILENT-JOIN** [pass] How much of the corpus's deficit can a threshold that hides symbols explain, i.e. how many positions must a silent mechanism swallow to move English's 389 adjacent repeats down to the corpus's 86?
+  * method: lean/lp2/LP2/SilentJoin.lean: the printed stream of `silentPrint` is proved equal to the filtered stream, so silence is a filter; `List.filter_sublist` makes the printed stream a sublist of the input; the k-fold deletion bound of `DeletionIter` (E50) then bounds what a sublist can cost, and the incidence corollary is arithmetic on the two measured counts.
+  * result: `LP2/SilentJoin.lean` closes the queue's second entry without a second induction. `silentPrint_eq_filter` proves the printed stream of a silent mechanism is `l.filter (fun x => val x < threshold)`, `List.filter_sublist` makes it a sublist of the input, and E50's k-fold deletion bound then applies: adjCount l + 2 * (l.filter p).length ≤ adjCount (l.filter p) + 2 * l.length, restated about silentPrint as `silentPrint_join_bound`. With the corpus at 86 adjacent repeats and English of its length at 389, `silent_incidence` forces at least 152 hidden positions - 1.17 per cent of 12 956 - the same f…
+  * artifacts: `lean/lp2/LP2/SilentJoin.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

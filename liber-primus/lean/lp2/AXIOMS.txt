@@ -8,6 +8,7 @@ LP2.adjCount_delete_iter : Quot.sound, propext
 LP2.adjCount_eq_adjCountFrom_none : propext
 LP2.adjCount_map_of_injective : Quot.sound, propext
 LP2.adjCount_pair : none
+LP2.adjCount_silent_upper : Quot.sound, propext
 LP2.any_plaintext_fits_corpus : Classical.choice, Quot.sound, corpus_all_lt._native.native_decide.ax_1_1, corpus_len._native.native_decide.ax_1_1, propext
 LP2.checkPeriodic_complete : Classical.choice, Quot.sound, propext
 LP2.checkPeriodic_sound : Classical.choice, Quot.sound, propext
@@ -60,6 +61,9 @@ LP2.not_in_range : propext
 LP2.silentPrint_accounts : Quot.sound, propext
 LP2.silentPrint_all_kept : propext
 LP2.silentPrint_all_kept_stream : propext
+LP2.silentPrint_eq_filter : propext
+LP2.silentPrint_join_bound : Quot.sound, propext
+LP2.silent_incidence : Quot.sound, propext
 LP2.silent_one_hidden_joins : propext
 LP2.silent_print_doublets_le_hidden : Classical.choice, Quot.sound, propext
 LP2.skipVal_shift_29 : skipVal_shift_29._native.native_decide.ax_1_1

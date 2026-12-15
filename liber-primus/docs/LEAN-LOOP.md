@@ -4,7 +4,7 @@ Generated from `analysis/map-ledger.jsonl`, `lean/lp2` and `analysis/lane_791_cl
 
 This project has three kinds of research and they are paid for in different currencies. Mining what the community has published costs network attention. A sweep costs machine time, and the clock space is priced at 1 742 hours on this host. Lean costs **seconds** - the core builds without Mathlib - and it is the only one of the three that removes a class without searching it. So it is polled every cycle like the sweep, and this is the poll.
 
-`69` theorems and lemmas, `11` examples, `69` with a pinned footprint.
+`73` theorems and lemmas, `11` examples, `73` with a pinned footprint.
 
 ## The excluded classes that rest on a theorem, and the theorem
 
@@ -36,7 +36,7 @@ Judgement, written down so it can be argued with, and cited by nothing that is a
 | class | the lemma that would move it | what it buys |
 |---|---|---|
 | V-DELETE | `adjCount_delete_iter` — **proved** in `LP2/DeletionIter.lean`: a chain of d deletions moves the count by at most 2d | the queue's first entry, and it closed in one sitting - the argument for the queue's order. What remains for this class is the other direction: that d deletions chosen by a *rule* rather than adversarially destroy close to d repeats, which would turn the 1.17 per cent incidence from a floor into an estimate |
-| V-SILENT | `silentPrint_join_bound` — a hidden join prints a doublet exactly when its neighbours agree | `silent_one_hidden_joins` gives the local fact; the count version would bound how much of the corpus's deficit a threshold can explain, which is the same shape of argument that closed substitution |
+| V-SILENT | `silentPrint_join_bound` — **proved** in `LP2/SilentJoin.lean`: silence is a filter, so a sublist bound gives it the same 2d as deletion, and `silent_incidence` puts it at the same 152-position floor | the queue's second entry, and it closed as a corollary rather than a second induction: `silentPrint_eq_filter` shows the printed stream is `l.filter p`, `List.filter_sublist` makes that a sublist, and E50's k-fold bound does the rest. What remains is the other side of the same count - printed doublets at most one per hidden *run* rather than one per hidden symbol - which needs positions and would tighten what a threshold can produce, not what it can destroy |
 | V-TWOLAYER | `adjCount_comp` — the count after two constructions, as a function of each | composition is the one place where the proved pieces do not yet combine: substitution is exactly neutral, deletion is bounded, and two applications of a bounded map is a bounded map only if the bound is stated in the right variable |
 | Plaintext-dependent feedback (autokey-class) | `adjCount_feedback_injective` — a map whose action per position is injective given the prefix leaves the count where it was | this is the family the corpus's own structure points at (doublet-regime clustering), and it is the only surviving class with no theorem aimed at it at all |
 | External one-time pad, not from this CD-ROM | nothing formal, by construction | no theorem can exclude an information-theoretic pad; Lean's contribution is to say so precisely rather than to attack it |
