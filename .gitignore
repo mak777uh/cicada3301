@@ -433,3 +433,4 @@ liber-primus/analysis/lane_driver*.log
 liber-primus/analysis/*_vdelete*.log
 liber-primus/analysis/tex_*.json
 liber-primus/analysis/tex_*.log
+liber-primus/analysis/round27/P1-engine/run-*/
