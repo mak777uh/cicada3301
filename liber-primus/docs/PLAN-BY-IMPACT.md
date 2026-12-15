@@ -6,7 +6,7 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
-| 1 | `P9-GNHITS` | 0.8 | 2.67 | no | estimate |
+| 1 | `P9-GNHITS` | 0.5 | 4.00 | no | estimate |
 | 2 | `P2-MARSAGLIA` | 2.0 | 1.00 | maybe | measured |
 | 3 | `P4-CLOCK` | 5.0 | 0.40 | maybe | estimate |
 | 4 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
@@ -50,7 +50,6 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 
 | item | budget it decides | what the probe measures |
 |---|---|---|
-| `P9-GNHITS` | 0.8 h | Apply the patch to a copy and make the engine restart against a fixture. If the counter in STATUS equals the count in the hit file after the restart, the item is done inside an hour. 15 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P4-CLOCK` | 5.0 h | Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min. |
@@ -68,9 +67,9 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **What it buys.** Removes the class of defect that produced round 27's unresolved conflict: a hit file that survives a restart next to a counter that does not, so the two files on disk disagree and nobody can tell which is right. The resolution document explains the mechanism; this makes it impossible.
 
-**Cost.** 0.8 h — estimate: the patch exists and compiles (analysis/lane_743_hits_persistence.py, proven by preflight's compile check); the work is applying it at the next resume and asserting counter equals line count before and after a deliberate restart
+**Cost.** 0.5 h — estimate: the patch exists and compiles (analysis/lane_743_hits_persistence.py, proven by preflight's compile check); the work is applying it at the next resume and asserting counter equals line count before and after a deliberate restart
 
-**The probe that decides it** (pending). Apply the patch to a copy and make the engine restart against a fixture. If the counter in STATUS equals the count in the hit file after the restart, the item is done inside an hour. 15 min.
+**The probe that decides it** (done). Apply the patch to a copy and make the engine restart against a fixture. If the counter in STATUS equals the count in the hit file after the restart, the item is done inside an hour. 15 min.
 
 **How it gets cheaper.**
 - apply at resume rather than in a standalone run: the assertion needs a real restart to be evidence

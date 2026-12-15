@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 589 claims, 492 experiments.
+Records: 590 claims, 493 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4435,6 +4435,17 @@ into the aggregate.
 
 - reproduces: `analysis/round27/P1-engine/grind27.c`, `analysis/lane_787_pmax_null.json`
 - boundary: Why established. Both disagreements were measured on the committed files - the bin sum against the coverage, and the bin count above 5.0 against the candidate log - and the cause was read in the loader rather than inferred from the numbers. The fix was then built, re- verified (V1 64/64, V2, V3) and put to work: the lane resumes reporting hist_seeds 7 097 812 at coverage 0.4871, so the difference is now visible while it exists. The 113.7 million seeds lost are not recoverable and no claim rests on them; the bar was derived from the candidate log, which was never reset. What it settles: the class of defect - an instrument reporting health while losing state - has a concrete instance in the histogram, as it had in the hit counter. What it does not settle: whether the histogram is used anywhere else that inherited the same silence; a grep for hist_ across analysis/ is the next reader's first move.
+
+**K-INST-350** · `established`
+
+Hit accounting is now by distinct seed rather than by line, and the three artifacts agree after
+a restart: STATUS reports n_claim_bar_hits (distinct), n_hit_lines (raw) and
+n_claim_bar_hits_memory (rebuilt from the log), HIT-CANDIDATE.json is re-rendered from the log
+at lane start, and a re-scored seed is skipped rather than appended twice. A fixture with two
+distinct seeds in three lines reports 2/3/2, and a second restart changes nothing.
+
+- reproduces: `analysis/round27/P1-engine/grind27.c`, `tests/test_hit_accounting.py`
+- boundary: Why established. It was tested through the engine's real restart path on a copy of the live run directory, in both directions (counts right, idempotent, artifacts agreeing), and the third property failed first - HIT-CANDIDATE.json is written only when a new hit arrives, so after a resume it could disagree with the log. That is the same failure mode as the December desync, found by the probe rather than by argument, which is the whole reason the plan row carried a probe instead of a patch. What it settles: a resume can no longer manufacture, lose or double-count a claim-bar hit, and the raw line count makes a duplicate visible if one ever appears. What it does not settle: the historical flag. Hits written before the log existed live only in HIT-CANDIDATE.json, and the live lane's was archived as HIT- CANDIDATE.pre-log-2026-09.json rather than destroyed - the seed 35563892 is still in candidates.jsonl and still adjudicated NOISE-CROSSER in ROUND27-S2-FLAG-RESOLUTION.md. related: EXP-707, P9-GNHITS, K-INST-339, K-INST-349.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

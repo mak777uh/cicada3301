@@ -4,26 +4,33 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **589** — bounded 135, established 359, open 34, superseded 55, unverified 6
+claims: **590** — bounded 135, established 360, open 34, superseded 55, unverified 6
 
-experiments: **492**
+experiments: **493**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 12 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
+* K-EX-49 — analysis/round27/P1-engine/run/HIT-CANDIDATE.json (missing)
 * K-EX-49 — analysis/round27/P1-engine/grind27.c (changed)
+* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/probe-log.jsonl (changed)
 * K-INST-338 — analysis/round27/P1-engine/grind27.c (changed)
 * K-INST-339 — analysis/round27/P1-engine/grind27.c (changed)
 * K-INST-343 — analysis/round27/P1-engine/grind27.c (changed)
 * K-INST-345 — analysis/round27/P1-engine/grind27.c (changed)
+* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-349 — analysis/round27/P1-engine/grind27.c (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2078,6 +2085,9 @@ Drifted:
 * **K-INST-349** [established]: The lane's pmax histogram described 5.7% of the coverage and nothing reported it: hist_S2.u64 summed to 113 666 005 seeds against 1 990 174 428, and its count above 5.0 disagreed with the candidate log by a factor of 17. The loader read a fixed number of worker rows and zeroed the array on any short read, so a histogram written under a different worker count was discarded silently. It now keeps the rows that exist, names the shortfall on stderr, and writes hist_seeds into the aggregate.
   * Why established. Both disagreements were measured on the committed files - the bin sum against the coverage, and the bin count above 5.0 against the candidate log - and the cause was read in the loader rather than inferred from the numbers. The fix was then built, re-verified (V1 64/64, V2, V3) and put to work: the lane resumes reporting hist_seeds 7 097 812 at coverage 0.4871, so the difference is now visible while it exists. The 113.7 million seeds lost are not recoverable and no claim rests on them; the bar was derived from the candidate log, which was never reset. What it settles: the cla…
   * evidence: `analysis/round27/P1-engine/grind27.c`*, `analysis/lane_787_pmax_null.json`*
+* **K-INST-350** [established]: Hit accounting is now by distinct seed rather than by line, and the three artifacts agree after a restart: STATUS reports n_claim_bar_hits (distinct), n_hit_lines (raw) and n_claim_bar_hits_memory (rebuilt from the log), HIT-CANDIDATE.json is re-rendered from the log at lane start, and a re-scored seed is skipped rather than appended twice. A fixture with two distinct seeds in three lines reports 2/3/2, and a second restart changes nothing.
+  * Why established. It was tested through the engine's real restart path on a copy of the live run directory, in both directions (counts right, idempotent, artifacts agreeing), and the third property failed first - HIT-CANDIDATE.json is written only when a new hit arrives, so after a resume it could disagree with the log. That is the same failure mode as the December desync, found by the probe rather than by argument, which is the whole reason the plan row carried a probe instead of a patch. What it settles: a resume can no longer manufacture, lose or double-count a claim-bar hit, and the raw li…
+  * evidence: `analysis/round27/P1-engine/grind27.c`*, `tests/test_hit_accounting.py`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4299,6 +4309,10 @@ Drifted:
 * **EXP-706-HIST-COVERAGE** [negative] Does the pmax histogram describe the lane it is filed under?
   * method: Summed the bins of run/hist_S2.u64 and compared the total with the lane's own coverage in STATUS.json, then read the loader to find out why. Then fixed the loader to keep what rows exist, warn on a shortfall, and report hist_seeds in the aggregate; rebuilt, re-verified the self-test, and restarted the lane with the stale histogram moved aside.
   * result: It did not. The histogram summed to 113 666 005 seeds against a coverage of 1 990 174 428 - 5.7% of the lane - and a second independent disagreement pointed the same way: 10 583 bins above 5.0 against 180 003 candidate records, a factor of 17. Cause: the loader read a fixed number of worker rows and zeroed the whole array on any short read, so a histogram written under a different worker count was silently discarded and the lane accumulated again from zero. Fixed: rows that exist are kept, the shortfall is named on stderr, hist_seeds is written into the aggregate, and the lane now reports 7 0…
+  * artifacts: `analysis/round27/P1-engine/grind27.c`
+* **EXP-707-HIT-DEDUPE** [pass] After a restart, does the hit counter equal the number of distinct seeds on file - and can a restart manufacture a hit?
+  * method: A fixture run directory, copied from the live one, with a log holding three lines and two distinct seeds - the shape a re-score after an interruption produces. The engine was restarted against it (real restart path, not a re-implementation), twice in one test, and STATUS, HIT-CANDIDATE.json and the log were compared each time.
+  * result: Two of three properties held on the first run and the third did not, which is why the fixture was worth building. Counting seeds worked (2 distinct, 3 lines, memory counter rebuilt to 2), and a second restart did not inflate. But HIT-CANDIDATE.json still listed the seed from the copied directory, not the fixture's, because it was rewritten only when a new hit arrived: two artifacts disagreeing after a resume - the same class as the December confusion. Fixed by re-rendering the file from the log at lane start; all three properties now pass (3 tests, 17 s).
   * artifacts: `analysis/round27/P1-engine/grind27.c`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument

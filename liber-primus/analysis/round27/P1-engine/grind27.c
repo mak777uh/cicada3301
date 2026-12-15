@@ -851,12 +851,34 @@ static void append_hit_line(const Lane *ln, uint64_t seed, double pmax) {
     fclose(f);
 }
 
+/* Lines and unique seeds are not the same number, and the difference is the whole point of this item: a seed re-scored after a restart
+   (an interruption between the append and the cursor update) appends a second line, so counting lines inflates the record while counting seeds
+   does not. Both are reported, because a reader who sees them diverge is looking at a duplicate rather than at a new hit. */
 static int count_hit_lines(const Lane *ln) {
     char p[1200]; snprintf(p, sizeof p, "%s/hits_%s.jsonl", G_RUNDIR, ln->name);
     FILE *f = fopen(p, "r");
     if (!f) return 0;
     int n = 0, c;
     while ((c = fgetc(f)) != EOF) if (c == '\n') n++;
+    fclose(f);
+    return n;
+}
+
+static int count_unique_hits(const Lane *ln) {
+    char p[1200]; snprintf(p, sizeof p, "%s/hits_%s.jsonl", G_RUNDIR, ln->name);
+    FILE *f = fopen(p, "r");
+    if (!f) return 0;
+    static uint64_t seen[MAX_HITS];
+    int n = 0;
+    char line[512];
+    while (fgets(line, sizeof line, f)) {
+        const char *sp = strstr(line, "\"seed\":");
+        if (!sp) continue;
+        uint64_t seed = strtoull(sp + 7, NULL, 10);
+        int dup = 0;
+        for (int i = 0; i < n; i++) if (seen[i] == seed) { dup = 1; break; }
+        if (!dup && n < MAX_HITS) seen[n++] = seed;
+    }
     fclose(f);
     return n;
 }
@@ -875,6 +897,9 @@ static void restore_hits(const Lane *ln) {
         if (!sp || !pp) continue;
         seed = strtoull(sp + 7, NULL, 10);
         pmax = strtod(pp + 7, NULL);
+        int dup = 0;
+        for (int i = 0; i < G_NHITS; i++) if (G_HITS[i].seed == seed) { dup = 1; break; }
+        if (dup) continue;
         seen++;
         if (G_NHITS < MAX_HITS) { G_HITS[G_NHITS].seed = seed; G_HITS[G_NHITS].pmax = pmax; G_NHITS++; }
     }
@@ -889,7 +914,8 @@ static void write_status(const Lane *ln, int final) {
     if (!f) return;
     uint64_t done = 0, cov = 0, cand = 0;
     double best = -1e30; uint64_t bw = 0;
-    int nhits_disk = count_hit_lines(ln);          /* the log is the source of truth, not G_NHITS */
+    int nhits_disk = count_unique_hits(ln);        /* the log is the source of truth, not G_NHITS */
+    int nhits_lines = count_hit_lines(ln);         /* raw lines: a gap between the two is a duplicate, not a new hit */
     for (int i = 0; i < G_NW; i++) {
         done += G_W[i].seeds_done;
         cov  += G_W[i].cursor - G_W[i].band_start;
@@ -930,11 +956,11 @@ static void write_status(const Lane *ln, int final) {
     fprintf(f, " ],\n \"aggregate\": {\"seeds_done\": %llu,"
                " \"lane_words_covered\": %llu, \"lane_coverage_fraction\": %.9f,"
                " \"best_pmax\": %.17g, \"best_word\": %llu, \"n_candidates\": %llu,"
-               " \"n_claim_bar_hits\": %d, \"n_claim_bar_hits_memory\": %d,"
+               " \"n_claim_bar_hits\": %d, \"n_claim_bar_hits_memory\": %d, \"n_hit_lines\": %d,"
                " \"throughput_seeds_per_s\": %.1f, \"hist_seeds\": %llu},\n",
             (unsigned long long)done, (unsigned long long)cov,
             (double)cov / (double)(ln->to - ln->from), best, (unsigned long long)bw,
-            (unsigned long long)cand, nhits_disk, G_NHITS, thr, (unsigned long long)hseeds);
+            (unsigned long long)cand, nhits_disk, G_NHITS, nhits_lines, thr, (unsigned long long)hseeds);
     fprintf(f, " \"final_flush\": %s, \"updated_unix\": %ld\n}\n",
             final ? "true" : "false", (long)time(NULL));
     fclose(f);
@@ -1069,6 +1095,10 @@ static int run_lane(const Lane *ln, double seconds) {
     G_NTOP = 0; G_NHITS = 0;
     load_lane_state(ln);
     restore_hits(ln);
+    /* HIT-CANDIDATE.json is a rendering of the log, not a second record: it was written only when a new hit arrived, so after a resume it
+       could list a different set of seeds than hits_<lane>.jsonl - two artifacts disagreeing, which is precisely the confusion this item is
+       about. Re-render it once at lane start. */
+    if (G_NHITS > 0) write_hits_file(ln);
 
     uint64_t pre_done = 0;
     for (int i = 0; i < G_NW; i++) pre_done += G_W[i].seeds_done;
@@ -1131,15 +1161,23 @@ static int run_lane(const Lane *ln, double seconds) {
                             ln->name, (unsigned long long)w, o.pmax);
                     fflush(G_CANDF);
                     W->n_cand++;
-                    if (o.pmax >= ln->claim_bar && G_NHITS < MAX_HITS) {
-                        G_HITS[G_NHITS].seed = w; G_HITS[G_NHITS].pmax = o.pmax; G_NHITS++;
-                        append_hit_line(ln, w, o.pmax);
-                        write_hits_file(ln);
-                        printf("*** claim-bar candidate (KEEP SWEEPING): lane %s seed %llu "
-                               "pmax %.9f >= %.9f -- FLAGGED-FOR-ORACLE pending Python "
-                               "stage_b ***\n", ln->name, (unsigned long long)w, o.pmax,
-                               ln->claim_bar);
-                        fflush(stdout);
+                    if (o.pmax >= ln->claim_bar) {
+                        int known = 0;
+                        for (int h = 0; h < G_NHITS; h++) if (G_HITS[h].seed == w) { known = 1; break; }
+                        if (known) {
+                            printf("*** claim-bar seed %llu re-scored at pmax %.9f after a restart: already on file, "
+                                   "counted once ***\n", (unsigned long long)w, o.pmax);
+                            fflush(stdout);
+                        } else {
+                            append_hit_line(ln, w, o.pmax);
+                            if (G_NHITS < MAX_HITS) { G_HITS[G_NHITS].seed = w; G_HITS[G_NHITS].pmax = o.pmax; G_NHITS++; }
+                            write_hits_file(ln);
+                            printf("*** claim-bar candidate (KEEP SWEEPING): lane %s seed %llu "
+                                   "pmax %.9f >= %.9f -- FLAGGED-FOR-ORACLE pending Python "
+                                   "stage_b ***\n", ln->name, (unsigned long long)w, o.pmax,
+                                   ln->claim_bar);
+                            fflush(stdout);
+                        }
                     }
                 }
             }
