@@ -4,26 +4,24 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **585** — bounded 134, established 356, open 34, superseded 55, unverified 6
+claims: **587** — bounded 134, established 358, open 34, superseded 55, unverified 6
 
-experiments: **488**
+experiments: **490**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-EX-49 — analysis/round27/P1-engine/run/STATUS.json (changed)
-* K-EX-49 — analysis/round27/P1-engine/grind27.c (changed)
-* K-INST-338 — analysis/round27/P1-engine/grind27.c (changed)
-* K-INST-339 — analysis/round27/P1-engine/grind27.c (changed)
-* K-INST-343 — analysis/round27/P1-engine/grind27.c (changed)
+* K-INST-341 — analysis/launch.py (changed)
+* K-INST-342 — analysis/launch.py (changed)
+* K-INST-342 — tests/test_launch_gate.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1658,7 +1656,7 @@ Drifted:
   * evidence: `analysis/round28/L3/RESULTS.md`*, `analysis/round28/L3/progress28.json`*, `analysis/round28/L3/hash_gate.json`*, `analysis/round28/L3/dict_meta.json`*, `analysis/round28/L3/controls.json`*
 * **K-EX-49** [established]: Flag 35563892 is a NOISE-CROSSER in both relations, and the 'two files cannot both be right' conflict was a reporting bug, not a disagreement about the seed. It crosses the claim bar in stage C (7.6707232992600876 against 7.3835202943286884 under pair, the same double against 7.6341931878728095 under exact) and fails the panel-max clause of hitfn20 by 2.42 (4.963841996903331 measured), with clauses 2 and 3 passing only because a deterministic decode reproduces itself.
   * The diagnosis matters more than the verdict, because the wrong one would have invalidated a lane. STATUS's flagged_survivors is a hard-coded empty list (grind27.c:805) - it says nothing about hits and never has. STATUS's n_claim_bar_hits prints G_NHITS (grind27.c:818), a process-global that run_lane() zeroes at lane start (:919) while HIT-CANDIDATE.json survives the resume, so the two files on disk are the expected signature of an interrupted lane, not of a cross-paste between lanes. The ninth intake's version - that G_NHITS is not persisted and so S1's hit is relabelled S2 - is the same obse…
-  * evidence: `analysis/round27/ORACLE-35563892.md`*, `analysis/round27/P1-engine/run/HIT-CANDIDATE.json`*, `analysis/round27/P1-engine/run/STATUS.json`*, `analysis/round27/P1-engine/grind27.c`*
+  * evidence: `analysis/round27/ORACLE-35563892.md`*, `analysis/round27/P1-engine/run/HIT-CANDIDATE.json`*, `analysis/round27/P1-engine/grind27.c`*
 * **K-INST-202** [established]: The repeat deficit is not a fingerprint of a filter. The only two pages whose cipher is exactly reconstructable - 03 under periodic DIVINITY and 14 under periodic FIRFUMFERENFE, both reproducing rune for rune with no repair, redraw or skip - carry 4 doubles in 343 pairs, retention 0.338 against 1/29, while the body carries 0.202, and the two rates are indistinguishable (exact one-sided p = 0.311). Page 14 alone sits at retention 0.216, which is the body's 0.1965 to two significant figures on a page no mechanism could have touched.
   * Why the number is smaller than the map believed: a doublet in an additive ciphertext happens exactly when the plaintext's adjacent difference equals minus the keystream's, so the rate is the product of two difference distributions and equals 1/29 only when the plaintext's is uniform. This book's is not - it is transliterated prose with TH/NG/EO collapsed and no spaces in the stream - and a periodic key's is not either, so the product lands a factor of two to five below 1/29 with nothing filtering anything. The map has measured every deficit against 1/29 for three days, which is the same defec…
   * evidence: `analysis/lane_544_solved_doublets.json`*, `analysis/lane_545_doublet_fingerprint.json`*, `analysis/lane_544_solved_doublets.py`*, `analysis/lane_545_doublet_fingerprint.py`*
@@ -2064,6 +2062,12 @@ Drifted:
 * **K-INST-345** [bounded]: Beam width in the stage-A screen is a work-versus-retention dial, measured on one 1.4-million-seed band at six threads: width 64 gives 135 candidates at 74 995 seeds/s, width 32 gives 133 at 99 178/s (1.32x), width 16 gives 131 at 135 896/s (1.81x). The best pmax and its seed are identical at every width tested, so what narrowing costs is marginal candidates near the 5.0 bar rather than the top of the distribution.
   * Why bounded, not established. The trade is measured on one band and one relation; a candidate that is lost at width 32 could be the planted kind, so the dial may be turned for a screening pass only after a retention-power test at that width - the same standard EXP-697 and the panel exam were held to. Note also what it does not buy: 1.81x, not 12x. The schedule to thirty minutes needs an order of magnitude, and no width change supplies it. What it settles: width 64 is not required for the head of the distribution, so a GPU port may run a narrow beam per thread without abandoning the strong can…
   * evidence: `analysis/round27/P1-engine/grind27.c`*, `analysis/opt-cookbook.json`*
+* **K-INST-346** [established]: A lane's worker bands can be re-partitioned without moving coverage by one seed: splitting each band at its cursor preserves sum(cursor - band_start), the tiling, the candidate count and the best pmax exactly, which took the S2 lane from six workers at 77.9-86.6k seeds/s to twelve at 124 190/s sustained and its projection from 6.65-8.3 h to 5.56 h.
+  * Why established. The invariants were computed from the checkpoint before and after, on a copy first and then on the live lane, and they matched to the seed; the resumed run then advanced coverage under the engine's own bookkeeping, which is the check that would catch a gap left behind. The per-worker histogram cannot be split by seed and is summed into row 0, with the loss of attribution written into the checkpoint's own note. What it settles: the thread lever (K-INST-344) is reachable mid-lane, so it is no longer blocked. What it does not settle: whether sixteen threads is better than twelve…
+  * evidence: `analysis/reband.py`*, `tests/test_reband.py`*, `analysis/opt-cookbook.json`*
+* **K-INST-347** [established]: No run projected beyond the launch budget can start without citing the plan row it serves: analysis/launch.py ranks analysis/plan-by-impact.jsonl by weight over hours, prints the rank and what outranks the cited row, refuses an uncited or outranked run unless the deviation is written down, and records rank, score and justification in analysis/run-plan.jsonl.
+  * Why established. The check is exercised in both directions by nine tests plus a command-line test that asserts exit 5, and it fired on the first real use: the resumed S2 sweep serves no plan row, the queue's own top is P9-GNHITS at 2.67/h, and the run now carries that as an explicit exception. What it settles: the ordering question is asked before the hours are spent, which is where it is cheap, rather than after, which is where this session spent its effort today. What it does not settle: whether the weights in the queue are right - the gate enforces the ranking, it does not validate it, and…
+  * evidence: `analysis/launch.py`*, `tests/test_launch_gate.py`*, `analysis/plan-by-impact.jsonl`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4270,6 +4274,14 @@ Drifted:
   * method: The same source built at BEAMW 8, 16, 32 and 64 (one define, overridable), each run over the identical band [100 000 000, 101 400 001) - 1.4 million seeds - at six threads, writing its candidate JSONL. Rates, best pmax, best word and the candidate lists compared byte for byte.
   * result: A real dial with a real cost. Width 64: 135 candidates at 74 995 seeds/s. Width 32: 133 candidates at 99 178/s (1.32x, two candidates lost). Width 16: 131 candidates at 135 896/s (1.81x, four lost). The best pmax and its seed are identical at all three widths, 6.047203 at word 100 237 204, so the narrowing costs marginal candidates near the 5.0 bar and not the top of the distribution. Width 8 was rejected earlier: it moves reference pmax by 1.26.
   * artifacts: `analysis/round27/P1-engine/grind27.c`
+* **EXP-703-REBAND** [pass] Can a half-finished lane be re-partitioned onto more cores without losing or double-counting a single seed?
+  * method: analysis/reband.py cuts every band at its cursor into contiguous pieces, sets each piece's cursor to clamp(c, start, end), and carries the old band's candidate count and best pmax onto the piece that contains the old cursor. The per-worker histogram rows are summed into row 0 because they cannot be split by seed. Both invariants - sum(cursor - band_start) and the band tiling - are checked before writing, and the previous checkpoint is copied aside. Tested on a copy of the live run directory first, then on the live lane, then resumed and timed.
+  * result: Exact, and worth 35%. On a copy: coverage 1 990 174 428 words before and after, candidates 180 003, best pmax 7.670723, bands tiling with no gap; resuming at twelve threads advanced coverage and reported 124 190 seeds/s sustained over 151 s, against 77 870-86 627 at six. Applied to the live lane, the same invariants held and the launch gate recomputed the projection from 6.65-8.3 h to 5.56 h. Seven tests pin the property, including that a refused shrink leaves the checkpoint untouched.
+  * artifacts: `analysis/reband.py`
+* **EXP-704-IMPACT-GATE** [pass] Can 'is this the most valuable work available right now' be enforced at the moment a long run starts, instead of being a resolution made afterwards?
+  * method: The launch gate now reads analysis/plan-by-impact.jsonl, ranks it by weight over hours exactly as docs/PLAN-BY-IMPACT.md does, and requires every run projected beyond the budget to name the plan row it serves. If the row is not the top of the queue the gate prints what outranks it and refuses unless the deviation is written down with --justify; a run serving no row at all needs a justification for that. The decision, the rank, the score and the justification are recorded in analysis/run-plan.jsonl with the arithmetic. Twenty-three tests cover the gate, nine of them this check.
+  * result: Enforced, and it immediately named the truth about today's own work: run against the live queue, the resumed sweep is refused without a citation because it serves no plan row, and the printed ranking puts P9-GNHITS first at 2.67/h, then P2-MARSAGLIA at 1.00/h, then P4-CLOCK at 0.40/h. The sweep now runs with --serves none --justify recorded beside it, so a reader can see it was a conscious exception rather than the main line.
+  * artifacts: `analysis/launch.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

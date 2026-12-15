@@ -124,5 +124,67 @@ class CommandParsing(unittest.TestCase):
         self.assertNotIn("launching: extra", r.stdout)
 
 
+class ImpactGate(unittest.TestCase):
+    """A run can be measured, priced, sliced and still be the wrong thing to spend hours on. That is what happened on 2026-12-15: an inherited
+    lane was made 35% faster before anyone asked whether the lane was worth its hours. The queue that answers it exists; these pin that a long
+    run has to answer to it."""
+
+    def setUp(self):
+        import launch
+        self.launch = launch
+        self.ranked = launch.ranked_plan()
+
+    def test_the_queue_is_ranked_by_weight_over_hours(self):
+        self.assertTrue(self.ranked, "the plan file must parse")
+        scores = [r["score"] for r in self.ranked]
+        self.assertEqual(scores, sorted(scores, reverse=True), "the queue is not sorted by impact per hour")
+        for r in self.ranked:
+            self.assertAlmostEqual(r["score"], r["weight"] / r["hours"], places=9)
+
+    def test_a_long_run_without_a_plan_row_is_refused(self):
+        self.assertIsNone(self.launch.impact_gate(None, None, 8 * 3600.0, 900))
+
+    def test_the_top_row_passes_without_justification(self):
+        top = self.ranked[0]["id"]
+        got = self.launch.impact_gate(top, None, 8 * 3600.0, 900)
+        self.assertIsNotNone(got)
+        self.assertEqual(got["rank"], 1)
+
+    def test_a_lower_row_is_refused_and_the_top_is_named(self):
+        low = self.ranked[-1]["id"]
+        self.assertIsNone(self.launch.impact_gate(low, None, 8 * 3600.0, 900))
+
+    def test_a_lower_row_passes_when_the_deviation_is_written_down(self):
+        low = self.ranked[-1]["id"]
+        got = self.launch.impact_gate(low, "declared explicitly", 8 * 3600.0, 900)
+        self.assertIsNotNone(got)
+        self.assertEqual(got["justify"], "declared explicitly")
+        self.assertGreater(got["rank"], 1)
+
+    def test_serving_no_row_needs_a_reason(self):
+        self.assertIsNone(self.launch.impact_gate("none", None, 8 * 3600.0, 900))
+        got = self.launch.impact_gate("none", "finishing an inherited lane", 8 * 3600.0, 900)
+        self.assertIsNotNone(got)
+
+    def test_an_unknown_row_is_refused_rather_than_assumed(self):
+        self.assertIsNone(self.launch.impact_gate("NO-SUCH-ROW", "please", 8 * 3600.0, 900))
+
+    def test_a_short_run_does_not_need_the_ceremony(self):
+        got = self.launch.impact_gate(None, None, 60.0, 900)
+        self.assertIsNotNone(got)
+        self.assertTrue(got.get("short_run"))
+
+    def test_the_command_line_refuses_with_its_own_exit_code(self):
+        # a screen over four billion seeds is a twelve-hour run, so the ceremony applies; a fast task is exempt by the budget rule
+        r = self.run_gate(["--task", "stage_a_screen", "--units", "4000000000", "--serves", "P7-ROUNDS", "--dry"])
+        self.assertEqual(r.returncode, 5, r.stdout + r.stderr)
+        self.assertIn("not the top-ranked work", r.stdout)
+
+    def run_gate(self, argv):
+        import subprocess
+        return subprocess.run([sys.executable, os.path.join(ROOT, "analysis", "launch.py")] + argv,
+                              capture_output=True, text=True, cwd=ROOT)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

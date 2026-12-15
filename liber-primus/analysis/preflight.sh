@@ -51,6 +51,7 @@ run "device matrix current"          python3 analysis/device_matrix.py --check
 run "launch gate fails closed"       python3 tests/test_launch_gate.py
 run "no run bypasses the gate"       python3 analysis/check_launch_gate.py
 run "optimisation cookbook honest"   python3 analysis/check_opt_cookbook.py
+run "re-partition preserves the lane" python3 tests/test_reband.py
 
 rm -f "$log"
 if [ "$fail" -eq 0 ]; then

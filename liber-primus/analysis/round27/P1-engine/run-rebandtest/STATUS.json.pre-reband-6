@@ -1,0 +1,17 @@
+{
+ "engine": "grind27", "plan_path": "../sweep_plan.json",
+ "current_lane": "S2", "relation": "exact", "reducer_id": 0, "offset": 0,
+ "from": 0, "to": 4294967296,
+ "cand_bar": 5, "claim_bar": 7.6341931878728095,
+ "lanes_completed": ["S1"],
+ "workers": [
+  {"worker": 0, "band_start": 0, "band_end": 715827882, "cursor": 335202042, "seeds_done": 335202042, "seeds_skipped_excluded": 0, "best_pmax": 7.6707232992600876, "best_word": 35563892, "n_candidates": 30290, "flagged_survivors": [], "done": false},
+  {"worker": 1, "band_start": 715827882, "band_end": 1431655764, "cursor": 1047294372, "seeds_done": 331466490, "seeds_skipped_excluded": 0, "best_pmax": 7.4257774884945071, "best_word": 778991110, "n_candidates": 30160, "flagged_survivors": [], "done": false},
+  {"worker": 2, "band_start": 1431655764, "band_end": 2147483646, "cursor": 1762429006, "seeds_done": 330773242, "seeds_skipped_excluded": 0, "best_pmax": 7.1276426756269284, "best_word": 1547983601, "n_candidates": 29975, "flagged_survivors": [], "done": false},
+  {"worker": 3, "band_start": 2147483646, "band_end": 2863311528, "cursor": 2478900472, "seeds_done": 331416826, "seeds_skipped_excluded": 0, "best_pmax": 7.1705300204716567, "best_word": 2456664964, "n_candidates": 29927, "flagged_survivors": [], "done": false},
+  {"worker": 4, "band_start": 2863311528, "band_end": 3579139410, "cursor": 3193392546, "seeds_done": 330081018, "seeds_skipped_excluded": 0, "best_pmax": 7.3119871042054481, "best_word": 3012521059, "n_candidates": 29687, "flagged_survivors": [], "done": false},
+  {"worker": 5, "band_start": 3579139410, "band_end": 4294967296, "cursor": 3910374220, "seeds_done": 331234810, "seeds_skipped_excluded": 0, "best_pmax": 7.3006660321893522, "best_word": 3905907872, "n_candidates": 29964, "flagged_survivors": [], "done": false}
+ ],
+ "aggregate": {"seeds_done": 1990174428, "lane_words_covered": 1990174428, "lane_coverage_fraction": 0.463373593, "best_pmax": 7.6707232992600876, "best_word": 35563892, "n_candidates": 180003, "n_claim_bar_hits": 0, "n_claim_bar_hits_memory": 0, "throughput_seeds_per_s": 59999.0},
+ "final_flush": false, "updated_unix": 1797306023
+}

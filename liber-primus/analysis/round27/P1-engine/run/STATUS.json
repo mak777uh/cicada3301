@@ -5,13 +5,19 @@
  "cand_bar": 5, "claim_bar": 7.6341931878728095,
  "lanes_completed": ["S1"],
  "workers": [
-  {"worker": 0, "band_start": 0, "band_end": 715827882, "cursor": 334238458, "seeds_done": 334238458, "seeds_skipped_excluded": 0, "best_pmax": 7.6707232992600876, "best_word": 35563892, "n_candidates": 30192, "flagged_survivors": [], "done": false},
-  {"worker": 1, "band_start": 715827882, "band_end": 1431655764, "cursor": 1046327972, "seeds_done": 330500110, "seeds_skipped_excluded": 0, "best_pmax": 7.4257774884945071, "best_word": 778991110, "n_candidates": 30075, "flagged_survivors": [], "done": false},
-  {"worker": 2, "band_start": 1431655764, "band_end": 2147483646, "cursor": 1761468494, "seeds_done": 329812849, "seeds_skipped_excluded": 0, "best_pmax": 7.1276426756269284, "best_word": 1547983601, "n_candidates": 29870, "flagged_survivors": [], "done": false},
-  {"worker": 3, "band_start": 2147483646, "band_end": 2863311528, "cursor": 2477937400, "seeds_done": 330453929, "seeds_skipped_excluded": 0, "best_pmax": 7.1705300204716567, "best_word": 2456664964, "n_candidates": 29848, "flagged_survivors": [], "done": false},
-  {"worker": 4, "band_start": 2863311528, "band_end": 3579139410, "cursor": 3192432290, "seeds_done": 329120837, "seeds_skipped_excluded": 0, "best_pmax": 7.3119871042054481, "best_word": 3012521059, "n_candidates": 29599, "flagged_survivors": [], "done": false},
-  {"worker": 5, "band_start": 3579139410, "band_end": 4294967296, "cursor": 3909421132, "seeds_done": 330281836, "seeds_skipped_excluded": 0, "best_pmax": 7.3006660321893522, "best_word": 3905907872, "n_candidates": 29859, "flagged_survivors": [], "done": false}
+  {"worker": 0, "band_start": 0, "band_end": 357913941, "cursor": 341359608, "seeds_done": 341359608, "seeds_skipped_excluded": 0, "best_pmax": 7.6707232992600876, "best_word": 35563892, "n_candidates": 30867, "flagged_survivors": [], "done": false},
+  {"worker": 1, "band_start": 357913941, "band_end": 715827882, "cursor": 364079443, "seeds_done": 6165589, "seeds_skipped_excluded": 0, "best_pmax": 6.3839594046582775, "best_word": 363255588, "n_candidates": 556, "flagged_survivors": [], "done": false},
+  {"worker": 2, "band_start": 715827882, "band_end": 1073741823, "cursor": 1053461410, "seeds_done": 337633580, "seeds_skipped_excluded": 0, "best_pmax": 7.4257774884945071, "best_word": 778991110, "n_candidates": 30739, "flagged_survivors": [], "done": false},
+  {"worker": 3, "band_start": 1073741823, "band_end": 1431655764, "cursor": 1079985149, "seeds_done": 6243437, "seeds_skipped_excluded": 0, "best_pmax": 6.694719332812693, "best_word": 1075375358, "n_candidates": 549, "flagged_survivors": [], "done": false},
+  {"worker": 4, "band_start": 1431655764, "band_end": 1789569705, "cursor": 1768589644, "seeds_done": 336934015, "seeds_skipped_excluded": 0, "best_pmax": 7.1276426756269284, "best_word": 1547983601, "n_candidates": 30525, "flagged_survivors": [], "done": false},
+  {"worker": 5, "band_start": 1789569705, "band_end": 2147483646, "cursor": 1795511719, "seeds_done": 5942140, "seeds_skipped_excluded": 0, "best_pmax": 6.4585447972861854, "best_word": 1789871140, "n_candidates": 568, "flagged_survivors": [], "done": false},
+  {"worker": 6, "band_start": 2147483646, "band_end": 2505397587, "cursor": 2485012214, "seeds_done": 337528609, "seeds_skipped_excluded": 0, "best_pmax": 7.1705300204716567, "best_word": 2456664964, "n_candidates": 30511, "flagged_survivors": [], "done": false},
+  {"worker": 7, "band_start": 2505397587, "band_end": 2863311528, "cursor": 2511551569, "seeds_done": 6154150, "seeds_skipped_excluded": 0, "best_pmax": 6.4945551071835679, "best_word": 2508890110, "n_candidates": 561, "flagged_survivors": [], "done": false},
+  {"worker": 8, "band_start": 2863311528, "band_end": 3221225469, "cursor": 3199529376, "seeds_done": 336217867, "seeds_skipped_excluded": 0, "best_pmax": 7.3119871042054481, "best_word": 3012521059, "n_candidates": 30269, "flagged_survivors": [], "done": false},
+  {"worker": 9, "band_start": 3221225469, "band_end": 3579139410, "cursor": 3227432187, "seeds_done": 6206973, "seeds_skipped_excluded": 0, "best_pmax": 6.3249304933294965, "best_word": 3222698294, "n_candidates": 568, "flagged_survivors": [], "done": false},
+  {"worker": 10, "band_start": 3579139410, "band_end": 3937053353, "cursor": 3916587850, "seeds_done": 337448682, "seeds_skipped_excluded": 0, "best_pmax": 7.3006660321893522, "best_word": 3905907872, "n_candidates": 30533, "flagged_survivors": [], "done": false},
+  {"worker": 11, "band_start": 3937053353, "band_end": 4294967296, "cursor": 3943020967, "seeds_done": 5967860, "seeds_skipped_excluded": 0, "best_pmax": 6.4256386545301964, "best_word": 3941695466, "n_candidates": 587, "flagged_survivors": [], "done": false}
  ],
- "aggregate": {"seeds_done": 1984408002, "lane_words_covered": 1984407516, "lane_coverage_fraction": 0.462030879, "best_pmax": 7.6707232992600876, "best_word": 35563892, "n_candidates": 179443, "n_claim_bar_hits": 0, "n_claim_bar_hits_memory": 0, "throughput_seeds_per_s": 56343.1},
- "final_flush": false, "updated_unix": 1797305958
+ "aggregate": {"seeds_done": 2063802491, "lane_words_covered": 2063801028, "lane_coverage_fraction": 0.480516122, "best_pmax": 7.6707232992600876, "best_word": 35563892, "n_candidates": 186833, "n_claim_bar_hits": 0, "n_claim_bar_hits_memory": 0, "throughput_seeds_per_s": 116647.5},
+ "final_flush": false, "updated_unix": 1797307243
 }

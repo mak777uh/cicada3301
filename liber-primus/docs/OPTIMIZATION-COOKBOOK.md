@@ -20,7 +20,7 @@ seed. Porting it — or vectorising it, or buying a GPU for it — would have pr
 | id | lever | device | measured effect | verdict |
 |---|---|---|---|---|
 | OPT-01 | nine-register panel gather, 118 trigrams × 9 per seed | cpu | 11 140 → 11 151 seeds/s with it compiled out, i.e. 0.1% of the work | rejected |
-| OPT-02 | thread count | cpu | 62 307 @4 → 78 754 @6 → 96 348 @8 → 101 922 @12 → 104 389 @16, so 1.42× over six, saturating at twelve | blocked |
+| OPT-02 | thread count, taken by re-partitioning the lane's worker bands | cpu | six workers 77 870–86 627/s → twelve 124 190/s sustained (1.5×), coverage preserved to the seed: 8.0 h became 5.2 h | adopt |
 | OPT-03 | GPU keystream (MT19937 + mod 29), CuPy RawKernel | gpu | 183 965/s on one core → 3.05M–13.9M/s on the GPU, bit-exact 200/200: **1.09× the task** | rejected |
 | OPT-04 | compiler flags `-flto -fno-plt -mtune=native` | cpu | 91 000 → 91 000 seeds/s | rejected |
 | OPT-05 | remove the per-step beam `memcpy` (double buffer instead) | cpu | 83 622/117 843 → 81 357/115 655 seeds/s at 6/16 threads | rejected |
@@ -34,7 +34,8 @@ The remaining S2 lane is 2.35 × 10⁹ seeds.
 
 | how | seeds/s | wall time |
 |---|---|---|
-| six threads, today's engine | 78 800–83 600 | 7.8–8.3 h |
+| six threads, before the re-partition | 77 870–86 627 | 7.8–8.3 h |
+| twelve threads, taken (OPT-02) | 124 190 | 5.2 h |
 | sixteen threads (OPT-02, needs a re-partition) | 104 000–121 800 | 5.4–6.3 h |
 | GPU beam port at 20× aggregate (OPT-07) | ~1.6M | ~24 min |
 | GPU beam port at 50× aggregate (OPT-07) | ~4.0M | ~10 min |

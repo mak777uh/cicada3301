@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 585 claims, 488 experiments.
+Records: 587 claims, 490 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3366,7 +3366,7 @@ stage C (7.6707232992600876 against 7.3835202943286884 under pair, the same doub
 (4.963841996903331 measured), with clauses 2 and 3 passing only because a deterministic decode
 reproduces itself.
 
-- reproduces: `analysis/round27/ORACLE-35563892.md`, `analysis/round27/P1-engine/run/HIT-CANDIDATE.json`, `analysis/round27/P1-engine/run/STATUS.json`, `analysis/round27/P1-engine/grind27.c`
+- reproduces: `analysis/round27/ORACLE-35563892.md`, `analysis/round27/P1-engine/run/HIT-CANDIDATE.json`, `analysis/round27/P1-engine/grind27.c`
 - boundary: The diagnosis matters more than the verdict, because the wrong one would have invalidated a lane. STATUS's flagged_survivors is a hard-coded empty list (grind27.c:805) - it says nothing about hits and never has. STATUS's n_claim_bar_hits prints G_NHITS (grind27.c:818), a process-global that run_lane() zeroes at lane start (:919) while HIT-CANDIDATE.json survives the resume, so the two files on disk are the expected signature of an interrupted lane, not of a cross-paste between lanes. The ninth intake's version - that G_NHITS is not persisted and so S1's hit is relabelled S2 - is the same observation with the direction inverted, and it is falsified by the file's own bar field, which is S2's. NOT FIXED on purpose: grind27.c is the evidence the ledger pins by sha256, and a one-line fix (clear or re-label the hits file at lane start, or print a persisted counter) would invalidate every pin that cites the engine. Recorded as a decision for the owner, with the exact line numbers, rather than applied.
 
 **K-INST-202** · `established`
@@ -4392,6 +4392,26 @@ rather than the top of the distribution.
 
 - reproduces: `analysis/round27/P1-engine/grind27.c`, `analysis/opt-cookbook.json`
 - boundary: Why bounded, not established. The trade is measured on one band and one relation; a candidate that is lost at width 32 could be the planted kind, so the dial may be turned for a screening pass only after a retention-power test at that width - the same standard EXP-697 and the panel exam were held to. Note also what it does not buy: 1.81x, not 12x. The schedule to thirty minutes needs an order of magnitude, and no width change supplies it. What it settles: width 64 is not required for the head of the distribution, so a GPU port may run a narrow beam per thread without abandoning the strong candidates. related: OPT-02, OPT-07, K-INST-343, EXP-702.
+
+**K-INST-346** · `established`
+
+A lane's worker bands can be re-partitioned without moving coverage by one seed: splitting each
+band at its cursor preserves sum(cursor - band_start), the tiling, the candidate count and the
+best pmax exactly, which took the S2 lane from six workers at 77.9-86.6k seeds/s to twelve at
+124 190/s sustained and its projection from 6.65-8.3 h to 5.56 h.
+
+- reproduces: `analysis/reband.py`, `tests/test_reband.py`, `analysis/opt-cookbook.json`
+- boundary: Why established. The invariants were computed from the checkpoint before and after, on a copy first and then on the live lane, and they matched to the seed; the resumed run then advanced coverage under the engine's own bookkeeping, which is the check that would catch a gap left behind. The per-worker histogram cannot be split by seed and is summed into row 0, with the loss of attribution written into the checkpoint's own note. What it settles: the thread lever (K-INST-344) is reachable mid-lane, so it is no longer blocked. What it does not settle: whether sixteen threads is better than twelve on a loaded box - the bench says 2.4% and the box says the plateau is hardware. related: EXP-703, K-INST-344, K-INST-339, OPT-02.
+
+**K-INST-347** · `established`
+
+No run projected beyond the launch budget can start without citing the plan row it serves:
+analysis/launch.py ranks analysis/plan-by-impact.jsonl by weight over hours, prints the rank and
+what outranks the cited row, refuses an uncited or outranked run unless the deviation is written
+down, and records rank, score and justification in analysis/run-plan.jsonl.
+
+- reproduces: `analysis/launch.py`, `tests/test_launch_gate.py`, `analysis/plan-by-impact.jsonl`
+- boundary: Why established. The check is exercised in both directions by nine tests plus a command-line test that asserts exit 5, and it fired on the first real use: the resumed S2 sweep serves no plan row, the queue's own top is P9-GNHITS at 2.67/h, and the run now carries that as an explicit exception. What it settles: the ordering question is asked before the hours are spent, which is where it is cheap, rather than after, which is where this session spent its effort today. What it does not settle: whether the weights in the queue are right - the gate enforces the ranking, it does not validate it, and the ranking is meant to be argued with by editing the file, which is why the score is a ratio of two numbers a reader can see. related: EXP-704, K-INST-344, K-INST-346, OPT-08.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

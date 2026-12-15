@@ -39,6 +39,7 @@ ROOT = os.path.dirname(HERE)
 P1 = os.path.join(ROOT, "analysis", "round27", "P1-engine")
 CACHE = os.path.join(HERE, "device-rates.json")
 STOP = os.path.join(HERE, "run-plan.STOP")
+PLAN = os.path.join(HERE, "plan-by-impact.jsonl")
 LOG = os.path.join(HERE, "run-plan.jsonl")
 DEFAULT_BUDGET = 900          # seconds; beyond this a task is sliced
 MAX_AGE = 7.0                 # days before a measured rate is re-taken
@@ -188,6 +189,10 @@ def main():
     ap.add_argument("--loop", type=int, default=0,
                     help="after this slice, continue up to N more, re-projecting from the checkpoint each time")
     ap.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="seconds before a task is sliced")
+    ap.add_argument("--serves", default=None,
+                    help="the plan row this run serves (an id from analysis/plan-by-impact.jsonl, or 'none')")
+    ap.add_argument("--justify", default=None,
+                    help="why this run is worth its hours when it is not the top-ranked row; recorded with the decision")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--exec-prefix", default=None)
@@ -239,8 +244,13 @@ def main():
     else:
         print("  inside budget %ds -> running as given" % a.budget)
 
+    impact = impact_gate(a.serves, a.justify, projected, a.budget)
+    if impact is None:
+        return 5
+
     record = {"t": time.time(), "task": a.task, "units": units, "threads": a.threads, "budget": a.budget,
               "projected_s": projected, "slice_s": slice_s, "parts": parts, "table": table,
+              "impact": impact,
               "command": a.extra[1:] if a.extra else [], "dry": bool(a.dry)}
     with open(LOG, "a", encoding="utf-8") as f:
         f.write(json.dumps(record) + "\n")
@@ -258,6 +268,11 @@ def main():
         return 2
     if slice_s and "--seconds" not in cmd:
         cmd = cmd + ["--seconds", str(slice_s)]
+    # The gate decides the thread count - from the checkpoint when resuming - and must hand it to the process: the engine otherwise falls back
+    # to its own default, and after a re-partition that default no longer matches the checkpoint, which the engine then refuses. A decision
+    # that is not passed on is not a decision; this hole cost one launch on 2026-12-15 and the engine's guard is what caught it.
+    if a.threads and "--threads" not in cmd:
+        cmd = cmd + ["--threads", str(a.threads)]
     print("  launching: %s" % " ".join(cmd))
     rc = subprocess.call(cmd, cwd=a.exec_prefix or ROOT)
     if rc != 0:
@@ -282,6 +297,71 @@ def main():
             os.execv(sys.executable, [sys.executable] + out)
         print("  nothing left to run")
     return rc
+
+
+def ranked_plan():
+    """the repository's own queue, ranked by impact per hour exactly as docs/PLAN-BY-IMPACT.md ranks it"""
+    rows = []
+    try:
+        with open(PLAN, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                r = json.loads(line)
+                hours = r.get("hours")
+                if hours:
+                    r["score"] = float(r.get("weight", 0)) / float(hours)
+                    rows.append(r)
+    except (OSError, ValueError):
+        return []
+    rows.sort(key=lambda r: (-r["score"], r["id"]))
+    return rows
+
+
+def impact_gate(serves, justify, projected, budget):
+    """The principle, mechanised: no long run starts without naming the plan row it serves, and the gate prints its rank.
+
+    Measuring a task and pricing it is not the same as choosing it. A run can be perfectly optimised, exactly measured, sliced and logged, and
+    still be the wrong thing to spend hours on - which is what happened on 2026-12-15, when an inherited lane was made 35% faster before anyone
+    asked whether the lane was worth its hours. The queue that answers that question already exists (analysis/plan-by-impact.jsonl, ranked by
+    weight over hours, rendered into docs/PLAN-BY-IMPACT.md); this makes a long run cite it. Not to forbid deviation - to require that a
+    deviation is written down, with what it displaced, in the record of why the run happened.
+    """
+    ranked = ranked_plan()
+    if not ranked:
+        return {"serves": serves, "note": "no plan file: nothing to rank against"}
+    if projected <= budget:
+        return {"short_run": True, "serves": serves}
+    if not serves:
+        print("LAUNCH GATE: a run projected at %.2f h must name the plan row it serves (--serves ID, or 'none' with --justify)."
+              % (projected / 3600.0))
+        for i, r in enumerate(ranked[:5], 1):
+            print("  %d. %-18s %5.2f/h  %s" % (i, r["id"], r["score"], r["title"][:68]))
+        return None
+    if serves == "none":
+        if not justify:
+            print("LAUNCH GATE: --serves none needs --justify: say what the run is for and what it displaces.")
+            return None
+        print("  impact: serves no plan row; justified — %s" % justify)
+        return {"serves": "none", "justify": justify, "top": ranked[0]["id"]}
+    row = next((r for r in ranked if r["id"] == serves), None)
+    if row is None:
+        print("LAUNCH GATE: %r is not a row in analysis/plan-by-impact.jsonl, so the ranking cannot be checked." % serves)
+        return None
+    rank = ranked.index(row) + 1
+    print("  impact: serves %s (rank %d of %d, %.2f/h); top is %s at %.2f/h"
+          % (row["id"], rank, len(ranked), row["score"], ranked[0]["id"], ranked[0]["score"]))
+    if rank > 1 and not justify:
+        print("LAUNCH GATE: that is not the top-ranked work. Outranking rows:")
+        for r in ranked[:rank - 1][:4]:
+            print("  %-18s %5.2f/h  %s" % (r["id"], r["score"], r["title"][:68]))
+        print("  ...so either run one of those, or say why this one is worth it (--justify).")
+        return None
+    if justify and rank > 1:
+        print("  impact: outranked deliberately — %s" % justify)
+    return {"serves": row["id"], "rank": rank, "of": len(ranked), "score": row["score"],
+            "top": ranked[0]["id"], "justify": justify}
 
 
 def _fmt(x):
