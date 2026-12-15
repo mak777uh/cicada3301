@@ -39,10 +39,10 @@
   "consequence": "the doublet deficit belongs to the encoder's filter, not to the key"
  },
  "ledger": {
-  "records": 1209,
-  "claims": 653,
+  "records": 1211,
+  "claims": 654,
   "by_epistemic": {
-   "established": 390,
+   "established": 391,
    "superseded": 66,
    "bounded": 140,
    "unverified": 6,
@@ -246,13 +246,13 @@
   }
  },
  "rows": {
-  "count": 62,
+  "count": 63,
   "by_argument": {
    "statistic": 29,
    "theorem": 8,
    "instrument": 19,
    "coverage": 2,
-   "data": 4
+   "data": 5
   }
  },
  "plan": {

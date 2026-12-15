@@ -4,29 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **653** — bounded 140, established 390, open 51, superseded 66, unverified 6
+claims: **654** — bounded 140, established 391, open 51, superseded 66, unverified 6
 
-experiments: **556**
+experiments: **557**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 8 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-312 — docs/PLAN-BY-IMPACT.md (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — docs/PLAN-BY-IMPACT.md (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/probe-log.jsonl (changed)
-* K-INST-315 — docs/PLAN-BY-IMPACT.md (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -989,6 +979,9 @@ Drifted:
 * **K-STAT-53** [established]: A step keystream needs no decoder, only a comparison: the steps are observable, so the chain reading is searchable exactly. Two of its cases are now measured. A periodic step keystream leaves an affine relation of slope 1 at the period, which the symbol lag sweep already counts - plants at periods 37 and 211 score z 593.3 and 589.3 on the step screen and 601.5 and 597.4 on the symbol screen, so that case was never a gap. An aperiodic step keystream leaves nothing in the symbol stream, and there the comparison reads a keytext-built chain plant at 1.0000 while both symbol instruments stay flat …
   * This narrows K-STAT-52 rather than confirming it: the sentence that a chain keystream is invisible to our screens holds only for the aperiodic case, and the periodic case was already covered, which is why the residual screen for periodic keys (K-COR-69, K-INST-367) still stands as a real exclusion of chain keys with a repeating step. What is new is a screen with exact power and one family result through it: the 194 keytext forms as step streams, best z 2.60 against an expected maximum of 3.25 for 194 draws of nothing, none over 3. The remaining families (printed integers, arithmetic streams, …
   * evidence: `analysis/lane_843_diff_screen.py`*, `analysis/lane_843_diff_screen.json`*
+* **K-STAT-54** [established]: The integer families are flat as step keystreams: 45 candidates, best 1 + 5 n mod 29 at z 3.03 against an expected maximum of 2.76 for that many draws of nothing, one over 3.
+  * Why this is not a repetition of E42 and E46. Those rows asked whether these integers produce the ciphertext as *symbol* keystreams, and under the chain reading a keystream of integers is a keystream of *steps*, which no symbol screen can represent - so a right integer key would have died in every earlier row without a trace (K-STAT-52, K-STAT-53). This is the first test of these families on the object the chain reading needs, and it carries `lane_843`'s measured power: a keytext-built chain plant is read at 1.0000 while both symbol instruments stay flat. What remains open is the same for ever…
+  * evidence: `analysis/lane_844_step_numbers.py`*, `analysis/lane_844_step_numbers.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4826,6 +4819,10 @@ Drifted:
   * method: analysis/lane_843_diff_screen.py: the step stream s_i = (c_i - c_(i-1)) mod 29 on the canonical text, its autocorrelation over periods 1..4000 inside pages and the same periods read through the symbol lag sweep with one shift for the whole corpus, both statistics on plants with a periodic step keystream (37, 211) and an aperiodic one, a permutation null for the symbol statistic, and the 194 keytext forms compared directly against the step stream with an iid bootstrap null that uses each candidate's own distribution.
   * result: Step autocorrelation over periods 1..4000 inside pages: max z 2.50 at lag 20, no lag over 4.2. The symbol lag sweep over the same periods: max z 5.29 at lag 276, against shuffled-corpus nulls of 9.16, 5.29, 5.29 - the corpus is inside its own null. On plants, a periodic step keystream of period 37 is read by the step screen at z 593.3 and by the symbol screen at z 601.5, period 211 at 589.3 and 597.4, so periodic chains were never a gap. An aperiodic chain plant leaves both symbol instruments flat (z 4.61, 4.16) while the direct step comparison recovers 1.0000 of the keystream. Applied to the…
   * artifacts: `analysis/lane_843_diff_screen.py`, `analysis/lane_843_diff_screen.json`
+* **EXP-773-STEP-NUMBERS** [pass] Do the integer families - the printed integers, the counters, the primes, the constants - survive as step keystreams under the chain reading, where they have never been tested?
+  * method: analysis/lane_844_step_numbers.py: 45 candidate streams (n, n^2, n^3, triangular, primes, pi(n), phi(n), Fibonacci, 2^n/3^n/5^n/7^n, the 28 counters 1 + k n, the digit expansions of pi, e, sqrt2 and phi, and the printed integers cycled) each compared rune by rune with the observed step stream, with an iid bootstrap null drawn from the step marginal so a stream confined to 0..9 is not charged for the values it cannot take.
+  * result: 45 integer families compared with the step stream: best 1 + 5 n mod 29 at 0.03798 against its own iid null of 0.03410 (z 3.03), one family over 3, against an expected maximum of 2.76 for 45 candidates. So the counters, the primes, the totient, the prime-counting function, the polygonal and exponential sequences, the 28 affine counters and the digit expansions of pi, e, sqrt2 and phi are all flat as step keystreams.
+  * artifacts: `analysis/lane_844_step_numbers.py`, `analysis/lane_844_step_numbers.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

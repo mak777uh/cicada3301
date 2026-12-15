@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 653 claims, 556 experiments.
+Records: 654 claims, 557 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1058,6 +1058,14 @@ periods 1..4000, no lag over 4.2.
 
 - reproduces: `analysis/lane_843_diff_screen.py`, `analysis/lane_843_diff_screen.json`
 - boundary: This narrows K-STAT-52 rather than confirming it: the sentence that a chain keystream is invisible to our screens holds only for the aperiodic case, and the periodic case was already covered, which is why the residual screen for periodic keys (K-COR-69, K-INST-367) still stands as a real exclusion of chain keys with a repeating step. What is new is a screen with exact power and one family result through it: the 194 keytext forms as step streams, best z 2.60 against an expected maximum of 3.25 for 194 draws of nothing, none over 3. The remaining families (printed integers, arithmetic streams, seeded generators, the clock window) can be pointed at the step stream at the same cost per candidate, and each one carries this comparison's measured power rather than an assumption. related: K-STAT-52, K-COR-69, K-STAT-51, K-INST-390.
+
+**K-STAT-54** · `established`
+
+The integer families are flat as step keystreams: 45 candidates, best 1 + 5 n mod 29 at z 3.03
+against an expected maximum of 2.76 for that many draws of nothing, one over 3.
+
+- reproduces: `analysis/lane_844_step_numbers.py`, `analysis/lane_844_step_numbers.json`
+- boundary: Why this is not a repetition of E42 and E46. Those rows asked whether these integers produce the ciphertext as *symbol* keystreams, and under the chain reading a keystream of integers is a keystream of *steps*, which no symbol screen can represent - so a right integer key would have died in every earlier row without a trace (K-STAT-52, K-STAT-53). This is the first test of these families on the object the chain reading needs, and it carries `lane_843`'s measured power: a keytext-built chain plant is read at 1.0000 while both symbol instruments stay flat. What remains open is the same for every family here: a chain key with drift or with a plaintext dependence is outside a rune-by-rune comparison, and the aperiodic step-autocorrelation sweep covered periods only up to 4 000. related: K-STAT-53, K-STAT-52, K-INST-390, E42, E46.
 
 ## 2. The doublet deficit and what repairs it
 
