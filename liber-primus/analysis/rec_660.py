@@ -36,8 +36,8 @@ def main():
     result = (
         ("All three plants survive the prefix screen and the full-length decode at cap 3, so the run is readable. " if ok
          else "A plant failed, so this run is unreadable. ")
-        + "{:,} timestamps screened across {} families in {:.0f} s ({:.1f} us per seed, unchanged from cap 2 because a wrong "
-          "candidate dies by rune 20 whatever the cap), and {} candidate(s) reached the end.".format(
+        + "{:,} timestamps screened across {} families in {:.0f} s ({:.1f} us per seed: one more transition is examined at every "
+          "step than at cap 2, and a looser screen lets more candidates past the 64-rune stage), and {} candidate(s) reached the end.".format(
               total, ", ".join(fams), secs, 1e6 * secs / max(total, 1), surv)
         + " Reaching each stage: " + "; ".join(
             "%s 64:%d 256:%d 1024:%d full:%d" % (k, v["64"], v["256"], v["1024"], v["full"]) for k, v in reached.items())

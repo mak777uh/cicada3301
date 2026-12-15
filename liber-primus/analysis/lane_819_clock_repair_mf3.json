@@ -1,0 +1,76 @@
+{
+ "plants": [
+  {
+   "family": "mt",
+   "seed": 1357050287,
+   "fires": 372,
+   "survives_prefix": true,
+   "survives_full": true
+  },
+  {
+   "family": "sha256",
+   "seed": 1357050287,
+   "fires": 383,
+   "survives_prefix": true,
+   "survives_full": true
+  },
+  {
+   "family": "drand48",
+   "seed": 1357050287,
+   "fires": 360,
+   "survives_prefix": true,
+   "survives_full": true
+  }
+ ],
+ "window": [
+  1356827461,
+  1357273113
+ ],
+ "stages": [
+  64,
+  256,
+  1024
+ ],
+ "maxfire": 3,
+ "corpus_runes": 13875,
+ "families": {
+  "mt": {
+   "seeds": 445653,
+   "reached": {
+    "64": 1897,
+    "256": 0,
+    "1024": 0,
+    "full": 0
+   },
+   "survivors": [],
+   "seconds": 1245.3
+  },
+  "sha256": {
+   "seeds": 445653,
+   "reached": {
+    "64": 1941,
+    "256": 0,
+    "1024": 0,
+    "full": 0
+   },
+   "survivors": [],
+   "seconds": 924.8
+  },
+  "drand48": {
+   "seeds": 445653,
+   "reached": {
+    "64": 1938,
+    "256": 0,
+    "1024": 0,
+    "full": 0
+   },
+   "survivors": [],
+   "seconds": 1078.2
+  }
+ },
+ "verdict": {
+  "statement": "Every family's plant survives the screen and the full-length decode, so a negative here is about the timestamps. 1,336,959 seeds screened across mt, sha256, drand48 in 3248 s (2429.6 us per seed), and 0 reached the end.",
+  "what_it_settles": "Whether the clock space's negative survives the repair. The earlier sweep used a decoder that assumes one advance per position; this one carries the fires, and it screens 64 generated symbols per candidate rather than the whole keystream.",
+  "caveat": "The window is the published one and the three families are the ones with local reference checks (lane_clock_families). Other clock conventions are other spaces. A candidate that dies inside 64 runes is rejected for this corpus prefix and this mapping, which is the same condition the earlier keytext negatives carry."
+ }
+}

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 626 claims, 532 experiments.
+Records: 626 claims, 533 experiments.
 
 ## 0. Recorded by experiments
 

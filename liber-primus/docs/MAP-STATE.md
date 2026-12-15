@@ -6,7 +6,7 @@ _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pi
 
 claims: **626** — bounded 141, established 381, open 34, superseded 64, unverified 6
 
-experiments: **532**
+experiments: **533**
 
 ## Frontier
 
@@ -4585,6 +4585,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: analysis/lane_822_plant_diagnosis.py: replay each family's plant through lane 819's own encoder (seed 5, suppression 0.807), record the number of fires at every position, compare with the multiplicity the drift DP allows (cap 2), and screen prefixes 64, 256, 1024 and the full length with the plant's own keystream.
   * result: The plants are not broken; the cap is. mt fires 372 times with multiplicity {0: 12598, 1: 344, 2: 14} and no position above two, so it survives every stage. sha256 fires 383 times with one three-fire position at 14, drand48 360 with one at 7288, and a cap-2 DP cannot represent those paths, so sha256 dies from prefix 64 onward and drand48 only at full length. The counts follow the chain law of K-INST-376 (344/29 = 11.9 against 14 two-fire positions, 14/29 = 0.48 against 1 three-fire).
   * artifacts: `analysis/lane_822_plant_diagnosis.py`
+* **EXP-746-CLOCK-REPAIR-CAP3** [pass] Does any timestamp in the published clock window survive the repair-aware screen once the fires it carries are the ones the plants require?
+  * method: analysis/lane_819_clock_repair.py --families mt,sha256,drand48 --batch 2048 --stages 64,256,1024 --maxfire 3: plant-and-recover per family at the window's midpoint, then every timestamp from 1356827461 to 1357273113 screened on 64-rune prefixes with those survivors extended to 256, 1024 and the full 12 956 runes. Cap 3 rather than 2 because lane 822 showed a uniform keystream puts a three-fire position into about one plant in two.
+  * result: All three plants survive the prefix screen and the full-length decode at cap 3, so the run is readable. 1,336,959 timestamps screened across mt, sha256, drand48 families in 3248 s (2430 us per seed, 1.98x the cap-2 rate of 1228 us: one more transition is examined at every step, and the looser screen lets more candidates past the 64-rune stage), and 0 candidates reached the end - every timestamp dies inside 256 runes. Reaching each stage: mt 64:1897 256:0 1024:0 full:0; sha256 64:1941 256:0 1024:0 full:0; drand48 64:1938 256:0 1024:0 full:0.
+  * artifacts: `analysis/lane_819_clock_repair.py`
 * **EXP-747-KEYTEXT-RUN-AUDIT** [pass] How many fires at a position can a keytext keystream need, and therefore what cap do the keytext screens require?
   * method: analysis/lane_823_keyrun_audit.py: read every text in data/keys as letters a-z mapped to 0..25 and compute the longest run of equal consecutive symbols, which is exactly the multiplicity the repair model can demand at a position, since a rejected draw must print the previous symbol and k rejections need k consecutive equal key symbols.
   * result: 97 keytexts read, longest run 10; the max-run histogram is {'2': 8, '3': 46, '4': 24, '5': 9, '6': 5, '7': 3, '8': 1, '10': 1}. 86 texts are long enough to key the whole corpus and every one of them has a run of at least three, so a two-fire screen cannot represent any candidate in the library.
