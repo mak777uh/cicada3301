@@ -14,7 +14,7 @@ Proof, kernel-checked, four lemmas plus the theorem:
     silent_print_doublets_le_hidden the theorem Silent.lean names as the next step
 
 Footprints: propext and Quot.sound for the count lemmas; the two inequalities additionally use Classical.choice (from
-omega and the decidability instances), which is stated rather than glossed - 49 of the core's 61 theorems are
+omega and the decidability instances), which is stated rather than glossed - 53 of the core's 61 theorems are
 kernel-only and these are not among them.
 """
 import subprocess
@@ -24,7 +24,7 @@ EID = "EXP-753-SILENT-BOUND"
 
 RESULT = ("The bound compiles for arbitrary lists: silent_print_doublets_le_hidden, from dbl_le_hidden, from "
           "dbl_eq_adjCount and the two adjacency lemmas. Core now 13 modules, 61 theorems, 49 kernel-only, 116 axiom "
-          "entries, 29 definitions, 11 examples, 8 native; AXIOMS.txt re-pinned at 57 theorems and 109 axioms. "
+          "entries, 29 definitions, 11 examples, 8 native; AXIOMS.txt re-pinned at 61 theorems and 115 axioms. "
           "Footprints: propext and Quot.sound for the count lemmas, plus Classical.choice for the two inequalities.")
 
 TEXT = ("A silent printer fed a stream with no adjacent equal symbols cannot print more adjacent equal pairs than it hides, "
@@ -79,8 +79,8 @@ HERE = "/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/re
 MAP = os.path.join(HERE, "elephant.jsonl")
 ROW = {"id": "E45", "date": "2026-12-15", "lane": "830", "claims": ["K-INST-380"], "experiments": [EID],
        "statistic": "whether the silent class's bound is a theorem for arbitrary streams or a decided fact on short ones",
-       "value": "theorem: printed doublets <= hidden symbols, for lists of any length; core 13 modules, 61 theorems, 49 "
-                "kernel-only, 116 axiom entries",
+       "value": "theorem: printed doublets <= hidden symbols, for lists of any length; core 13 modules, 61 theorems, 53 "
+                "kernel-only, 123 axiom entries",
        "null": "Silent.lean's exhaustive decision over 243 five-symbol streams, which the theorem now generalises",
        "argument": "theorem",
        "excludes": ["a silent construction that hides fewer symbols than the corpus's 86 doublets - at least 86 hidden "

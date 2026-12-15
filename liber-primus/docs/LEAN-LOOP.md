@@ -4,7 +4,7 @@ Generated from `analysis/map-ledger.jsonl`, `lean/lp2` and `analysis/lane_791_cl
 
 This project has three kinds of research and they are paid for in different currencies. Mining what the community has published costs network attention. A sweep costs machine time, and the clock space is priced at 1 742 hours on this host. Lean costs **seconds** - the core builds without Mathlib - and it is the only one of the three that removes a class without searching it. So it is polled every cycle like the sweep, and this is the poll.
 
-`61` theorems and lemmas, `11` examples, `57` with a pinned footprint.
+`61` theorems and lemmas, `11` examples, `61` with a pinned footprint.
 
 ## The excluded classes that rest on a theorem, and the theorem
 
@@ -43,6 +43,4 @@ Judgement, written down so it can be argued with, and cited by nothing that is a
 ## What this loop refuses
 
 - nothing: every theorem-backed class resolves to a theorem in the tree with a pinned footprint
-
-Theorems with no pinned footprint (`AXIOMS.txt` is what makes a claim readable, so these are listed rather than hidden): `adjCount_cons_cons`, `noAdj_from_head`, `noAdj_head_ne`, `noAdj_tail`.
 

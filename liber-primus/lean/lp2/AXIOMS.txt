@@ -1,3 +1,4 @@
+LP2.adjCount_cons_cons : none
 LP2.adjCount_delete_abs_le_one : Quot.sound, propext
 LP2.adjCount_delete_bounds : Quot.sound, propext
 LP2.adjCount_map_of_injective : Quot.sound, propext
@@ -44,6 +45,9 @@ LP2.key_for_symbol : Quot.sound, propext
 LP2.lag2_between_464600_and_464700 : none
 LP2.lag2_needs_more_for_five_sigma : none
 LP2.lag2_needs_more_than_the_book : none
+LP2.noAdj_from_head : Quot.sound, propext
+LP2.noAdj_head_ne : Quot.sound, propext
+LP2.noAdj_tail : Quot.sound, propext
 LP2.not_in_range : propext
 LP2.silentPrint_accounts : Quot.sound, propext
 LP2.silentPrint_all_kept : propext

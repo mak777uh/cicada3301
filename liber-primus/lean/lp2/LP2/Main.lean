@@ -118,6 +118,10 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 #print axioms silentPrint_all_kept
 #print axioms silentPrint_all_kept_stream
 #print axioms silent_one_hidden_joins
+#print axioms adjCount_cons_cons
+#print axioms noAdj_from_head
+#print axioms noAdj_tail
+#print axioms noAdj_head_ne
 #print axioms dbl_eq_adjCount
 #print axioms dbl_le_hidden
 #print axioms silent_print_doublets_le_hidden

@@ -13,7 +13,7 @@ experiments: **537**
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 14 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 15 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -33,6 +33,7 @@ Drifted:
 * K-INST-362 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-376 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-376 — lean/lp2/README.md (changed)
+* K-INST-380 — lean/lp2/AXIOMS.txt (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -4650,7 +4651,7 @@ Drifted:
   * artifacts: `analysis/lane_828_f_rune_budget.py`
 * **EXP-753-SILENT-BOUND** [pass] Is the general silent bound - printed doublets cannot outnumber hidden symbols - provable for arbitrary streams, or only decidable on short ones?
   * method: lean/lp2/LP2/SilentBound.lean: define `dbl last l`, the adjacent equal pairs the silent printer will produce in l given the symbol printed before it, prove it equals the doublets of the printed stream with that symbol in front, then bound it by the hidden count plus the symbols already hidden, by induction carrying NoAdj l and the seam hypothesis 'hs = 0 -> NoAdjFrom last l'. Built with lake; footprints printed by #print axioms in Main.lean and pinned into AXIOMS.txt.
-  * result: The bound compiles for arbitrary lists: silent_print_doublets_le_hidden, from dbl_le_hidden, from dbl_eq_adjCount and the two adjacency lemmas. Core now 13 modules, 61 theorems, 49 kernel-only, 116 axiom entries, 29 definitions, 11 examples, 8 native; AXIOMS.txt re-pinned at 57 theorems and 109 axioms. Footprints: propext and Quot.sound for the count lemmas, plus Classical.choice for the two inequalities.
+  * result: The bound compiles for arbitrary lists: silent_print_doublets_le_hidden, from dbl_le_hidden, from dbl_eq_adjCount and the two adjacency lemmas. Core now 13 modules, 61 theorems, 53 kernel-only, 123 axiom entries, 29 definitions, 11 examples, 8 native; AXIOMS.txt re-pinned at 61 theorems and 115 axioms. Footprints: propext and Quot.sound for the count lemmas, plus Classical.choice for the two inequalities.
   * artifacts: `lean/lp2/LP2/SilentBound.lean`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
