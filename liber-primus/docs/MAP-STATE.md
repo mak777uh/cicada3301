@@ -4,28 +4,23 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **683** — bounded 146, established 412, open 51, superseded 68, unverified 6
+claims: **686** — bounded 147, established 414, open 51, superseded 68, unverified 6
 
-experiments: **571**
+experiments: **572**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 7 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-312 — docs/PLAN-BY-IMPACT.md (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — docs/PLAN-BY-IMPACT.md (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — docs/PLAN-BY-IMPACT.md (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
+* K-COR-06 — analysis/lane_199_parable_arithmetic.py (changed)
+* K-STR-05 — analysis/lane_199_parable_arithmetic.py (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -447,6 +442,8 @@ Drifted:
   * The external audit's F4, which asked for a two-sided gate and offered two numbers. Recomputed here with page-aware nulls over lags 1..4000: the corpus's equal-match autocorrelation maximum is 2.124 at lag 213, against a filtered-iid null of 3.112 +- 0.702 (minimum 2.122), lower-tail p 0.005; and against a permutation null that holds the corpus's own monogram and page lengths fixed, 2.991 +- 0.686 (minimum 2.037), p 0.015. Its contingency maximum over lags 1..8 is 8.316 against a null of 7.402 +- 1.091, p 0.79 - so the audit's other arm (corpus 0.40 against a null of 1.80, p < 0.0025) does not…
 * **K-STAT-73** — bounded negative: Eighteen derivations the third audit said were never enumerated read nothing: 72 variants, best -4.722 per rune against a read bar of -3.2
   * The audit's F8 named rule-30 CA (Mathematica's default generator before 6.0), base-29 Champernowne and Copeland-Erdos, constants in base 29, RC4 on short keys, and xorshift/KISS/MWC. All are now read through `lane_859`'s repaired decoder - every Gematria value legal, model trained in Gematria space - with two index maps and both signs, 72 variants in total, screened on 1500 runes with the family's best variant certified across all 12956. Best score anywhere -4.7220, worst -5.0728, against a genuine read at about -2.89 and a noise level of -4.41; no variant reads. Each family's own keystream f…
+* **K-STAT-74** — bounded negative: The documented integers read nothing as key material, and neither do the parable's own numbers: 90 derivations, 0 reads, every plant certified
+  * `E46` reported 71 candidates and 0 survivors, but it read through `lane_829`, which inherits `lane_816`'s `p < 26` gate and its Latin-order model - the defect of `K-STAT-68` - so the negative was measured by a decoder with no power against the corpus, and its list did not carry the parable's numbers at all (3301, 509, 503, 845145127, 1033, 761, 167, 2 143 909 608 and the puzzle years). Re-read here with `lane_859`'s repaired decoder: 15 integers (the title's 761, the three sentence sums 1259/1031/1229, their sum 3519, their product 1 595 277 641, its reversal 1 467 725 951, the label's 449, p…
 * **K-STR-01** — bounded negative: Word boundaries are preserved by the cipher
   * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
 * **K-STR-02** — bounded negative: The cipher substitutes **position by position inside words**
@@ -1073,6 +1070,9 @@ Drifted:
 * **K-STAT-72** [established]: The single absent adjacent bigram in the corpus is BB, a doublet - which is what the repair model predicts
   * Of the 841 adjacent bigrams, exactly one is missing from 12 955 pairs: (17,17), B followed by B. Under the repair the only adjacent bigrams a ciphertext can never show are the doubles, because a repeat is redrawn; the audit's own null found 302 of 302 gaps to be doubles. So the corpus's bigram table is complete off the diagonal, which is a sharper statement than '840 of 841 present'.
   * evidence: `analysis/lane_860_audit_stats.py`*, `analysis/lane_860_audit_stats.json`*
+* **K-STAT-74** [bounded]: The documented integers read nothing as key material, and neither do the parable's own numbers: 90 derivations, 0 reads, every plant certified
+  * `E46` reported 71 candidates and 0 survivors, but it read through `lane_829`, which inherits `lane_816`'s `p < 26` gate and its Latin-order model - the defect of `K-STAT-68` - so the negative was measured by a decoder with no power against the corpus, and its list did not carry the parable's numbers at all (3301, 509, 503, 845145127, 1033, 761, 167, 2 143 909 608 and the puzzle years). Re-read here with `lane_859`'s repaired decoder: 15 integers (the title's 761, the three sentence sums 1259/1031/1229, their sum 3519, their product 1 595 277 641, its reversal 1 467 725 951, the label's 449, p…
+  * evidence: `analysis/lane_862_instar_numbers.py`*, `analysis/lane_862_instar_numbers.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -2426,6 +2426,9 @@ Drifted:
 * **K-INST-396** [established]: The tree's negative language omits the transition model: skip_by_two, which reproduces the corpus's doublet rate, is named nowhere
   * The audit's F2, confirmed by counting. A rejection that burns two draws rather than one reproduces the observed doublet rate and is mentioned in 0 records of `map-ledger.jsonl`, `elephant.jsonl` and `plan-by-impact.jsonl`. Every negative whose legality rule assumes one key advance per position is therefore a statement about one corner of the transition space, and its leaves should say so. The same audit correctly notes that the brief named neither the register trap (round18/L7: power 1.00 on English, 0.33 Latin, 0.00 Welsh) nor the alphabet trap of K-STAT-68; both are now in its section 5.3, …
   * evidence: `analysis/lane_858_alphabet_power.py`*, `analysis/audit-register.jsonl`*
+* **K-INST-398** [established]: The alphabet defect reaches further than the six lanes it was recorded against: the integer and arithmetic-sequence families were read through the same gate
+  * `K-STAT-68` named lanes 841, 847, 848, 850, 851 and 852. The same `p < 26` gate and the same Latin-order model sit in `lane_816_keytext_repair`, which `lane_829_documented_numbers` reads through, so `E42` (thirteen arithmetic sequences as keystreams) and `E46` (documented integers as seeds) were also measured by a decoder that rejects its own true key. Both are void as negatives and both are owed a re-read: `E46`'s has been done (`K-STAT-74`, 90 derivations, 0 reads), `E42`'s is priced in `P19`.
+  * evidence: `analysis/lane_862_instar_numbers.py`*, `analysis/lane_829_documented_numbers.py`*, `analysis/lane_816_keytext_repair.py`*
 * **K-STAT-68** [established]: The flagship drift decoder could not read the book's alphabet: its gate forbade 4.58 % of real plaintext and it returned -inf on its own true keystream
   * The external audit of 2026-12-17 (F1) read the code and was right. `lane_836.score_drift_batch` decodes with `ok = p_of < 26` in Gematria space, which forbids Y (26), IA (27) and EA (28), and scores the survivors through `l834.trigram_model(letters(...))` where `letters()` returns `ord(c) - 97` - the Latin order - so Gematria index 18 (E) is scored as the Latin letter `s` and 24 (A) as `y`. Measured here on 1769 runes of genuine plaintext (the five solved pages): 4.58 % of runes are forbidden values (Y 55, IA 8, EA 18), the flagship's own rule returns -inf at rune 38, and a 400-rune plant enc…
   * evidence: `analysis/lane_858_alphabet_power.py`*, `analysis/lane_858_alphabet_power.json`*, `analysis/lane_859_repaired_read.py`*, `analysis/lane_859_repaired_read.json`*
@@ -2498,6 +2501,9 @@ Drifted:
 * **K-EXT-23** [established]: A second external audit reproduced every core number of the brief exactly and then found four things: the doublet-gap clustering is real without page conditioning (K-STAT-62, superseding K-STAT-39), the natural-language running-key family is excluded by the monogram marginal (K-STAT-63, strengthening E61), the step screens are blind to autokey with drift (K-STAT-64), and the corpus file's 180-rune tail is readable ground truth that pins the rune convention (K-COR-88). Its fifth point - the provenance of the 359 fires - was already answered in K-STAT-59.
   * Recorded as data with its disposition. Two of its findings cost this tree a claim it had wrong (T7 conditioning) and one strengthened a class from bounded to established, which is the strongest return an outside audit has produced here. related: K-EXT-22, K-STAT-62, K-STAT-63, K-STAT-64, K-COR-88.
   * evidence: `analysis/lane_856_audit2.json`*
+* **K-EXT-24** [established]: The parable's own arithmetic is verified from our transcription: the title sums to 761 and the three sentences to 1259, 1031 and 1229, five primes whose product is 1 595 277 641
+  * The claim reached this project from the Uncovering Cicada wiki and is recorded as external data with its check rather than with its URL. Recomputed from `data/krisyotam_runes.txt` alone, with Gematria Primus prime values and the sentence rule of `K-COR-12` (a line break splits a word and carries no marker, so the printed lines are an artefact of layout): THE INSTAR EMERGENCE = 761 over 17 runes; PARABLE = 449, which the sentence sums exclude and which is why a naive sum of the first printed line reads 1708; sentence 1 LICE THE INSTAR TUNNELNG TO THE SURFACE = 1259; sentence 2 WE MUST SHED OUR…
+  * evidence: `analysis/lane_862_instar_numbers.py`*, `analysis/lane_862_instar_numbers.json`*
 
 ### 10. Unknowns that gate everything else
 
@@ -4991,6 +4997,10 @@ Drifted:
   * method: 18 generator families (base-29 Champernowne and Copeland-Erdos, rule 30, xorshift32, KISS99, MWC1616, six constants in base 29, six RC4 keys with a 768-byte drop) x two index maps x both signs = 72 variants; screen on 1500 runes, certify the family's best variant across all 12956; each family's own keystream must first recover real plaintext at rank 1 of 20
   * result: 18 families, 72 variants, 0 reads. Best score anywhere -4.7220 per rune against a read bar of -3.2 and a noise level of -4.41; every family's plant recovers at rank 1 of 20, so each negative has power.
   * artifacts: `analysis/lane_861_new_families.py`, `analysis/lane_861_new_families.json`
+* **EXP-788-INSTAR-NUMBERS** [pass] Do the numbers the book computes about itself read the corpus as key material?
+  * method: the parable's sentence sums and the title's sum recomputed from the canonical runes under the sentence rule; then 15 documented integers x 6 derivations (MT19937, xorshift32, KISS99, decimal digits, base-29 digits, digits as cumulated steps), each read through lane_859's repaired decoder with its own plant behind it
+  * result: arithmetic reproduces exactly: title 761, label 449, sentences 1259/1031/1229, product 1595277641 (wiki: 1595277641), reversal 1467725951. All five numbers are prime; the product is their product and therefore composite. Read: best screen -4.6532 per rune, full read -4.7237, against a genuine read at -2.89 and a read bar of -3.2; every one of the 90 plants recovers at rank 1 of 20.
+  * artifacts: `analysis/lane_862_instar_numbers.py`, `analysis/lane_862_instar_numbers.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

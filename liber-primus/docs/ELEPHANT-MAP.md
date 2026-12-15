@@ -92,6 +92,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E79 | the flagship decoder's gate and model applied to genuine plaintext, and to a plant of solved-page runes | 4.58 % of real plaintext forbidden (Y 55, IA 8, EA 18 of 1769); the true keystream returns -inf at rune 38 and at 54 on a plant; a matched rune-space model separates the same text from noise by 1.863 nats per rune and ranks the true key 1 of 201 | uniform noise of the same length (200 draws) and 200 wrong keystreams for the rank | instrument | the claim that any whole-book read negative in this tree was measured with a decoder that could read the corpus's alphabet |
 | E80 | one degree of freedom for s; lower-tail p for two max-z statistics; boundary doublets; per-rune counts; the missing bigram | 0.812884 = 0.807487/(1 - r); equal-match max z 2.124 with lower-tail p 0.005 (permutation arm 0.015) and contingency max z 8.316 with p 0.79; 0 doublets at 54 boundaries; per-rune chi2 27.7 on 28 df; the only absent adjacent bigram is BB; solved pages 2.771 % against the block's 0.664 % | page-aware filtered iid with the corpus's own page lengths, and a page-local permutation that fixes the monogram | statistics | any claim that the former fire count measured s independently; the audit's contingency hyper-flatness; a per-page restart of the repair; a rune-specific suppression |
 | E81 | 18 generator families x 2 index maps x both signs, read through the repaired decoder | 72 variants, 0 reads, best -4.7220 per rune against a read bar of -3.2 and a noise level of -4.41 | each family's own keystream applied to real plaintext must recover at rank 1 of 20 before its negative counts; 19 random keystreams per batch | statistics | base-29 Champernowne and Copeland-Erdos as keystreams; pi, e, phi, sqrt(2), sqrt(3), ln(2) in base 29; rule 30 as a symbol stream; xorshift32, KISS99, MWC1616; RC4 with six short keys and a 768-byte drop |
+| E82 | the parable's sentence sums recomputed from the canonical runes, then 15 documented integers x 6 derivations as keystreams through the repaired decoder | title 761 (17 runes), label 449, sentences 1259 / 1031 / 1229, product 1 595 277 641 - all five sums prime; read: best screen -4.6532, full -4.7237, 0 of 90 streams read | each stream's own plant must recover real plaintext at rank 1 of 20 before its negative counts (all 90 did); bars from lane_858: genuine read -2.89, noise -4.41 | statistics | 761, 1259, 1031, 1229, their sum, their product and its reversal as PRNG seeds, decimal digits, base-29 digits or cumulated steps |
 
 ## The surviving families, and which rows bear on each
 
@@ -187,6 +188,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E79** (instrument): re-read clock, quagmire, alphabet-integer and hash families with lane_859's decoder and their own plants rebuilt from solved-page runes
 - **E80** (statistics): put a lower-tail p beside every max z the view reports, and read the two anomalous arms at higher draw counts
 - **E81** (statistics): price the two remaining families only after the five whole-book read families are re-read (P19)
+- **E82** (statistics): re-read the thirteen arithmetic sequences of E42 with the repaired decoder (P19), since they share the voided gate
 
 ## Rows that are about the instruments, not the cipher
 
@@ -196,5 +198,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 80 observations, 86 claims cited, 20 instruments, 28 experiments exempt with a written reason.
+Rows: 81 observations, 89 claims cited, 20 instruments, 28 experiments exempt with a written reason.
 

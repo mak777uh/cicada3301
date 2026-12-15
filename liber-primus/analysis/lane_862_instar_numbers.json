@@ -1,0 +1,455 @@
+{
+ "n_runes": 12956,
+ "candidates": 15,
+ "generators": 6,
+ "arithmetic": {
+  "parable_transliteration": "PARABLELICETHEINSTARTUNNELNGTOTHESURFACEWEMUSTSHEDOUROWNCIRCUMFERENCESFINDTHEDIUINITYWITHINANDEMERGE",
+  "title": {
+   "text": "THE INSTAR EMERGENCE",
+   "runes": 17,
+   "sum": 761,
+   "prime": true
+  },
+  "label": {
+   "text": "PARABLE",
+   "sum": 449,
+   "prime": true,
+   "note": "the page's own label, excluded from the three sentence sums - which is why a naive line sum of the first printed line reads 1708 and not 1259"
+  },
+  "lines": [
+   {
+    "text": "LICETHEINSTARTUNNELNGTOTHESURFACE",
+    "sum": 1259,
+    "prime": true
+   },
+   {
+    "text": "WEMUSTSHEDOUROWNCIRCUMFERENCES",
+    "sum": 1031,
+    "prime": true
+   },
+   {
+    "text": "FINDTHEDIUINITYWITHINANDEMERGE",
+    "sum": 1229,
+    "prime": true
+   }
+  ],
+  "line_sum_total": 3519,
+  "product": 1595277641,
+  "product_matches_wiki": true,
+  "product_prime": false,
+  "reversal": 1467725951,
+  "reversal_prime": true,
+  "factors": [
+   1259,
+   1031,
+   1229
+  ],
+  "note": "the product is those three primes multiplied, so it is composite by construction; lane_199's docstring said it was prime and is corrected here"
+ },
+ "read": {
+  "by_candidate": {
+   "the_instar_emergence": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7445
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.6532
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.6813
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.9533
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8755
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8194
+    }
+   },
+   "parable_line1": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7569
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7349
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7341
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8222
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.9311
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7039
+    }
+   },
+   "parable_line2": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7998
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8175
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7027
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.9656
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.893
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7544
+    }
+   },
+   "parable_line3": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.6974
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8002
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7222
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8208
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8522
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7189
+    }
+   },
+   "parable_line_sum": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7663
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7696
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.705
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7322
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.809
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.771
+    }
+   },
+   "parable_product": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.6891
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7161
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.793
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7816
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7818
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.712
+    }
+   },
+   "parable_product_reversed": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7757
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.74
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7684
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7913
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7517
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7596
+    }
+   },
+   "parable_label": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7984
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7486
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7498
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.9158
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.9761
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7866
+    }
+   },
+   "name_3301": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7981
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.671
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7472
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8653
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8833
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7414
+    }
+   },
+   "image_509": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7418
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7542
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7712
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8413
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.9424
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.741
+    }
+   },
+   "image_503": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7822
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7689
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.776
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8489
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8353
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7284
+    }
+   },
+   "site_845145127": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7783
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7452
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7634
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.752
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8072
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.759
+    }
+   },
+   "os_pause_1033": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7825
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7616
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7423
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8774
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.795
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7499
+    }
+   },
+   "mp3_seconds_167": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.713
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7643
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7486
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.9178
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.808
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7762
+    }
+   },
+   "phone_2143909608": {
+    "mt19937": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7636
+    },
+    "xorshift32": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.782
+    },
+    "kiss99": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7794
+    },
+    "decimal_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8371
+    },
+    "base29_digits": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.8738
+    },
+    "steps": {
+     "plant_rank_of_20": 1,
+     "screen_per_rune": -4.7472
+    }
+   }
+  },
+  "best": {
+   "candidate": "the_instar_emergence",
+   "value": 761,
+   "generator": "xorshift32",
+   "screen_per_rune": -4.6532,
+   "full_per_rune": -4.7237
+  },
+  "bars": {
+   "genuine_read_per_rune": -2.89,
+   "noise_per_rune": -4.41,
+   "read_bar": -3.2
+  }
+ }
+}

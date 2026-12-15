@@ -14,5 +14,9 @@
  {
   "id": "K-INST-352",
   "reason": "probes the cost of one key-page decision; the figure is a rate, not a verdict about the corpus"
+ },
+ {
+  "id": "K-INST-398",
+  "reason": "names the lanes that carry the gate; it is a statement about their source text, not a measurement made with their loader, and its own numbers come from lane_862 on corpus_canonical"
  }
 ]

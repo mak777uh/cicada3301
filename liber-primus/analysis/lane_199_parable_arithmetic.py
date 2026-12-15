@@ -2,7 +2,9 @@
 
 The one page of LP2 that is PLAINTEXT (slot 56, book page 57, the instar-emergence parable) has a
 fan-known arithmetic property: the three sentences' Gematria-Primus sums are 1259, 1031 and 1229, and
-their product 1259 x 1031 x 1229 = 1 595 277 641 is prime, as is its decimal reversal.
+their product 1259 x 1031 x 1229 = 1 595 277 641 is composite by construction (it *is* those three
+primes multiplied), while its decimal reversal 1 467 725 951 is prime. An earlier version of this
+docstring said the product itself was prime; `lane_862` recomputed the primality and corrected it.
 
 That is a *calibration target*, and the first job here is to hit it from the corpus file alone. Any
 instrument that computes rune sums must reproduce all four numbers, or its mapping/segmentation is
