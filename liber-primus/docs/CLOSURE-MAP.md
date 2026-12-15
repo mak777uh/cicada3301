@@ -29,7 +29,7 @@ The map exists because the negatives were earned one class at a time and never r
 
 ## The reopened block
 
-`K-EX-18` excluded every plaintext-independent keystream by the doublet rate, and it is **bounded**, not established: `K-OPEN-18` records that under a re-draw the statistic belongs to the filter rather than to the stream. So any family excluded that way with a straight scan is a candidate for re-examination. Counted mechanically, **85** live claims talk about a keystream without mentioning the repair model:
+`K-EX-18` excluded every plaintext-independent keystream by the doublet rate, and it is **bounded**, not established: `K-OPEN-18` records that under a re-draw the statistic belongs to the filter rather than to the stream. So any family excluded that way with a straight scan is a candidate for re-examination. Counted mechanically, **86** live claims talk about a keystream without mentioning the repair model:
 
     K-COR-16, K-COR-19, K-COR-31, K-COR-35, K-COR-37, K-COR-80, K-COR-82, K-COR-87, K-EX-01, K-EX-07, K-EX-10, K-EX-12, K-EX-13, K-EX-14, K-EX-15, K-EX-19, K-EX-21, K-EX-25, K-EXT-07, K-EXT-17, K-EXT-18, K-EXT-19, K-GEN-04, K-GEN-07 …
 
@@ -69,4 +69,4 @@ The high-value ones are the families that were cheapest to exclude and would be 
 
 ---
 
-Ledger at generation: **662 claims** (established 397, bounded 141, superseded 67, open 51, unverified 6). Theorems in `lean/lp2/LP2`: **78**, all kernel-checked by `analysis/lane_756_lean_axioms.py`.
+Ledger at generation: **663 claims** (established 398, bounded 141, superseded 67, open 51, unverified 6). Theorems in `lean/lp2/LP2`: **78**, all kernel-checked by `analysis/lane_756_lean_axioms.py`.

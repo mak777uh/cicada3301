@@ -1,0 +1,2216 @@
+{
+ "keys": 5019,
+ "constructions": 4,
+ "checked": 20076,
+ "prefix": 64,
+ "bar": 48,
+ "null": {
+  "max_read": 64,
+  "at_or_above_bar": 344,
+  "mean_read": 10.353456863917115
+ },
+ "best": {
+  "prefix_read": 64,
+  "key": "can",
+  "construction": "sha256(key:ctr)"
+ },
+ "survivors": [
+  {
+   "key": "circumference",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "order",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 63,
+   "full_read": 63,
+   "read_to_the_end": false
+  },
+  {
+   "key": "can",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 68,
+   "read_to_the_end": false
+  },
+  {
+   "key": "other",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 60,
+   "full_read": 60,
+   "read_to_the_end": false
+  },
+  {
+   "key": "time",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 64,
+   "read_to_the_end": false
+  },
+  {
+   "key": "any",
+   "construction": "shake128(key)",
+   "prefix_read": 59,
+   "full_read": 59,
+   "read_to_the_end": false
+  },
+  {
+   "key": "his",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 85,
+   "read_to_the_end": false
+  },
+  {
+   "key": "his",
+   "construction": "shake128(key)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "like",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 80,
+   "read_to_the_end": false
+  },
+  {
+   "key": "last",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "data",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "policy",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "items",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "does",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 69,
+   "read_to_the_end": false
+  },
+  {
+   "key": "set",
+   "construction": "shake128(key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "university",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "management",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "travel",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 66,
+   "read_to_the_end": false
+  },
+  {
+   "key": "those",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 75,
+   "read_to_the_end": false
+  },
+  {
+   "key": "special",
+   "construction": "shake128(key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "open",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 65,
+   "read_to_the_end": false
+  },
+  {
+   "key": "version",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 78,
+   "read_to_the_end": false
+  },
+  {
+   "key": "white",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "during",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 65,
+   "read_to_the_end": false
+  },
+  {
+   "key": "during",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "department",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 70,
+   "read_to_the_end": false
+  },
+  {
+   "key": "insurance",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "country",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 69,
+   "read_to_the_end": false
+  },
+  {
+   "key": "gay",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "note",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 65,
+   "read_to_the_end": false
+  },
+  {
+   "key": "october",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 61,
+   "full_read": 61,
+   "read_to_the_end": false
+  },
+  {
+   "key": "play",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 68,
+   "read_to_the_end": false
+  },
+  {
+   "key": "got",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 84,
+   "read_to_the_end": false
+  },
+  {
+   "key": "create",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 88,
+   "read_to_the_end": false
+  },
+  {
+   "key": "question",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "status",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "status",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 70,
+   "read_to_the_end": false
+  },
+  {
+   "key": "february",
+   "construction": "shake128(key)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "release",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 68,
+   "read_to_the_end": false
+  },
+  {
+   "key": "analysis",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 60,
+   "full_read": 60,
+   "read_to_the_end": false
+  },
+  {
+   "key": "rss",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "baby",
+   "construction": "shake128(key)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "radio",
+   "construction": "shake128(key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "entertainment",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "safety",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "downloads",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "miles",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 77,
+   "read_to_the_end": false
+  },
+  {
+   "key": "works",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "written",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "europe",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 63,
+   "full_read": 63,
+   "read_to_the_end": false
+  },
+  {
+   "key": "though",
+   "construction": "shake128(key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "linux",
+   "construction": "shake128(key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "jun",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "loan",
+   "construction": "shake128(key)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "enough",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 68,
+   "read_to_the_end": false
+  },
+  {
+   "key": "entry",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 66,
+   "read_to_the_end": false
+  },
+  {
+   "key": "summary",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 98,
+   "read_to_the_end": false
+  },
+  {
+   "key": "cash",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 62,
+   "full_read": 62,
+   "read_to_the_end": false
+  },
+  {
+   "key": "port",
+   "construction": "shake128(key)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "soon",
+   "construction": "shake128(key)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "career",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "bid",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "cable",
+   "construction": "shake128(key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "opportunities",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "airport",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "furniture",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "inn",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 69,
+   "read_to_the_end": false
+  },
+  {
+   "key": "inn",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 73,
+   "read_to_the_end": false
+  },
+  {
+   "key": "song",
+   "construction": "shake128(key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "physical",
+   "construction": "shake128(key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "unique",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "recently",
+   "construction": "shake128(key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "probably",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "publisher",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "introduction",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "accommodation",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "restaurants",
+   "construction": "shake128(key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "flowers",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "feet",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 79,
+   "read_to_the_end": false
+  },
+  {
+   "key": "charge",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 64,
+   "read_to_the_end": false
+  },
+  {
+   "key": "panel",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "default",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "membership",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 64,
+   "read_to_the_end": false
+  },
+  {
+   "key": "character",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 78,
+   "read_to_the_end": false
+  },
+  {
+   "key": "maintenance",
+   "construction": "shake128(key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "ability",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 73,
+   "read_to_the_end": false
+  },
+  {
+   "key": "southern",
+   "construction": "shake128(key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "martin",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 72,
+   "read_to_the_end": false
+  },
+  {
+   "key": "block",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "officer",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 80,
+   "read_to_the_end": false
+  },
+  {
+   "key": "georgia",
+   "construction": "shake128(key)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "showing",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "funding",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "sometimes",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "evaluation",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "stand",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 65,
+   "read_to_the_end": false
+  },
+  {
+   "key": "frame",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "attention",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "difference",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 66,
+   "read_to_the_end": false
+  },
+  {
+   "key": "illinois",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "coverage",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 71,
+   "read_to_the_end": false
+  },
+  {
+   "key": "couple",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "ending",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 71,
+   "read_to_the_end": false
+  },
+  {
+   "key": "actions",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "lowest",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "actual",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "particularly",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "sec",
+   "construction": "shake128(key)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "techniques",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 72,
+   "read_to_the_end": false
+  },
+  {
+   "key": "interests",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "pocket",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "rose",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "drugs",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "joint",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "factor",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 73,
+   "read_to_the_end": false
+  },
+  {
+   "key": "essential",
+   "construction": "shake128(key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "designated",
+   "construction": "shake128(key)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "porno",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 76,
+   "read_to_the_end": false
+  },
+  {
+   "key": "touch",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 61,
+   "full_read": 61,
+   "read_to_the_end": false
+  },
+  {
+   "key": "gave",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "oregon",
+   "construction": "shake128(key)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "virus",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 71,
+   "read_to_the_end": false
+  },
+  {
+   "key": "define",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 84,
+   "read_to_the_end": false
+  },
+  {
+   "key": "breakfast",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "chain",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "sorry",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "williams",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "baseball",
+   "construction": "shake128(key)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "baseball",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 73,
+   "read_to_the_end": false
+  },
+  {
+   "key": "posters",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 107,
+   "read_to_the_end": false
+  },
+  {
+   "key": "variable",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 60,
+   "full_read": 60,
+   "read_to_the_end": false
+  },
+  {
+   "key": "gone",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "extension",
+   "construction": "shake128(key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "earlier",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "earlier",
+   "construction": "shake128(key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "delete",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 68,
+   "read_to_the_end": false
+  },
+  {
+   "key": "supplied",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 87,
+   "read_to_the_end": false
+  },
+  {
+   "key": "supplied",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 76,
+   "read_to_the_end": false
+  },
+  {
+   "key": "binding",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "ended",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 65,
+   "read_to_the_end": false
+  },
+  {
+   "key": "straight",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "atlanta",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "framework",
+   "construction": "shake128(key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "fix",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "dave",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "eligible",
+   "construction": "shake128(key)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "eligible",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "broken",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 75,
+   "read_to_the_end": false
+  },
+  {
+   "key": "residential",
+   "construction": "shake128(key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "provisions",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "roll",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "theater",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 73,
+   "read_to_the_end": false
+  },
+  {
+   "key": "healthy",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "drivers",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 75,
+   "read_to_the_end": false
+  },
+  {
+   "key": "beta",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "toward",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 59,
+   "full_read": 59,
+   "read_to_the_end": false
+  },
+  {
+   "key": "ultimate",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "reduced",
+   "construction": "shake128(key)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "extreme",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 63,
+   "full_read": 63,
+   "read_to_the_end": false
+  },
+  {
+   "key": "helps",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "singles",
+   "construction": "shake128(key)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "hunter",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "famous",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "tip",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "maintained",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 82,
+   "read_to_the_end": false
+  },
+  {
+   "key": "connected",
+   "construction": "shake128(key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "aspects",
+   "construction": "shake128(key)",
+   "prefix_read": 60,
+   "full_read": 60,
+   "read_to_the_end": false
+  },
+  {
+   "key": "moon",
+   "construction": "shake128(key)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "moon",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 63,
+   "full_read": 63,
+   "read_to_the_end": false
+  },
+  {
+   "key": "devel",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "guaranteed",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "colors",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 104,
+   "read_to_the_end": false
+  },
+  {
+   "key": "ordering",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "kept",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "gambling",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "faqs",
+   "construction": "shake128(key)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "faqs",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "empty",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 68,
+   "read_to_the_end": false
+  },
+  {
+   "key": "orlando",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 62,
+   "full_read": 62,
+   "read_to_the_end": false
+  },
+  {
+   "key": "tim",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "specs",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 64,
+   "read_to_the_end": false
+  },
+  {
+   "key": "hills",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "peak",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 66,
+   "read_to_the_end": false
+  },
+  {
+   "key": "aircraft",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "mississippi",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 77,
+   "read_to_the_end": false
+  },
+  {
+   "key": "affected",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 61,
+   "full_read": 61,
+   "read_to_the_end": false
+  },
+  {
+   "key": "affected",
+   "construction": "shake128(key)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "organic",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 59,
+   "full_read": 59,
+   "read_to_the_end": false
+  },
+  {
+   "key": "appliances",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 62,
+   "full_read": 62,
+   "read_to_the_end": false
+  },
+  {
+   "key": "fox",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 84,
+   "read_to_the_end": false
+  },
+  {
+   "key": "hop",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 60,
+   "full_read": 60,
+   "read_to_the_end": false
+  },
+  {
+   "key": "jewish",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 115,
+   "read_to_the_end": false
+  },
+  {
+   "key": "portland",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "begins",
+   "construction": "shake128(key)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "babe",
+   "construction": "shake128(key)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "relation",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "tank",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 76,
+   "read_to_the_end": false
+  },
+  {
+   "key": "kid",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 66,
+   "read_to_the_end": false
+  },
+  {
+   "key": "inspection",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "pilot",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "outlet",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 81,
+   "read_to_the_end": false
+  },
+  {
+   "key": "episode",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "outstanding",
+   "construction": "shake128(key)",
+   "prefix_read": 63,
+   "full_read": 63,
+   "read_to_the_end": false
+  },
+  {
+   "key": "loop",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "chamber",
+   "construction": "shake128(key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "oak",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "awareness",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 73,
+   "read_to_the_end": false
+  },
+  {
+   "key": "vancouver",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "vancouver",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "constitution",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 64,
+   "read_to_the_end": false
+  },
+  {
+   "key": "cellular",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "vermont",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "bodies",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 53,
+   "full_read": 53,
+   "read_to_the_end": false
+  },
+  {
+   "key": "writers",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 113,
+   "read_to_the_end": false
+  },
+  {
+   "key": "char",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "superior",
+   "construction": "shake128(key)",
+   "prefix_read": 60,
+   "full_read": 60,
+   "read_to_the_end": false
+  },
+  {
+   "key": "plasma",
+   "construction": "shake128(key)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "consultants",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "consultants",
+   "construction": "shake128(key)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "implemented",
+   "construction": "shake128(key)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "investments",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "nasa",
+   "construction": "shake128(key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "completion",
+   "construction": "shake128(key)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "contractors",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "qty",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "arrangements",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "birmingham",
+   "construction": "shake128(key)",
+   "prefix_read": 60,
+   "full_read": 60,
+   "read_to_the_end": false
+  },
+  {
+   "key": "sitting",
+   "construction": "shake128(key)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "ownership",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "upskirt",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 64,
+   "read_to_the_end": false
+  },
+  {
+   "key": "stored",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 65,
+   "read_to_the_end": false
+  },
+  {
+   "key": "bills",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "seed",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "welfare",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 67,
+   "read_to_the_end": false
+  },
+  {
+   "key": "peer",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "medline",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "innovative",
+   "construction": "shake128(key)",
+   "prefix_read": 59,
+   "full_read": 59,
+   "read_to_the_end": false
+  },
+  {
+   "key": "grace",
+   "construction": "shake128(key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "formation",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "entity",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 65,
+   "read_to_the_end": false
+  },
+  {
+   "key": "holder",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 71,
+   "read_to_the_end": false
+  },
+  {
+   "key": "erotic",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 106,
+   "read_to_the_end": false
+  },
+  {
+   "key": "ethics",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "leg",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 59,
+   "full_read": 59,
+   "read_to_the_end": false
+  },
+  {
+   "key": "wing",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 111,
+   "read_to_the_end": false
+  },
+  {
+   "key": "operational",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 78,
+   "read_to_the_end": false
+  },
+  {
+   "key": "instructor",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "mining",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 73,
+   "read_to_the_end": false
+  },
+  {
+   "key": "possibility",
+   "construction": "shake128(key)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "cheese",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "cumshot",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 69,
+   "read_to_the_end": false
+  },
+  {
+   "key": "blind",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 67,
+   "read_to_the_end": false
+  },
+  {
+   "key": "douglas",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 61,
+   "full_read": 61,
+   "read_to_the_end": false
+  },
+  {
+   "key": "editions",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "situations",
+   "construction": "shake128(key)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "waters",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 64,
+   "full_read": 64,
+   "read_to_the_end": false
+  },
+  {
+   "key": "streets",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "nationwide",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "def",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "syntax",
+   "construction": "shake128(key)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "inquiry",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 71,
+   "read_to_the_end": false
+  },
+  {
+   "key": "desert",
+   "construction": "shake128(key)",
+   "prefix_read": 63,
+   "full_read": 63,
+   "read_to_the_end": false
+  },
+  {
+   "key": "handbook",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "boats",
+   "construction": "shake128(key)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "testimonials",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 60,
+   "full_read": 60,
+   "read_to_the_end": false
+  },
+  {
+   "key": "healing",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 68,
+   "read_to_the_end": false
+  },
+  {
+   "key": "mall",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 77,
+   "read_to_the_end": false
+  },
+  {
+   "key": "placement",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 69,
+   "read_to_the_end": false
+  },
+  {
+   "key": "digest",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 61,
+   "full_read": 61,
+   "read_to_the_end": false
+  },
+  {
+   "key": "reg",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "radar",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "arthur",
+   "construction": "shake128(key)",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "ceo",
+   "construction": "shake128(key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "counseling",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "trusted",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 60,
+   "full_read": 60,
+   "read_to_the_end": false
+  },
+  {
+   "key": "expectations",
+   "construction": "shake128(key)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "plenty",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "nova",
+   "construction": "shake128(key)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "plates",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "vital",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 58,
+   "full_read": 58,
+   "read_to_the_end": false
+  },
+  {
+   "key": "campbell",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "aluminum",
+   "construction": "shake128(key)",
+   "prefix_read": 62,
+   "full_read": 62,
+   "read_to_the_end": false
+  },
+  {
+   "key": "jessica",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 51,
+   "full_read": 51,
+   "read_to_the_end": false
+  },
+  {
+   "key": "chips",
+   "construction": "shake128(key)",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  },
+  {
+   "key": "arguments",
+   "construction": "shake128(key)",
+   "prefix_read": 59,
+   "full_read": 59,
+   "read_to_the_end": false
+  },
+  {
+   "key": "arguments",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 59,
+   "full_read": 59,
+   "read_to_the_end": false
+  },
+  {
+   "key": "amsterdam",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 48,
+   "full_read": 48,
+   "read_to_the_end": false
+  },
+  {
+   "key": "orgy",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "gulf",
+   "construction": "shake128(key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "nikon",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 62,
+   "full_read": 62,
+   "read_to_the_end": false
+  },
+  {
+   "key": "scholarship",
+   "construction": "shake128(key)",
+   "prefix_read": 61,
+   "full_read": 61,
+   "read_to_the_end": false
+  },
+  {
+   "key": "chronic",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "diverse",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 71,
+   "read_to_the_end": false
+  },
+  {
+   "key": "facing",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 64,
+   "full_read": 64,
+   "read_to_the_end": false
+  },
+  {
+   "key": "maintaining",
+   "construction": "shake128(key)",
+   "prefix_read": 56,
+   "full_read": 56,
+   "read_to_the_end": false
+  },
+  {
+   "key": "blvd",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 55,
+   "full_read": 55,
+   "read_to_the_end": false
+  },
+  {
+   "key": "seminars",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 57,
+   "full_read": 57,
+   "read_to_the_end": false
+  },
+  {
+   "key": "raising",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 63,
+   "full_read": 63,
+   "read_to_the_end": false
+  },
+  {
+   "key": "implications",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "sons",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 75,
+   "read_to_the_end": false
+  },
+  {
+   "key": "leaf",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 88,
+   "read_to_the_end": false
+  },
+  {
+   "key": "diesel",
+   "construction": "sha256(key:ctr)",
+   "prefix_read": 59,
+   "full_read": 59,
+   "read_to_the_end": false
+  },
+  {
+   "key": "geographic",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 76,
+   "read_to_the_end": false
+  },
+  {
+   "key": "cuba",
+   "construction": "sha256(ctr:key)",
+   "prefix_read": 64,
+   "full_read": 66,
+   "read_to_the_end": false
+  },
+  {
+   "key": "compiled",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 49,
+   "full_read": 49,
+   "read_to_the_end": false
+  },
+  {
+   "key": "sectors",
+   "construction": "shake128(key)",
+   "prefix_read": 52,
+   "full_read": 52,
+   "read_to_the_end": false
+  },
+  {
+   "key": "machinery",
+   "construction": "shake128(key)",
+   "prefix_read": 64,
+   "full_read": 98,
+   "read_to_the_end": false
+  },
+  {
+   "key": "wright",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 59,
+   "full_read": 59,
+   "read_to_the_end": false
+  },
+  {
+   "key": "theft",
+   "construction": "shake128(key)",
+   "prefix_read": 50,
+   "full_read": 50,
+   "read_to_the_end": false
+  },
+  {
+   "key": "sur",
+   "construction": "mt(sha256(key))",
+   "prefix_read": 54,
+   "full_read": 54,
+   "read_to_the_end": false
+  }
+ ],
+ "plants": [
+  {
+   "construction": "shake128(key)",
+   "key": "divinity",
+   "fires": 341,
+   "prefix_read": 64,
+   "full_read": 12956,
+   "read_to_the_end": true
+  },
+  {
+   "construction": "sha256(key:ctr)",
+   "key": "divinity",
+   "fires": 414,
+   "prefix_read": 64,
+   "full_read": 12956,
+   "read_to_the_end": true
+  },
+  {
+   "construction": "mt(sha256(key))",
+   "key": "divinity",
+   "fires": 355,
+   "prefix_read": 64,
+   "full_read": 12956,
+   "read_to_the_end": true
+  }
+ ],
+ "verdict": "20076 hash-keyed keystreams (SHA-256 counter mode both ways, SHAKE-128, mt19937 seeded by the hash) over 5019 keys: the longest prefix read is 64 of 64, 310 reach the bar, and stage 2 puts every one of them short of the corpus. Plants read [12956, 12956, 12956] of 12956, so the sieve is not blind. The same sieve on 20076 random keystreams reaches at most 64 and puts 344 above the bar, which is what the 310 above the bar here are worth."
+}

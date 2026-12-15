@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **662** — bounded 141, established 397, open 51, superseded 67, unverified 6
+claims: **663** — bounded 141, established 398, open 51, superseded 67, unverified 6
 
-experiments: **564**
+experiments: **565**
 
 ## Frontier
 
@@ -1007,6 +1007,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-56** [established]: The integer keys under a keyed alphabet are closed as measurement, not coverage: six of the seven streams read their plants to the end at the axis they demand, and 588 decodes at that axis keep no letter path. The seventh, pi(n), is excluded by a class argument instead - it demands 3.1 times the corpus's fire rate because it changes at 0.119 of positions - which retires it without a decode.
   * Two things worth keeping. First, the axis must be measured from the plant and never guessed: the previous lane's 520 cells was enough for the keytext keys and not for the integer ones, and guessing would have produced 784 negatives that meant nothing (this is the audit's recurring error, in the instrument rather than in the loader). Second, the fire rate is a *class filter*: the repair rule can only redraw if advancing the index changes the key, so a keystream with long constant runs is incapable of producing the corpus's 86 doublets at the corpus's 359 fires, whatever alphabet, sign or align…
   * evidence: `analysis/lane_849_fire_budget.py`*, `analysis/lane_849_fire_budget.json`*
+* **K-STAT-57** [established]: Hash-keyed keystreams are closed: 20 076 candidates over 5 019 keys in four constructions (SHA-256 counter mode both orders, SHAKE-128, mt19937 seeded by the hash) read at most the 64-rune prefix they were given, no survivor reaches the corpus, and an equally sized null of random keystreams reaches the same length with more candidates above the bar (344 against 310).
+  * Why this closes a claim that was reopened rather than established. K-EX-18 and K-OPEN-18 were reopened by the audit because the hash and RNG families had been screened with an instrument whose power could not be stated; a negative from an instrument of unknown power is not a negative. This lane states its power twice: the plants read the full corpus, and the null runs the same sieve on the same number of keystreams that cannot be right. The null is the decisive half - 344 random keystreams clear the bar against 310 real ones - because it says the bar is not a filter at all on a 64-rune prefix…
+  * evidence: `analysis/lane_852_hash_keys.py`*, `analysis/lane_852_hash_keys.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4879,6 +4882,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: analysis/lane_851_clock_null.py: the same instrument on 445 653 iid uniform keystreams (a null that cannot contain a clock key), compared bin by bin with the clock sweep, then the three longest clock reads handed to the full corpus screen.
   * result: 445653 authenticated seconds x 3 families = 1336959 keys, each read against a 256-rune prefix at cap 3 on a 64-cell drift axis. Longest reads: {'mt': {'longest': 155, 'seed': 1357182478, 'over_128': 12}, 'drand48': {'longest': 186, 'seed': 1357090000, 'over_128': 12}, 'sha256': {'longest': 180, 'seed': 1356954684, 'over_128': 9}}. A null of the same size from iid uniform keystreams gives 14 keys past 128 positions with a longest read of 180, so the 3 clock families are indistinguishable from random at this length. Stage 2 (the full 12 956-rune screen) on the three longest reads stops them at …
   * artifacts: `analysis/lane_851_clock_null.py`, `analysis/lane_851_clock_null.json`
+* **EXP-781-HASH-KEYS** [pass] Does a hash keyed with a passphrase produce the corpus's keystream - the family the ledger carried as bounded rather than established?
+  * method: analysis/lane_852_hash_keys.py: for 5 019 keys (the puzzle's own vocabulary plus the ten thousand commonest English words), four constructions - SHA-256 in counter mode with the key first and with the counter first, SHAKE-128 over the key, and mt19937 seeded by the hash - each sieved on the first 64 runes by read length, all survivors read whole at cap 3 on the 521-cell axis, and the identical sieve run on as many random keystreams as there are candidates.
+  * result: 20076 hash-keyed keystreams over 5019 keys and 4 constructions, sieved on a 64-rune prefix: longest read 64 (the prefix limit), 310 at or above the 48 bar, and stage 2 puts every one of them short of the 12 956-rune corpus. The null settles what that is worth: the identical sieve on 20076 random keystreams reaches 64 as well and puts 344 above the bar - more than the hash family does. Plants read [12956, 12956, 12956] of 12 956 with [341, 414, 355] fires.
+  * artifacts: `analysis/lane_852_hash_keys.py`, `analysis/lane_852_hash_keys.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

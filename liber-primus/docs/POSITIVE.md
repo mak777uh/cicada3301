@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 662 claims, 564 experiments.
+Records: 663 claims, 565 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1131,6 +1131,16 @@ without a decode.
 
 - reproduces: `analysis/lane_849_fire_budget.py`, `analysis/lane_849_fire_budget.json`
 - boundary: Two things worth keeping. First, the axis must be measured from the plant and never guessed: the previous lane's 520 cells was enough for the keytext keys and not for the integer ones, and guessing would have produced 784 negatives that meant nothing (this is the audit's recurring error, in the instrument rather than in the loader). Second, the fire rate is a *class filter*: the repair rule can only redraw if advancing the index changes the key, so a keystream with long constant runs is incapable of producing the corpus's 86 doublets at the corpus's 359 fires, whatever alphabet, sign or alignment is applied. Measured: pi(n) needs 1 105 fires (0.0853 per position) with a longest constant run of 36 and would print 252 doublets; a random keystream needs 340 (0.0262) and a keytext 360 (0.0278), so the filter leaves the live families alone. The cheapest version of the rule for future lanes: before decoding a candidate, ask whether its fire rate is within noise of 0.0277. related: K-INST-392, K-STAT-41, K-STAT-51, K-INST-335.
+
+**K-STAT-57** · `established`
+
+Hash-keyed keystreams are closed: 20 076 candidates over 5 019 keys in four constructions
+(SHA-256 counter mode both orders, SHAKE-128, mt19937 seeded by the hash) read at most the
+64-rune prefix they were given, no survivor reaches the corpus, and an equally sized null of
+random keystreams reaches the same length with more candidates above the bar (344 against 310).
+
+- reproduces: `analysis/lane_852_hash_keys.py`, `analysis/lane_852_hash_keys.json`
+- boundary: Why this closes a claim that was reopened rather than established. K-EX-18 and K-OPEN-18 were reopened by the audit because the hash and RNG families had been screened with an instrument whose power could not be stated; a negative from an instrument of unknown power is not a negative. This lane states its power twice: the plants read the full corpus, and the null runs the same sieve on the same number of keystreams that cannot be right. The null is the decisive half - 344 random keystreams clear the bar against 310 real ones - because it says the bar is not a filter at all on a 64-rune prefix, which is why stage 2, the full 12 956-rune screen, is what carries the negative, and every survivor dies there. What is not covered: keys outside the vocabulary used (five thousand words and the puzzle's own terms), constructions other than the four, and any passphrase that is a sentence rather than a word. related: K-EX-18, K-OPEN-18, K-STAT-53, K-INST-395.
 
 ## 2. The doublet deficit and what repairs it
 
