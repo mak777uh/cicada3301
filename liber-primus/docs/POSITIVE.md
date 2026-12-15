@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 566 claims, 465 experiments.
+Records: 567 claims, 466 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4175,6 +4175,18 @@ carried none.
 
 - reproduces: `lean/lp2/LP2/Deletion.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-AUDIT.md`
 - boundary: Why established. adjCount is structural, its pair-splitting lemma is rfl on both cases, and the identity is proved by rewriting and case analysis - kernel-only modulo propext. Why it matters beyond bookkeeping: the count is what turns 'deletion manufactures doublets' from a measured sign into arithmetic a reader can apply to any stream, including the corpus's own 86 in 12 955. The corollary that needed a hypothesis the file could not discharge was deleted rather than weakened. related: EXP-679, K-INST-317, EXP-670.
+
+**K-INST-327** · `established`
+
+LP2's doublet deficit cannot be produced by key structure alone: a periodic additive key's
+doublet rate is the average plaintext mass on its own adjacent differences, and no choice of
+those differences reaches below 1.83 % (period 6) or 2.03 % (period 8) on either of two
+plaintext proxies, with 1.06 % the floor for a long key - against the corpus's 0.664 %. The
+deficit therefore requires a suppression mechanism, or a plaintext whose difference spectrum is
+five times flatter than ordinary English.
+
+- reproduces: `analysis/lane_767_key_delta_doublets.py`, `analysis/lane_767_key_delta_doublets.json`
+- boundary: Why established. The rate law is exact arithmetic, the formula was validated against simulation on sixteen keys before it was used, and the floor is a minimum over all keys of the period rather than a property of the ones tried. What it settles: the C20 tier-1 reading, where doublets are whatever the arithmetic gives, does not transfer to LP2, so the search for the deficit's cause has one fewer competing explanation and the suppression branch one fewer rival. What it does not settle: the floor is estimated from proxies, and a plaintext with a flat difference spectrum would move it; that possibility is named rather than dismissed. related: EXP-680, K-INST-280 (tier 1 has no filter), K-INST-305 (doublet ordering), K-INST-325.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

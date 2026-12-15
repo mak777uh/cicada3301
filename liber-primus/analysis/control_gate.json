@@ -1,6 +1,6 @@
 {
- "experiments": 465,
- "negatives": 222,
+ "experiments": 466,
+ "negatives": 223,
  "with_control": 140,
  "without_control": [
   "EXP-209-WORD-STATS",
@@ -84,7 +84,8 @@
   "EXP-632-C20-PREFIX-BEAM-FRAGMENT-EXPLOIT",
   "EXP-634-C20-COMBINED-REWARDS",
   "EXP-638-C20-TIER3-KEYWORD-SWEEP",
-  "EXP-650-FORK-DEFAULT-BRANCH-CURRENT"
+  "EXP-650-FORK-DEFAULT-BRANCH-CURRENT",
+  "EXP-680-KEY-DELTA-FLOOR"
  ],
  "single_keyword": [
   "EXP-206-FLAG-DECODE",

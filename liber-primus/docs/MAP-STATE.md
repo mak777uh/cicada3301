@@ -4,30 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **566** — bounded 130, established 341, open 34, superseded 55, unverified 6
+claims: **567** — bounded 130, established 342, open 34, superseded 55, unverified 6
 
-experiments: **465**
+experiments: **466**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 9 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-309 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-319 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-319 — lean/lp2/README.md (changed)
-* K-INST-319 — docs/LEAN-AUDIT.md (changed)
-* K-INST-320 — lean/lp2/LP2/Main.lean (changed)
-* K-INST-320 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-321 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-321 — lean/lp2/README.md (changed)
-* K-INST-321 — docs/LEAN-AUDIT.md (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2003,6 +1992,9 @@ Drifted:
 * **K-INST-326** [established]: Deletion has a counting law, not only a sign: count(a c t) + [a=b] + [b=c] = count(a b c t) + [a=c]. A deletion adds exactly one doublet when the surviving neighbours are equal and removes the two pairs it destroys, so EXP-670's measured excess is the special case of a stream that carried none.
   * Why established. adjCount is structural, its pair-splitting lemma is rfl on both cases, and the identity is proved by rewriting and case analysis - kernel-only modulo propext. Why it matters beyond bookkeeping: the count is what turns 'deletion manufactures doublets' from a measured sign into arithmetic a reader can apply to any stream, including the corpus's own 86 in 12 955. The corollary that needed a hypothesis the file could not discharge was deleted rather than weakened. related: EXP-679, K-INST-317, EXP-670.
   * evidence: `lean/lp2/LP2/Deletion.lean`*, `lean/lp2/AXIOMS.txt`*, `docs/LEAN-AUDIT.md`*
+* **K-INST-327** [established]: LP2's doublet deficit cannot be produced by key structure alone: a periodic additive key's doublet rate is the average plaintext mass on its own adjacent differences, and no choice of those differences reaches below 1.83 % (period 6) or 2.03 % (period 8) on either of two plaintext proxies, with 1.06 % the floor for a long key - against the corpus's 0.664 %. The deficit therefore requires a suppression mechanism, or a plaintext whose difference spectrum is five times flatter than ordinary English.
+  * Why established. The rate law is exact arithmetic, the formula was validated against simulation on sixteen keys before it was used, and the floor is a minimum over all keys of the period rather than a property of the ones tried. What it settles: the C20 tier-1 reading, where doublets are whatever the arithmetic gives, does not transfer to LP2, so the search for the deficit's cause has one fewer competing explanation and the suppression branch one fewer rival. What it does not settle: the floor is estimated from proxies, and a plaintext with a flat difference spectrum would move it; that possi…
+  * evidence: `analysis/lane_767_key_delta_doublets.py`*, `analysis/lane_767_key_delta_doublets.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4117,6 +4109,10 @@ Drifted:
   * method: adjCount counts adjacent equal pairs by structural recursion; adjCount_pair splits one pair off; deletion_delta states the identity relating the triple with its middle removed to the full triple and the three pairwise indicators. Proved by rewriting the three structural lemmas and case-splitting the equalities.
   * result: The law exists and it is an identity, not an inequality: count(a c t) + [a=b] + [b=c] = count(a b c t) + [a=c]. Read left to right it says what the deletion buys, right to left what it costs, and it contains EXP-670's measured sign as the special case of a stream that carried no doublet. The corollary that needed a hypothesis the file could not cheaply discharge was deleted rather than weakened.
   * artifacts: `lean/lp2/LP2/Deletion.lean`
+* **EXP-680-KEY-DELTA-FLOOR** [negative] Can the corpus's 0.664 % doublet rate be produced by a periodic additive key's own adjacent differences, with no suppression rule anywhere - as C20 tier 1 would suggest, since that tier carries no doublet filter?
+  * method: With c_i = (p_i + k_{i mod L}) mod 29, a doublet requires p_i - p_{i+1} == k_{i+1} - k_i, so the doublet rate of a key is the average plaintext mass on its own L differences. The plaintext delta distribution was measured on two proxies - the tier-1 reading (1 881 runes of the maker's English) and a 20 000-rune KJV transliteration - and the formula was validated against direct simulation on sixteen random keys before being used to conclude anything. Floors were then computed as the smallest average achievable by any L-difference key, for L = 6, 8, 11, 13, and for a long key that repeats the ra…
+  * result: No periodic additive key can produce the corpus's rate. The formula validated to 5 % (tier-1) and 3 % (KJV) mean relative error. Floors: L=6 1.83 %, L=8 2.03 %, L=11 2.28 %, L=13 2.43 % (tier-1 proxy), and 1.06 % for a long key repeating the rarest difference - so the best achievable is 2.8 times above the corpus's 0.664 %. The C20 tier-1 convention (no filter, doublets as they come) therefore does not transfer to LP2: something suppresses, or LP2's plaintext has a difference spectrum five times flatter than ordinary prose. Recorded honestly as the refutation of a hypothesis this fork raised …
+  * artifacts: `analysis/lane_767_key_delta_doublets.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

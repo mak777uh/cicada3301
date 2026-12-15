@@ -791,5 +791,8 @@ as a key-or-plaintext modulation would require, and what coupling strength can 8
 length, enough to justify changing a ranking that every pinned beam artifact depends on?
   → No measurable difference: recovery 0.997 / 1.000 / 0.997 for both rankings at depths 12 / 20 / 30, with
 identical average scores
+- **EXP-680-KEY-DELTA-FLOOR** — Can the corpus's 0.664 % doublet rate be produced by a periodic additive key's own adjacent differences, with
+no suppression rule anywhere - as C20 tier 1 would suggest, since that tier carries no doublet filter?
+  → No periodic additive key can produce the corpus's rate
 
-Total: 222 eliminated or failed.
+Total: 223 eliminated or failed.

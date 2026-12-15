@@ -1,0 +1,145 @@
+{
+ "corpus_rate": 0.00663836356619066,
+ "uniform_rate": 0.034482758620689655,
+ "periods": [
+  6,
+  8,
+  11,
+  13
+ ],
+ "proxies": [
+  {
+   "proxy": "tier-1",
+   "runes": 1881,
+   "adjacencies": 1880,
+   "max_delta_mass": 0.0627659574468085,
+   "min_delta_mass": 0.010638297872340425,
+   "rarest": [
+    11,
+    17,
+    22,
+    25,
+    3
+   ],
+   "commonest": [
+    13,
+    23,
+    15,
+    2,
+    9
+   ],
+   "floors": {
+    "6": 0.01826241134751773,
+    "8": 0.020345744680851065,
+    "11": 0.022775628626692457,
+    "13": 0.024263502454991818
+   },
+   "validation": [
+    {
+     "predicted": 0.029587765957446808,
+     "measured": 0.030851063829787233
+    },
+    {
+     "predicted": 0.0339095744680851,
+     "measured": 0.03031914893617021
+    },
+    {
+     "predicted": 0.036170212765957444,
+     "measured": 0.03297872340425532
+    },
+    {
+     "predicted": 0.03384308510638298,
+     "measured": 0.032446808510638296
+    },
+    {
+     "predicted": 0.043284574468085105,
+     "measured": 0.04148936170212766
+    },
+    {
+     "predicted": 0.038962765957446806,
+     "measured": 0.04148936170212766
+    },
+    {
+     "predicted": 0.0355718085106383,
+     "measured": 0.03563829787234043
+    },
+    {
+     "predicted": 0.03763297872340426,
+     "measured": 0.03723404255319149
+    }
+   ],
+   "validation_max_rel_error": 0.1184210526315789,
+   "validation_mean_rel_error": 0.051990366618753066,
+   "floor_unbounded_period": 0.010638297872340425
+  },
+  {
+   "proxy": "kjv",
+   "runes": 20000,
+   "adjacencies": 19999,
+   "max_delta_mass": 0.09095454772738637,
+   "min_delta_mass": 0.015050752537626881,
+   "rarest": [
+    22,
+    25,
+    11,
+    6,
+    4
+   ],
+   "commonest": [
+    15,
+    13,
+    28,
+    24,
+    27
+   ],
+   "floors": {
+    "6": 0.018742603796856508,
+    "8": 0.020551027551377568,
+    "11": 0.0224602139197869,
+    "13": 0.023458865250954856
+   },
+   "validation": [
+    {
+     "predicted": 0.031145307265363267,
+     "measured": 0.032751637581879094
+    },
+    {
+     "predicted": 0.03367668383419171,
+     "measured": 0.034251712585629285
+    },
+    {
+     "predicted": 0.03473298664933246,
+     "measured": 0.03310165508275414
+    },
+    {
+     "predicted": 0.035914295714785736,
+     "measured": 0.03460173008650432
+    },
+    {
+     "predicted": 0.058177908895444774,
+     "measured": 0.057452872643632184
+    },
+    {
+     "predicted": 0.03933946697334867,
+     "measured": 0.038901945097254864
+    },
+    {
+     "predicted": 0.036895594779738985,
+     "measured": 0.03625181259062953
+    },
+    {
+     "predicted": 0.03778313915695785,
+     "measured": 0.03755187759387969
+    }
+   ],
+   "validation_max_rel_error": 0.04928247734138963,
+   "validation_mean_rel_error": 0.02510420725500494,
+   "floor_unbounded_period": 0.015050752537626881
+  }
+ ],
+ "verdict": "key structure alone cannot produce the corpus's deficit. The doublet rate of a periodic key is the average plaintext mass of its own adjacent differences, and no choice of differences reaches below 0.01826 on either proxy (2.8x the corpus's 0.00664, and a long key can do no better than 0.01064). So the C20 tier-1 reading - no filter, doublets as they come - does not transfer to LP2 as a whole: whatever produces 86 doublets in 12 955 adjacencies must be a suppression rule, a plaintext with a flatter difference spectrum than any of these proxies, or a construction that is not a periodic additive cipher over 29 runes.",
+ "best_periodic_floor": 0.01826241134751773,
+ "best_long_key_floor": 0.010638297872340425,
+ "ratio_floor_to_corpus": 2.751041151245258,
+ "screen": "what survives of the idea is a screen rather than an explanation: a candidate periodic key whose difference pattern predicts far above 0.664 %% is inconsistent with the corpus's only measured anomaly, at a cost of O(L) and no decryption"
+}
