@@ -39,6 +39,8 @@ def ranked():
                 r["note"] = "probe %s" % r.get("probe_status")
                 if basis.startswith("blocked"):
                     r["note"] = "BLOCKED: %s" % basis[7:].strip()[:80]
+                if r.get("done_note"):
+                    r["note"] = "DONE"       # finished work must not keep winning the queue
             rows.append(r)
     rows.sort(key=lambda r: (-(r["score"] if r["score"] is not None else -1), r["id"]))
     return rows
@@ -52,7 +54,8 @@ def main():
     if a.json:
         print(json.dumps(rows, indent=1))
         return 0
-    live = [r for r in rows if r["score"] is not None and not r["note"].startswith(("BLOCKED", "unscheduled"))]
+    live = [r for r in rows if r["score"] is not None and not r["note"].startswith(("BLOCKED", "unscheduled"))
+            and not r.get("done_note")]
     print("the queue, ranked by impact per hour (%d rows, %d schedulable)" % (len(rows), len(live)))
     for i, r in enumerate(rows, 1):
         score = "  n/a " if r["score"] is None else "%5.2f" % r["score"]

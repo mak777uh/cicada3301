@@ -99,7 +99,10 @@ def validate(items):
 
 def render(items):
     blocked = [r for r in items if not r.get("hours")]
-    items = [r for r in items if r.get("hours")]
+    # Finished work must not keep winning a queue whose whole purpose is to say what to do next: a row with a done_note is a record, not a
+    # candidate. It is listed separately so the completion is still visible.
+    done = [r for r in items if r.get("done_note")]
+    items = [r for r in items if r.get("hours") and not r.get("done_note")]
     for it in items:
         it["score"] = it["weight"] / it["hours"]
     items = sorted(items, key=lambda r: (-r["score"], r["id"]))
@@ -114,6 +117,11 @@ def render(items):
         lines.append("| %d | `%s` | %.1f | %.2f | %s | %s |" % (i, it["id"], it["hours"], it["score"],
                                                                it["yields_reading"], basis))
     lines += ["", "Weights: " + "; ".join("**%s** — %s" % (k, v) for k, v in sorted(WEIGHTS.items(), reverse=True)), ""]
+    if done:
+        lines += ["## Completed, kept as record", ""]
+        for it in sorted(done, key=lambda r: r["id"]):
+            lines.append("- `%s` — %s _%s_" % (it["id"], it.get("done_note") or "done", it["title"]))
+        lines.append("")
     reading = [it for it in items if it["yields_reading"] != "no"]
     lines += ["## The same list, restricted to items that could produce a reading", "",
               "Cost-efficiency and strategy disagree, and the disagreement is the useful part: the cheapest item overall is a closure that is",
