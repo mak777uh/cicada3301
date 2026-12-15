@@ -54,6 +54,7 @@ run "optimisation cookbook honest"   python3 analysis/check_opt_cookbook.py
 run "closure map current"             python3 analysis/lane_791_closure_map.py
 run "lean loop current"               python3 analysis/lane_794_lean_loop.py --check
 run "cycle page current"              python3 analysis/three_lanes.py --check
+run "elephant map current, no debt"   python3 analysis/elephant_map.py --check
 run "re-partition preserves the lane" python3 tests/test_reband.py
 run "hit accounting survives a restart" python3 tests/test_hit_accounting.py
 

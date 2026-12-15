@@ -24,6 +24,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 
@@ -145,6 +146,22 @@ def artifact_signatures():
     return {"available": True, "candidates": n, "pmax_ge_7": above, "best_pmax": round(best, 4)}
 
 
+def elephant_debt():
+    """What the elephant map is owed: experiments recorded since it began with no row. It outranks every plan row, because the map is the
+    place results become understanding and an unmapped experiment is a night the map does not know about."""
+    try:
+        out = subprocess.run(["python3", os.path.join(HERE, "elephant_map.py"), "--owed"],
+                             capture_output=True, text=True)
+    except OSError:
+        return []
+    owed = []
+    for line in (out.stdout or "").splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 3:
+            owed.append({"id": parts[0], "date": parts[1], "question": parts[2]})
+    return owed
+
+
 def decide():
     """Pending means what `build_plan` means by pending: it has hours and no done_note. A row with hours null is blocked, and a row whose
     probe has not run is unpriced - both are reported, neither may win the cycle."""
@@ -169,8 +186,13 @@ def decide():
             pending.append(entry)
     chosen = max(pending, key=lambda p: p["score"], default=None)
     cheapest_probe = min(unpriced, key=lambda p: p["hours"], default=None) if unpriced else None
+    owed = elephant_debt()
+    if owed:
+        chosen = {"id": "ELEPHANT-DEBT", "lane": "LEAN", "score": 99.0, "hours": 0.25,
+                  "probe": "%d experiment(s) recorded with no row in the elephant map; the oldest is %s: %s"
+                           % (len(owed), owed[0]["id"], owed[0]["question"])}
     return {"pending": pending, "blocked": blocked, "unpriced": unpriced, "done": done,
-            "chosen": chosen, "cheapest_probe": cheapest_probe}
+            "chosen": chosen, "cheapest_probe": cheapest_probe, "elephant_debt": owed}
 
 
 def build():
@@ -203,6 +225,11 @@ def build():
             add("")
     else:
         add("**nothing is priced**: every pending row is waiting on a probe. Run the cheapest one below.")
+        add("")
+    if d.get("elephant_debt"):
+        add("The map is owed %d entr(y/ies), and that outranks the table below: a result that is not read back into "
+            "`docs/ELEPHANT-MAP.md` is a night the map does not know about. Ask `python3 analysis/elephant_map.py --owed`."
+            % len(d["elephant_debt"]))
         add("")
     if cheapest_probe:
         add("The cheapest way to unpriced the board is `%s` (%.1f h, %s lane): %s"

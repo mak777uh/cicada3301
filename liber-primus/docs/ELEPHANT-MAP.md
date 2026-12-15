@@ -1,0 +1,78 @@
+# The elephant, built one observation at a time
+
+Generated from `analysis/elephant.jsonl` and `analysis/map-ledger.jsonl` by `analysis/elephant_map.py`. Do not edit by hand; edit the data, or run an experiment and add a row for it.
+
+The rule this page exists to enforce: **every experiment owes an entry.** An observation that changes what we know about the object and does not change this map is a night spent making the map wrong by omission, which is the failure mode this project keeps finding in prose. A row that says nothing about the cipher is allowed and is marked `argument: instrument` - what is not allowed is silence.
+
+## The object, in the shortest form the rows support
+
+An iid uniform 29-ary stream whose adjacent equalities are suppressed by a factor **5.17**, with the strength of that suppression drifting slowly along the book. Everything measured at distance >= 2 is flat, which is a property of the model rather than a gap in the data: a memory-one chain with a uniform margin predicts it.
+
+## What the rows exclude, and by what kind of argument
+
+| # | observation | value | null it was compared with | argument | excludes |
+|---|---|---|---|---|---|
+| E01 | repeat rate at every lag 1..40 | lag 1: 86/12901 = 0.667 per cent; mean of lags 2..40: 3.4371 per cent | 200 iid simulations of the same page lengths, plus 40 simulations of the soft repair at s = 0.807 | statistic | a window rule (no symbol repeating within the last w) for any w; any mechanism that touches pairs at distance >= 2 in a detectable way |
+| E02 | the deficit split by kind of adjacency | inside words 60/9640 = 0.622 per cent; across word breaks 26/3261 = 0.797 per cent; two-proportion z = -1.06 | 1/29 on each pair count, and a two-proportion test rather than a difference of z scores | statistic | a word-level codebook or per-word transform as the cause of the deficit |
+| E03 | unigram table, 29 bins | chi-square 26.36 on 28 df, bins 399-492 against 446.8 expected | uniform | statistic | a value-threshold silence that removes specific symbols (it would leave the marginal non-uniform); any construction whose output alphabet is smaller than the printed one |
+| E04 | bigram table, 812 off-diagonal cells | chi-square 1299 against a simulated null of 1257.8 +- 42.8 (iid) and 1263.2 +- 36.0 (repair): z = +0.96 and +1.00 | 40 iid and 40 repair simulations, because the cells are a multinomial draw and the theoretical p is not the right comparison | statistic | a short-period additive key (its bigram table would be a mixture of shifted English bigrams and would not be flat); any construction that leaves a two-symbol fingerprint |
+| E05 | windowed parabola R(2) = q^2 + (1-q)^2/28 | residual -0.74 sigma over 16 overlapping 1500-rune windows; q per window 0.0020-0.0114 | the memory-one model itself, evaluated at each window's own q | statistic | a memory-one chain whose strength is a fixed function of the window (the parabola would fit; it does not fit *better* than flat, and it is underpowered at 16 windows) |
+| E06 | serial autocorrelation of the gaps between doublets | +0.384 Pearson (z ~ +3.9 against 600 constant-strength filter chains), Spearman +0.272 (p = 0.0033) | 600 chains of the constant-p filter, which is the model's own null | statistic | a constant-strength repair as the complete mechanism |
+| E07 | adjacent-equal count under an injective relabelling | invariant, exactly: adjCount (map f w) = adjCount w | none needed; the statement is a theorem in Lean 4 core | theorem | monoalphabetic substitution, at any key; any relabelling or homophonic scheme that is injective per rune |
+| E08 | change in the adjacent-equal count under one deletion | in {-1, 0, +1}, kernel-checked; so destroying the 303-repeat gap between English and the corpus needs at least 303 of 12956 positions, 2.34 per cent | none needed; a theorem, with the k-fold induction documented as unwritten | theorem | a deletion construction whose rate sits below 2.34 per cent |
+| E09 | doublet rate of an additive keystream spread over all 29 differences | exactly 1/29 = 3.448 per cent, whatever the plaintext; the corpus is 16.3 sigma below it | analytic | statistic | every additive pad without a repair, at any key material - the floor is a property of the group, not of the generator |
+| E10 | periodicity of the printed stream, and doublet rate inside a periodic additive key | no periodic additive key reaches 0.664 per cent, floor 1.8-2.0 per cent; the key does not restart per page | enumeration over periods with the same instrument | statistic | a periodic additive key without a repair, over the periods tested |
+| E11 | a keyskip print that keeps every position | cannot reproduce the corpus at all: it prints zero doublets where the corpus has 86 | none needed; a theorem in Lean 4 core (strict_keyskip_cannot_print_corpus), footprint includes one native_decide computation | theorem | strict keyskip, deterministic, no deletion |
+| E12 | the per-site relation p_i - p_(i-1) = k_(a(i-1)) - k_(a(i)) scored at doublet sites | truth at -76.4 sigma against random keys with a free alignment, +2.5 sigma with the true trace: the statistic tracks the key, not the plaintext | 400 random keys on the same plant | instrument | - |
+| E13 | number of monotone step patterns consistent with a crib, key unknown and key given | key unknown: 140337 of 177147 patterns survive at crib length 12 (79.2 per cent); random key: 0 of 177147 on 20 of 20 draws | 20 random keys on the same plant, cap 2 fires per position | instrument | - |
+| E14 | coverage of the Marsaglia public pad | 756 of 756 units, 17 639 963 712 offsets, 100.0000 per cent, best score -6.738686 against a bar of -5.3844 | the binding bar and its power from plants | coverage | a pad drawn from the 1995 Marsaglia CD-ROM, end to end |
+| E15 | coverage of the 32-bit MT seed space under the pair relation | the full 2^32 space, with the hit counter now persistent (K-INST-350) | the lane's own claim bar from the plant | coverage | a 32-bit MT19937 seed under that relation |
+| E16 | adjacent-repeat rate of English prose, measured on whole texts | KJV 97246/3225965 = 3.014 per cent; Wells 5092/156542 = 3.253 per cent; at LP2's 12901 pairs that is 389 and 420 repeats against the corpus's 86 | the uniform 29-alphabet expectation of 1/29 = 444.9 at the same pair count | statistic | nothing directly: it is the plaintext side of an exclusion |
+| E17 | whether a class labelled 'proved' can be required to name a theorem | four classes of type T resolve to four theorems with pinned footprints; the unpinned list went to zero after one re-pin | none: this is a process rule, not a measurement of the corpus | instrument | - |
+| E18 | the doublet rate each live relation reproduces, and what a silent print costs | recorded in the two experiments; the relations reach the corpus's rate only at suppressions in the range the soft repair implies | each relation's own plant | statistic | relations that cannot reach 0.664 per cent at any suppression |
+| E19 | the difference arithmetic on a page whose construction is known | reproduces the known page, so the arithmetic every recent exclusion rests on is calibrated on a solved example | a page solved by other means (the tier-1 target) | instrument | - |
+
+## The surviving families, and which rows bear on each
+
+A row that *bears on* a family is evidence a later reader has to answer when attacking it. A family with few rows is a family nobody has measured, which is where a foothold would come from.
+
+| family | what it is | prior | rows that bear on it | rows |
+|---|---|---|---|---|
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18 | 12 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18 | 12 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18 | 10 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E06, E09, E10, E13, E15 | 8 |
+| `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
+
+## What each row says should happen next
+
+- **E01** (statistic): the drift of the suppression strength along the book, which this row measures as constant and the gap autocorrelation says is not
+- **E02** (statistic): nothing: this one is settled, and it is settled against an explanation that looked likely
+- **E03** (statistic): whether the margin is uniform inside every page, which no row has yet asked
+- **E04** (statistic): the same test restricted to pairs that straddle a word break, where a word-level mechanism would have to show up if one existed
+- **E05** (statistic): a window count large enough to resolve the parabola, which needs a statistic that does not need 1500 runes per window
+- **E06** (statistic): segment the book by doublet density with a plant-calibrated change-point test, and see whether the boundaries coincide with anything independent
+- **E07** (theorem): the same question for maps that are injective given the prefix (autokey), which has no theorem yet
+- **E08** (theorem): the k-fold induction over subsequences, blocked on the head junction; until it lands the 2.34 per cent is arithmetic on a local bound
+- **E09** (statistic): the same floor for a *stepping* additive print, where the floor becomes a function of the step rate
+- **E10** (statistic): the stepping family, which a crib does not identify (E13) - so the next instrument has to be a joint inference over the step pattern
+- **E11** (theorem): the stochastic version has no theorem: the statement to prove is that a fire-probability s prints a doublet rate of (1-s)/29
+- **E12** (instrument): no repair: the relation holds at every position, so no per-site screen of it can carry plaintext evidence
+- **E13** (instrument): whether several cribs sharing phases prune the step patterns jointly, which is the only remaining route to a finder
+- **E14** (coverage): nothing: the space is walked, and this is the row that lets the OTP reading be a measurement rather than a shrug
+- **E15** (coverage): the same for 64-bit seeds is a purchase, not a measurement - price it before it is proposed
+- **E16** (statistic): the same count for English set in Gematria Primus rather than the Latin alphabet, which K-STAT-31 reports at 3.19 per cent and which agrees
+- **E17** (instrument): the lemma queue in docs/LEAN-LOOP.md, which now has a target per surviving family
+- **E18** (statistic): a relation that reaches the rate AND has a decoder that reads its own plant - the second half is what EXP-614 says is missing
+- **E19** (instrument): the same control for the doublet arithmetic specifically, since the 86 is what carries the weight
+
+## Rows that are about the instruments, not the cipher
+
+Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-).
+
+## Debt: experiments recorded since 2026-12-15 with no row
+
+None. Every experiment recorded since the map began has been read back into it.
+
+Rows: 19 observations, 16 claims cited, 4 instruments, 28 experiments exempt with a written reason.
+
