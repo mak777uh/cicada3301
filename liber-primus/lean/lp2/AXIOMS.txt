@@ -1,3 +1,4 @@
+LP2.adjCount_delete_abs_le_one : Quot.sound, propext
 LP2.adjCount_delete_bounds : Quot.sound, propext
 LP2.adjCount_map_of_injective : Quot.sound, propext
 LP2.adjCount_pair : none

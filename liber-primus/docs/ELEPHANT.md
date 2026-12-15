@@ -122,6 +122,13 @@ Neither of these has been measured. The next lane is a plant at s = 0.807 with a
 phase-consistency test recovers the truth above chance; if it does, the clock space is reopened at a different price, and if it does not,
 the repair is a lock with no handle and the object stands as section 2 describes it.
 
+**Measured since this page was written, and the answer is mixed.** The plant exists (`lane_799_crib_power.py`) and the reformulation does
+*not* reopen the clock space: with the key unknown, 79.2 per cent of the admissible step patterns survive a 12-rune crib, so a crib does not
+identify the stepping, and the space stays priced at 1 742 hours. What the same run does buy is an adjudicator - a random key admits 0 of
+177 147 patterns on twenty of twenty draws, so a proposed decode can be tested for whether it fits the ciphertext under *some* monotone
+stepping at essentially no false-positive rate and without a language model (K-INST-364). A sharp verifier is worth having and is not what
+was hoped for; the distinction is the reason the row was retired instead of annotated.
+
 ## 6. What this page does not claim
 
 - It does not claim the pad is iid *as a construction* - only that the ciphertext is indistinguishable from one, which is all any test here

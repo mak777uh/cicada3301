@@ -82,25 +82,38 @@ theorem deletion_delta (a b c : A) (t : List A) :
   rw [adjCount_pair a c t, adjCount_pair a b (c :: t), adjCount_pair b c t]
   by_cases hab : a = b <;> by_cases hbc : b = c <;> by_cases hac : a = c <;> simp [hab, hbc, hac] <;> omega
 
-/-- **The size of what one deletion can move, in both directions.** `deletion_delta` is an identity, and an identity is only
-    usable once its sides are bounded: this says a single deleted symbol can destroy at most two adjacent repeats and can
-    create at most one. The asymmetry is the whole constraint, because it is the wrong way round for the corpus.
+/-- **The size of what one deletion can move, and it is one, not two.** `deletion_delta` is an identity, and an identity is only
+    usable once its sides are bounded. The bound that comes out of it is tighter than the first version of this file claimed: a deleted
+    symbol can lose at most **one** adjacent repeat and can create at most one, because the case that looks like a loss of two is
+    `a = b = c`, where the surviving pair `a c` is itself a repeat and the loss collapses to one.
 
-    Counted consequence, which is what makes it worth stating. The corpus carries 86 adjacent repeats where English of its
-    length carries 389 (K-INST-355, measured on two texts), so a deletion mechanism has to destroy at least 303 of them, at
-    most two per deleted symbol: **it must touch at least 152 of the 12 956 positions, an incidence of 1.17 per cent**, and
-    any V-DELETE fit whose rate is below that cannot reach the corpus's count at all. That is a prediction about the
-    construction, derived here and checkable against a plant, rather than another sweep. -/
+    Counted consequence, which is what makes it worth stating. The corpus carries 86 adjacent repeats where English of its length carries
+    389 (K-INST-355, measured on two texts), so a deletion mechanism has to destroy at least 303 of them, at most one per deleted symbol:
+    **it must touch at least 303 of the 12 956 positions, an incidence of 2.34 per cent**, and any V-DELETE fit whose rate is below that
+    cannot reach the corpus's count at all. That is a prediction about the construction, derived here and checkable against a plant. -/
 theorem adjCount_delete_bounds (a b c : A) (t : List A) :
-    adjCount (a :: b :: c :: t) ≤ adjCount (a :: c :: t) + 2 ∧
+    adjCount (a :: b :: c :: t) ≤ adjCount (a :: c :: t) + 1 ∧
       adjCount (a :: c :: t) ≤ adjCount (a :: b :: c :: t) + 1 := by
   have h1 : (if a = b then 1 else 0) ≤ 1 := by split <;> omega
   have h2 : (if b = c then 1 else 0) ≤ 1 := by split <;> omega
   have key : (if a = c then 1 else 0) ≤ (if a = b then 1 else 0) + (if b = c then 1 else 0) + 1 := by
     by_cases hab : a = b <;> by_cases hbc : b = c <;> by_cases hac : a = c <;>
       simp [hab, hbc, hac] <;> omega
+  -- the case that makes the bound one rather than two: two destroyed pairs force `a = b = c`, and then `a c` is a repeat itself
+  have key2 : (if a = b then 1 else 0) + (if b = c then 1 else 0) ≤ (if a = c then 1 else 0) + 1 := by
+    by_cases hab : a = b <;> by_cases hbc : b = c <;> by_cases hac : a = c <;>
+      simp_all [hab, hbc, hac]
   rw [adjCount_pair a c t, adjCount_pair a b (c :: t), adjCount_pair b c t]
   constructor <;> omega
+
+/-- The sharp form of the same fact: the difference is in `{-1, 0, 1}`, so the count of a stream and the count after one deletion
+    differ by at most one in either direction. This is the lemma a k-fold induction needs, and the induction itself is not written yet:
+    the obstruction is the head junction, where `adjCount (a :: l')` and `adjCount (a :: l)` can differ by one even when the tails are
+    identical, so a `Sublist` induction has to carry the prefix as context rather than assume it away. -/
+theorem adjCount_delete_abs_le_one (a b c : A) (t : List A) :
+    adjCount (a :: c :: t) + 1 ≥ adjCount (a :: b :: c :: t) ∧
+      adjCount (a :: b :: c :: t) + 1 ≥ adjCount (a :: c :: t) :=
+  adjCount_delete_bounds a b c t
 
 /-- Two decided examples, so the theorem is visibly about concrete streams rather than about prose. -/
 example : hasDoublet ([1, 2, 2, 5] : List Nat) = true := by decide

@@ -124,7 +124,8 @@ def derived():
         for k, v in english["english"].items():
             rows.append((k, v["rate"], v["expected_doublets_at_corpus_length"]))
     need = [int(round(v[2] - corpus_doublets)) for v in rows]
-    positions = [int(math.ceil(n / 2.0)) for n in need]
+    # adjCount_delete_bounds: one deleted position moves the count by at most ONE, so destroying N repeats needs at least N positions.
+    positions = [int(math.ceil(n / 1.0)) for n in need]
     return {"corpus": corpus_doublets, "pairs": pairs, "english": rows, "to_destroy": need,
             "min_positions": positions,
             "min_incidence": [round(p / 12956.0 * 100, 2) for p in positions]}
@@ -198,7 +199,7 @@ def build():
         "corpus sits %s times below English |" % "4.5-4.9")
     if d["english"]:
         cells = ", ".join("%s %.3f%%" % (k, r * 100) for k, r, _ in d["english"])
-        add("| any deletion or silence | `adjCount_delete_bounds` | at most two repeats destroyed per touched position, so reaching "
+        add("| any deletion or silence | `adjCount_delete_bounds` | at most one adjacent repeat destroyed per touched position, so reaching "
             "the corpus's %d from English (%s) needs at least %s positions - an incidence of %s per cent of 12 956 |"
             % (d["corpus"], cells, "/".join(str(p) for p in d["min_positions"]),
                "-".join(str(i) for i in d["min_incidence"])))

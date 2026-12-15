@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 601 claims, 503 experiments.
+Records: 604 claims, 505 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4552,17 +4552,6 @@ not into them.
 - reproduces: `lean/lp2/LP2/Deletion.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`
 - boundary: Why established. It is a kernel-checked theorem about lists, with no plant, no fitted rate and no corpus in it, so it cannot be invalidated by a better plant. What it settles: the size of what a deletion can do, where before only the sign was known (deletion_delta). What it does not settle: the count after many deletions at unknown positions, which is an induction over subsequences and is the next lemma (K-INST-357 states the consequence as bounded for that reason). related: EXP-712, K-INST-355, deletion_delta, K-STAT-20.
 
-**K-INST-357** · `bounded`
-
-Any construction that reaches the corpus's 86 adjacent repeats from an English plaintext by
-destroying repeats has to touch at least 152 positions (1.17 per cent of 12 956) if English
-carries 389, and at least 167 (1.29 per cent) if it carries 420 - because one destroyed position
-removes at most two, which is a theorem, and the English counts are measured on two texts in
-this tree.
-
-- reproduces: `lean/lp2/LP2/Deletion.lean`, `analysis/lane_792_english_doublets.json`, `docs/LEAN-LOOP.md`
-- boundary: Why bounded rather than established: the d-fold statement (d deletions move the count by at most 2d) is argued from the local bound and is not yet proved by induction over subsequences, so a construction that deletes with structure - runs, blocks, a threshold rather than isolated positions - is not yet covered by the theorem, only by the arithmetic. What it settles: a number a V-DELETE or V-SILENT fit has to respect, which is testable against the plants this project already runs, and which no sweep can produce. What it does not settle: whether the answer is a deletion at all - the bound constrains the family it applies to and says nothing about filters that act before the print. related: EXP-712, K-INST-356, K-INST-355, K-INST-353.
-
 **K-INST-359** · `established`
 
 The relation a surviving doublet implies, p_i - p_(i-1) = k_(a(i-1)) - k_(a(i)), is vacuous as a
@@ -4574,6 +4563,40 @@ pattern rather than the plaintext.
 
 - reproduces: `analysis/lane_798_repair_screen.py`, `analysis/lane_798_repair_screen.json`, `docs/ELEPHANT.md`
 - boundary: Why established. It is a plant with a known answer, three controls in the same lane, and the mechanism of the failure is stated: at a doublet the implied difference is fixed by the key, which is why the truth scores worse than random on an unfiltered plant. What it settles: an instrument that looked exact and cheap has no power, and the repair leaves no per-site exact trace usable against an unknown plaintext. What it does not settle: whether some other function of the same sites has power - this tests one statistic, not the site set. Recorded rather than deleted so the next reader does not rediscover it as an idea. related: EXP-717, K-STAT-21, K-INST-360.
+
+**K-INST-362** · `established`
+
+One deleted symbol moves the number of adjacent equal pairs by at most one in either direction:
+|adjCount (a::c::t) - adjCount (a::b::c::t)| <= 1, proved in Lean 4 core (adjCount_delete_bounds
+tight, plus adjCount_delete_abs_le_one) with a footprint of propext and Quot.sound. The case
+that looks like a loss of two is a = b = c, where the surviving pair is itself a repeat, which
+is why the bound is one and not two.
+
+- reproduces: `lean/lp2/LP2/Deletion.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`
+- boundary: Why established. Kernel-checked, no plant, no corpus, no fitted rate. What it settles: the size of what a deletion can do, sharply, and therefore the incidence a deletion construction must have - destroying the 303 repeats between English and the corpus needs at least 303 of 12 956 positions, 2.34 per cent (K-INST-363). What it does not settle: the k-fold statement for d deletions at unknown positions, which is an induction over subsequences and is documented as unwritten, with its obstruction (the head junction) named in the Lean file. related: EXP-718, K-INST-357 (superseded), K-INST-355, deletion_delta.
+
+**K-INST-363** · `bounded`
+
+Any construction that reaches the corpus's 86 adjacent repeats from an English plaintext by
+deleting positions has to touch at least 303 of the 12 956 positions - an incidence of 2.34 per
+cent - because one deleted position destroys at most one repeat (K-INST-362) and English carries
+389 where the corpus carries 86 (K-INST-355). A V-DELETE fit whose rate sits below 2.34 per cent
+cannot produce the corpus's count at all.
+
+- reproduces: `lean/lp2/LP2/Deletion.lean`, `analysis/lane_792_english_doublets.json`, `docs/LEAN-LOOP.md`
+- boundary: Why bounded. The per-position bound is a theorem and the English count is measured, but the composition needs the d-fold induction that is not written: this is arithmetic on a proved local bound, not a proof about constructions. What it settles: a number a V-DELETE or V-SILENT fit has to respect, checkable against the plants this project already runs, and no sweep can produce it. What it does not settle: whether the mechanism is a deletion at all, and whether a construction that converts repeats rather than removing them (a silent print, a threshold) is covered by the same arithmetic - it is not, and that is the next lemma in the queue. related: EXP-718, K-INST-362, K-INST-355, K-INST-357.
+
+**K-INST-364** · `established`
+
+Crib consistency under an unknown stepping is a sharp verifier of a candidate key and a poor
+identifier of the stepping itself: on a period-24 plant with the soft filter at s = 0.807, a
+random key admits 0 of 177 147 admissible step patterns (20 of 20 draws), while with the key
+unknown 140 337 of those patterns (79.2 per cent) survive a 12-rune crib. Any proposed decode
+can therefore be tested for whether it fits the ciphertext under some monotone stepping at
+essentially zero false-positive rate and without a language model.
+
+- reproduces: `analysis/lane_799_crib_power.py`, `analysis/lane_799_crib_power.json`, `docs/ELEPHANT.md`
+- boundary: Why established. Plant with a known answer, exhaustive enumeration of the step patterns within a stated cap, and a null of 20 random keys - the count 0 is an observation of the null, not an analytic claim, and the cap is stated so a reader can disagree with it. What it settles: the instrument's two halves, and the reason the clock space stays priced as before (K-INST-360's reformulation does not become cheap). What it does not settle: whether a *combination* of cribs sharing phases recovers the stepping - each crib multiplies the surviving set rather than narrowing it unless phases coincide, and that coincidence rate has not been measured. related: EXP-719, K-INST-360 (reformulation, unchanged in price), K-INST-359, EXP-717.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

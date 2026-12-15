@@ -7,12 +7,11 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
 | 1 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
-| 2 | `P12-STEPPING` | 2.0 | 1.50 | maybe | estimate |
-| 3 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
-| 4 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 5 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 6 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 7 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 2 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
+| 3 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 4 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 5 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 6 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -29,7 +28,6 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | item | hours | score |
 |---|---|---|
 | `P11-LEAN` | 0.5 | 4.00 |
-| `P12-STEPPING` | 2.0 | 1.50 |
 | `P1-DECODER` | 8.0 | 0.38 |
 | `P10-GPU` | 12.0 | 0.17 |
 
@@ -55,7 +53,6 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | item | budget it decides | what the probe measures |
 |---|---|---|
 | `P11-LEAN` | 0.5 h | Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does not, the queue is wrong about the cost and should be re-ordered. 30 min. |
-| `P12-STEPPING` | 2.0 h | Generate a plant at s=0.807 with a period-24 stepping key and a 6-rune crib, and ask whether phase consistency ranks the true phase above random at 3 sigma. 30 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
@@ -85,23 +82,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`, `analysis/lane_794_lean_loop.py`
 
-## 2. Test whether a stepping key is recoverable by phase consistency, before the clock space is priced again
-
-**What it buys.** If it works, the clock space - 1 742 hours of full decode - is reopened at the price of a constraint problem over phases, which is the kind of space a laptop finishes. If it fails, the repair is a lock with no handle and the OTP-class reading gains a measured argument rather than an intuition.
-
-**Cost.** 2.0 h — estimate: one plant with a known stepping key and a known crib, one phase-consistency statistic, one null battery
-
-**The probe that decides it** (pending). Generate a plant at s=0.807 with a period-24 stepping key and a 6-rune crib, and ask whether phase consistency ranks the true phase above random at 3 sigma. 30 min.
-
-**How it gets cheaper.**
-- plant first: the screen this replaces looked exact and died at -76 sigma on its own plant, so the plant is the deliverable
-- use the corpus's own fire budget (359 +- 19) as the first filter, since it costs one pass and no existing adjudicator uses it
-- keep the statistic local to a crib, so a candidate dies in a few positions rather than after a full decode
-- reuse the pinned panel and the quadgram table instead of building a new scorer
-
-**Evidence it rests on.** `docs/ELEPHANT.md`, `analysis/lane_798_repair_screen.json`, `analysis/lane_797_memory_one.json`
-
-## 3. Decoder power under the constructions the Lean core leaves standing (V-DELETE / V-SILENT / V-TWOLAYER)
+## 2. Decoder power under the constructions the Lean core leaves standing (V-DELETE / V-SILENT / V-TWOLAYER)
 
 **What it buys.** The only item here whose failure mode is 'our instrument cannot see it' rather than 'the space is empty'. strict-keyskip is excluded by theorem, so the answer lives in these constructions or in no construction; the drift decoders built for them recover 2 % and 4 % of a plant while scoring at or above real English (EXP-614), which is a blind instrument, not a negative result.
 
@@ -118,7 +99,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_748_solved_control.json`, `lean/lp2/AXIOMS.txt`
 
-## 4. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 3. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -131,7 +112,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 5. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 4. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -144,7 +125,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 6. A GPU pass over the keystream spaces, if a device is ever attached
+## 5. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound.
 
@@ -161,7 +142,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 7. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 6. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

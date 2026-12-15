@@ -1,0 +1,97 @@
+{
+ "plant": {
+  "plaintext_runes": 4000,
+  "period": 24,
+  "supp": 0.807,
+  "crib_at": 500,
+  "doublets": 26,
+  "doublet_rate": 0.0065
+ },
+ "curve": [
+  {
+   "crib_length": 4,
+   "hypotheses": 27,
+   "consistent_free_key": 27,
+   "fraction": 1.0,
+   "true_steps_inside_cap": true,
+   "true_steps": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "crib_length": 6,
+   "hypotheses": 243,
+   "consistent_free_key": 243,
+   "fraction": 1.0,
+   "true_steps_inside_cap": true,
+   "true_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "crib_length": 8,
+   "hypotheses": 2187,
+   "consistent_free_key": 2187,
+   "fraction": 1.0,
+   "true_steps_inside_cap": true,
+   "true_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "crib_length": 10,
+   "hypotheses": 19683,
+   "consistent_free_key": 19522,
+   "fraction": 0.99182,
+   "true_steps_inside_cap": true,
+   "true_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "crib_length": 12,
+   "hypotheses": 177147,
+   "consistent_free_key": 140337,
+   "fraction": 0.79221,
+   "true_steps_inside_cap": true,
+   "true_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "random_key_12": {
+  "runs": 20,
+  "mean_consistent": 0.0,
+  "min": 0,
+  "max": 0
+ },
+ "verdict": {
+  "free_key_consistent_at_m12": 140337,
+  "of_hypotheses": 177147,
+  "fraction": 0.79221,
+  "statement": "A crib is a sharp verifier and a poor finder, and the two halves matter differently. Sharp: with a candidate key in hand, a random key admits **none** of the 177147 step patterns at length 12 (0 of 177147 patterns on average across 20 random keys), so a crib rejects a wrong key with no false positive at all and needs no language model to do it. Poor: with no key in hand, 140337 of 177147 step patterns survive the same crib (79.2 per cent), so the crib does not identify the stepping either - which is what the reopening of the clock space would have needed. Conclusion: this does not make the space cheaper to search, so P12's premise fails; what it buys is an adjudicator that turns 'does this proposed decode fit the ciphertext under some stepping' into a yes/no with a measured null."
+ }
+}

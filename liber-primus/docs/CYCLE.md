@@ -18,7 +18,7 @@ The cheapest way to unpriced the board is `P11-LEAN` (0.5 h, LEAN lane): Add the
 |---|---|---|
 | WEB | network attention | cursor none recorded, unread: unknown |
 | HARDWARE | machine time | a sweep is running (lane S2, exact); its live coverage, rate and candidate counts are in `analysis/cycle-state.json`, which is regenerated every cycle rather than checked |
-| LEAN | seconds | 4 excluded classes rest on a theorem, 50 theorems and lemmas, 50 with a pinned footprint |
+| LEAN | seconds | 4 excluded classes rest on a theorem, 51 theorems and lemmas, 51 with a pinned footprint |
 
 ## What the hardware lane is telling the theorem lane
 
@@ -29,7 +29,6 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | row | lane | score | hours | state |
 |---|---|---|---|---|
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | probe pending |
-| `P12-STEPPING` | HARDWARE | 1.50 | 2.0 | probe pending |
 | `P1-DECODER` | HARDWARE | 0.38 | 8.0 | priced |
 | `P6-C17` | WEB | 0.33 | 3.0 | probe pending |
 | `P7-ROUNDS` | WEB | 0.25 | 2.0 | probe pending |
@@ -42,5 +41,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 368 established, 138 bounded, 34 open, 55 superseded.
+Ledger at this reading: 370 established, 138 bounded, 34 open, 56 superseded.
 

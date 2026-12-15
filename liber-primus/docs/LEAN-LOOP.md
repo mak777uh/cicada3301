@@ -4,7 +4,7 @@ Generated from `analysis/map-ledger.jsonl`, `lean/lp2` and `analysis/lane_791_cl
 
 This project has three kinds of research and they are paid for in different currencies. Mining what the community has published costs network attention. A sweep costs machine time, and the clock space is priced at 1 742 hours on this host. Lean costs **seconds** - the core builds without Mathlib - and it is the only one of the three that removes a class without searching it. So it is polled every cycle like the sweep, and this is the poll.
 
-`50` theorems and lemmas, `9` examples, `50` with a pinned footprint.
+`51` theorems and lemmas, `9` examples, `51` with a pinned footprint.
 
 ## The excluded classes that rest on a theorem, and the theorem
 
@@ -24,7 +24,7 @@ The count is bounded locally, so the corpus's gap becomes a constraint on the co
 | construction | theorem | constraint it produces |
 |---|---|---|
 | monoalphabetic substitution | `adjCount_map_of_injective` | none is possible at any key: the count is invariant, and the corpus sits 4.5-4.9 times below English |
-| any deletion or silence | `adjCount_delete_bounds` | at most two repeats destroyed per touched position, so reaching the corpus's 86 from English (kjv 3.014%, wells_time_machine 3.253%) needs at least 152/167 positions - an incidence of 1.17-1.29 per cent of 12 956 |
+| any deletion or silence | `adjCount_delete_bounds` | at most one adjacent repeat destroyed per touched position, so reaching the corpus's 86 from English (kjv 3.014%, wells_time_machine 3.253%) needs at least 303/334 positions - an incidence of 2.34-2.58 per cent of 12 956 |
 
 The deletion row is the one that is *testable*, and it is testable against the plants this project already runs: a V-DELETE fit whose fitted rate sits below that incidence cannot reach the corpus's count, and one well above it has to explain where the extra destruction goes. That is a prediction about a construction, made from arithmetic and a lemma, which is the shape of result worth having.
 
