@@ -6,7 +6,7 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
-| 1 | `P4-CLOCK` | 5.0 | 0.40 | maybe | estimate |
+| 1 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
 | 2 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
 | 3 | `P6-C17` | 3.0 | 0.33 | no | estimate |
 | 4 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
@@ -27,7 +27,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 
 | item | hours | score |
 |---|---|---|
-| `P4-CLOCK` | 5.0 | 0.40 |
+| `P11-LEAN` | 0.5 | 4.00 |
 | `P1-DECODER` | 8.0 | 0.38 |
 | `P10-GPU` | 12.0 | 0.17 |
 
@@ -52,9 +52,9 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 
 | item | budget it decides | what the probe measures |
 |---|---|---|
+| `P11-LEAN` | 0.5 h | Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does not, the queue is wrong about the cost and should be re-ordered. 30 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
-| `P4-CLOCK` | 5.0 h | Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
 | `P10-GPU` | 12.0 h | Price one card: take the CPU offsets/s measured in this repository, scale by the published bandwidth-bound rate on the same prefilter, and compare the rental cost of that wall clock with the cost of waiting on the CPU. 15 min once a device can be priced. |
 
@@ -63,22 +63,24 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 ## Recorded but blocked on input
 
+- `P4-CLOCK` — A named bounded space that has never been read end to end with the current instrument; either a hit or a closure with measured power. **Cost basis.** blocked on instrument: probe measured 1 336 959 keys at 0.0782 s per key-page = 1 742 h on this host (analysis/lane_790_clock_probe.json), and EXP-614's 2-4% plant recovery means a null here would be unreadable. Unblocks when P1-DECODER lands or a sound cheap screen exists
 - `P8-MEDIA` — Nothing yet, because there is no video: measured on 2026-12-15, this tree and the operator's download folder hold no LP source video, and the host has neither ffmpeg nor OpenCV. Recorded as a conditional item so the idea is not lost and so nobody re-proposes it as if it were ready. **Cost basis.** blocked on input: needs the video's path and its properties (duration, fps, resolution), which decide whether frame extraction is a 20-minute job or a 12-hour one
 
-## 1. Sweep the remaining clock space under a repair-tolerant screen, and settle the glibc state convention (K-GEN-02)
+## 1. Poll Lean every cycle and give each surviving construction the lemma it needs
 
-**What it buys.** A named bounded space that has never been read end to end with the current instrument; either a hit or a closure with measured power.
+**What it buys.** The only one of the three kinds of research that removes a class without searching it, and the only one whose marginal cost is seconds: the core builds without Mathlib. Two classes left the space this way (substitution, strict keyskip) and a third constraint came out with a number attached (152 positions). analysis/lane_794_lean_loop.py refuses a class labelled 'proved' that no theorem carries, so the loop cannot quietly become a folder.
 
-**Cost.** 5.0 h — estimate: the generator families exist, so the work is the screen and the null
+**Cost.** 0.5 h — measured: the core builds in seconds and the loop regenerates docs/LEAN-LOOP.md in under a second
 
-**The probe that decides it** (pending). Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min.
+**The probe that decides it** (pending). Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does not, the queue is wrong about the cost and should be re-ordered. 30 min.
 
 **How it gets cheaper.**
-- C kernel for the dense screen, Python only on survivors
-- one null per family, not per offset
-- checkpoint per family so the lane can be stopped
+- write the lemma the surviving class needs, not a lemma that is easy: the queue is in docs/LEAN-LOOP.md and is ordered by which class it unblocks
+- keep the core Mathlib-free: the periodic-key question is the one row that needs it, and 3 h of build for 10 GB is a different purchase than seconds
+- state every new theorem with its footprint printed in Main.lean, so a reader sees kernel-only against native_decide
+- when a theorem and a measurement combine into a number, compute the number in a lane rather than in prose
 
-**Evidence it rests on.** `analysis/map-ledger.jsonl`
+**Evidence it rests on.** `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`, `analysis/lane_794_lean_loop.py`
 
 ## 2. Decoder power under the constructions the Lean core leaves standing (V-DELETE / V-SILENT / V-TWOLAYER)
 

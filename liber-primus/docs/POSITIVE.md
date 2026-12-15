@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 591 claims, 494 experiments.
+Records: 597 claims, 499 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4457,6 +4457,76 @@ at full coverage, not at the 8.73% the summary recorded.
 
 - reproduces: `analysis/lane_789_marsaglia_close.py`, `analysis/lane_789_marsaglia_close.json`, `analysis/round18/L6-offset-marsaglia/out/ckpt_M.sha256`
 - boundary: Why established. Coverage is recomputed from the checkpoints rather than taken from the summary, the unit set is checked against the declared product so 756 files cannot pass for coverage on their own, and the bar used is the stricter of the two the lane published. The manifest makes the claim checkable from a fresh clone, which was the one thing this lane could not offer. What it settles: one member of the OTP-class dilemma - the outer, publicly available pad - is now excluded at full coverage, so the remaining live branch is the derived-key one and that is where the ledger's open work sits. What it does not settle: pads outside this CD-ROM, which is a different space and would need its own inputs; and nothing here says anything about the Marsaglia generators as keystream sources, which is a different lane. related: EXP-708, K-INST-304, P2-MARSAGLIA.
+
+**K-INST-352** · `established`
+
+The clock space is 1 336 959 keys (445 653 authenticated seconds x 3 families) and the current
+screen decides one key-page pair in 0.0782 s, so a full sweep of it costs 1 742 hours on this
+host - 4.69 s per key against 60 unsolved pages. Combined with the decoders' measured 2-4% plant
+recovery (EXP-614), the lane is a compute purchase whose null would be unreadable, not a
+measurement.
+
+- reproduces: `analysis/lane_790_clock_probe.py`, `analysis/lane_790_clock_probe.json`
+- boundary: Why established. Both halves are measured: the window from the eight authenticated timestamps, the cost by timing the exact pipeline lane 313 ran, on real pages, across all three families, with the spread reported per family. Nothing here depends on a model of the screen. What it settles: the plan row's own probe rule - over a day means price it before starting - returns 'purchase', so P4-CLOCK leaves the queue until either the instrument changes or a cheaper sound screen exists. What it does not settle: whether a C kernel or a GPU port would bring it into range. At the measured cost the port would need 70x to reach a day, and the decoder-power objection would still stand, so the honest order is instrument first. related: EXP-709, P4-CLOCK, P1-DECODER, K-COR-60, K-OPEN-18.
+
+**K-INST-353** · `established`
+
+Monoalphabetic substitution is excluded as LP2's construction at any key, by proof rather than
+by sweep: an injective relabelling preserves the number of adjacent equal pairs exactly
+(adjCount_map_of_injective, kernel-checked, no axioms beyond propext), while the corpus carries
+86 doublets against the ~445 an English text of its length carries under any relabelling.
+Reordering alone is excluded separately and statistically: a transposition preserves the rune
+multiset, hence the expected doublet count of about 3.5%, against 0.66% observed - a factor of
+5.2.
+
+- reproduces: `analysis/lane_791_closure_map.py`, `analysis/lane_791_closure_map.json`, `lean/lp2/LP2/Deletion.lean`, `docs/CLOSURE-MAP.md`
+- boundary: Why established. The substitution half is a theorem and the two multipliers are measured, so nothing in the statement is a judgement. What it settles: two whole classical families leave the search space without any compute, which is the answer to 'what else can we drop'. What it does not settle: compositions - a substitution followed by a deletion, or by anything that changes the multiset - are untouched, and the transposition statement is statistical rather than exact, so a transposition composed with an operation that changes frequencies is still open. related: EXP-710, K-STAT-20, K-INST-335, K-EX-18.
+
+**K-INST-354** · `bounded`
+
+Sixty-six live claims state a keystream-family negative without the repair model, and the
+general argument behind most of them (K-EX-18: every plaintext-independent keystream is excluded
+by the doublet rate) is bounded, not established, because K-OPEN-18 shows that under a re-draw
+the statistic belongs to the filter. Only eight authenticated timestamps across three families
+have been re-scanned under the repair model, and the rest of that clock window is priced at 1
+742 hours.
+
+- reproduces: `analysis/lane_791_closure_map.py`, `analysis/lane_791_closure_map.json`, `docs/CLOSURE-MAP.md`
+- boundary: Why bounded. The count is mechanical - claims whose text names a keystream and does not mention a repair - so it is a population, not a verdict: each of the 66 needs its own decision, and some are unaffected because their exclusion never rested on pointwise alignment. What it settles: the map has an open column, and the reopened block is large enough to matter for the schedule. What it does not settle: which of the 66 actually lose their force. That is a per-claim reading job, and its cheapest form is a pre-registered re- scan of the families that are cheap to re-run, priced before they start. related: EXP-710, K-EX-18, K-OPEN-18, K-COR-60, K-INST-352.
+
+**K-INST-355** · `established`
+
+English prose carries 4.5 to 4.9 times LP2's adjacent-repeat rate at the same pair count: 3.014
+per cent (KJV, 3 225 966 symbols, 389 repeats at 12 901 pairs) and 3.253 per cent (Wells, 156
+543 symbols, 420 repeats), against the corpus's 86 repeats (0.667 per cent) and the uniform-
+alphabet expectation of 445. Measured on the whole of both texts, every pair counted, so the
+plaintext side of the substitution exclusion is a measurement rather than an assumption.
+
+- reproduces: `analysis/lane_792_english_doublets.py`, `analysis/lane_792_english_doublets.json`
+- boundary: Why established. The statistic is a count over the entire text with no sampling and no model, and the two texts are independent of each other and of the corpus. What it settles: the size of the gap the corpus shows, which is what K-INST-353 needs to say a substitution cannot fit LP2's law. What it does not settle: which construction produces a 0.667 per cent rate - that is the open mechanism question (K-EX-18 and the doublet-regime family), and this number is the target such a mechanism has to hit rather than an explanation of it. related: K-INST-353, K-STAT-20, EXP-710.
+
+**K-INST-356** · `established`
+
+One deleted symbol moves the number of adjacent equal pairs by at most two in the destructive
+direction and at most one in the creative direction: adjCount (a::b::c::t) <= adjCount (a::c::t)
++ 2 and adjCount (a::c::t) <= adjCount (a::b::c::t) + 1, proved in Lean 4 core
+(adjCount_delete_bounds) with a footprint of propext and Quot.sound and no compiled computation.
+The asymmetry is the constraint: a deletion is a machine for talking a stream out of repeats,
+not into them.
+
+- reproduces: `lean/lp2/LP2/Deletion.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`
+- boundary: Why established. It is a kernel-checked theorem about lists, with no plant, no fitted rate and no corpus in it, so it cannot be invalidated by a better plant. What it settles: the size of what a deletion can do, where before only the sign was known (deletion_delta). What it does not settle: the count after many deletions at unknown positions, which is an induction over subsequences and is the next lemma (K-INST-357 states the consequence as bounded for that reason). related: EXP-712, K-INST-355, deletion_delta, K-STAT-20.
+
+**K-INST-357** · `bounded`
+
+Any construction that reaches the corpus's 86 adjacent repeats from an English plaintext by
+destroying repeats has to touch at least 152 positions (1.17 per cent of 12 956) if English
+carries 389, and at least 167 (1.29 per cent) if it carries 420 - because one destroyed position
+removes at most two, which is a theorem, and the English counts are measured on two texts in
+this tree.
+
+- reproduces: `lean/lp2/LP2/Deletion.lean`, `analysis/lane_792_english_doublets.json`, `docs/LEAN-LOOP.md`
+- boundary: Why bounded rather than established: the d-fold statement (d deletions move the count by at most 2d) is argued from the local bound and is not yet proved by induction over subsequences, so a construction that deletes with structure - runs, blocks, a threshold rather than isolated positions - is not yet covered by the theorem, only by the arithmetic. What it settles: a number a V-DELETE or V-SILENT fit has to respect, which is testable against the plants this project already runs, and which no sweep can produce. What it does not settle: whether the answer is a deletion at all - the bound constrains the family it applies to and says nothing about filters that act before the print. related: EXP-712, K-INST-356, K-INST-355, K-INST-353.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

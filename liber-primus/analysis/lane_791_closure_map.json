@@ -1,0 +1,196 @@
+{
+ "claims": {
+  "established": 366,
+  "superseded": 55,
+  "bounded": 136,
+  "unverified": 6,
+  "open": 34
+ },
+ "reopened_block": [
+  "K-COR-16",
+  "K-COR-19",
+  "K-COR-31",
+  "K-COR-35",
+  "K-COR-37",
+  "K-COR-61",
+  "K-COR-80",
+  "K-COR-82",
+  "K-EX-01",
+  "K-EX-07",
+  "K-EX-10",
+  "K-EX-12",
+  "K-EX-13",
+  "K-EX-14",
+  "K-EX-15",
+  "K-EX-18",
+  "K-EX-19",
+  "K-EX-21",
+  "K-EX-25",
+  "K-EXT-07",
+  "K-GEN-04",
+  "K-GEN-07",
+  "K-INST-08",
+  "K-INST-135",
+  "K-INST-149",
+  "K-INST-152",
+  "K-INST-180",
+  "K-INST-183",
+  "K-INST-196",
+  "K-INST-203",
+  "K-INST-21",
+  "K-INST-215",
+  "K-INST-219",
+  "K-INST-220",
+  "K-INST-221",
+  "K-INST-226",
+  "K-INST-227",
+  "K-INST-229",
+  "K-INST-230",
+  "K-INST-232",
+  "K-INST-233",
+  "K-INST-244",
+  "K-INST-245",
+  "K-INST-246",
+  "K-INST-281",
+  "K-INST-317",
+  "K-INST-318",
+  "K-INST-319",
+  "K-INST-320",
+  "K-INST-324",
+  "K-INST-325",
+  "K-INST-326",
+  "K-INST-330",
+  "K-INST-333",
+  "K-INST-334",
+  "K-INST-335",
+  "K-INST-341",
+  "K-INST-343",
+  "K-INST-351",
+  "K-INST-356",
+  "K-INST-66",
+  "K-INST-76",
+  "K-INST-88",
+  "K-STAT-03",
+  "K-STAT-19",
+  "K-STAT-20",
+  "K-STAT-27"
+ ],
+ "reopened_count": 67,
+ "excluded": [
+  {
+   "class": "Monoalphabetic substitution, any key",
+   "type": "T",
+   "scope": "the whole family, no sweep",
+   "cites": [
+    "K-STAT-20"
+   ]
+  },
+  {
+   "class": "Strict anti-repeat filter as the encoder",
+   "type": "T",
+   "scope": "the whole family",
+   "cites": [
+    "K-INST-331"
+   ]
+  },
+  {
+   "class": "Strict keyskip, no deletion",
+   "type": "T",
+   "scope": "the whole family",
+   "cites": []
+  },
+  {
+   "class": "Periodic key",
+   "type": "T",
+   "scope": "the family, plus a decided negative on the real corpus",
+   "cites": [
+    "K-COR-69"
+   ]
+  },
+  {
+   "class": "Public pad \u2014 the Marsaglia CD-ROM",
+   "type": "C",
+   "scope": "100.0000% of the pad space, 17 639 963 712 offsets",
+   "cites": [
+    "K-INST-351"
+   ]
+  },
+  {
+   "class": "32-bit MT seed under the pair relation (keyskip2)",
+   "type": "C",
+   "scope": "the full 2^32 seed space",
+   "cites": [
+    "K-GEN-07"
+   ]
+  },
+  {
+   "class": "Additive keystream spread over all 29 differences",
+   "type": "S",
+   "scope": "the whole additive family, by statistic",
+   "cites": [
+    "K-INST-335"
+   ]
+  },
+  {
+   "class": "Key-side deletion",
+   "type": "S",
+   "scope": "the whole family",
+   "cites": [
+    "K-INST-335"
+   ]
+  },
+  {
+   "class": "Page-restarting keys",
+   "type": "S",
+   "scope": "the whole family",
+   "cites": [
+    "K-STAT-19"
+   ]
+  },
+  {
+   "class": "Number-theoretic streams (n, n^2, index*prime, phi, primes, pi(n), sigma(n), tau(n), gaps, n!)",
+   "type": "S+C",
+   "scope": "12 of 16 by statistic, 4 by partial sweep",
+   "cites": [
+    "K-EX-13",
+    "K-EX-14"
+   ]
+  },
+  {
+   "class": "RNG and hash families as direct keystreams (PHP mt_rand, glibc, drand48, SHA-256 counter, py27, tex)",
+   "type": "S?",
+   "scope": "partial sweeps, and now a reopened question",
+   "cites": [
+    "K-EX-07",
+    "K-GEN-04",
+    "K-COR-60",
+    "K-EX-18",
+    "K-OPEN-18"
+   ]
+  }
+ ],
+ "survivors": [
+  {
+   "class": "V-DELETE \u2014 deletion of plaintext runes under a feedback filter",
+   "prior": "highest"
+  },
+  {
+   "class": "V-SILENT \u2014 runes hidden by a value threshold",
+   "prior": "high"
+  },
+  {
+   "class": "V-TWOLAYER \u2014 two applied constructions",
+   "prior": "medium"
+  },
+  {
+   "class": "Plaintext-dependent feedback (autokey-class)",
+   "prior": "medium"
+  },
+  {
+   "class": "External one-time pad, not from this CD-ROM",
+   "prior": "cannot be excluded"
+  }
+ ],
+ "theorems": 51,
+ "doc": "docs/CLOSURE-MAP.md"
+}

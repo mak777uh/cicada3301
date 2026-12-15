@@ -1,0 +1,46 @@
+# Lean as a loop, not a folder
+
+Generated from `analysis/map-ledger.jsonl`, `lean/lp2` and `analysis/lane_791_closure_map.json` by `analysis/lane_794_lean_loop.py`. Do not edit by hand.
+
+This project has three kinds of research and they are paid for in different currencies. Mining what the community has published costs network attention. A sweep costs machine time, and the clock space is priced at 1 742 hours on this host. Lean costs **seconds** - the core builds without Mathlib - and it is the only one of the three that removes a class without searching it. So it is polled every cycle like the sweep, and this is the poll.
+
+`50` theorems and lemmas, `9` examples, `50` with a pinned footprint.
+
+## The excluded classes that rest on a theorem, and the theorem
+
+| class | theorem | what it says | footprint |
+|---|---|---|---|
+| Monoalphabetic substitution, any key | `adjCount_map_of_injective` | an injective relabelling preserves the number of adjacent equal pairs exactly, at any key | kernel and propext |
+| Strict anti-repeat filter as the encoder | `not_in_range` | the filter removes every adjacent repeat, which is strictly stronger than the deficit the corpus shows | kernel and propext |
+| Strict keyskip, no deletion | `strict_keyskip_cannot_print_corpus` | a keyskip print that keeps every position cannot reproduce the corpus at all | Classical.choice, Quot.sound, corpus_has_doublet._native.native_decide.ax_1_1, propext |
+| Periodic key | `cycleSymbol_period` | a periodic key repeats its symbol cycle, so the stream it prints carries the period | kernel and propext |
+
+A footprint of *kernel and propext* is the strong case: the statement is checked by Lean's kernel against the definition, with no compiled computation to take on trust. Anything listing a `native_decide` axiom is a decided computation and is labelled as such in `AXIOMS.txt`, which is the whole reason that file is pinned.
+
+## The numbers that follow from a theorem and a measurement
+
+The count is bounded locally, so the corpus's gap becomes a constraint on the construction rather than a remark:
+
+| construction | theorem | constraint it produces |
+|---|---|---|
+| monoalphabetic substitution | `adjCount_map_of_injective` | none is possible at any key: the count is invariant, and the corpus sits 4.5-4.9 times below English |
+| any deletion or silence | `adjCount_delete_bounds` | at most two repeats destroyed per touched position, so reaching the corpus's 86 from English (kjv 3.014%, wells_time_machine 3.253%) needs at least 152/167 positions - an incidence of 1.17-1.29 per cent of 12 956 |
+
+The deletion row is the one that is *testable*, and it is testable against the plants this project already runs: a V-DELETE fit whose fitted rate sits below that incidence cannot reach the corpus's count, and one well above it has to explain where the extra destruction goes. That is a prediction about a construction, made from arithmetic and a lemma, which is the shape of result worth having.
+
+## The next lemma each surviving class needs
+
+Judgement, written down so it can be argued with, and cited by nothing that is a claim:
+
+| class | the lemma that would move it | what it buys |
+|---|---|---|
+| V-DELETE | `adjCount_delete_bound_iter` — d deletions move the count by at most 2d | the local bound `adjCount_delete_bounds` is the base case; an induction over `List.Sublist` turns it into a statement about a construction instead of a position, which would make the 1.17 per cent incidence below a *test* a construction has to pass |
+| V-SILENT | `silentPrint_join_bound` — a hidden join prints a doublet exactly when its neighbours agree | `silent_one_hidden_joins` gives the local fact; the count version would bound how much of the corpus's deficit a threshold can explain, which is the same shape of argument that closed substitution |
+| V-TWOLAYER | `adjCount_comp` — the count after two constructions, as a function of each | composition is the one place where the proved pieces do not yet combine: substitution is exactly neutral, deletion is bounded, and two applications of a bounded map is a bounded map only if the bound is stated in the right variable |
+| Plaintext-dependent feedback (autokey-class) | `adjCount_feedback_injective` — a map whose action per position is injective given the prefix leaves the count where it was | this is the family the corpus's own structure points at (doublet-regime clustering), and it is the only surviving class with no theorem aimed at it at all |
+| External one-time pad, not from this CD-ROM | nothing formal, by construction | no theorem can exclude an information-theoretic pad; Lean's contribution is to say so precisely rather than to attack it |
+
+## What this loop refuses
+
+- nothing: every theorem-backed class resolves to a theorem in the tree with a pinned footprint
+

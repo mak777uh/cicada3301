@@ -1,0 +1,20 @@
+{
+ "lane": "S2",
+ "relation": "exact",
+ "space": {
+  "from": 0,
+  "to": 4294967296,
+  "seeds": 4294967296
+ },
+ "seeds_done": 2448213474,
+ "coverage": 0.57,
+ "workers_done": 6,
+ "workers": 12,
+ "best_pmax": 7.670723299260088,
+ "cand_bar": 5,
+ "claim_bar": 7.6342,
+ "reported_counts": {},
+ "note": "seeds_done is summed from each worker's band, so a resume that re-scans a band cannot inflate it; coverage is against the lane's own declared span, not against 2^32.",
+ "read_at": "2026-12-15T05:32:32Z",
+ "checkpoint_age_s": 105.1
+}

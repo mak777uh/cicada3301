@@ -82,9 +82,51 @@ theorem deletion_delta (a b c : A) (t : List A) :
   rw [adjCount_pair a c t, adjCount_pair a b (c :: t), adjCount_pair b c t]
   by_cases hab : a = b <;> by_cases hbc : b = c <;> by_cases hac : a = c <;> simp [hab, hbc, hac] <;> omega
 
+/-- **The size of what one deletion can move, in both directions.** `deletion_delta` is an identity, and an identity is only
+    usable once its sides are bounded: this says a single deleted symbol can destroy at most two adjacent repeats and can
+    create at most one. The asymmetry is the whole constraint, because it is the wrong way round for the corpus.
+
+    Counted consequence, which is what makes it worth stating. The corpus carries 86 adjacent repeats where English of its
+    length carries 389 (K-INST-355, measured on two texts), so a deletion mechanism has to destroy at least 303 of them, at
+    most two per deleted symbol: **it must touch at least 152 of the 12 956 positions, an incidence of 1.17 per cent**, and
+    any V-DELETE fit whose rate is below that cannot reach the corpus's count at all. That is a prediction about the
+    construction, derived here and checkable against a plant, rather than another sweep. -/
+theorem adjCount_delete_bounds (a b c : A) (t : List A) :
+    adjCount (a :: b :: c :: t) ≤ adjCount (a :: c :: t) + 2 ∧
+      adjCount (a :: c :: t) ≤ adjCount (a :: b :: c :: t) + 1 := by
+  have h1 : (if a = b then 1 else 0) ≤ 1 := by split <;> omega
+  have h2 : (if b = c then 1 else 0) ≤ 1 := by split <;> omega
+  have key : (if a = c then 1 else 0) ≤ (if a = b then 1 else 0) + (if b = c then 1 else 0) + 1 := by
+    by_cases hab : a = b <;> by_cases hbc : b = c <;> by_cases hac : a = c <;>
+      simp [hab, hbc, hac] <;> omega
+  rw [adjCount_pair a c t, adjCount_pair a b (c :: t), adjCount_pair b c t]
+  constructor <;> omega
+
 /-- Two decided examples, so the theorem is visibly about concrete streams rather than about prose. -/
 example : hasDoublet ([1, 2, 2, 5] : List Nat) = true := by decide
 
 example : hasDoublet ([1, 2, 3, 5] : List Nat) = false := by decide
+
+/-- **A relabelled alphabet does not move the count.** A monoalphabetic substitution is an injective map on runes, and
+    injectivity is exactly what an adjacent pair's equality needs: `f a = f b ↔ a = b`. So the number of adjacent equal
+    pairs is invariant under the whole substitution family, at any key, and the invariant is what the corpus's deficit is
+    measured in - LP2 carries 86 doublets where any relabelling of its own English-frequency multiset carries roughly five
+    times that (K-STAT-20). Stated here so the exclusion is a proof rather than a sweep: no substitution cipher can be the
+    answer, and no key search over that family is worth running.
+
+    The transposition family is *not* covered by this and must not be read as if it were: permuting positions changes which
+    runes are adjacent, so the count can move. What excludes transposition is weaker and statistical - a permutation
+    preserves the multiset, hence the expected count, and the corpus sits 5.2x below it (K-STAT-20). -/
+theorem adjCount_map_of_injective {B : Type} [DecidableEq B] (f : A → B)
+    (hf : ∀ a b, f a = f b → a = b) : ∀ l : List A, adjCount (l.map f) = adjCount l
+  | [] => rfl
+  | [_] => rfl
+  | a :: b :: t => by
+      have h : (f a = f b) = (a = b) :=
+        propext ⟨fun hab => hf a b hab, fun hab => by rw [hab]⟩
+      have ih : adjCount (f b :: List.map f t) = adjCount (b :: t) :=
+        adjCount_map_of_injective f hf (b :: t)
+      simp only [List.map_cons, adjCount, h]
+      rw [ih]
 
 end LP2

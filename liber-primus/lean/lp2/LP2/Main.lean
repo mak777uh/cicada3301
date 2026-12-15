@@ -103,6 +103,8 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 #print axioms cnt_map_of_injective
 #print axioms adjCount_pair
 #print axioms deletion_delta
+#print axioms adjCount_map_of_injective
+#print axioms adjCount_delete_bounds
 #print axioms checkPeriodic_sound
 #print axioms checkPeriodic_complete
 #print axioms cycleSymbol_period

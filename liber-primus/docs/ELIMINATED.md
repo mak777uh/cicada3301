@@ -840,5 +840,8 @@ removing?
   → A real dial with a real cost
 - **EXP-706-HIST-COVERAGE** — Does the pmax histogram describe the lane it is filed under?
   → It did not
+- **EXP-709-CLOCK-PROBE** — Is the clock-space lane a measurement or a compute purchase on this host, and what does one key-page decision
+cost?
+  → A purchase, by a factor of seventy
 
-Total: 239 eliminated or failed.
+Total: 240 eliminated or failed.

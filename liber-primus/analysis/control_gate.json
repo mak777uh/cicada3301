@@ -1,6 +1,6 @@
 {
- "experiments": 494,
- "negatives": 239,
+ "experiments": 499,
+ "negatives": 240,
  "with_control": 146,
  "without_control": [
   "EXP-209-WORD-STATS",
@@ -95,7 +95,8 @@
   "EXP-697-SKIP-BUDGET",
   "EXP-698-DEVICE-MATRIX",
   "EXP-700-STAGE-SPLIT",
-  "EXP-702-BEAM-WIDTH"
+  "EXP-702-BEAM-WIDTH",
+  "EXP-709-CLOCK-PROBE"
  ],
  "single_keyword": [
   "EXP-206-FLAG-DECODE",

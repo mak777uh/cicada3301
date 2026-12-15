@@ -1,3 +1,5 @@
+LP2.adjCount_delete_bounds : Quot.sound, propext
+LP2.adjCount_map_of_injective : Quot.sound, propext
 LP2.adjCount_pair : none
 LP2.any_plaintext_fits_corpus : Classical.choice, Quot.sound, corpus_all_lt._native.native_decide.ax_1_1, corpus_len._native.native_decide.ax_1_1, propext
 LP2.checkPeriodic_complete : Classical.choice, Quot.sound, propext

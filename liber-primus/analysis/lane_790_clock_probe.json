@@ -1,0 +1,41 @@
+{
+ "setup_s": 1.98,
+ "families": {
+  "mt": {
+   "keys": 2,
+   "pages": 1,
+   "mean_s": 0.07588,
+   "median_s": 0.07588,
+   "max_s": 0.0784,
+   "n": 2
+  },
+  "sha256": {
+   "keys": 2,
+   "pages": 1,
+   "mean_s": 0.07782,
+   "median_s": 0.07782,
+   "max_s": 0.08213,
+   "n": 2
+  },
+  "drand48": {
+   "keys": 2,
+   "pages": 1,
+   "mean_s": 0.0809,
+   "median_s": 0.0809,
+   "max_s": 0.08538,
+   "n": 2
+  }
+ },
+ "window": {
+  "lo": 1356827461,
+  "hi": 1357273113,
+  "seconds": 445653
+ },
+ "unsolved_pages": 60,
+ "keys_total": 1336959,
+ "s_per_keypage": 0.07820133368174235,
+ "s_per_key": 4.692080020904541,
+ "wall_hours": 1742.532947963476,
+ "under_a_day": false,
+ "note": "timed while the round-27 sweep held twelve of sixteen threads, so these costs are if anything pessimistic"
+}

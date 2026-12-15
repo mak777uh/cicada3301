@@ -1,0 +1,34 @@
+{
+ "corpus": {
+  "doublets": 86,
+  "pairs": 12901,
+  "rate": 0.00667
+ },
+ "uniform_expectation": {
+  "rate": 0.03448,
+  "doublets_at_corpus_length": 444.9
+ },
+ "english": {
+  "kjv": {
+   "source": "data/kjv.txt",
+   "symbols": 3225966,
+   "doublets": 97246,
+   "pairs": 3225965,
+   "rate": 0.03014,
+   "expected_doublets_at_corpus_length": 388.9
+  },
+  "wells_time_machine": {
+   "source": "data/wells_time_machine.txt",
+   "symbols": 156543,
+   "doublets": 5092,
+   "pairs": 156542,
+   "rate": 0.03253,
+   "expected_doublets_at_corpus_length": 419.6
+  }
+ },
+ "ratio_english_over_corpus": {
+  "kjv": 4.52,
+  "wells_time_machine": 4.88
+ },
+ "verdict": "An injective relabelling preserves the adjacent-repeat count exactly (LP2.adjCount_map_of_injective), so a substitution hands an English plaintext's doublet count to the ciphertext unchanged. Two English texts measured here sit at about 3 per cent adjacent repeats, 4-5 times LP2's 86 at the same pair count, so no injective construction can fit LP2's doublet law at all: the denominator of unreadable constructions counts only maps that are non-injective on the rune alphabet."
+}
