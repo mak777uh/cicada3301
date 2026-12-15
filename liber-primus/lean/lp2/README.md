@@ -4,12 +4,12 @@
 
 | Показатель | Значение |
 |---|---:|
-| модулей `LP2/` | <!-- live:lean_modules -->13<!-- /live --> |
-| `def` в модулях | <!-- live:lean_defs -->29<!-- /live --> |
-| теорем и лемм | <!-- live:lean_theorems -->61<!-- /live --> |
+| модулей `LP2/` | <!-- live:lean_modules -->14<!-- /live --> |
+| `def` в модулях | <!-- live:lean_defs -->31<!-- /live --> |
+| теорем и лемм | <!-- live:lean_theorems -->69<!-- /live --> |
 | `example` (решаемые проверки) | <!-- live:lean_examples -->11<!-- /live --> |
-| записей аксиом в пине | <!-- live:lean_axioms -->123<!-- /live --> |
-| теорем, доказанных ядром без `native_decide` | <!-- live:lean_kernel_only -->53<!-- /live --> |
+| записей аксиом в пине | <!-- live:lean_axioms -->138<!-- /live --> |
+| теорем, доказанных ядром без `native_decide` | <!-- live:lean_kernel_only -->61<!-- /live --> |
 | теорем, опирающихся на `native_decide` | <!-- live:lean_native -->8<!-- /live --> |
 
 Строка «ядром без `native_decide`» — главная и самая соблазнительная для завышения: `native_decide` проверяет замкнутое вычисление

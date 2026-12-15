@@ -1,6 +1,11 @@
+LP2.adjCountFrom_head_le : Quot.sound, propext
+LP2.adjCountFrom_le_length : Quot.sound, propext
+LP2.adjCountFrom_sublist_bound : Quot.sound, propext
 LP2.adjCount_cons_cons : none
 LP2.adjCount_delete_abs_le_one : Quot.sound, propext
 LP2.adjCount_delete_bounds : Quot.sound, propext
+LP2.adjCount_delete_iter : Quot.sound, propext
+LP2.adjCount_eq_adjCountFrom_none : propext
 LP2.adjCount_map_of_injective : Quot.sound, propext
 LP2.adjCount_pair : none
 LP2.any_plaintext_fits_corpus : Classical.choice, Quot.sound, corpus_all_lt._native.native_decide.ax_1_1, corpus_len._native.native_decide.ax_1_1, propext
@@ -23,6 +28,7 @@ LP2.dbl_eq_adjCount : Quot.sound, propext
 LP2.dbl_le_hidden : Classical.choice, Quot.sound, propext
 LP2.dec_enc : Quot.sound, propext
 LP2.dec_of_enc : Quot.sound, propext
+LP2.delete_iter_incidence : Quot.sound, propext
 LP2.delete_middle_conserves : Quot.sound, propext
 LP2.delete_middle_creates : Quot.sound, propext
 LP2.delete_middle_creates_iff : Quot.sound, propext
@@ -38,6 +44,8 @@ LP2.fire_key_congruent : Quot.sound, propext
 LP2.fire_twice_needs_repeat : Quot.sound, propext
 LP2.go_noAdj : propext
 LP2.hasDoublet_iff : Quot.sound, propext
+LP2.ite_eq_one_le : Quot.sound, propext
+LP2.junction_le_one : Quot.sound, propext
 LP2.keyDiff_shift_invariant : Quot.sound, propext
 LP2.keyFor_length : Quot.sound, propext
 LP2.key_for_plain : Classical.choice, Quot.sound, propext

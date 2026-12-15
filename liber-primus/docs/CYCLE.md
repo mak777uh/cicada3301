@@ -6,11 +6,11 @@ Three kinds of research, three currencies, one decision. The program that writes
 
 ## The decision
 
-**`P13-KEYSEARCH`** - UNASSIGNED lane, 3.00 per hour, 1.0 h.
+**`P11-LEAN`** - LEAN lane, 4.00 per hour, 0.5 h.
 
-> Time the Python DP on one key page and multiply by the clock space; if a C port is needed to make the lane cheaper than the 1 742-hour full decode, say so before starting. 20 min.
+> Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does no
 
-The cheapest way to unpriced the board is `P11-LEAN` (0.5 h, LEAN lane): Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does no
+The cheapest way to unpriced the board is `P7-ROUNDS` (2.0 h, WEB lane): Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min.
 
 ## The three lanes, as the artifacts report them
 
@@ -18,7 +18,7 @@ The cheapest way to unpriced the board is `P11-LEAN` (0.5 h, LEAN lane): Add the
 |---|---|---|
 | WEB | network attention | cursor none recorded, unread: unknown |
 | HARDWARE | machine time | a sweep is running (lane S2, exact); its live coverage, rate and candidate counts are in `analysis/cycle-state.json`, which is regenerated every cycle rather than checked |
-| LEAN | seconds | 4 excluded classes rest on a theorem, 61 theorems and lemmas, 61 with a pinned footprint |
+| LEAN | seconds | 4 excluded classes rest on a theorem, 69 theorems and lemmas, 69 with a pinned footprint |
 
 ## What the hardware lane is telling the theorem lane
 
@@ -28,7 +28,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 | row | lane | score | hours | state |
 |---|---|---|---|---|
-| `P11-LEAN` | LEAN | 4.00 | 0.5 | probe pending |
+| `P11-LEAN` | LEAN | 4.00 | 0.5 | priced |
 | `P13-KEYSEARCH` | UNASSIGNED | 3.00 | 1.0 | priced |
 | `P6-C17` | WEB | 0.33 | 3.0 | probe pending |
 | `P7-ROUNDS` | WEB | 0.25 | 2.0 | probe pending |
@@ -41,5 +41,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 387 established, 143 bounded, 34 open, 65 superseded.
+Ledger at this reading: 388 established, 143 bounded, 34 open, 65 superseded.
 

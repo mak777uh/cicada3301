@@ -1,5 +1,5 @@
 {
- "written_at": "2026-12-15T12:58:21Z",
+ "written_at": "2026-12-15T13:18:15Z",
  "lanes": {
   "WEB": {
    "cursor": null,
@@ -14,13 +14,13 @@
    "workers": 12,
    "best_pmax": 7.670723299260088,
    "claim_bar": 7.6342,
-   "checkpoint_age_s": 26854.1,
+   "checkpoint_age_s": 28048.2,
    "candidate_file": true
   },
   "LEAN": {
    "theorem_classes": 4,
-   "theorems": 61,
-   "theorems_pinned": 61
+   "theorems": 69,
+   "theorems_pinned": 69
   }
  },
  "hardware": {
@@ -32,7 +32,7 @@
   "workers": 12,
   "best_pmax": 7.670723299260088,
   "claim_bar": 7.6342,
-  "checkpoint_age_s": 26854.1,
+  "checkpoint_age_s": 28048.2,
   "candidate_file": true
  },
  "candidate_signature": {
@@ -42,12 +42,12 @@
   "best_pmax": 7.3437
  },
  "decision": {
-  "id": "P13-KEYSEARCH",
-  "lane": "UNASSIGNED",
-  "score": 3.0,
-  "hours": 1.0,
+  "id": "P11-LEAN",
+  "lane": "LEAN",
+  "score": 4.0,
+  "hours": 0.5,
   "yields_reading": "maybe",
-  "probe": "Time the Python DP on one key page and multiply by the clock space; if a C port is needed to make the lane cheaper than the 1 742-hour full decode, say so before starting. 20 min.",
+  "probe": "Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does no",
   "probe_status": "done"
  }
 }

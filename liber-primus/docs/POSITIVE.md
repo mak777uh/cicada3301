@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 635 claims, 541 experiments.
+Records: 636 claims, 542 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3432,6 +3432,20 @@ five-symbol streams and names the reason it could not do more.
 
 - reproduces: `lean/lp2/LP2/SilentBound.lean`, `lean/lp2/AXIOMS.txt`
 - boundary: Why established: proven for arbitrary lists, no plant, no length bound, no decidability beyond the alphabet's own equality. What it changes in the record: the silent class's budget stops being an estimate. K-STAT-46 showed a printed null rune cannot carry the corpus's deficit (at most 58 of the 359 suppressions at two sigma), which leaves exactly the class this theorem covers, and the theorem now says what that class costs: the corpus's 86 doublets require at least 86 hidden symbols, at least 0.66 per cent of its 12 956 positions, whatever the key and whatever the plaintext. What it does not do: it says nothing about how many symbols a particular page could have hidden before its length contradicts a known plaintext length - that is arithmetic on the corpus and belongs in a lane - and it does not touch the rejection model the screens carry, where nothing is printed at all. Cost of the attempt, for the record: the annotation route named in K-OPEN-25 was half a day of kernel wrestling; this route was four build iterations, and the obstruction both times was Lean's treatment of projections and decidability instances rather than the mathematics.
+
+**K-INST-382** · `established`
+
+The k-fold deletion bound is proved: a chain of d deletions moves the number of adjacent equal
+pairs by at most 2d. With the corpus at 86 doublets and English of its length at 389, a deletion
+or silence mechanism must destroy 303 of them, so it must touch at least 152 of the 12 956
+positions - an incidence floor of 1.17 per cent, half of what the one-deletion bound allowed.
+The proof needs a new definition rather than a longer induction: counting the junction to a
+prefix inside the count (`adjCountFrom`) makes the shared-head case of the `Sublist` induction
+cancel, which is the obstruction `Deletion.lean` recorded. Footprint: propext and Quot.sound,
+kernel-only.
+
+- reproduces: `lean/lp2/LP2/DeletionIter.lean`, `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`
+- boundary: Why the definition changed, because it is the reusable part: with a fixed prefix outside the induction, `adjCount (a :: l')` and `adjCount (a :: l)` can differ by one even when the tails are identical and the same elements were removed, since the pair straddling the junction is decided by the head - so a `Sublist` induction cannot assume the prefix away, and the file said so instead of guessing. Carrying the junction inside `adjCountFrom` removes the obstruction: in the shared-head case both sides begin with the same symbol and the junction term is literally the same number, and in the skipped-head case the junction and the head slack cost two, which is exactly what the excess element is allowed. The bound is stated additively (`c l + 2 * l'.length ≤ c l' + 2 * l.length`) because Nat subtraction costs more arithmetic than it explains. What it changes downstream: `docs/LEAN-LOOP.md` now carries both rows, the one-position floor at 303 positions (2.34 per cent) and the chain floor at 152 (1.17-1.29 per cent depending on the English text used), and the live V-DELETE/repair fit at 2.78 per cent of positions passes the floor by a factor 2.4 - so the class is constrained, not excluded, and a fit below 1.17 per cent would be excluded by arithmetic. What it does not do: it bounds how much a chain *can* destroy, not how much a given rule *does* destroy, so the floor stays a floor until someone proves the matching lower bound for a specific rule.
 
 ## 4. Refuted
 

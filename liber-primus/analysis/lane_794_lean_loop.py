@@ -59,9 +59,10 @@ CARRIERS = {
 #: The next lemma each surviving class needs, and what it would buy. Judgement, written down so it can be argued with - not a
 #: claim, and deliberately not cited by anything that is one.
 NEXT = [
-    ("V-DELETE", "`adjCount_delete_bound_iter` — d deletions move the count by at most 2d",
-     "the local bound `adjCount_delete_bounds` is the base case; an induction over `List.Sublist` turns it into a statement about a "
-     "construction instead of a position, which would make the 1.17 per cent incidence below a *test* a construction has to pass"),
+    ("V-DELETE", "`adjCount_delete_iter` — **proved** in `LP2/DeletionIter.lean`: a chain of d deletions moves the count by at most 2d",
+     "the queue's first entry, and it closed in one sitting - the argument for the queue's order. What remains for this class is "
+     "the other direction: that d deletions chosen by a *rule* rather than adversarially destroy close to d repeats, which would turn "
+     "the 1.17 per cent incidence from a floor into an estimate"),
     ("V-SILENT", "`silentPrint_join_bound` — a hidden join prints a doublet exactly when its neighbours agree",
      "`silent_one_hidden_joins` gives the local fact; the count version would bound how much of the corpus's deficit a threshold can "
      "explain, which is the same shape of argument that closed substitution"),
@@ -126,9 +127,14 @@ def derived():
     need = [int(round(v[2] - corpus_doublets)) for v in rows]
     # adjCount_delete_bounds: one deleted position moves the count by at most ONE, so destroying N repeats needs at least N positions.
     positions = [int(math.ceil(n / 1.0)) for n in need]
+    # adjCount_delete_iter: a chain of d deletions moves it by at most TWO d, so the k-fold bound halves that requirement - the same
+    # 2d that lets a chain of deletions share the slack the one-deletion bound has to reserve for each position separately.
+    positions_iter = [int(math.ceil(n / 2.0)) for n in need]
     return {"corpus": corpus_doublets, "pairs": pairs, "english": rows, "to_destroy": need,
             "min_positions": positions,
-            "min_incidence": [round(p / 12956.0 * 100, 2) for p in positions]}
+            "min_incidence": [round(p / 12956.0 * 100, 2) for p in positions],
+            "min_positions_iter": positions_iter,
+            "min_incidence_iter": [round(p / 12956.0 * 100, 2) for p in positions_iter]}
 
 
 def build():
@@ -199,10 +205,16 @@ def build():
         "corpus sits %s times below English |" % "4.5-4.9")
     if d["english"]:
         cells = ", ".join("%s %.3f%%" % (k, r * 100) for k, r, _ in d["english"])
-        add("| any deletion or silence | `adjCount_delete_bounds` | at most one adjacent repeat destroyed per touched position, so reaching "
-            "the corpus's %d from English (%s) needs at least %s positions - an incidence of %s per cent of 12 956 |"
+        add("| any deletion or silence, one position | `adjCount_delete_bounds` | at most one adjacent repeat destroyed per touched "
+            "position, so reaching the corpus's %d from English (%s) needs at least %s positions - an incidence of %s per cent of "
+            "12 956 |"
             % (d["corpus"], cells, "/".join(str(p) for p in d["min_positions"]),
                "-".join(str(i) for i in d["min_incidence"])))
+        add("| any deletion or silence, a chain | `adjCount_delete_iter` | the k-fold bound: a chain of d deletions moves the count by at "
+            "most 2d, so the requirement halves - at least %s positions, an incidence of %s per cent, and the pair of numbers is the "
+            "test a V-DELETE fit has to pass |"
+            % ("/".join(str(p) for p in d["min_positions_iter"]),
+               "-".join(str(i) for i in d["min_incidence_iter"])))
     add("")
     add("The deletion row is the one that is *testable*, and it is testable against the plants this project already runs: a "
         "V-DELETE fit whose fitted rate sits below that incidence cannot reach the corpus's count, and one well above it has to "
