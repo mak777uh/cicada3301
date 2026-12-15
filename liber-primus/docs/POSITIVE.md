@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 625 claims, 529 experiments.
+Records: 626 claims, 532 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4718,17 +4718,6 @@ fires. Cost 0.22 s per candidate, so the whole set in 19 s.
 - reproduces: `analysis/lane_816_keytext_repair.py`, `analysis/lane_816_keytext_repair.json`
 - boundary: Why bounded. The rejection is conditional on the mapping (letters a-z to 0..25, the convention the earlier lanes used), on this corpus length, on this repair rate, and on two fires per position with drift capped at 520; another mapping of the same text is a different keystream. What it settles: the earlier keytext negatives are no longer excusable as decoder blindness, since the decoder now represents the doublet law and reads its own plant almost perfectly. What the numbers show structurally: for a wrong keystream almost no fire transition is permitted, so the search collapses to a single path and dies within a handful of runes, while the true keystream needs the DP to find ~360 fires - which is why the screen is cheap and has almost no false positives. Not covered: keystreams derived from the same texts by other mappings, offsets or per-page resets, and any keystream longer than the corpus with structure the letter filter cannot see. related: EXP-728, EXP-729, K-INST-366, K-INST-367.
 
-**K-INST-372** · `bounded`
-
-The keytext library is closed as a class under the derivations tested: none of 2 838 candidates
-- 87 texts read straight, reversed, shifted by each of the 28 non-zero offsets, reset at every
-page, or mapped through a 1-based or reversed alphabet - survives a repair-aware screen against
-the corpus, at 16.8 ms per candidate. Four plants, one per derivation class, read at full length
-with 359 to 419 fires, so the negative is about the candidates and not the screen.
-
-- reproduces: `analysis/lane_817_keytext_variants.py`, `analysis/lane_817_keytext_variants.json`
-- boundary: Why bounded. The derivations are an enumeration of what a text can be turned into without a second key: reversal, offset, page reset, two alphabet maps. Not covered: resets at other boundaries, texts truncated per word, two texts mixed, and any derivation needing material the text does not supply. What it settles: the keytext negatives are now about a decoder that carries the repair and about a class rather than a single reading, and the screen costs a sixtieth of a second, so the instrument is routine. Caveat on the perturbation: at least one of the 28 offsets is not a genuine hypothesis but a truncation, so its rejection is weak evidence - offsets are cheap enough that the distinction is not worth making in the loop, but it should not be read as 28 independent tests. related: EXP-737, K-INST-371, K-INST-366.
-
 **K-INST-375** · `established`
 
 The artwork census (zip SHA-256 ed5c2d2d...3237cf) closes claim by claim against its own data
@@ -4767,6 +4756,20 @@ gate. At cap 3 all three plants survive every stage and the sweep becomes readab
 
 - reproduces: `analysis/lane_822_plant_diagnosis.py`, `analysis/lane_819_clock_repair.py`
 - boundary: Why established: the diagnosis is a replay of the plant through the encoder that built it, so there is nothing to argue about - the failing plants each contain exactly one position with three fires, the passing one contains none, and the prefix that dies is the prefix that covers the three-fire position (sha256 at 14 kills the 64-rune stage, drand48 at 7288 leaves the prefix stages alive and kills the full-length one). What this corrects in our own record: the cap was inherited from K-INST-368's bound of three fires per position, which is a bound on what a key *can* do, and it was silently used as a bound on what a keystream *will* do. The two are different, and the plant gate is the instrument that caught the difference. What is not settled here: whether the corpus itself has positions that fire three times - ~359 fires over 12 956 positions predicts 12.4 positions at multiplicity 2 and 0.4 at 3 for a uniform keystream, so the corpus is likely to contain one three-fire position too, which is why the cap is an instrument setting rather than a corpus fact.
+
+**K-INST-378** · `established`
+
+The keytext class is closed under the derivations tested, and now with an instrument that can
+represent the candidates. Every one of the 97 keytexts in the library has a run of three or more
+equal letters (histogram {'2': 8, '3': 46, '4': 24, '5': 9, '6': 5, '7': 3, '8': 1, '10': 1}),
+and a run of r letters is exactly a license to fire r times at a position, so the two-fire
+screen the earlier keytext lanes used could not read any candidate in that library in principle.
+Re-screened at the cap each candidate's own longest run implies, all 86 straight readings and
+all 2838 derived forms are still rejected: no candidate spells a letter-valued plaintext past a
+median of rune 17 (straight) and rune 6 (derived).
+
+- reproduces: `analysis/lane_823_keyrun_audit.py`, `analysis/lane_824_keytext_cap.py`, `analysis/lane_825_variants_cap.py`
+- boundary: Why established: the cap is no longer a guess - it is the candidate's own longest equal run, which is the largest multiplicity the construction can demand of it - so a rejection is now a statement about the candidate rather than about the decoder's budget. This supersedes K-INST-372, whose conclusion survives and whose basis does not: that record's 2 838 forms were screened at two fires, which lane 823 shows is insufficient for every text in the library. What it changes for later work: any screen over keystreams drawn from text has to set its cap from the material, and only screens over uniform 29-ary keystreams need a cap as high as three by default (K-INST-377). What it does not cover: two texts mixed, resets at boundaries other than pages, letter mappings outside the two tested, and any derivation needing material the text does not supply - the same boundary K-INST-372 drew, unchanged.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

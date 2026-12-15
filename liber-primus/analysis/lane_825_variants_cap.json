@@ -1,0 +1,22 @@
+{
+ "corpus_runes": 13875,
+ "tried": 2838,
+ "survivors": [],
+ "survivor_count": 0,
+ "caps": {
+  "3": 1485,
+  "4": 759,
+  "5": 297,
+  "6": 165,
+  "7": 99,
+  "10": 33
+ },
+ "median_death_at": 6,
+ "seconds": 406.74,
+ "per_candidate_ms": 143.32,
+ "verdict": {
+  "statement": "All 2838 derived forms are rejected when the screen is allowed the fires their own longest run permits (caps {3: 1485, 4: 759, 5: 297, 6: 165, 7: 99, 10: 33}), median death at rune 6, 143.3 ms per candidate, 407 s in total - so the derived keytext class does not depend on the two-fire cap either.",
+  "what_it_settles": "Whether the derived-form negative of K-INST-372 survives an instrument that can represent each candidate, since lane 823 showed the cap-2 screen could not read any of these texts in principle.",
+  "caveat": "The cap is the longest equal run of each materialised keystream, which is exact for the construction; forms that are not in lane 817's enumeration remain uncovered, as they were before."
+ }
+}

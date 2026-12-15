@@ -51,6 +51,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E38 | whether the screens' fire-multiplicity bound is theorem or measurement | theorem: three kernel-only lemmas (propext, Quot.sound); core 12 modules, 54 theorems, 46 kernel-only, 108 axiom entries | EXP-730's repeated-key plant, which fails at two fires and survives at three | theorem | the reading that two fires per position is a tuning choice: it is the multiplicity a key with no three equal adjacent symbols can produce |
 | E39 | within-word equality at lags 2-12 and all 812 affine relations at lag 6, on the 1228 within-word pairs | lag 5: 82/1975 = 4.15 per cent, z +1.63; lag-6 affine y = 24 - 2x: 60/1228 = 4.89 per cent, z +2.65; family maximum +3.21 against a null family maximum of +3.35 +- 0.40, p = 0.60 | 400 global shuffles of the whole corpus re-split by the observed word lengths, which keep the multiset and the absence of replacement; and the maximum of the 812-relation family rather than a per-relation threshold | statistic | a within-word equality echo at any lag 2-12 (the lag-5 excess is a null artefact, and lag 2 sits at exactly 1/29); any claim that a single affine relation at lag 6 is a law: the family's own maximum is larger than the observed maximum; the reading that the encipherment depends on position inside a word, which was the one way the other lab's echoes would have broken the position-independent model |
 | E40 | the multiplicity of fires at a position in a plant built from a uniform keystream, against the cap the drift DP allows | mt {1: 344, 2: 14, 3: 0}; sha256 {1: 370, 2: 5, 3: 1 at position 14}; drand48 {1: 339, 2: 9, 3: 1 at position 7288}; ratios 344/29 = 11.9 and 14/29 = 0.48 | the chain law of K-INST-376, which predicts the multiplicity ratio of 29 per step rather than supplying a threshold | instrument | the reading that the failing plants were wrong: the plants were right and the cap was two, so the first clock sweep's negative was unreadable rather than wrong |
+| E41 | the longest run of equal symbols in each candidate keystream, against the number of fires the screen allows at a position | 97 texts, longest runs {'2': 8, '3': 46, '4': 24, '5': 9, '6': 5, '7': 3, '8': 1, '10': 1}; at exact caps, 0 of 86 straight and 0 of 2838 derived candidates survive, median death at rune 17 | the same screens' plant-and-recover at the plant's own cap, and the identity multiplicity = length of the equal run | instrument | the reading that the keytext negative was an artefact of the decoder's fire budget: at the cap each candidate requires, every one of them is rejected within a few dozen runes; any construction that uses one of these texts, straight or in the tested derivations, as a keystream at any multiplicity its own runs allow |
 
 ## The surviving families, and which rows bear on each
 
@@ -58,10 +59,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40 | 25 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40 | 25 |
-| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40 | 22 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37, E38, E39, E40 | 18 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41 | 26 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41 | 26 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40, E41 | 23 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37, E38, E39, E40, E41 | 19 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -105,14 +106,15 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E38** (theorem): the same treatment for the fire *count*: if a theorem can bound how many positions the deficit allows to fire, given only the doublet count and the suppression rate, then the screens get a second provable bound and the corpus's 86 doublets become a constraint on the fire pattern rather than a statistic
 - **E39** (statistic): the deficit is now the only measured law under three independent null families, so the next statistic worth building is one that reads the fire pattern rather than the printed symbols: the 86 doublet positions are the only place the construction's own decisions are observable
 - **E40** (instrument): measure the corpus's fire multiplicity directly: if a decode exists at all, the positions that fire twice must be where the key repeats, and the count of them is fixed by the deficit at ~12 - which is a constraint the screens can use before any language model is consulted
+- **E41** (instrument): set the cap from the material in every remaining screen - the clock families are uniform 29-ary, so they need three (K-INST-377), text keystreams need their own run length, and generated keystreams need the run length of the generator
 
 ## Rows that are about the instruments, not the cipher
 
-Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-42), E32 (K-STAT-43), E33 (K-INST-371), E34 (K-INST-372), E37 (-), E40 (K-INST-377).
+Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-42), E32 (K-STAT-43), E33 (K-INST-371), E34 (K-INST-372), E37 (-), E40 (K-INST-377), E41 (K-INST-378).
 
 ## Debt: experiments recorded since 2026-12-15 with no row
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 39 observations, 37 claims cited, 12 instruments, 28 experiments exempt with a written reason.
+Rows: 40 observations, 38 claims cited, 13 instruments, 28 experiments exempt with a written reason.
 

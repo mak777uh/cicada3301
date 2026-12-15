@@ -1,0 +1,538 @@
+{
+ "texts": 97,
+ "max_run_histogram": {
+  "2": 8,
+  "3": 46,
+  "4": 24,
+  "5": 9,
+  "6": 5,
+  "7": 3,
+  "8": 1,
+  "10": 1
+ },
+ "long_enough": 86,
+ "long_enough_histogram": {
+  "3": 45,
+  "4": 23,
+  "5": 9,
+  "6": 5,
+  "7": 3,
+  "10": 1
+ },
+ "run_ge_3": 89,
+ "run_ge_3_long_enough": 86,
+ "worst": [
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt",
+   "runes": 224050,
+   "max_run": 10
+  },
+  {
+   "file": "data/keys/solved_plaintext.txt",
+   "runes": 9294,
+   "max_run": 8
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_dunwich_horror.txt",
+   "runes": 95665,
+   "max_run": 7
+  },
+  {
+   "file": "data/keys/armada18/poe_complete_works.txt",
+   "runes": 2026187,
+   "max_run": 7
+  },
+  {
+   "file": "data/keys/armada19/ovid_metamorphoses_viii_xv.txt",
+   "runes": 627707,
+   "max_run": 7
+  }
+ ],
+ "files": [
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt",
+   "runes": 292194,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt",
+   "runes": 224050,
+   "max_run": 10
+  },
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book3_1651jf.txt",
+   "runes": 370829,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada18/blavatsky_secret_doctrine_v1.txt",
+   "runes": 1507458,
+   "max_run": 5
+  },
+  {
+   "file": "data/keys/armada18/cicada_2012_2013_puzzle_texts.txt",
+   "runes": 1316,
+   "max_run": 2
+  },
+  {
+   "file": "data/keys/armada18/cicada_koans_and_lp_sections.txt",
+   "runes": 3235,
+   "max_run": 2
+  },
+  {
+   "file": "data/keys/armada18/cicada_pgp_messages.txt",
+   "runes": 1451,
+   "max_run": 2
+  },
+  {
+   "file": "data/keys/armada18/crowley_book_of_lies_clean.txt",
+   "runes": 46084,
+   "max_run": 5
+  },
+  {
+   "file": "data/keys/armada18/crowley_book_of_the_law_hermetic.txt",
+   "runes": 23635,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/crowley_liber777_clean.txt",
+   "runes": 86103,
+   "max_run": 5
+  },
+  {
+   "file": "data/keys/armada18/dante_inferno_cary.txt",
+   "runes": 171491,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada18/dante_inferno_longfellow.txt",
+   "runes": 500068,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada18/declaration_of_independence.txt",
+   "runes": 23881,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/emerson_essays_first_series.txt",
+   "runes": 325238,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/emerson_essays_second_series.txt",
+   "runes": 259210,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/homer_odyssey_butler.txt",
+   "runes": 540809,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada18/kjb_ecclesiastes.txt",
+   "runes": 21984,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/kjb_genesis.txt",
+   "runes": 167373,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/kjb_gospel_john.txt",
+   "runes": 75525,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/kjb_psalms.txt",
+   "runes": 173931,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/kjb_revelation.txt",
+   "runes": 48276,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/levi_history_of_magic.txt",
+   "runes": 858369,
+   "max_run": 5
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_call_of_cthulhu.txt",
+   "runes": 71759,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_charles_dexter_ward.txt",
+   "runes": 223102,
+   "max_run": 6
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_colour_out_of_space.txt",
+   "runes": 70527,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_dunwich_horror.txt",
+   "runes": 95665,
+   "max_run": 7
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_mountains_madness.txt",
+   "runes": 211365,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_shunned_house.txt",
+   "runes": 66329,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/lp1_english_forward.txt",
+   "runes": 3183,
+   "max_run": 2
+  },
+  {
+   "file": "data/keys/armada18/lp1_english_reversed.txt",
+   "runes": 3183,
+   "max_run": 2
+  },
+  {
+   "file": "data/keys/armada18/mabinogion_vol1_guest_edwards_ed.txt",
+   "runes": 140043,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt",
+   "runes": 151706,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/magna_carta.txt",
+   "runes": 77999,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/manly_hall_initiates_flame.txt",
+   "runes": 75010,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/melville_moby_dick.txt",
+   "runes": 970452,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/plato_republic_jowett.txt",
+   "runes": 956255,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/poe_complete_works.txt",
+   "runes": 2026187,
+   "max_run": 7
+  },
+  {
+   "file": "data/keys/armada18/poe_tales_vol2.txt",
+   "runes": 448490,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/shakespeare_hamlet.txt",
+   "runes": 149571,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada18/shakespeare_tempest.txt",
+   "runes": 107756,
+   "max_run": 6
+  },
+  {
+   "file": "data/keys/armada18/us_constitution.txt",
+   "runes": 37609,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/aesop_fables.txt",
+   "runes": 180121,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/arabian_nights_burton_v1.txt",
+   "runes": 760139,
+   "max_run": 6
+  },
+  {
+   "file": "data/keys/armada19/arabian_nights_lane.txt",
+   "runes": 1142443,
+   "max_run": 5
+  },
+  {
+   "file": "data/keys/armada19/aristotle_nicomachean_ethics.txt",
+   "runes": 515554,
+   "max_run": 5
+  },
+  {
+   "file": "data/keys/armada19/bacon_novum_organum.txt",
+   "runes": 444121,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/bhagavad_gita_arnold.txt",
+   "runes": 106623,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/bible_douay_rheims.txt",
+   "runes": 4082004,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/blavatsky_secret_doctrine_v2.txt",
+   "runes": 1781870,
+   "max_run": 6
+  },
+  {
+   "file": "data/keys/armada19/bunyan_pilgrims_progress.txt",
+   "runes": 245054,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/carroll_sylvie_and_bruno.txt",
+   "runes": 290353,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/cervantes_don_quixote_ormsby.txt",
+   "runes": 1805832,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/cicero_tusculan_disputations.txt",
+   "runes": 820702,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/dequincey_opium_eater.txt",
+   "runes": 186825,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/gibbon_decline_fall_v1.txt",
+   "runes": 901708,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/goethe_faust_taylor.txt",
+   "runes": 184850,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/gospel_of_buddha_carus.txt",
+   "runes": 395013,
+   "max_run": 5
+  },
+  {
+   "file": "data/keys/armada19/grimm_fairy_tales.txt",
+   "runes": 411626,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/herodotus_histories.txt",
+   "runes": 174892,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/hesiod_theogony_works.txt",
+   "runes": 406963,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/homer_iliad.txt",
+   "runes": 649010,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/kant_critique_pure_reason.txt",
+   "runes": 1039966,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/kjb_ezekiel.txt",
+   "runes": 175430,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/kjb_isaiah.txt",
+   "runes": 166361,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/kjb_job.txt",
+   "runes": 88630,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/leibniz_theodicy.txt",
+   "runes": 868403,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/lucretius_nature_things.txt",
+   "runes": 342721,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/mahabharata_v1_ganguli.txt",
+   "runes": 708236,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/mill_on_liberty.txt",
+   "runes": 261895,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/milton_paradise_regained.txt",
+   "runes": 84769,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/nietzsche_twilight_idols.txt",
+   "runes": 345358,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/ovid_metamorphoses.txt",
+   "runes": 568029,
+   "max_run": 6
+  },
+  {
+   "file": "data/keys/armada19/ovid_metamorphoses_viii_xv.txt",
+   "runes": 627707,
+   "max_run": 7
+  },
+  {
+   "file": "data/keys/armada19/paine_age_of_reason.txt",
+   "runes": 333290,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/paine_common_sense.txt",
+   "runes": 103466,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/plato_symposium.txt",
+   "runes": 155292,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/plato_timaeus.txt",
+   "runes": 340152,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/schopenhauer_world_will.txt",
+   "runes": 900530,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/shelley_frankenstein.txt",
+   "runes": 347308,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/stoker_dracula.txt",
+   "runes": 658425,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/suetonius_twelve_caesars.txt",
+   "runes": 1082533,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/armada19/tao_te_ching_legge.txt",
+   "runes": 59713,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/thucydides_peloponnesian_war.txt",
+   "runes": 961797,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/tyndale_new_testament.txt",
+   "runes": 1427383,
+   "max_run": 5
+  },
+  {
+   "file": "data/keys/armada19/upanishads_hume.txt",
+   "runes": 95612,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/virgil_aeneid_dryden.txt",
+   "runes": 491050,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/virgil_aeneid_latin.txt",
+   "runes": 382698,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/armada19/voltaire_candide.txt",
+   "runes": 172350,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/mabinogion.txt",
+   "runes": 454406,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/runepoem_oe.txt",
+   "runes": 2424,
+   "max_run": 2
+  },
+  {
+   "file": "data/keys/runepoem_translit.txt",
+   "runes": 2836,
+   "max_run": 2
+  },
+  {
+   "file": "data/keys/self_reliance.txt",
+   "runes": 43824,
+   "max_run": 3
+  },
+  {
+   "file": "data/keys/solved_plaintext.txt",
+   "runes": 9294,
+   "max_run": 8
+  },
+  {
+   "file": "data/keys/thematic.txt",
+   "runes": 337,
+   "max_run": 2
+  },
+  {
+   "file": "data/keys/welsh/welsh_mabinogion.stub.txt",
+   "runes": 11864,
+   "max_run": 4
+  },
+  {
+   "file": "data/keys/welsh/welsh_mabinogion.txt",
+   "runes": 524241,
+   "max_run": 5
+  },
+  {
+   "file": "data/keys/words_expanded.txt",
+   "runes": 4152,
+   "max_run": 3
+  }
+ ]
+}
