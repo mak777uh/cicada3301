@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 633 claims, 539 experiments.
+Records: 634 claims, 540 experiments.
 
 ## 0. Recorded by experiments
 
@@ -983,6 +983,20 @@ reproduces that cell exactly.
 
 - reproduces: `analysis/lane_830_prime_arithmetic.py`, `analysis/lane_830_prime_arithmetic.json`
 - boundary: Why established, and why the correction belongs in the record: the first version of this lane compared with 1/29 and read chi-square 332 as a finding, which is the same defect this project has caught in other labs' nulls - a uniform null applied to a corpus whose own law is that repeats are suppressed. Refitting the null on the same statistic (s = 0.764 for the 13 875-rune transcription, doublets 114 +- 12 against 113 observed) leaves nothing, and the product family shows the same mechanical trap in a second form: a product is zero whenever either neighbour is zero, so its chi-square of 588 is expected under the null (p 0.250). What it excludes: a prime-valued key advancing over a plaintext in the printed order - the difference table would have moved and it does not - and any construction whose integer relations are visible in position. What it leaves: the same numbers as positions rather than as arithmetic, higher-order or nonlinear mixing, and any mechanism whose arithmetic sits before a permutation, which this and every other statistic on the printed order cannot see.
+
+**K-STAT-48** · `established`
+
+The printed order is the adjacency order. The repeat deficit (86 doublets in 12 901 pairs, z
+-17.32) sits at lag 1 and nowhere else: the largest equality deviation at any lag from 2 to 3400
+is 3.55 standard deviations against a model maximum of 3.73 +- 0.28 (p 0.775), and the best of
+the 812 affine bijections reaches 5.24 against 5.21 +- 0.20 under shuffles (p 0.450). A layout
+at w columns would put the deficit at lag ceil(12956/w) - 997 for 13 columns, 763 for 17, 316
+for 41, 164 for 79, 26 for 503 and 509 - and a periodic key of period p would put an excess at
+lag p; no such lag carries anything, while the plants read -11.70, +16.46 and +11.99 at exactly
+the lags they predict.
+
+- reproduces: `analysis/lane_831_lag_profile.py`, `analysis/lane_831_lag_profile.json`, `analysis/lane_795_lag_profile.py`
+- boundary: The arithmetic of the calibration, because it overturns the obvious reading of the hypothesis: a column-wise read of a W-column grid displaces true neighbours by the row count H = ceil(n/W), so '13 columns' is lag 997 and '997 columns' is lag 13. The plants measure that mapping rather than assuming it (13 columns -> z -11.70 at lag 997; 13 rows -> z -16.49 at lag 13), which is what makes the negatives quantitative: at lag 997 the corpus reads -1.82 where a 13-column layout would read -11.70, and at lag 13 it reads -0.01 where a 13-row layout would read -16.49. The same holds for the key readings: +16.46 and +11.99 at periods 13 and 17 in the plants against -0.01 and +0.33 in the corpus. This closes the 'next' step of both E46 and E47 by measurement instead of by the assumption that the printed order is the only order. What it does not close: a transposition that displaces adjacency without leaving a lag (a spiral, a knight's tour, an arbitrary permutation) needs combinatorial tests rather than a profile; a re-layout applied before the filter is invisible by construction, since the filter then fires on the re-laid adjacency and lag 1 is exactly where that shows; a mixing of three or more positions is outside an affine family; and the profiles are blind beyond lag 3400. Lane 795 is the shorter profile this extends - its lag-1 number, its flat tail to lag 40 and this lane's to 3400 agree, and the corpus here is the canonical 55-page transcription K-STAT-20 counts, not the 13 875-rune master E47 used.
 
 ## 2. The doublet deficit and what repairs it
 
