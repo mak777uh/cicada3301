@@ -48,7 +48,9 @@
 /* ------------------------------------------------------------------ constants */
 #define NRUNE 29
 #define LSCREEN 120
-#define BEAMW 64
+#ifndef BEAMW
+#define BEAMW 64                 /* beam width; overridable for the width-vs-work measurement (lane 786) */
+#endif
 #define KS_LEN 784                 /* L_SCREEN*6 + 64 post-reducer runes */
 #define MAXCH (BEAMW * 9)          /* children upper bound per step */
 #define NREG 9
@@ -505,6 +507,12 @@ static DecOut decode_seed(const Lane *ln, const StepTab *st, const int *cipher, 
 
     /* panel-max: 118 trigrams, float32 gathers accumulated in double */
     double acc9[NREG] = {0};
+#ifdef GRIND27_STAGE_SKIP_PANEL
+    /* Stage-cost build only: the decode runs, the panel does not, so the difference against the full build prices the gather. Never in a
+       screening binary - pmax is -inf under this flag and every seed would look like noise. */
+    double pmax = -1e30;
+    (void)acc9;
+#else
     for (int i = 0; i < LSCREEN - 2; i++) {
         const int fidx = (cx->plain[i] * NRUNE + cx->plain[i+1]) * NRUNE + cx->plain[i+2];
         const float *row = LMT + fidx * NREG;
@@ -515,6 +523,7 @@ static DecOut decode_seed(const Lane *ln, const StepTab *st, const int *cipher, 
         const double z = (acc9[r] / 118.0 - MU[r]) / SD[r];
         if (z > pmax) pmax = z;
     }
+#endif
     double pmax_alt = pmax;
     if (CY_ALT_ON && CY_MU_ALT != 0.0) {
         double best_other = -1e30;

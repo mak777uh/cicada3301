@@ -1,7 +1,7 @@
 {
- "experiments": 485,
- "negatives": 235,
- "with_control": 144,
+ "experiments": 488,
+ "negatives": 238,
+ "with_control": 145,
  "without_control": [
   "EXP-209-WORD-STATS",
   "EXP-211-PHP-SWEEP",
@@ -93,7 +93,9 @@
   "EXP-691-ADDITIVE-FAMILY-FLOOR",
   "EXP-696-RESUME-THREADS-MISMATCH",
   "EXP-697-SKIP-BUDGET",
-  "EXP-698-DEVICE-MATRIX"
+  "EXP-698-DEVICE-MATRIX",
+  "EXP-700-STAGE-SPLIT",
+  "EXP-702-BEAM-WIDTH"
  ],
  "single_keyword": [
   "EXP-206-FLAG-DECODE",
@@ -177,6 +179,7 @@
   "EXP-666-BEAM-RANKING-MEASURED",
   "EXP-690-COINCIDENCE-PROFILE",
   "EXP-693-ENGINE-CALIBRATION-SPLIT",
-  "EXP-699-LAUNCH-GATE"
+  "EXP-699-LAUNCH-GATE",
+  "EXP-701-BEAM-MEMCPY"
  ]
 }

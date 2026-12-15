@@ -89,5 +89,40 @@ class DecisionAudit(unittest.TestCase):
         self.assertEqual(gate.audit(), [])
 
 
+class CommandParsing(unittest.TestCase):
+    """The gate once decided correctly and then launched nothing, because argparse had eaten the `--` separator: a green decision with no
+    run behind it is the exact failure mode the check exists for, so the parsing is pinned here."""
+
+    def run_gate(self, argv):
+        import subprocess
+        return subprocess.run([sys.executable, os.path.join(ROOT, "analysis", "launch.py")] + argv,
+                              capture_output=True, text=True, cwd=ROOT)
+
+    def test_dry_run_decides_without_launching(self):
+        r = self.run_gate(["--task", "keystream_only", "--units", "1000", "--dry"])
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("LAUNCH GATE", r.stdout)
+        self.assertNotIn("launching:", r.stdout)
+
+    def test_empty_command_is_an_error_not_a_silent_success(self):
+        r = self.run_gate(["--task", "keystream_only", "--units", "1000"])
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("nothing to launch", r.stdout)
+
+    def test_command_after_separator_is_taken_verbatim(self):
+        r = self.run_gate(["--task", "keystream_only", "--units", "1000", "--budget", "9000",
+                           "--", "/bin/echo", "RAN"])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("launching:", r.stdout)
+        self.assertIn("RAN", r.stdout)
+
+    def test_leading_literal_extra_is_tolerated(self):
+        r = self.run_gate(["--task", "keystream_only", "--units", "1000", "--budget", "9000",
+                           "--", "extra", "/bin/echo", "RAN"])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("RAN", r.stdout)
+        self.assertNotIn("launching: extra", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

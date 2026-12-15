@@ -38,6 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 P1 = os.path.join(ROOT, "analysis", "round27", "P1-engine")
 CACHE = os.path.join(HERE, "device-rates.json")
+STOP = os.path.join(HERE, "run-plan.STOP")
 LOG = os.path.join(HERE, "run-plan.jsonl")
 DEFAULT_BUDGET = 900          # seconds; beyond this a task is sliced
 MAX_AGE = 7.0                 # days before a measured rate is re-taken
@@ -184,6 +185,8 @@ def main():
     ap.add_argument("--threads", type=int, default=6)
     ap.add_argument("--resume-sweep", action="store_true",
                     help="take the remaining units and the faithful thread count from run/STATUS.json")
+    ap.add_argument("--loop", type=int, default=0,
+                    help="after this slice, continue up to N more, re-projecting from the checkpoint each time")
     ap.add_argument("--budget", type=int, default=DEFAULT_BUDGET, help="seconds before a task is sliced")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--dry", action="store_true")
@@ -243,13 +246,42 @@ def main():
         f.write(json.dumps(record) + "\n")
     print("  logged to analysis/run-plan.jsonl")
 
-    if a.dry or not a.extra or a.extra[0] != "extra":
+    # argparse consumes the `--` separator, so what arrives here is the command itself; a leading literal `extra` is tolerated because the
+    # documented form carries one, and a caller who passes neither gets told rather than getting a silent no-op.
+    cmd = list(a.extra)
+    while cmd and cmd[0] in ("--", "extra"):
+        cmd = cmd[1:]
+    if a.dry:
         return 0
-    cmd = a.extra[1:]
+    if not cmd:
+        print("LAUNCH GATE: nothing to launch - pass the command after `--` (nothing was run).")
+        return 2
     if slice_s and "--seconds" not in cmd:
         cmd = cmd + ["--seconds", str(slice_s)]
     print("  launching: %s" % " ".join(cmd))
-    return subprocess.call(cmd, cwd=a.exec_prefix or ROOT)
+    rc = subprocess.call(cmd, cwd=a.exec_prefix or ROOT)
+    if rc != 0:
+        return rc
+    # Unattended continuation: one slice is a decision, a sweep is a sequence of them. Each pass re-reads the checkpoint, so the following
+    # slice is projected from what is actually left rather than from what was left when the loop started, and STOP ends it cleanly.
+    if a.loop > 0 and a.resume_sweep and not os.path.exists(STOP):
+        sweep = read_sweep_state()
+        if sweep and sweep["units"] > 0:
+            out, i, rest = [], 0, sys.argv[1:]
+            while i < len(rest):
+                if rest[i] == "--loop":
+                    i += 2
+                    continue
+                if rest[i].startswith("--loop="):
+                    i += 1
+                    continue
+                out.append(rest[i])
+                i += 1
+            out.append("--loop=%d" % (a.loop - 1))
+            print("  %d slice(s) left after this one; continuing from the new checkpoint" % (a.loop - 1))
+            os.execv(sys.executable, [sys.executable] + out)
+        print("  nothing left to run")
+    return rc
 
 
 def _fmt(x):

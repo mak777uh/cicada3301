@@ -830,5 +830,13 @@ stage buy the whole task?
 - **EXP-699-LAUNCH-GATE** — Can the rule 'measure the devices before starting a long run, and slice what exceeds the budget' be enforced
 mechanically instead of by whoever remembers?
   → The rule is now enforced, in both directions
+- **EXP-700-STAGE-SPLIT** — Inside the 90.8% that 'beam plus panel' covers, how much is the nine-register gather and how much is the beam
+decode?
+  → The panel is free
+- **EXP-701-BEAM-MEMCPY** — Is the per-step copy of the surviving beam, 2 KiB each of 119 steps or 238 KiB per seed, a bottleneck worth
+removing?
+  → No gain, and it was reverted
+- **EXP-702-BEAM-WIDTH** — How much work does a narrower beam save, and how many candidates does it lose doing so?
+  → A real dial with a real cost
 
-Total: 235 eliminated or failed.
+Total: 238 eliminated or failed.

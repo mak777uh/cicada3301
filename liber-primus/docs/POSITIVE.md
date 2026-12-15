@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 582 claims, 485 experiments.
+Records: 585 claims, 488 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4322,7 +4322,7 @@ reported coverage 0.2956 where the true figure was 0.4414, and left seeds 2.86e9
 uncovered. The engine now refuses a mismatch (exit 3) and names the count to re-run with; a
 faithful six-thread resume advanced coverage 0.441384 -> 0.443146 with best pmax unchanged.
 
-- reproduces: `analysis/round27/P1-engine/grind27.c`, `analysis/round27/P1-engine/THREADS-4-RESET-EVIDENCE-STATUS.json`, `analysis/round27/P1-engine/run/STATUS.json`
+- reproduces: `analysis/round27/P1-engine/grind27.c`, `analysis/round27/P1-engine/THREADS-4-RESET-EVIDENCE-STATUS.json`
 - boundary: Why established. The failure was produced, its effect measured against the committed checkpoint, and the record restored from git before any change was made - then the guard was tested in both branches rather than assumed. What it settles: a class of silent partial coverage in the sweep, which is the same failure mode as the December hit-counter desync - an instrument that reports health while losing state. What it does not settle: whether any earlier run in the project's history moved between thread counts; the guard prevents the future and does not audit the past, and the audit would need each lane's STATUS history. related: EXP-696, K-INST-337, ROUND27-S2-FLAG-RESOLUTION.
 
 **K-INST-340** · `established`
@@ -4344,7 +4344,7 @@ perfectly buys 1.09x the task: CPU 16 886/s single-thread and 92 911/s at six ag
 for keystream alone, and a bit-exact CuPy kernel at 3.05M-13.9M/s. The overall ceiling, if the
 binding stage reached the fastest measured rate anywhere, is 139x.
 
-- reproduces: `analysis/lane_785_gpu_keystream.py`, `analysis/lane_785_gpu_keystream.json`, `analysis/device-rates.json`, `analysis/launch.py`
+- reproduces: `analysis/lane_785_gpu_keystream.py`, `analysis/lane_785_gpu_keystream.json`, `analysis/launch.py`
 - boundary: Why established. Each weight is a measured rate, not an estimate: the unit is the engine's own bench and the split is the difference between that and a single-thread build of the generator with the beam and panel stripped out. The GPU figure comes from a kernel whose output is compared against the C generator element-wise on 200 seeds, so it is the same stream and not a lookalike. What it settles: where the work is, which decides what is worth writing - and it retires the assumption that a GPU port of the obvious stage would change the schedule. What it does not settle: whether the beam and panel can be ported at all. The 139x figure is a ceiling computed from the fastest measured stage, not a plan; reaching it needs a warp-cooperative beam with the panel reduction fused, which is a rewrite and is not estimated here. related: EXP-698, K-INST-339, K-INST-340.
 
 **K-INST-342** · `established`
@@ -4356,8 +4356,42 @@ analysis/check_launch_gate.py fails preflight if a script starts the sweep witho
 if a logged decision lacks a projection or a slice, and --resume-sweep takes both the remaining
 seeds and the worker count from run/STATUS.json.
 
-- reproduces: `analysis/launch.py`, `analysis/check_launch_gate.py`, `tests/test_launch_gate.py`, `analysis/run-plan.jsonl`, `analysis/preflight.sh`
+- reproduces: `analysis/launch.py`, `analysis/check_launch_gate.py`, `tests/test_launch_gate.py`, `analysis/preflight.sh`
 - boundary: Why established. The gate has been run: it projects 6.65 h for the remaining 2.39e9 seeds at the checkpoint's six threads and slices into 27 runs. The check has been run in both directions - on the tree, where it passes, and on temporary files, where ten tests pass and five of them assert refusal (direct --plan call, --mode sweep spelling, record without a projection, over budget without a slice, absent log). What it settles: the failure that produced this - a sweep started before anything was measured, at a cost of hours - is now a preflight failure rather than an operator's lapse, and the thread-count trap is unreachable because the gate derives the count from the checkpoint. What it does not settle: whether every long run in the project's past would have passed it; the check governs the tree from now on and does not audit history. related: EXP-699, K-INST-339, K-INST-341.
+
+**K-INST-343** · `established`
+
+The stage-A screen's cost is the beam decode and essentially nothing else: with the nine-
+register panel compiled out the rate is 11 151 seeds/s against 11 140/s with it, so the
+118-trigram gather over nine registers is 0.1% of a seed, while the keystream is 9.2% (183 965/s
+alone) and the decode 90.7%. Removing the per-step beam copy, worth 238 KiB per seed of traffic,
+changed nothing (83 622 vs 81 357 seeds/s at six threads, inside a 15% run-to-run spread) and
+was reverted.
+
+- reproduces: `analysis/round27/P1-engine/stage_cost.sh`, `analysis/round27/P1-engine/grind27.c`, `analysis/opt-cookbook.json`
+- boundary: Why established. Both numbers are A/B measurements on the same binary tree and the same seed range in one sitting, and the refactor was verified bit-exact (V1 64/64, V3, V2) before and after, so the negative is about speed only. What it settles: the device question. The three levers that look obvious - vectorise the gather, port the gather to the GPU, cut the memory traffic - have 0.1%, 0.1% and 0% to divide between them, which is why the GPU keystream's perfect 17-75x on its stage is worth 1.09x on the task. What it does not settle: whether the decode itself can be made faster, only that it is where the time is. related: EXP-700, EXP-701, K-INST-341, OPT-01, OPT-05.
+
+**K-INST-344** · `bounded`
+
+Thread scaling of the stage-A screen saturates at about twelve of sixteen logical cores: 62 307
+seeds/s at four threads, 78 754 at six, 96 348 at eight, 101 922 at twelve, 104 389 at sixteen,
+so 1.42x over the six threads the S2 lane runs at. The gain is reachable only by re-partitioning
+a lane, which the engine refuses mid-lane by design (K-INST-339) because the bands and cursors
+are a function of the worker count.
+
+- reproduces: `analysis/opt-cookbook.json`, `docs/OPTIMIZATION-COOKBOOK.md`
+- boundary: Why bounded. The curve is measured on an idle box over four independent runs, and the saturation is the hardware: eight physical cores plus hyperthreads, so the plateau is expected and the numbers agree with it. It is bounded rather than established because the 1.42x has not been taken: doing so needs a tool that splits every band at its cursor and rewrites the per-worker histogram rows and candidate attribution with it, and that tool does not exist yet. What it settles: the remaining S2 lane is 7.8-8.3 h at six threads and would be 5.4-6.3 h at sixteen, so thread count is real but second-order; thirty minutes needs a GPU port of the decode, which is the only lever in the cookbook with the right order of magnitude. related: OPT-02, OPT-07, K-INST-343, K-INST-339.
+
+**K-INST-345** · `bounded`
+
+Beam width in the stage-A screen is a work-versus-retention dial, measured on one 1.4-million-
+seed band at six threads: width 64 gives 135 candidates at 74 995 seeds/s, width 32 gives 133 at
+99 178/s (1.32x), width 16 gives 131 at 135 896/s (1.81x). The best pmax and its seed are
+identical at every width tested, so what narrowing costs is marginal candidates near the 5.0 bar
+rather than the top of the distribution.
+
+- reproduces: `analysis/round27/P1-engine/grind27.c`, `analysis/opt-cookbook.json`
+- boundary: Why bounded, not established. The trade is measured on one band and one relation; a candidate that is lost at width 32 could be the planted kind, so the dial may be turned for a screening pass only after a retention-power test at that width - the same standard EXP-697 and the panel exam were held to. Note also what it does not buy: 1.81x, not 12x. The schedule to thirty minutes needs an order of magnitude, and no width change supplies it. What it settles: width 64 is not required for the head of the distribution, so a GPU port may run a narrow beam per thread without abandoning the strong candidates. related: OPT-02, OPT-07, K-INST-343, EXP-702.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
