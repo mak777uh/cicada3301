@@ -1,0 +1,88 @@
+{
+ "corpus_reference": {
+  "rate": 0.006666,
+  "ac1": 0.38,
+  "ac1_z": 3.76
+ },
+ "plant": {
+  "runes": 12900,
+  "key_period": 40,
+  "amplitude": 0.12
+ },
+ "modes": {
+  "constant": {
+   "calibrated_base": 0.83,
+   "rate_mean": 0.006119,
+   "rate_sd": 0.000769,
+   "ac_mean": [
+    -0.0162,
+    0.0046,
+    -0.0148,
+    -0.0038,
+    -0.0065,
+    -0.0036
+   ],
+   "ac_sd": [
+    0.0905,
+    0.1084,
+    0.1089,
+    0.1111,
+    0.0953,
+    0.1026
+   ],
+   "ac1_z_vs_zero": -0.18
+  },
+  "text": {
+   "calibrated_base": 0.7797,
+   "rate_mean": 0.005941,
+   "rate_sd": 0.000694,
+   "ac_mean": [
+    0.0093,
+    0.0192,
+    0.019,
+    -0.021,
+    0.0066,
+    -0.0242
+   ],
+   "ac_sd": [
+    0.1196,
+    0.1052,
+    0.1164,
+    0.1245,
+    0.1134,
+    0.1039
+   ],
+   "ac1_z_vs_zero": 0.08
+  },
+  "key": {
+   "calibrated_base": 0.8838,
+   "rate_mean": 0.005525,
+   "rate_sd": 0.000529,
+   "ac_mean": [
+    -0.013,
+    -0.0026,
+    -0.0184,
+    -0.0082,
+    -0.0297,
+    -0.0286
+   ],
+   "ac_sd": [
+    0.1028,
+    0.1163,
+    0.1007,
+    0.1054,
+    0.1022,
+    0.1029
+   ],
+   "ac1_z_vs_zero": -0.13
+  }
+ },
+ "verdict": {
+  "text_ac1": 0.0093,
+  "key_ac1": -0.013,
+  "constant_ac1": -0.0162,
+  "discriminates": false,
+  "statement": "Neither plant reproduces the signature: text-driven +0.009, key-driven -0.013, constant -0.016, against the corpus's +0.380. The clustering therefore has a cause neither hypothesis names, and the next plant has to come from a different family.",
+  "caveat": "Both plants are one member of their family, not the family: a different amplitude or a different plaintext property could land elsewhere, so a 'does not discriminate' verdict here bounds these two members, not the two hypotheses."
+ }
+}

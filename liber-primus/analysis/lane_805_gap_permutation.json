@@ -1,0 +1,29 @@
+{
+ "corpus": {
+  "pages": 55,
+  "runes": 12956,
+  "gaps": 85,
+  "gap_mean": 150.79,
+  "gap_sd": 142.45,
+  "gap_max": 712.0,
+  "gap_min": 6.0,
+  "share_of_total_in_top3_gaps": 0.15
+ },
+ "observed_ac1": 0.3795,
+ "permutation_null": {
+  "permutations": 20000,
+  "mean": -0.0115,
+  "sd": 0.1038,
+  "p95": 0.1711,
+  "p99": 0.2511,
+  "max": 0.5176
+ },
+ "p_value_one_sided": 0.0004,
+ "model_null_for_comparison": {
+  "sd": 0.093,
+  "source": "400 memory-one chains, lane 802"
+ },
+ "verdict": {
+  "statement": "The correlation survives a null that assumes nothing about the gap distribution: +0.380 against a permutation null of -0.011 +- 0.104 (p = 0.0004). So it is not the estimator and not the geometric assumption - the order of the gaps carries it, and the variance-time null's silence has to be explained the other way: counts can be Poisson while consecutive gaps are dependent only if the dependence is short and the marginal is fixed, which is exactly a two-state process, not a rate that drifts."
+ }
+}

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 607 claims, 508 experiments.
+Records: 609 claims, 511 experiments.
 
 ## 0. Recorded by experiments
 
@@ -912,6 +912,27 @@ rate repair cannot produce.
 
 - reproduces: `analysis/lane_802_gap_acf.py`, `analysis/lane_802_gap_acf.json`, `docs/ELEPHANT-MAP.md`
 - boundary: Why established. A calibrated null of 400 chains, a per-lag z, and the same figure reproduced against a different null than the December measurement used (+0.384 against a rejection sampler, +0.380 here), so it is not a calibration artefact. It also reconciles the map's three drift rows: a memory that dies within one event is invisible to a change point and to a periodogram, which is exactly what those two found. What it settles: the residual anomaly is local clustering, not a regime, a rhythm or a slow wave, and a fixed-strength repair does not produce it. What it does not settle: the cause. A strength that depends on the local text would produce it, and so would a repair whose fire probability varies per event for any other reason; nothing here distinguishes a plaintext-modulated strength from a fluctuating one. related: EXP-722, K-STAT-34, K-STAT-35, K-STAT-21.
+
+**K-STAT-37** · `established`
+
+The lag-1 autocorrelation of the inter-doublet gaps, +0.3795, survives a distribution-free null:
+20 000 permutations of the 85 observed gaps give -0.0115 +- 0.1038 (p95 0.171, p99 0.251,
+maximum 0.518), so p = 0.0004. The correlation is a property of the order of the gaps, not of a
+geometric model imposed on them.
+
+- reproduces: `analysis/lane_805_gap_permutation.py`, `analysis/lane_805_gap_permutation.json`, `docs/ELEPHANT-MAP.md`
+- boundary: Why established. A permutation null assumes nothing about the marginal, so it covers the failure mode the model null could not: three gaps carry 15 per cent of the total, and a heavy tail inflates the estimator's variance. What it settles: the correlation is real as an ordering statistic. What it does not settle: its *shape*. A permutation test cannot separate a pervasive mild correlation from a handful of adjacent long gaps, and the dispersion measurement says it is not pervasive - so the two have to be reconciled before either is used as evidence about the cipher. related: EXP-725, K-STAT-36, K-STAT-38.
+
+**K-STAT-38** · `bounded`
+
+The doublet count is Poisson at every scale from 50 to 1600 sites (index of dispersion z between
+-1.42 and +1.72 against 200 memory-one chains), which is incompatible with a pervasive lag-1 gap
+correlation of +0.38: such a correlation would inflate the window counts by about 70 per cent at
+w = 1600. Both numbers have stated nulls, so the conflict is recorded rather than resolved in
+favour of either.
+
+- reproduces: `analysis/lane_804_variance_time.py`, `analysis/lane_804_variance_time.json`, `docs/ELEPHANT-MAP.md`
+- boundary: Why bounded. Each of the two measurements is sound on its own terms - permutation p = 0.0004 for the correlation, six widths with calibrated nulls for the dispersion - and the arithmetic that relates them (dispersion = 1 + 2 sum over lags of the gap autocorrelation, weighted by window length) is standard for a stationary event process. So at least one of the process's assumptions is violated: either the correlation is carried by a few adjacent long gaps rather than being pervasive, or the gap series is not stationary because page breaks interrupt it and a doublet cannot span a page. What it settles: the map has an internal conflict on its only residual anomaly, and it is written down. What it does not settle: which way it breaks - that needs both statistics recomputed with page breaks treated explicitly, which is the next measurement. related: EXP-724, K-STAT-37, K-STAT-36, K-STAT-34.
 
 ## 2. The doublet deficit and what repairs it
 

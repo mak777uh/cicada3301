@@ -34,6 +34,9 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E20 | change-point scan on the doublet sites, with a planted 4x rate change as the power control | corpus best split LLR 4.77 against a constant-rate null of 4.86 +- 2.41 (z -0.04), zero boundaries at the null's 95th percentile; plant recovered in 38 of 40 runs (mean LLR 50.4) | 200 memory-one chains at q = 86/12901, cut into the corpus's own page lengths, plus 40 planted chains with a 4x rate change | statistic | any claim that the book segments into doublet-density regimes at page scale or half-book scale; the 'segment the book by doublet density' attack as a foothold |
 | E21 | Lomb-Scargle periodogram of the inter-doublet gaps, maximum peak | corpus peak 0.0814 at a period of 4 sites; null 0.0830 +- 0.0154 (max 0.1745): z = -0.10 | 400 memory-one chains at q = 86/12901 cut into the corpus's own page lengths, each taking its own maximum peak | statistic | a sinusoidal component in the drift, at any period from 4 to 6000 sites - so no clock, no page cycle, no book-length wave |
 | E22 | autocorrelation of the inter-doublet gaps at lags 1 to 12 | ac(1) = +0.380, z = +3.76; only lag 1 beyond two sigma; inside one sigma from lag 2; lags 2-12 null | 400 memory-one chains at the corpus's own rate and page structure, per-lag z | statistic | a constant-strength repair as the complete event model (its gaps are memoryless, and these are not); a long-ranged correlation, which would have made E20's and E21's negatives suspect |
+| E23 | ac(1) of the gaps for three planted strengths at the corpus's own rate | constant -0.016, plaintext-driven +0.009, key-driven -0.013, estimator sd about 0.10, against the corpus's +0.380 | each plant's own 60 runs, so the estimator's noise is measured rather than assumed | statistic | a strength that varies at word scale or at key scale as the cause of the clustering |
+| E24 | index of dispersion of the doublet count at six window widths | z = -1.42, -1.41, -0.42, +0.89, +1.72, -0.76 for w = 50 to 1600; the counts are Poisson at every scale | 200 memory-one chains at the corpus's rate and page lengths | statistic | a rate that drifts slowly enough to clump events at any scale from 50 to 1600 sites; any rate modulation as the cause of the gap clustering, at the scales measured |
+| E25 | ac(1) of the gaps against a permutation null | +0.3795 against -0.0115 +- 0.1038 over 20 000 shuffles, p = 0.0004 | the observed 85 gaps shuffled among themselves, which assumes nothing about their distribution | statistic | the explanation that the +0.38 was an artefact of the geometric null or of the estimator's variance |
 
 ## The surviving families, and which rows bear on each
 
@@ -41,10 +44,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20, E21, E22 | 15 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20, E21, E22 | 15 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20, E21, E22, E23, E24, E25 | 18 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20, E21, E22, E23, E24, E25 | 18 |
 | `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18 | 10 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E06, E09, E10, E13, E15, E20, E21, E22 | 11 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E06, E09, E10, E13, E15, E20, E21, E22, E23, E24, E25 | 14 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -70,7 +73,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E19** (instrument): the same control for the doublet arithmetic specifically, since the 86 is what carries the weight
 - **E20** (statistic): a statistic for the drift that does not need 1500 runes per window: the gap sequence's own spectrum, or a segmentation on the candidate pmax stream from the sweep rather than on the doublet count
 - **E21** (statistic): done in E22: the autocorrelation function, which needs no period and finds the memory where the periodogram could not
-- **E22** (statistic): distinguish a plaintext-modulated strength from a merely fluctuating one: if the strength follows the local text, it should track a property of the *plaintext candidate* under a fixed key, which is testable on a plant and not on the corpus
+- **E22** (statistic): answered as far as it goes: E23 shows neither word-scale nor key-scale strength variation reproduces the signature, E24 finds no dispersion at any scale, and E25 confirms the correlation against a distribution-free null - so the shape question is next (E25)
+- **E23** (statistic): a plant whose strength varies at the event scale, since that is the only scale the two failed plants did not cover
+- **E24** (statistic): recompute both statistics with page breaks treated explicitly, since a doublet cannot span a page and the gap series is therefore not stationary
+- **E25** (statistic): a shape statistic that is not an average of products: the run lengths of above- and below-median gaps, which distinguishes clumping from a heavy tail without any model
 
 ## Rows that are about the instruments, not the cipher
 
@@ -80,5 +86,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 22 observations, 19 claims cited, 4 instruments, 28 experiments exempt with a written reason.
+Rows: 25 observations, 21 claims cited, 4 instruments, 28 experiments exempt with a written reason.
 
