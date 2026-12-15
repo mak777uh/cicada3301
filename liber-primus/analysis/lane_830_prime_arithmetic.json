@@ -1,0 +1,67 @@
+{
+ "corpus_runes": 13875,
+ "supp_fitted": 0.7638,
+ "supp_recorded": 0.807,
+ "trials": 120,
+ "doublets_observed": 113,
+ "doublets_model": "114 +- 11",
+ "families": [
+  {
+   "family": "difference",
+   "n": 13874,
+   "chi2": 332.34,
+   "null_chi2": "316.3 +- 19.4",
+   "p_chi": 0.233,
+   "prime": 4471,
+   "null_prime": "4413 +- 61",
+   "p_prime": 0.333,
+   "max_z": 17.0,
+   "null_max_z": "16.93 +- 0.54",
+   "p_max_z": 0.5
+  },
+  {
+   "family": "sum",
+   "n": 13874,
+   "chi2": 23.1,
+   "null_chi2": "28.3 +- 7.4",
+   "p_chi": 0.775,
+   "prime": 4358,
+   "null_prime": "4302 +- 54",
+   "p_prime": 0.3,
+   "max_z": 2.21,
+   "null_max_z": "2.29 +- 0.46",
+   "p_max_z": 0.608
+  },
+  {
+   "family": "product",
+   "n": 13874,
+   "chi2": 588.14,
+   "null_chi2": "538.4 +- 77.7",
+   "p_chi": 0.25,
+   "prime": 4149,
+   "null_prime": "4156 +- 54",
+   "p_prime": 0.842,
+   "max_z": 23.34,
+   "null_max_z": "22.36 +- 1.71",
+   "p_max_z": 0.317
+  },
+  {
+   "family": "difference2",
+   "n": 13873,
+   "chi2": 33.32,
+   "null_chi2": "28.6 +- 7.6",
+   "p_chi": 0.283,
+   "prime": 4391,
+   "null_prime": "4297 +- 52",
+   "p_prime": 0.05,
+   "max_z": 2.54,
+   "null_max_z": "2.28 +- 0.45",
+   "p_max_z": 0.267
+  }
+ ],
+ "verdict": {
+  "statement": "Against the model's own null - 120 simulated repair streams, which reproduce the corpus's doublets (113 observed against 114 +- 11) - the arithmetic between neighbouring runes carries no structure beyond the repeat deficit: every one of the four families sits inside its null distribution, the smallest p over twelve tests being 0.050 for difference2. A prime-valued key advancing over the plaintext would have moved the difference table, and the difference table moves no more than a stream whose only law is that repeats are suppressed.",
+  "what_it_settles": "Whether the integer motif leaves a fingerprint in the arithmetic between adjacent runes, which is where a marginal-uniform stream would have to hide it. It does not, once the correct null is used: the first version of this lane compared with 1/29 and read chi-square 332 as structure, and the whole of that number was the adjacent-repeat deficit in the d = 0 cell - 113 against 478 - which this record measured in 2026-06 and which the model null reproduces.",
+  "caveat": "Four families of relations on the printed order; a construction using higher-order sums, a nonlinear mixing, or a permutation of positions is not covered, and the same positional wall applies here as everywhere else in this map. The null is the fitted memory-one repair at s = 0.807, so a corpus produced by a different mechanism with the same doublet rate is not distinguished by these tests."
+ }
+}

@@ -57,6 +57,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E44 | the count of the F rune in the unsolved corpus, against uniform and against the insertion model's prediction of one extra F per suppressed repeat | F = 493 against 478.4 +- 21.5 (z +0.68); insertion needs 837 (z -16.03); room left for printed nulls at most 43 of 359 suppressions | 1/29 on 13 875 runes, the unigram chi-square, and the per-page F count | statistic | a printed null rune, in particular the F the book documents, as the carrier of the doublet deficit: the marginal has no room for it; any account in which the suppression costs a visible symbol |
 | E45 | whether the silent class's bound is a theorem for arbitrary streams or a decided fact on short ones | theorem: printed doublets <= hidden symbols, for lists of any length; core 13 modules, 61 theorems, 49 kernel-only, 116 axiom entries | Silent.lean's exhaustive decision over 243 five-symbol streams, which the theorem now generalises | theorem | a silent construction that hides fewer symbols than the corpus's 86 doublets - at least 86 hidden positions, 0.66 per cent of 12 956, are required of any such construction, whatever the key and whatever the plaintext |
 | E46 | 22 integers the puzzle printed, used as PRNG seeds, as decimal digits and in base 29 | 71 candidates, 0 survive, median death at rune 6; 66 plants reading their own stream at full length | plant-and-recover per generator, plus the 0.43 per cent base rate of uniform random keystreams reaching 64 runes (1 897 of 445 653 in the clock sweep) | statistic | 3301, 509, 503, 845145127, 1033, 761, 167, the years 2012-2014 and their factors, the magic-square orders 5 and 7, or the telephone number, used as a seed, as digits or in base 29; the reading in which the primeness motif is a hidden key of the 'the key is 3301' kind |
+| E47 | first differences, adjacent sums, adjacent products and second differences of the rune values, each on three statistics | difference chi-square 332.34 against a null of 316.3 +- 19.4 (p 0.233); prime count 4471 against 4413 +- 61 (p 0.333); smallest p over twelve tests 0.050 (difference2) | 120 simulated memory-one repair streams refitted to the corpus's own doublet rate (s = 0.7638), not 1/29 | statistic | a prime-valued key advancing over the plaintext in the printed order, and any construction whose integer relations are visible in position; the reading that the difference table's raw chi-square of 332 is structure: it is the d = 0 cell, which is the repeat deficit |
 
 ## The surviving families, and which rows bear on each
 
@@ -64,10 +65,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46 | 31 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46 | 31 |
-| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46 | 28 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46 | 24 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47 | 32 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47 | 32 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47 | 29 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47 | 25 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -117,6 +118,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E44** (statistic): the same budget applied to silence: if the suppression is a dropped symbol, the corpus is shorter than its plaintext by ~359 runes, and the only observable that could show it is the page-length distribution against the solved pages' own lengths at the alphabet's information rate
 - **E45** (theorem): spend the budget: with 86 hidden symbols proven necessary and 58 maximum allowed to be printed nulls, the silent class is squeezed to a band, and the next step is to compute what page lengths that band predicts against the solved pages' own lengths
 - **E46** (statistic): price the layout class: build a screen that admits a permutation, since every positional reading of the motif - grids, magic squares, column counts - is invisible to a screen that assumes the printed order, and that is now the largest untested part of what the puzzle's own numbers name
+- **E47** (statistic): carry the corrected null into the other statistics that still use 1/29 as their comparison: E01's lag profile and E04's bigram table are already nulled by simulations, but the prime-value counts in this row show how easily a marginal test reads a mechanism effect as structure
 
 ## Rows that are about the instruments, not the cipher
 
@@ -126,5 +128,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 45 observations, 43 claims cited, 13 instruments, 28 experiments exempt with a written reason.
+Rows: 46 observations, 44 claims cited, 13 instruments, 28 experiments exempt with a written reason.
 

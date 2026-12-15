@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 632 claims, 538 experiments.
+Records: 633 claims, 539 experiments.
 
 ## 0. Recorded by experiments
 
@@ -969,6 +969,20 @@ effect is not hiding page-locally either.
 
 - reproduces: `analysis/lane_828_f_rune_budget.py`, `analysis/lane_828_f_rune_budget.json`
 - boundary: Why established: the two accounts of the suppression differ in one observable - the marginal - and the marginal is measured to a precision of 21.5 runes, which is nine times smaller than the effect the insertion model predicts. This is also the first time the documented interrupter rule has been priced against the deficit instead of being assumed to explain it: the rule says a null F is dropped from the plaintext and does not advance the key, and if that F were *printed* the corpus would show 837 of them. What it leaves standing, and it is most of the space: a symbol that is dropped rather than printed - the V-SILENT and V-DELETE classes - is invisible here, since it never enters the marginal, and Silent.lean's bound (a printed doublet costs at least one hidden symbol) is the only constraint on those. What it also does not say: that the solved pages' null rule is wrong. It says the rule cannot be what bends the corpus's doublet count, so the rule and the deficit are two facts rather than one.
+
+**K-STAT-47** · `established`
+
+The arithmetic between neighbouring runes carries no structure beyond the adjacent-repeat
+deficit. Against a null of 120 simulated repair streams refitted to the corpus's own doublet
+rate, four families of relations - first differences, adjacent sums, adjacent products, second
+differences - sit inside their null distributions on three statistics each: chi-square, the
+count landing on a prime value, and the largest cell excess; the smallest of the twelve p-values
+is 0.050. The difference table's raw chi-square of 332 on 28 df is not structure, it is the
+deficit: the single cell d = 0 holds 113 pairs where 1/29 predicts 478, and the model null
+reproduces that cell exactly.
+
+- reproduces: `analysis/lane_830_prime_arithmetic.py`, `analysis/lane_830_prime_arithmetic.json`
+- boundary: Why established, and why the correction belongs in the record: the first version of this lane compared with 1/29 and read chi-square 332 as a finding, which is the same defect this project has caught in other labs' nulls - a uniform null applied to a corpus whose own law is that repeats are suppressed. Refitting the null on the same statistic (s = 0.764 for the 13 875-rune transcription, doublets 114 +- 12 against 113 observed) leaves nothing, and the product family shows the same mechanical trap in a second form: a product is zero whenever either neighbour is zero, so its chi-square of 588 is expected under the null (p 0.250). What it excludes: a prime-valued key advancing over a plaintext in the printed order - the difference table would have moved and it does not - and any construction whose integer relations are visible in position. What it leaves: the same numbers as positions rather than as arithmetic, higher-order or nonlinear mixing, and any mechanism whose arithmetic sits before a permutation, which this and every other statistic on the printed order cannot see.
 
 ## 2. The doublet deficit and what repairs it
 
