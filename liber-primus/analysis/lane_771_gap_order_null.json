@@ -1,0 +1,29 @@
+{
+ "corpus": {
+  "doublets": 86,
+  "gaps": 85,
+  "ac1": 0.384034357915083,
+  "gap_mean": 150.78823529411764,
+  "gap_var": 20291.013979238753
+ },
+ "permutation": {
+  "reps": 20000,
+  "mean": -0.010377510861689544,
+  "sd": 0.1060831672056803,
+  "p_greater": 0.00045,
+  "z": 3.717949597150164
+ },
+ "filter": {
+  "supp": 0.827,
+  "reps": 200,
+  "mean_gaps": 80.21,
+  "ac1": -0.005008427239446031,
+  "ac1_sd": 0.11970854677795385,
+  "z": 3.2499165316588505
+ },
+ "ks": {
+  "D": 0.07105685810042754,
+  "p": 0.7719901028648734
+ },
+ "verdict": "the clustering is real ordering and not the shape of the gap distribution: shuffling the corpus's own 85 gaps reproduces its mean and variance exactly and yields ac1 -0.010 +- 0.106, so the observed +0.384 has p = 0.0004 (z +3.72). The gap distribution matches the filter's (KS p 0.772) while its order does not, which is what makes this a finding about mechanism rather than about marginals. Combined with the previous lane's dispersion of 0.92, the requirement on any remaining explanation is now precise: correlate neighbouring gaps without moving the local doublet rate."
+}

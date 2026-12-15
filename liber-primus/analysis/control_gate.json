@@ -1,7 +1,7 @@
 {
- "experiments": 467,
- "negatives": 223,
- "with_control": 140,
+ "experiments": 473,
+ "negatives": 227,
+ "with_control": 141,
  "without_control": [
   "EXP-209-WORD-STATS",
   "EXP-211-PHP-SWEEP",
@@ -85,7 +85,10 @@
   "EXP-634-C20-COMBINED-REWARDS",
   "EXP-638-C20-TIER3-KEYWORD-SWEEP",
   "EXP-650-FORK-DEFAULT-BRANCH-CURRENT",
-  "EXP-680-KEY-DELTA-FLOOR"
+  "EXP-680-KEY-DELTA-FLOOR",
+  "EXP-682-FILTER-ARRANGEMENT",
+  "EXP-683-FILTER-MODULATED",
+  "EXP-687-DOUBLET-VOID-MAP"
  ],
  "single_keyword": [
   "EXP-206-FLAG-DECODE",

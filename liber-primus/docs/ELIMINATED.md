@@ -794,5 +794,15 @@ identical average scores
 - **EXP-680-KEY-DELTA-FLOOR** — Can the corpus's 0.664 % doublet rate be produced by a periodic additive key's own adjacent differences, with
 no suppression rule anywhere - as C20 tier 1 would suggest, since that tier carries no doublet filter?
   → No periodic additive key can produce the corpus's rate
+- **EXP-682-FILTER-ARRANGEMENT** — Does the soft anti-repeat filter at the strength the deficit implies reproduce the corpus's doublets in full -
+rate, arrangement and rune spread - or only the rate?
+  → Rate yes, arrangement no
+- **EXP-683-FILTER-MODULATED** — Is the corpus's gap clustering produced by a suppression strength that varies by section, and are doublet
+positions periodic in a way a key period would explain?
+  → Both excluded
+- **EXP-686-GAP-ORDER-ROBUST** — Does the gap ordering survive tests that no outlier can move?
+  → It does not
+- **EXP-687-DOUBLET-VOID-MAP** — Do the doublet voids align with the page structure of the canon?
+  → Nothing page-aligned
 
-Total: 223 eliminated or failed.
+Total: 227 eliminated or failed.

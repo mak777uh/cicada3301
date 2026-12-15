@@ -1,0 +1,123 @@
+{
+ "corpus": {
+  "doublets": 86,
+  "gaps": 85,
+  "median": 113,
+  "sign_table": [
+   [
+    24,
+    17
+   ],
+   [
+    18,
+    25
+   ]
+  ],
+  "sign_chi2": 2.3346568349404424,
+  "long_long": 24,
+  "ac1": 0.384034357915083
+ },
+ "permutation": {
+  "reps": 20000,
+  "long_long_mean": 20.26875,
+  "long_long_sd": 2.331184985688609,
+  "sign_chi2_mean": 1.0217848033574322,
+  "sign_chi2_sd": 1.4129958510373137,
+  "p_sign": 0.16015,
+  "z_sign": 1.6005808303101374
+ },
+ "trim": [
+  {
+   "drop_largest": 0,
+   "mean": 150.78823529411764,
+   "ac1": 0.384034357915083,
+   "z": 3.76893004531568
+  },
+  {
+   "drop_largest": 1,
+   "mean": 144.10714285714286,
+   "ac1": 0.28140838067886975,
+   "z": 2.7958538142850755
+  },
+  {
+   "drop_largest": 2,
+   "mean": 137.86746987951807,
+   "ac1": 0.26029113963057504,
+   "z": 2.5025586393501777
+  },
+  {
+   "drop_largest": 3,
+   "mean": 132.8048780487805,
+   "ac1": 0.20887592407031177,
+   "z": 2.0493736888060385
+  },
+  {
+   "drop_largest": 4,
+   "mean": 127.81481481481481,
+   "ac1": 0.1023255314068353,
+   "z": 1.0616607828904105
+  },
+  {
+   "drop_largest": 5,
+   "mean": 124.4125,
+   "ac1": 0.07819736778581442,
+   "z": 0.8308437278946964
+  },
+  {
+   "drop_largest": 6,
+   "mean": 121.0506329113924,
+   "ac1": 0.15894111522094861,
+   "z": 1.5358590163260264
+  }
+ ],
+ "largest_gaps": [
+  [
+   3140,
+   3852,
+   712
+  ],
+  [
+   8934,
+   9596,
+   662
+  ],
+  [
+   1038,
+   1591,
+   553
+  ],
+  [
+   3852,
+   4389,
+   537
+  ],
+  [
+   2740,
+   3140,
+   400
+  ],
+  [
+   1591,
+   1981,
+   390
+  ]
+ ],
+ "adjacent_largest_pairs": 1,
+ "plants": [
+  {
+   "frac": 0.0,
+   "ac1_mean": 0.013876728831772335,
+   "ac1_sd": 0.12083447742336591,
+   "sign_chi2_mean": 0.9994415306835062,
+   "long_long_mean": 19.225
+  },
+  {
+   "frac": 0.25,
+   "ac1_mean": 0.3147868234605511,
+   "ac1_sd": 0.14246090014710341,
+   "sign_chi2_mean": 1.289396334096481,
+   "long_long_mean": 20.05
+  }
+ ],
+ "verdict": "the ordering does not survive without its outliers: the sign test over the corpus's 85 gaps gives chi2 2.33 on 1 df (p 0.1601), long-long pairs 24.0 against 20.3 +- 2.3 shuffled (z +1.60), and dropping the six largest gaps leaves ac1 at 0.159. The lag-1 autocorrelation of +0.38 is carried by a handful of adjacent barren stretches rather than by a property of the process, so K-INST-329's arrangement clause narrows: the corpus departs from the filter in the placement of a few long gaps, not in its doublet dynamics."
+}

@@ -1,0 +1,563 @@
+{
+ "rate": 0.00663836356619066,
+ "doublets": 86,
+ "pages": 57,
+ "voids": [
+  {
+   "from_rune": 1038,
+   "to_rune": 1591,
+   "gap": 553,
+   "from_page": 4,
+   "to_page": 6,
+   "expected_doublets": 3.671015052103435,
+   "p_empty": 0.02545062312242943
+  },
+  {
+   "from_rune": 1591,
+   "to_rune": 1981,
+   "gap": 390,
+   "from_page": 6,
+   "to_page": 8,
+   "expected_doublets": 2.5889617908143574,
+   "p_empty": 0.07509796702528361
+  },
+  {
+   "from_rune": 2740,
+   "to_rune": 3140,
+   "gap": 400,
+   "from_page": 11,
+   "to_page": 12,
+   "expected_doublets": 2.655345426476264,
+   "p_empty": 0.0702745597786294
+  },
+  {
+   "from_rune": 3140,
+   "to_rune": 3852,
+   "gap": 712,
+   "from_page": 12,
+   "to_page": 16,
+   "expected_doublets": 4.72651485912775,
+   "p_empty": 0.008857286201103603
+  },
+  {
+   "from_rune": 3852,
+   "to_rune": 4389,
+   "gap": 537,
+   "from_page": 16,
+   "to_page": 18,
+   "expected_doublets": 3.5648012350443845,
+   "p_empty": 0.02830261049225939
+  },
+  {
+   "from_rune": 4774,
+   "to_rune": 5075,
+   "gap": 301,
+   "from_page": 19,
+   "to_page": 20,
+   "expected_doublets": 1.9981474334233886,
+   "p_empty": 0.1355862332379938
+  },
+  {
+   "from_rune": 6756,
+   "to_rune": 7118,
+   "gap": 362,
+   "from_page": 27,
+   "to_page": 29,
+   "expected_doublets": 2.403087610961019,
+   "p_empty": 0.09043828352037933
+  },
+  {
+   "from_rune": 7569,
+   "to_rune": 7869,
+   "gap": 300,
+   "from_page": 30,
+   "to_page": 32,
+   "expected_doublets": 1.991509069857198,
+   "p_empty": 0.13648929806879032
+  },
+  {
+   "from_rune": 8934,
+   "to_rune": 9596,
+   "gap": 662,
+   "from_page": 36,
+   "to_page": 39,
+   "expected_doublets": 4.394596680818217,
+   "p_empty": 0.012343857836242823
+  },
+  {
+   "from_rune": 9596,
+   "to_rune": 9917,
+   "gap": 321,
+   "from_page": 39,
+   "to_page": 41,
+   "expected_doublets": 2.1309147047472017,
+   "p_empty": 0.11872864251510083
+  },
+  {
+   "from_rune": 10166,
+   "to_rune": 10508,
+   "gap": 342,
+   "from_page": 42,
+   "to_page": 43,
+   "expected_doublets": 2.270320339637206,
+   "p_empty": 0.10327909039706541
+  }
+ ],
+ "empty_pages": [
+  5,
+  7,
+  13,
+  14,
+  15,
+  17,
+  28,
+  31,
+  37,
+  38,
+  40,
+  49,
+  52,
+  55,
+  56
+ ],
+ "rarest_pages": [
+  {
+   "page": 17,
+   "runes": 273,
+   "doublets": 0,
+   "expected": 1.8056348900038595,
+   "p_low": 0.1633835496938797
+  },
+  {
+   "page": 13,
+   "runes": 272,
+   "doublets": 0,
+   "expected": 1.7989965264376688,
+   "p_low": 0.16447539717804113
+  },
+  {
+   "page": 28,
+   "runes": 269,
+   "doublets": 0,
+   "expected": 1.779081435739097,
+   "p_low": 0.16779491410385355
+  },
+  {
+   "page": 31,
+   "runes": 269,
+   "doublets": 0,
+   "expected": 1.779081435739097,
+   "p_low": 0.16779491410385355
+  },
+  {
+   "page": 5,
+   "runes": 263,
+   "doublets": 0,
+   "expected": 1.739251254341953,
+   "p_low": 0.17463628807909112
+  }
+ ],
+ "bonferroni": 8.986095233163383,
+ "per_page": [
+  {
+   "page": 0,
+   "runes": 262,
+   "doublets": 2,
+   "expected": 1.7326128907757623,
+   "p_low": 0.7488282258006957
+  },
+  {
+   "page": 1,
+   "runes": 266,
+   "doublets": 1,
+   "expected": 1.7591663450405248,
+   "p_low": 0.4743304457389734
+  },
+  {
+   "page": 2,
+   "runes": 201,
+   "doublets": 1,
+   "expected": 1.327672713238132,
+   "p_low": 0.6166672656156162
+  },
+  {
+   "page": 3,
+   "runes": 217,
+   "doublets": 3,
+   "expected": 1.4338865302971826,
+   "p_low": 0.9429907401169206
+  },
+  {
+   "page": 4,
+   "runes": 261,
+   "doublets": 2,
+   "expected": 1.7259745272095717,
+   "p_low": 0.7505947971218091
+  },
+  {
+   "page": 5,
+   "runes": 263,
+   "doublets": 0,
+   "expected": 1.739251254341953,
+   "p_low": 0.17463628807909112
+  },
+  {
+   "page": 6,
+   "runes": 196,
+   "doublets": 1,
+   "expected": 1.2944808954071787,
+   "p_low": 0.6284323588834293
+  },
+  {
+   "page": 7,
+   "runes": 208,
+   "doublets": 0,
+   "expected": 1.3741412582014665,
+   "p_low": 0.25190013264973415
+  },
+  {
+   "page": 8,
+   "runes": 255,
+   "doublets": 3,
+   "expected": 1.6861443458124277,
+   "p_low": 0.9095209630411325
+  },
+  {
+   "page": 9,
+   "runes": 268,
+   "doublets": 3,
+   "expected": 1.772443072172906,
+   "p_low": 0.8963242932672941
+  },
+  {
+   "page": 10,
+   "runes": 263,
+   "doublets": 1,
+   "expected": 1.739251254341953,
+   "p_low": 0.4804024581776287
+  },
+  {
+   "page": 11,
+   "runes": 273,
+   "doublets": 1,
+   "expected": 1.8056348900038595,
+   "p_low": 0.4603660653857931
+  },
+  {
+   "page": 12,
+   "runes": 261,
+   "doublets": 1,
+   "expected": 1.7259745272095717,
+   "p_low": 0.48447931497038277
+  },
+  {
+   "page": 13,
+   "runes": 272,
+   "doublets": 0,
+   "expected": 1.7989965264376688,
+   "p_low": 0.16447539717804113
+  },
+  {
+   "page": 14,
+   "runes": 137,
+   "doublets": 0,
+   "expected": 0.9028174450019297,
+   "p_low": 0.40420731029247814
+  },
+  {
+   "page": 15,
+   "runes": 159,
+   "doublets": 0,
+   "expected": 1.0488614434581243,
+   "p_low": 0.34911346695596074
+  },
+  {
+   "page": 16,
+   "runes": 267,
+   "doublets": 1,
+   "expected": 1.7658047086067155,
+   "p_low": 0.4723180323380032
+  },
+  {
+   "page": 17,
+   "runes": 273,
+   "doublets": 0,
+   "expected": 1.8056348900038595,
+   "p_low": 0.1633835496938797
+  },
+  {
+   "page": 18,
+   "runes": 260,
+   "doublets": 1,
+   "expected": 1.7193361636433808,
+   "p_low": 0.4865263571407783
+  },
+  {
+   "page": 19,
+   "runes": 271,
+   "doublets": 5,
+   "expected": 1.7923581628714782,
+   "p_low": 0.9900921688523703
+  },
+  {
+   "page": 20,
+   "runes": 269,
+   "doublets": 1,
+   "expected": 1.779081435739097,
+   "p_low": 0.4683106635999773
+  },
+  {
+   "page": 21,
+   "runes": 273,
+   "doublets": 1,
+   "expected": 1.8056348900038595,
+   "p_low": 0.4603660653857931
+  },
+  {
+   "page": 22,
+   "runes": 131,
+   "doublets": 1,
+   "expected": 0.8629872636047858,
+   "p_low": 0.7861620650337471
+  },
+  {
+   "page": 23,
+   "runes": 213,
+   "doublets": 1,
+   "expected": 1.4073330760324199,
+   "p_low": 0.5888366948799415
+  },
+  {
+   "page": 24,
+   "runes": 270,
+   "doublets": 5,
+   "expected": 1.7857197993052876,
+   "p_low": 0.9902589166330324
+  },
+  {
+   "page": 25,
+   "runes": 273,
+   "doublets": 3,
+   "expected": 1.8056348900038595,
+   "p_low": 0.8910274632348805
+  },
+  {
+   "page": 26,
+   "runes": 265,
+   "doublets": 2,
+   "expected": 1.7525279814743342,
+   "p_low": 0.7435177700876973
+  },
+  {
+   "page": 27,
+   "runes": 234,
+   "doublets": 5,
+   "expected": 1.5467387109224238,
+   "p_low": 0.9950263647120973
+  },
+  {
+   "page": 28,
+   "runes": 269,
+   "doublets": 0,
+   "expected": 1.779081435739097,
+   "p_low": 0.16779491410385355
+  },
+  {
+   "page": 29,
+   "runes": 277,
+   "doublets": 4,
+   "expected": 1.8321883442686222,
+   "p_low": 0.9617623010871508
+  },
+  {
+   "page": 30,
+   "runes": 263,
+   "doublets": 2,
+   "expected": 1.739251254341953,
+   "p_low": 0.7470598307019809
+  },
+  {
+   "page": 31,
+   "runes": 269,
+   "doublets": 0,
+   "expected": 1.779081435739097,
+   "p_low": 0.16779491410385355
+  },
+  {
+   "page": 32,
+   "runes": 121,
+   "doublets": 2,
+   "expected": 0.7966036279428792,
+   "p_low": 0.9536388267808892
+  },
+  {
+   "page": 33,
+   "runes": 214,
+   "doublets": 2,
+   "expected": 1.4139714395986105,
+   "p_low": 0.8305877169320508
+  },
+  {
+   "page": 34,
+   "runes": 261,
+   "doublets": 3,
+   "expected": 1.7259745272095717,
+   "p_low": 0.9035352047674652
+  },
+  {
+   "page": 35,
+   "runes": 271,
+   "doublets": 3,
+   "expected": 1.7923581628714782,
+   "p_low": 0.8931605924033148
+  },
+  {
+   "page": 36,
+   "runes": 238,
+   "doublets": 3,
+   "expected": 1.5732921651871863,
+   "p_low": 0.9254648318458462
+  },
+  {
+   "page": 37,
+   "runes": 228,
+   "doublets": 0,
+   "expected": 1.5069085295252798,
+   "p_low": 0.22048348627474573
+  },
+  {
+   "page": 38,
+   "runes": 228,
+   "doublets": 0,
+   "expected": 1.5069085295252798,
+   "p_low": 0.22048348627474573
+  },
+  {
+   "page": 39,
+   "runes": 240,
+   "doublets": 1,
+   "expected": 1.5865688923195678,
+   "p_low": 0.5286464231286654
+  },
+  {
+   "page": 40,
+   "runes": 231,
+   "doublets": 0,
+   "expected": 1.5268236202238519,
+   "p_low": 0.21612162186151235
+  },
+  {
+   "page": 41,
+   "runes": 273,
+   "doublets": 2,
+   "expected": 1.8056348900038595,
+   "p_low": 0.7292865141664184
+  },
+  {
+   "page": 42,
+   "runes": 272,
+   "doublets": 1,
+   "expected": 1.7989965264376688,
+   "p_low": 0.46234342162682707
+  },
+  {
+   "page": 43,
+   "runes": 274,
+   "doublets": 3,
+   "expected": 1.81227325357005,
+   "p_low": 0.8899537680114233
+  },
+  {
+   "page": 44,
+   "runes": 273,
+   "doublets": 4,
+   "expected": 1.8056348900038595,
+   "p_low": 0.9637159999461596
+  },
+  {
+   "page": 45,
+   "runes": 270,
+   "doublets": 2,
+   "expected": 1.7857197993052876,
+   "p_low": 0.7346341927366039
+  },
+  {
+   "page": 46,
+   "runes": 270,
+   "doublets": 1,
+   "expected": 1.7857197993052876,
+   "p_low": 0.4663157307974558
+  },
+  {
+   "page": 47,
+   "runes": 274,
+   "doublets": 2,
+   "expected": 1.81227325357005,
+   "p_low": 0.7275013224570295
+  },
+  {
+   "page": 48,
+   "runes": 271,
+   "doublets": 1,
+   "expected": 1.7923581628714782,
+   "p_low": 0.4643266467195657
+  },
+  {
+   "page": 49,
+   "runes": 66,
+   "doublets": 0,
+   "expected": 0.4314936318023929,
+   "p_low": 0.6486044607251703
+  },
+  {
+   "page": 50,
+   "runes": 92,
+   "doublets": 1,
+   "expected": 0.60409108452335,
+   "p_low": 0.8771877003351449
+  },
+  {
+   "page": 51,
+   "runes": 263,
+   "doublets": 1,
+   "expected": 1.739251254341953,
+   "p_low": 0.4804024581776287
+  },
+  {
+   "page": 52,
+   "runes": 179,
+   "doublets": 0,
+   "expected": 1.1816287147819375,
+   "p_low": 0.3055725040325607
+  },
+  {
+   "page": 53,
+   "runes": 232,
+   "doublets": 2,
+   "expected": 1.5334619837900425,
+   "p_low": 0.8007975697251363
+  },
+  {
+   "page": 54,
+   "runes": 76,
+   "doublets": 1,
+   "expected": 0.4978772674642995,
+   "p_low": 0.910948045448121
+  },
+  {
+   "page": 55,
+   "runes": 85,
+   "doublets": 0,
+   "expected": 0.5576225395600154,
+   "p_low": 0.5715052426984154
+  },
+  {
+   "page": 56,
+   "runes": 95,
+   "doublets": 0,
+   "expected": 0.624006175221922,
+   "p_low": 0.5346801414975155
+  }
+ ],
+ "verdict": "nothing page-aligned: the rarest page has p 1.6e-01, which over the 55 pages scanned is 8.99 after correction, and the largest void (runes 1038-1591, gap 553) straddles pages 4-6 rather than sitting inside one. So the void is a ciphertext fluctuation and not a page-level property, which retires the last candidate mechanism for the arrangement clause of K-INST-329 and leaves the doublet deficit as a uniform-rate phenomenon."
+}

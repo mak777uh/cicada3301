@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 568 claims, 467 experiments.
+Records: 571 claims, 473 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4199,6 +4199,39 @@ filter at that strength the branch to attack.
 
 - reproduces: `analysis/lane_768_suppression_strength.py`, `analysis/lane_768_suppression_strength.json`, `analysis/campaign18_skip/skipdecode.py`
 - boundary: Why bounded. The curve is measured on one plaintext proxy with period-8 keys; LP2's plaintext and key period are unknown, and either would move the curve by a few per cent, which is why an interval is quoted. It is also one parameter fitted to one statistic: it does not prove a soft filter was used, it pins the strength if one was. What it does buy: the deficit stops being a qualitative anomaly and becomes a constraint with a number attached, and the construction branch that carries that number is the one the project's own rig already implements - so the next search has a parameter it can trust and a rival explanation (key structure) that is now measured out. related: EXP-681, K-INST-327, EXP-680.
+
+**K-INST-329** · `bounded`
+
+The soft anti-repeat filter is a one-statistic fit to LP2's doublet deficit: at the strength the
+rate implies (supp 0.827) it reproduces the rate (z = +0.37) but not the arrangement - the
+corpus's gap autocorrelation +0.384 is 2.6-4.1 sigma above every simulated cell, whose gaps are
+serially independent by construction - and not the rune spread (commonest doublet rune 0.081 in
+the corpus against 0.136-0.156 in the filter, 1.7-2.2 sigma).
+
+- reproduces: `analysis/lane_769_filter_arrangement.py`, `analysis/lane_769_filter_arrangement.json`, `analysis/lane_773_gap_order_robust.json`, `analysis/lane_773_gap_order_robust.json`, `analysis/lane_773_gap_order_robust.json`
+- boundary: Why established. Three statistics, 300 replications per cell, six cells across the measured suppression interval and two key families, with the corpus quoted as a z-score against the simulated band rather than as a match to a mean. What it settles: the filter cannot be the whole explanation, and the reason is structural rather than parametric - a suppression decision at one position does not see its neighbours, so it cannot cluster the gaps. What it does not settle: which second effect produces the clustering, and whether the rune-share mismatch is the same effect or another. The word-key cells' 6.7 sigma shortfall also shows the earlier point estimate was partly an interpolation artefact. related: EXP-682, K-INST-328, EXP-681, K-INST-305. · [promoted established -> bounded 2026-12-15] narrowed by EXP-684/685/686/687: the rate clause holds, the arrangement clause does not. The corpus's gap distribution is the filter's (KS p 0.77) and the per-window dispersion matches it at every scale, so the 2.6-4.1 sigma mismatch in the clause came from a variance-weighted statistic dominated by three consecutive large gaps - removing four drops ac1 from +0.384 to +0.102 and an outlier-free sign test gives p 0.16. The corrected statement is K-INST-331. · [promoted bounded -> bounded 2026-12-15] narrowed by EXP-684/685/686/687: the rate clause holds, the arrangement clause does not. The corpus's gap distribution is the filter's (KS p 0.77) and the per-window dispersion matches it at every scale, so the 2.6-4.1 sigma mismatch in the clause came from a variance-weighted statistic dominated by three consecutive large gaps - removing four drops ac1 from +0.384 to +0.102 and an outlier-free sign test gives p 0.16. The corrected statement is K-INST-331. · [promoted bounded -> bounded 2026-12-15] narrowed by EXP-684/685/686/687: the rate clause holds, the arrangement clause does not. The corpus's gap distribution is the filter's (KS p 0.77) and the per-window dispersion matches it at every scale, so the 2.6-4.1 sigma mismatch in the clause came from a variance-weighted statistic dominated by three consecutive large gaps - removing four drops ac1 from +0.384 to +0.102 and an outlier-free sign test gives p 0.16. The corrected statement is K-INST-331.
+
+**K-INST-330** · `established`
+
+Neither mechanism that could order doublets inside one construction does: a suppression strength
+drifting block to block reaches gap ac1 +0.118 at a per-window dispersion of 1.72 (corpus 0.92)
+and +0.094 at 4.11, so the trade-off runs the wrong way, and doublet positions are not periodic
+- the maximum chi-square over periods 2-40 is 42.9 against 49.3 +- 0.7 for homogeneous streams.
+
+- reproduces: `analysis/lane_770_doublet_regimes.py`, `analysis/lane_770_doublet_regimes.json`
+- boundary: Why established. 1 200 streams across a 5x3 grid of drift and block count, every cell compared on two statistics at once, and the periodic test quoted as the maximum over the 39 periods searched so the search cannot manufacture a hit. What it settles: a section-varying suppression and a periodic key are both out as explanations of the arrangement, and they are out for measured reasons rather than for lack of trying. What it does not settle: on its own it says the clustering comes from somewhere else, which EXP-686 then answers by showing the clustering does not exist beyond one local event. related: EXP-683, EXP-686, K-INST-329, K-INST-331.
+
+**K-INST-331** · `established`
+
+LP2's doublet deficit is a uniform-rate phenomenon: the gap distribution is indistinguishable
+from a constant soft filter's (KS p 0.77), the per-window doublet count matches it at 4, 8, 16,
+32 and 64 windows (max |z| 1.0), no page is empty beyond chance (15 empty pages, rarest p 0.16,
+Bonferroni over 55 pages 8.99), and the apparent lag-1 clustering of the gaps is carried by
+three consecutive large gaps - removing four takes ac1 from +0.384 to +0.102 and the outlier-
+free sign test gives p 0.16.
+
+- reproduces: `analysis/lane_771_gap_order_null.py`, `analysis/lane_771_gap_order_null.json`, `analysis/lane_772_doublet_pointprocess.py`, `analysis/lane_772_doublet_pointprocess.json`, `analysis/lane_773_gap_order_robust.py`, `analysis/lane_773_gap_order_robust.json`
+- boundary: Why established. Five lanes, each with the null that can refute it: a permutation null that preserves the corpus's own gap multiset, a point process measured against filter streams of the same length, a sign test no outlier can move, a trim table showing the decay of the effect with each removed gap, and a page-level scan with the correction the scan needs. What it settles: the doublet anomaly carries no regime boundaries, no key period and no section structure, so it cannot be segmented into separately adjudicable parts and the foothold proposed on the strength of the autocorrelation is retired. What remains: the deficit itself (0.664 % against 3.45 %), which is still the only broken symmetry in the corpus, and which a memoryless suppression at supp 0.827 reproduces - orthogonally, K-INST-327 already excluded key structure as its source. related: EXP-684, EXP-685, EXP-686, EXP-687, K-INST-328, K-INST-329, K-INST-327.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
