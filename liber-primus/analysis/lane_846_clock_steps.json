@@ -1,0 +1,386 @@
+{
+ "window": [
+  1356827461,
+  1357273113
+ ],
+ "seeds": 445653,
+ "families": [
+  "mt",
+  "sha256",
+  "drand48"
+ ],
+ "prefix": 6,
+ "expected_false_survivors_per_combination": 0.000749219111400644,
+ "expected_page_matches_per_seed": 9.246443113147542e-08,
+ "corpus_head": [
+  22,
+  10,
+  14,
+  3,
+  13,
+  8
+ ],
+ "book": [
+  {
+   "family": "mt",
+   "conv": "mod29",
+   "offset": 0,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "mod29",
+   "offset": 1,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "mod29",
+   "offset": 2,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "mod29",
+   "offset": 3,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "1+mod28",
+   "offset": 0,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "1+mod28",
+   "offset": 1,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "1+mod28",
+   "offset": 2,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "1+mod28",
+   "offset": 3,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "-mod29",
+   "offset": 0,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "-mod29",
+   "offset": 1,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "-mod29",
+   "offset": 2,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "-mod29",
+   "offset": 3,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "mod29",
+   "offset": 0,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "mod29",
+   "offset": 1,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "mod29",
+   "offset": 2,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "mod29",
+   "offset": 3,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "1+mod28",
+   "offset": 0,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "1+mod28",
+   "offset": 1,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "1+mod28",
+   "offset": 2,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "1+mod28",
+   "offset": 3,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "-mod29",
+   "offset": 0,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "-mod29",
+   "offset": 1,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "-mod29",
+   "offset": 2,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "-mod29",
+   "offset": 3,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "mod29",
+   "offset": 0,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "mod29",
+   "offset": 1,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "mod29",
+   "offset": 2,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "mod29",
+   "offset": 3,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "1+mod28",
+   "offset": 0,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "1+mod28",
+   "offset": 1,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "1+mod28",
+   "offset": 2,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "1+mod28",
+   "offset": 3,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "-mod29",
+   "offset": 0,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "-mod29",
+   "offset": 1,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "-mod29",
+   "offset": 2,
+   "survivors": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "-mod29",
+   "offset": 3,
+   "survivors": 0,
+   "seeds": []
+  }
+ ],
+ "page": [
+  {
+   "family": "mt",
+   "conv": "mod29",
+   "seeds_with_2plus_pages": 0,
+   "max_pages_hit": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "1+mod28",
+   "seeds_with_2plus_pages": 0,
+   "max_pages_hit": 0,
+   "seeds": []
+  },
+  {
+   "family": "mt",
+   "conv": "-mod29",
+   "seeds_with_2plus_pages": 0,
+   "max_pages_hit": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "mod29",
+   "seeds_with_2plus_pages": 0,
+   "max_pages_hit": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "1+mod28",
+   "seeds_with_2plus_pages": 0,
+   "max_pages_hit": 0,
+   "seeds": []
+  },
+  {
+   "family": "sha256",
+   "conv": "-mod29",
+   "seeds_with_2plus_pages": 0,
+   "max_pages_hit": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "mod29",
+   "seeds_with_2plus_pages": 0,
+   "max_pages_hit": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "1+mod28",
+   "seeds_with_2plus_pages": 0,
+   "max_pages_hit": 0,
+   "seeds": []
+  },
+  {
+   "family": "drand48",
+   "conv": "-mod29",
+   "seeds_with_2plus_pages": 0,
+   "max_pages_hit": 0,
+   "seeds": []
+  }
+ ],
+ "plants": [
+  {
+   "family": "mt",
+   "seed": 1356827595,
+   "head": [
+    2,
+    28,
+    17,
+    18,
+    14,
+    13
+   ],
+   "flagged": 1,
+   "flagged_seed_ok": true
+  },
+  {
+   "family": "sha256",
+   "seed": 1356827595,
+   "head": [
+    0,
+    21,
+    9,
+    20,
+    25,
+    0
+   ],
+   "flagged": 1,
+   "flagged_seed_ok": true
+  },
+  {
+   "family": "drand48",
+   "seed": 1356827595,
+   "head": [
+    24,
+    11,
+    28,
+    5,
+    9,
+    14
+   ],
+   "flagged": 1,
+   "flagged_seed_ok": true
+  }
+ ]
+}

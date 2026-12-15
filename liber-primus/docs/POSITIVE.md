@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 654 claims, 557 experiments.
+Records: 656 claims, 559 experiments.
 
 ## 0. Recorded by experiments
 
@@ -895,6 +895,17 @@ measurement.
 - reproduces: `analysis/lane_795_lag_profile.json`, `analysis/lane_796_doublet_site_split.json`, `docs/ELEPHANT.md`
 - boundary: Why bounded. The two counts are both correct on their own corpus; what is unresolved is which corpus the project means, and nothing in the tree says. What it settles: a ratio quoted from one definition cannot be compared with a z computed on the other, and the difference is large enough to move a conclusion that turns on a factor. What it does not settle: which definition is right - that is a decision about what the 55 pages are, and it belongs to the map, not to a lane. Until it is decided, every statistic should name its corpus in the claim text, which is why K-STAT-30 names its runes. related: K-STAT-21, K-STAT-30, EXP-714.
 
+**K-INST-391** · `established`
+
+The clock window is closed under the chain reading: 445 653 authenticated seconds times three
+families times three mappings times four offsets give 36 combinations and no survivor, where
+0.0007 false survivors per combination were expected; the per-page restart convention matches no
+seed on two pages. The sweep is exact - the planted key is the only seed flagged in each family
+- and it costs seconds rather than the 3.25 h the symbol-reading screen was priced at.
+
+- reproduces: `analysis/lane_846_clock_steps.py`, `analysis/lane_846_clock_steps.json`
+- boundary: The price difference is the finding, not a footnote. P4-CLOCK was the plan's top row at 11.11 units per hour but it was a compute purchase: a symbol keystream has to be decoded through a repair state that drifts by up to 520 cells, and the decoder's plant recovery is 2-4 per cent, so a null across 60 pages is a statistical purchase rather than a measurement (K-INST-366, K-INST-387). Under the chain reading the same space is decided by a comparison whose power is 1, because the steps are observable (K-STAT-53): what costs money is generating values, not testing them, and six values per key are enough to make the null empty. Two conventions were tested rather than assumed - the stream running from the corpus's first rune, and each page restarting it - because the plan named the stream convention as the row's real open question. What this does not close: the same space read as a symbol keystream (still 3.25 h serial, still unrun), a window outside the authenticated timestamps, and mappings beyond the three tested. related: K-STAT-53, K-STAT-55, K-INST-367, K-INST-387, P4-CLOCK.
+
 **K-STAT-39** · `established`
 
 The doublet gap series carries no serial structure once page breaks are handled: of the 85 gaps
@@ -1066,6 +1077,17 @@ against an expected maximum of 2.76 for that many draws of nothing, one over 3.
 
 - reproduces: `analysis/lane_844_step_numbers.py`, `analysis/lane_844_step_numbers.json`
 - boundary: Why this is not a repetition of E42 and E46. Those rows asked whether these integers produce the ciphertext as *symbol* keystreams, and under the chain reading a keystream of integers is a keystream of *steps*, which no symbol screen can represent - so a right integer key would have died in every earlier row without a trace (K-STAT-52, K-STAT-53). This is the first test of these families on the object the chain reading needs, and it carries `lane_843`'s measured power: a keytext-built chain plant is read at 1.0000 while both symbol instruments stay flat. What remains open is the same for every family here: a chain key with drift or with a plaintext dependence is outside a rune-by-rune comparison, and the aperiodic step-autocorrelation sweep covered periods only up to 4 000. related: K-STAT-53, K-STAT-52, K-INST-390, E42, E46.
+
+**K-STAT-55** · `established`
+
+The step stream is iid: under the chain reading the keystream is a one-time pad, and no search
+for structure in it can succeed. Eight 29x29 contingency tests over lags 1..8 reach at most z
+0.40; the adjacent-equal rate is 0.03659 against 1/29 = 0.03448; and the stream does not
+compress against its own shuffles (8197 against 8193, z 0.68). The instruments are not blind: a
+Markov step at 0.25 self-transition gives z 587.0 and a period-37 step stream z 5160.3.
+
+- reproduces: `analysis/lane_845_step_iid.py`, `analysis/lane_845_step_iid.json`
+- boundary: Why this belongs next to K-STAT-51 rather than in a footnote. The corpus's only law is the suppressed repeat - the printed rune avoids the previous printed rune with strength 0.813 and otherwise the stream is uniform - and this lane says the same is true one level down: the steps carry no memory either. Both readings predict it, so it does not choose between them, but it does bound what any screen can be. If the keystream is iid uniform and unknown, the cipher is a one-time pad and the book is unbreakable; the book is a puzzle, so the keystream must be *derivable* rather than merely random - and what remains is to find the derivation, not to detect it. That is why the remaining instruments in P14-CHAIN and P13-KEYSEARCH are comparisons against named families, and why a statistical handle on the key is not on the list: there is none to have. The one thing this does not cover is a keystream that is a permutation of a structured stream - the shuffle destroys order but not the multiset - which is why the comparison screen (K-STAT-53, K-STAT-54) is the instrument that matters and this lane is its bound, not its replacement. related: K-STAT-51, K-STAT-52, K-STAT-53, K-STAT-54.
 
 ## 2. The doublet deficit and what repairs it
 

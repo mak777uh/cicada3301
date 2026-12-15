@@ -163,6 +163,26 @@ What this changes: `P14-CHAIN` drops from 1.5 h to 1 h and its probe is `done` �
 remains is pointing the other family lists at the step stream. What it does not change: the periodic-key exclusion stands (`K-COR-69`,
 `K-INST-367`), because a repeating step is exactly the affine relation those screens already counted.
 
+## 6c. What the step stream being iid implies, and what it let us close (`E65`, `E66`)
+
+Two lanes follow from 6b, and together they are the sharpest statement this audit can make about where the elephant is not.
+
+- **The step stream has no structure of its own** (`K-STAT-55`, `E65`). Eight 29×29 contingency tests over lags 1..8 reach at most
+  z **0.40**; the adjacent-equal rate is 0.03659 against 1/29 = 0.03448; and the stream does not compress against its own shuffles
+  (8197 against 8193, z 0.68). The instruments are not blind — a Markov step at 0.25 self-transition scores z **587**, a period-37
+  step stream z **5160**. So under the chain reading the keystream is a **one-time pad**, and no statistical handle on it can exist.
+- **Which means only a named derivation can break the book**, and the first such space is now closed exactly: the clock window
+  (`K-INST-391`, `E66`). 445 653 authenticated seconds × {MT19937, SHA-256 counter mode, drand48} × three mappings × four offsets =
+  36 combinations, **0 survivors** against 0.0007 expected false ones per combination; the per-page restart convention matches
+  **no seed on two pages**. The sweep costs **seconds**, not the 3.25 h the symbol-reading screen was priced at, because the steps are
+  observable and the comparison's power is 1 — the planted key is the only seed flagged, in every family.
+
+The three-hour purchase became a measurement. That is the recurring lesson of this audit (no. 1, no. 5, no. 8): price an instrument before
+buying compute with it, and prefer the object you can observe over the object you must decode. What the pair does **not** say: that the
+cipher is unbreakable. It says the break cannot come from statistics — it has to come from a derivation, and the derivations left are named
+(seeded generators beyond the clock window, a window outside the authenticated timestamps, mappings this lane did not test, and the filter's
+own repair, which is the one place where ciphertext and plaintext still touch).
+
 ## 7. Audit of the audit
 
 
