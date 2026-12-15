@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 634 claims, 540 experiments.
+Records: 635 claims, 541 experiments.
 
 ## 0. Recorded by experiments
 
@@ -997,6 +997,23 @@ the lags they predict.
 
 - reproduces: `analysis/lane_831_lag_profile.py`, `analysis/lane_831_lag_profile.json`, `analysis/lane_795_lag_profile.py`
 - boundary: The arithmetic of the calibration, because it overturns the obvious reading of the hypothesis: a column-wise read of a W-column grid displaces true neighbours by the row count H = ceil(n/W), so '13 columns' is lag 997 and '997 columns' is lag 13. The plants measure that mapping rather than assuming it (13 columns -> z -11.70 at lag 997; 13 rows -> z -16.49 at lag 13), which is what makes the negatives quantitative: at lag 997 the corpus reads -1.82 where a 13-column layout would read -11.70, and at lag 13 it reads -0.01 where a 13-row layout would read -16.49. The same holds for the key readings: +16.46 and +11.99 at periods 13 and 17 in the plants against -0.01 and +0.33 in the corpus. This closes the 'next' step of both E46 and E47 by measurement instead of by the assumption that the printed order is the only order. What it does not close: a transposition that displaces adjacency without leaving a lag (a spiral, a knight's tour, an arbitrary permutation) needs combinatorial tests rather than a profile; a re-layout applied before the filter is invisible by construction, since the filter then fires on the re-laid adjacency and lag 1 is exactly where that shows; a mixing of three or more positions is outside an affine family; and the profiles are blind beyond lag 3400. Lane 795 is the shorter profile this extends - its lag-1 number, its flat tail to lag 40 and this lane's to 3400 agree, and the corpus here is the canonical 55-page transcription K-STAT-20 counts, not the 13 875-rune master E47 used.
+
+**K-STAT-49** · `established`
+
+The corpus's +0.380 gap autocorrelation should not be quoted as evidence of a modulation
+anywhere. Sixty per cent of it is page structure: holding the corpus's own page counts and
+placing the fires uniformly inside each page already produces +0.2298 (p 0.012), and holding
+only the multiset of counts in shuffled page order +0.0527, against +0.3795 observed and +0.0024
+for Poisson counts. The properly conditioned statistic is unchanged - the 44 within-page gaps
+give +0.0826, z +0.90 against the corpus's own model, which is K-STAT-39's number to four
+decimals - and no mechanism tested here produces the concatenated value: an iid chain gives
+-0.032, an English plaintext under an iid key -0.030, under a period-13 key -0.008, and an
+AR(1)-modulated rate -0.012 at memory 0.7 and +0.034 at 0.999. The fires are uniform in their
+relative position inside the page (KS D 0.0771, z -0.52) and not overdispersed at page-block
+scale once three looks are accounted for (1.43, 2.10, 1.46 over 2, 4 and 8 pages, best z +2.75).
+
+- reproduces: `analysis/lane_832_fire_modulation.py`, `analysis/lane_832_fire_modulation.json`
+- boundary: Why this is not a repetition of E26. E26 settled the direction by finding that 39 of the 85 gaps straddle a page break, and left the size of the artefact as arithmetic ('pages average 235 runes and the mean gap is 151'). This lane measures it with two nested nulls, so the share is a number with a null attached rather than an argument: moving from Poisson counts to the corpus's own counts lifts the null mean from +0.002 to +0.230, which is 60 per cent of the observed value. It also retires a sentence that is still quoted as the reason E06, E20 and E21 agree - that the correlation dies within a few gaps, so it is local clustering. A local modulation cannot move this statistic at all: memory 0.7 gives -0.0119 and 0.99 gives +0.0415, and only memory near 0.995, hundreds of runes long, reaches +0.0244 - far below the observed 0.3795. So the old reconciliation described a shape the statistic does not have, and the three instruments agree for the reason the decomposition gives instead: there is no modulation to see. What is left unexplained is recorded as such: against the fixed-count null the concatenated value still reads z +2.50, and it is not within-page clustering (z +0.90 on E26's statistic, recomputed) nor a page-edge placement effect (KS z -0.52), so the likeliest reading is that the concatenated estimator mixes page-crossing intervals with real gaps in a way no null reproduces exactly. The practical consequence is bookkeeping: quote the within-page version everywhere.
 
 ## 2. The doublet deficit and what repairs it
 

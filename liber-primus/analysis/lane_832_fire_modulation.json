@@ -1,0 +1,225 @@
+{
+ "corpus": {
+  "runes": 12956,
+  "pages": 55,
+  "fires": 86,
+  "ac1_concatenated": 0.3795,
+  "within_page_gaps": 44,
+  "ac1_within_page": 0.0826,
+  "per_page_counts": [
+   2,
+   1,
+   1,
+   3,
+   2,
+   0,
+   1,
+   0,
+   3,
+   3,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   5,
+   1,
+   1,
+   1,
+   1,
+   5,
+   3,
+   2,
+   5,
+   0,
+   4,
+   2,
+   0,
+   2,
+   2,
+   3,
+   3,
+   3,
+   0,
+   0,
+   1,
+   0,
+   2,
+   1,
+   3,
+   4,
+   2,
+   1,
+   2,
+   1,
+   0,
+   1,
+   1,
+   0,
+   2,
+   1
+  ]
+ },
+ "nulls": {
+  "N1_poisson": {
+   "ac1": {
+    "observed": 0.37951630664549374,
+    "null_mean": 0.0024,
+    "null_sd": 0.1035,
+    "z": 3.64,
+    "p": 0.0007
+   },
+   "disp": {
+    "2": {
+     "observed": 1.434,
+     "null_mean": 0.999,
+     "null_sd": 0.271,
+     "z": 1.61,
+     "p": 0.0983
+    },
+    "4": {
+     "observed": 2.102,
+     "null_mean": 0.997,
+     "null_sd": 0.402,
+     "z": 2.75,
+     "p": 0.0113
+    },
+    "8": {
+     "observed": 1.46,
+     "null_mean": 1.016,
+     "null_sd": 0.629,
+     "z": 0.71,
+     "p": 0.4873
+    }
+   }
+  },
+  "N2_fixed": {
+   "ac1": {
+    "observed": 0.37951630664549374,
+    "null_mean": 0.2298,
+    "null_sd": 0.0598,
+    "z": 2.5,
+    "p": 0.0117
+   },
+   "disp": {
+    "2": {
+     "observed": 1.434,
+     "null_mean": 1.434,
+     "null_sd": 0.0,
+     "z": -1.0,
+     "p": 1.0
+    },
+    "4": {
+     "observed": 2.102,
+     "null_mean": 2.102,
+     "null_sd": 0.0,
+     "z": null,
+     "p": 1.0
+    },
+    "8": {
+     "observed": 1.46,
+     "null_mean": 1.46,
+     "null_sd": 0.0,
+     "z": 1.0,
+     "p": 1.0
+    }
+   }
+  },
+  "N3_shuffled": {
+   "ac1": {
+    "observed": 0.37951630664549374,
+    "null_mean": 0.0527,
+    "null_sd": 0.0989,
+    "z": 3.31,
+    "p": 0.002
+   },
+   "disp": {
+    "2": {
+     "observed": 1.434,
+     "null_mean": 1.226,
+     "null_sd": 0.239,
+     "z": 0.87,
+     "p": 0.3833
+    },
+    "4": {
+     "observed": 2.102,
+     "null_mean": 1.236,
+     "null_sd": 0.434,
+     "z": 2.0,
+     "p": 0.0407
+    },
+    "8": {
+     "observed": 1.46,
+     "null_mean": 1.226,
+     "null_sd": 0.729,
+     "z": 0.32,
+     "p": 0.7523
+    }
+   }
+  }
+ },
+ "models": {
+  "M1_iid": {
+   "ac1_produced": -0.032,
+   "sd": 0.1196,
+   "reps": 60
+  },
+  "M2_en_iid": {
+   "ac1_produced": -0.0298,
+   "sd": 0.0925,
+   "reps": 60
+  },
+  "M3_en_p13": {
+   "ac1_produced": -0.0075,
+   "sd": 0.0884,
+   "reps": 60
+  },
+  "M4_rho_0.7": {
+   "ac1_produced": -0.0119,
+   "sd": 0.0959,
+   "reps": 60
+  },
+  "M4_rho_0.95": {
+   "ac1_produced": -0.0012,
+   "sd": 0.1016,
+   "reps": 60
+  },
+  "M4_rho_0.99": {
+   "ac1_produced": 0.0415,
+   "sd": 0.1094,
+   "reps": 60
+  },
+  "M4_rho_0.995": {
+   "ac1_produced": 0.0244,
+   "sd": 0.1074,
+   "reps": 60
+  },
+  "M4_rho_0.999": {
+   "ac1_produced": 0.0344,
+   "sd": 0.1348,
+   "reps": 60
+  }
+ },
+ "seed": 20261217,
+ "rel_position": {
+  "fires": 86,
+  "ks_D": 0.0771,
+  "ks_p_asymptotic": 0.6685,
+  "null_D_mean": 0.092,
+  "null_D_sd": 0.0286,
+  "z": -0.52,
+  "reps": 2000
+ },
+ "decomposition": {
+  "artefact_share_of_ac1": 0.603
+ },
+ "verdict": {
+  "statement": "The number +0.380 should not be quoted as evidence of anything. Decomposed with two nested nulls it is 60 per cent page structure - holding the corpus's own page counts and placing fires uniformly inside each page already gives +0.230 (p 0.012), and holding the counts as a multiset in shuffled order gives +0.053 - so the arithmetic E26 stated is now a measured share. The properly conditioned version is unchanged and is reproduced here: the 44 within-page gaps give ac(1) = +0.0826, exactly K-STAT-39's number. What remains of the concatenated value is not attributable to any mechanism tested: an iid key gives -0.0320, an English plaintext under an iid key -0.0298, under a period-13 key -0.0075, a modulated rate with memory 0.7 -0.0119 and 0.999 +0.0344, and the placement of fires inside their pages is uniform (KS D 0.0771 against a null of 0.0920 +- 0.0286, z -0.52).",
+  "what_it_settles": "It confirms K-STAT-39 by a road that shares no null with it, and it retires the sentence that reconciled E06 with E20 and E21. That sentence said the correlation dies within a few gaps and is therefore local clustering - compatible with no change point and no periodogram line. Measured, a local modulation cannot move ac(1) at all: memory 0.7 gives -0.012, 0.99 gives +0.042, and only memory near 0.995 reaches +0.024, so the reconciliation described a shape this statistic does not have. The scale a slow modulation would need is also closed: the dispersion of fires in blocks of 2, 4 and 8 pages reads 1.43, 2.10 and 1.46 against nulls of 1.00, 1.00 and 1.02, and the best of three looks is z +2.75, which three looks do not sustain. The practical consequence is bookkeeping: the concatenated gap series mixes two kinds of interval and should be replaced by the within-page one everywhere it is quoted.",
+  "caveat": "The negative is at 44 within-page gaps and 86 fires, so it bounds what these instruments can see rather than every possible modulation: an amplitude small against the sampling noise of 44 gaps is not excluded, and the memory sweep covers AR(1) log-normal rates only. One number is left unexplained and is reported as such: against the fixed-count null the concatenated ac(1) still reads z +2.50 (p 0.012), and it is not within-page clustering (E26's statistic, reproduced here at z +0.90) nor a page-edge placement effect (KS z -0.52). The likeliest reading is that the concatenated estimator mixes page-crossing intervals with real gaps in a way no null reproduces exactly, which is the reason to quote the within-page version instead; the alternative - a residue of the artefact's geometry - is not excluded by anything here. The decomposition's share is a difference of null means and inherits both uncertainties: 0.6 with a standard error near 0.2, not a parameter of the artefact."
+ }
+}

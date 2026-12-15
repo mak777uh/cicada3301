@@ -59,6 +59,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E46 | 22 integers the puzzle printed, used as PRNG seeds, as decimal digits and in base 29 | 71 candidates, 0 survive, median death at rune 6; 66 plants reading their own stream at full length | plant-and-recover per generator, plus the 0.43 per cent base rate of uniform random keystreams reaching 64 runes (1 897 of 445 653 in the clock sweep) | statistic | 3301, 509, 503, 845145127, 1033, 761, 167, the years 2012-2014 and their factors, the magic-square orders 5 and 7, or the telephone number, used as a seed, as digits or in base 29; the reading in which the primeness motif is a hidden key of the 'the key is 3301' kind |
 | E47 | first differences, adjacent sums, adjacent products and second differences of the rune values, each on three statistics | difference chi-square 332.34 against a null of 316.3 +- 19.4 (p 0.233); prime count 4471 against 4413 +- 61 (p 0.333); smallest p over twelve tests 0.050 (difference2) | 120 simulated memory-one repair streams refitted to the corpus's own doublet rate (s = 0.7638), not 1/29 | statistic | a prime-valued key advancing over the plaintext in the printed order, and any construction whose integer relations are visible in position; the reading that the difference table's raw chi-square of 332 is structure: it is the d = 0 cell, which is the repeat deficit |
 | E48 | repeat rate P(c_i = c_i+L) x 29 at every lag 1..3400, within pages and over the whole book, plus the maximum over the 812 affine bijections of Z29 at each lag | lag 1 z -17.32; best equality deviation beyond it 3.55 at lag 1684 (p 0.775); best affine excess 5.24 at lag 1790 (p 0.450); 13 columns -> lag 997 reads -1.82 against -11.70 expected; 13 rows -> lag 13 reads -0.01 against -16.49 expected | 40 simulated repair streams at the fitted suppression 0.8067 in the corpus's own page lengths for the equality family, 60 global shuffles for the affine family; both read as a maximum over lags | statistic | any layout of the block at the widths the puzzle prints - 13, 17, 41, 79, 503, 509 columns or rows, 5x5 and 7x7 routes read as lags - which would displace the repeat deficit to the row count and leave it visible; a periodic key at any period 2..3400 over the printed order, in the additive or in any affine form; the reading that the corpus's positional structure could be other than printed adjacency |
+| E49 | ac(1) of the inter-doublet gaps under three nested nulls (Poisson counts, the corpus's own counts, shuffled counts), the within-page version, five generative models, block dispersion at 2/4/8 pages, and the relative position of each fire inside its page | concatenated ac(1) 0.3795 = 60 per cent page structure (fixed-count null +0.2298, shuffled-counts +0.0527, Poisson +0.0024); within-page 0.0826 over 44 gaps (E26's number); best page-block dispersion z +2.75 over three scales; placement KS D 0.0771 (z -0.52) | three nested nulls on one statistic (Poisson page counts; the corpus's own page counts with uniform positions; the same counts in shuffled page order), 3 000 draws each, plus model and permutation nulls | statistic | the +0.380 gap autocorrelation as evidence of a modulation in the ciphertext: 60 per cent of it is page structure and the conditioned value is +0.0826; the reconciliation of E06 with E20 and E21 by 'local clustering': a local modulation cannot move this statistic at all (memory 0.7 gives -0.0119); a modulation at page-block scale: dispersion 1.43 / 2.10 / 1.46 over 2 / 4 / 8 pages, best of three looks z +2.75; a page-edge placement effect: fires are uniform in their relative position inside the page (KS z -0.52) |
 
 ## The surviving families, and which rows bear on each
 
@@ -66,9 +67,9 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48 | 33 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48 | 33 |
-| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48 | 30 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48, E49 | 34 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48, E49 | 34 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48, E49 | 31 |
 | `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47 | 25 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
@@ -99,7 +100,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E23** (statistic): superseded by E26 (K-STAT-39)
 - **E24** (statistic): superseded by E26 (K-STAT-39)
 - **E25** (statistic): superseded by E26 (K-STAT-39)
-- **E26** (statistic): restate what the suppression *is* rather than how it varies: a stochastic keyskip is the only mechanism consistent with one parameter, and its fire rate is what the deficit fixes at 0.807
+- **E26** (statistic): re-derived independently and decomposed in E49: 60 per cent of the concatenated ac(1) is page structure (fixed-count null +0.2298), the within-page value is reproduced at +0.0826, and the 'local clustering' reconciliation is retired as unphysical
 - **E27** (statistic): use the count as the channel: the fire rate 0.807 is a measured parameter of the construction, so a candidate decode can be tested for whether it *could* have produced 86 survivors at that rate before any language model is applied
 - **E28** (instrument): run the repair-aware DP over the priced spaces - the clock key-pages and the MT seed families - with the fire count as the screen, since a candidate that cannot produce ~359 fires at 0.807 is rejected before any language model is consulted
 - **E29** (instrument): lift the one-fire-per-position restriction, then point the screen at the clock key-pages and read what survives
@@ -121,6 +122,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E46** (statistic): answered by E48 (measured, not assumed): the repeat deficit sits at lag 1 and nowhere else up to lag 3400, so a layout at 13/17/41/79/503/509 columns would have shown its displaced deficit and does not
 - **E47** (statistic): answered by E48 (measured, not assumed): the repeat deficit sits at lag 1 and nowhere else up to lag 3400, so a layout at 13/17/41/79/503/509 columns would have shown its displaced deficit and does not
 - **E48** (statistic): with position closed by measurement, the cheapest live question is no longer positional: it is the length prediction E45 leaves open - how many runes the silent band (>= 86 hidden symbols, <= 58 printed nulls) implies per page, against the lengths of the solved pages
+- **E49** (statistic): bookkeeping rather than research: replace every quotation of the concatenated gap ac(1) in docs and claims with the within-page value, so the record stops carrying a number whose null it does not own
 
 ## Rows that are about the instruments, not the cipher
 
@@ -130,5 +132,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 47 observations, 45 claims cited, 13 instruments, 28 experiments exempt with a written reason.
+Rows: 48 observations, 46 claims cited, 13 instruments, 28 experiments exempt with a written reason.
 
