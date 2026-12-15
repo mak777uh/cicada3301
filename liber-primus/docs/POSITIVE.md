@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 604 claims, 505 experiments.
+Records: 605 claims, 506 experiments.
 
 ## 0. Recorded by experiments
 
@@ -879,6 +879,18 @@ measurement.
 
 - reproduces: `analysis/lane_795_lag_profile.json`, `analysis/lane_796_doublet_site_split.json`, `docs/ELEPHANT.md`
 - boundary: Why bounded. The two counts are both correct on their own corpus; what is unresolved is which corpus the project means, and nothing in the tree says. What it settles: a ratio quoted from one definition cannot be compared with a z computed on the other, and the difference is large enough to move a conclusion that turns on a factor. What it does not settle: which definition is right - that is a decision about what the 55 pages are, and it belongs to the map, not to a lane. Until it is decided, every statistic should name its corpus in the claim text, which is why K-STAT-30 names its runes. related: K-STAT-21, K-STAT-30, EXP-714.
+
+**K-STAT-34** · `bounded`
+
+The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the
+best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41
+(z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while
+the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs
+with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a
+structure.
+
+- reproduces: `analysis/lane_800_doublet_changepoints.py`, `analysis/lane_800_doublet_changepoints.json`, `docs/ELEPHANT-MAP.md`
+- boundary: Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that does not need 1500 runes per window, or a segmentation on a different observable than the doublet count. related: EXP-720, K-STAT-21, K-STAT-31, E06 on the elephant map.
 
 ## 2. The doublet deficit and what repairs it
 

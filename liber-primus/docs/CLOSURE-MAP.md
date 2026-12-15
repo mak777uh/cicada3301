@@ -69,4 +69,4 @@ The high-value ones are the families that were cheapest to exclude and would be 
 
 ---
 
-Ledger at generation: **604 claims** (established 370, bounded 138, superseded 56, open 34, unverified 6). Theorems in `lean/lp2/LP2`: **52**, all kernel-checked by `analysis/lane_756_lean_axioms.py`.
+Ledger at generation: **605 claims** (established 370, bounded 139, superseded 56, open 34, unverified 6). Theorems in `lean/lp2/LP2`: **52**, all kernel-checked by `analysis/lane_756_lean_axioms.py`.

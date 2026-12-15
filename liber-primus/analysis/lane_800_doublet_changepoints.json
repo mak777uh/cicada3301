@@ -1,0 +1,39 @@
+{
+ "corpus": {
+  "pages": 55,
+  "runes": 12956,
+  "sites": 12901,
+  "doublets": 86,
+  "rate": 0.006666
+ },
+ "best_split": {
+  "llr": 4.77,
+  "at_site": 4560
+ },
+ "null_constant_rate": {
+  "runs": 200,
+  "q": 0.006666,
+  "max_llr_mean": 4.86,
+  "max_llr_sd": 2.41,
+  "max_llr_p95": 9.01,
+  "max_llr_max": 13.83
+ },
+ "plant": {
+  "runs": 40,
+  "q_first_half": 0.0033,
+  "q_second_half": 0.0133,
+  "planted_split": 6450,
+  "recovered": 38,
+  "recovery_rate": 0.95,
+  "llr_mean": 50.37
+ },
+ "threshold_used": 25.18,
+ "splits_over_threshold": [],
+ "verdict": {
+  "z_of_best_split_vs_null": -0.04,
+  "plant_recovery": 0.95,
+  "splits_count": 0,
+  "splits_by_page": [],
+  "statement": "No regime boundaries are locatable, and the procedure could have found them: the best split in the corpus is 4.77 against a constant-rate null of 4.86 +- 2.41 (z -0.04), while the same procedure recovers a planted 4x rate change at the middle of the book in 95 per cent of 40 plant runs. The drift the gap autocorrelation reports is therefore not a sharp regime structure at this power - it is either a slow modulation below the resolution of 86 events, or a fluctuation of a single rate, and the map should say 'unresolved' rather than 'structured'."
+ }
+}

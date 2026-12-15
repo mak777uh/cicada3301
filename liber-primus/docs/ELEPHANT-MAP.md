@@ -31,6 +31,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E17 | whether a class labelled 'proved' can be required to name a theorem | four classes of type T resolve to four theorems with pinned footprints; the unpinned list went to zero after one re-pin | none: this is a process rule, not a measurement of the corpus | instrument | - |
 | E18 | the doublet rate each live relation reproduces, and what a silent print costs | recorded in the two experiments; the relations reach the corpus's rate only at suppressions in the range the soft repair implies | each relation's own plant | statistic | relations that cannot reach 0.664 per cent at any suppression |
 | E19 | the difference arithmetic on a page whose construction is known | reproduces the known page, so the arithmetic every recent exclusion rests on is calibrated on a solved example | a page solved by other means (the tier-1 target) | instrument | - |
+| E20 | change-point scan on the doublet sites, with a planted 4x rate change as the power control | corpus best split LLR 4.77 against a constant-rate null of 4.86 +- 2.41 (z -0.04), zero boundaries at the null's 95th percentile; plant recovered in 38 of 40 runs (mean LLR 50.4) | 200 memory-one chains at q = 86/12901, cut into the corpus's own page lengths, plus 40 planted chains with a 4x rate change | statistic | any claim that the book segments into doublet-density regimes at page scale or half-book scale; the 'segment the book by doublet density' attack as a foothold |
 
 ## The surviving families, and which rows bear on each
 
@@ -38,10 +39,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18 | 12 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18 | 12 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20 | 13 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20 | 13 |
 | `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18 | 10 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E06, E09, E10, E13, E15 | 8 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E06, E09, E10, E13, E15, E20 | 9 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -51,7 +52,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E03** (statistic): whether the margin is uniform inside every page, which no row has yet asked
 - **E04** (statistic): the same test restricted to pairs that straddle a word break, where a word-level mechanism would have to show up if one existed
 - **E05** (statistic): a window count large enough to resolve the parabola, which needs a statistic that does not need 1500 runes per window
-- **E06** (statistic): segment the book by doublet density with a plant-calibrated change-point test, and see whether the boundaries coincide with anything independent
+- **E06** (statistic): answered in E20: no locatable boundaries at 95 per cent plant power. What remains is a statistic for a slow modulation, not a segmentation
 - **E07** (theorem): the same question for maps that are injective given the prefix (autokey), which has no theorem yet
 - **E08** (theorem): the k-fold induction over subsequences, blocked on the head junction; until it lands the 2.34 per cent is arithmetic on a local bound
 - **E09** (statistic): the same floor for a *stepping* additive print, where the floor becomes a function of the step rate
@@ -65,6 +66,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E17** (instrument): the lemma queue in docs/LEAN-LOOP.md, which now has a target per surviving family
 - **E18** (statistic): a relation that reaches the rate AND has a decoder that reads its own plant - the second half is what EXP-614 says is missing
 - **E19** (instrument): the same control for the doublet arithmetic specifically, since the 86 is what carries the weight
+- **E20** (statistic): a statistic for the drift that does not need 1500 runes per window: the gap sequence's own spectrum, or a segmentation on the candidate pmax stream from the sweep rather than on the doublet count
 
 ## Rows that are about the instruments, not the cipher
 
@@ -74,5 +76,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 19 observations, 16 claims cited, 4 instruments, 28 experiments exempt with a written reason.
+Rows: 20 observations, 17 claims cited, 4 instruments, 28 experiments exempt with a written reason.
 

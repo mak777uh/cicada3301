@@ -4,26 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **604** — bounded 138, established 370, open 34, superseded 56, unverified 6
+claims: **605** — bounded 139, established 370, open 34, superseded 56, unverified 6
 
-experiments: **505**
+experiments: **506**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/probe-log.jsonl (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -405,6 +398,8 @@ Drifted:
   * position: no residue class mod 2..12 carries the survivors (m=5: 18/20/22/15/11, p=0.378; best of the sweep m=11 at p=0.033 uncorrected over 11 tests), and the word-start and distance-from-word-start profiles are at expectation. Symbol: the 86 survivors spread over the 29 runes exactly as random placement by row share does (max 7 vs 7.0 +- 1.1, p=0.635; chi-square p=0.540). Combined with K-COR-20 (not insertion, not an increment, not lexical) and K-EX-17, this is the complete description of the rule available from the ciphertext. Two consequences: it validates the soft-suppression model Campa…
 * **K-STAT-30** — bounded negative: The 86 doublet positions carry only 3 prime positions against 10.2 expected (z = -2.4), and their gaps are prime at exactly the chance rate (21 of 85 against 20.1) -- noted, not claimed, because that z is the expected maximum over the eight prime statistics now tested
   * Recorded because the deficit direction is odd enough to be worth a line and because the number is easy to re-derive. A schedule keyed on primality would have been invisible to K-STAT-23's residue sweep, since the primes are not a residue class mod m -- hence the test. The empirical null (20 000 random position sets of the same size) reproduces the analytic expectation, 10.23 +- 3.00, so the arithmetic is sound; what is not sound is reading a 2.4-sigma minimum of eight correlated statistics as structure. If the doublet positions ever become the object of a real test, this is the number to beat.
+* **K-STAT-34** — bounded negative: The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41 (z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a structure.
+  * Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that do…
 * **K-STR-01** — bounded negative: Word boundaries are preserved by the cipher
   * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
 * **K-STR-02** — bounded negative: The cipher substitutes **position by position inside words**
@@ -862,6 +857,9 @@ Drifted:
 * **K-INST-361** [bounded]: The tree carries two different definitions of the unsolved corpus and statistics do not always say which one they use: 55 pages and 12 956 runes (the one the sweeps and the ledger's round numbers use) and 58 pages and 13 556 runes (the one EXP-297 measured). The same lag-1 statistic reads 86 of 12 901 = 0.193 of expectation on the first and 104 of 13 556 = 0.225 on the second - a 16 per cent difference in the headline ratio, produced by the corpus rather than by the measurement.
   * Why bounded. The two counts are both correct on their own corpus; what is unresolved is which corpus the project means, and nothing in the tree says. What it settles: a ratio quoted from one definition cannot be compared with a z computed on the other, and the difference is large enough to move a conclusion that turns on a factor. What it does not settle: which definition is right - that is a decision about what the 55 pages are, and it belongs to the map, not to a lane. Until it is decided, every statistic should name its corpus in the claim text, which is why K-STAT-30 names its runes. rela…
   * evidence: `analysis/lane_795_lag_profile.json`*, `analysis/lane_796_doublet_site_split.json`*, `docs/ELEPHANT.md`*
+* **K-STAT-34** [bounded]: The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41 (z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a structure.
+  * Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that do…
+  * evidence: `analysis/lane_800_doublet_changepoints.py`*, `analysis/lane_800_doublet_changepoints.json`*, `docs/ELEPHANT-MAP.md`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4408,6 +4406,10 @@ Drifted:
   * method: Planted English plaintext, period-24 stepping key, soft filter at s = 0.807. Enumerated every non-decreasing cumulative step pattern over a crib at a known position, with increments capped at 2 per position, for crib lengths 4 to 12; counted the patterns consistent with the ciphertext and the crib (a) with the key unknown, (b) for the true key, (c) for 20 random keys.
   * result: With the key unknown, 140 337 of 177 147 patterns survive at length 12 (79.2 per cent), so one crib does not identify the stepping. With a candidate key in hand, a random key admits 0 of 177 147 patterns on every one of 20 draws, so the test rejects a wrong key with no observed false positive. The instrument is a verifier, not a finder, and P12's premise - that phase consistency reopens the clock space cheaply - is retired.
   * artifacts: `analysis/lane_799_crib_power.py`
+* **EXP-720-DOUBLET-CHANGEPOINTS** [pass] Does the book have regime boundaries in the doublet rate, and if it does not, is that because there are none or because 86 events cannot see one?
+  * method: Poisson change-point statistic scanned over every split position with a 400-site minimum segment, against 200 simulated constant-rate memory-one chains at q = 86/12901 cut into the corpus's own page lengths; plus 40 planted chains with the rate changed 4x at the middle of the book, to measure the procedure's own power.
+  * result: Corpus best split LLR 4.77 at site 4560, against a null of 4.86 +- 2.41 (95th percentile 9.01): z = -0.04, and binary segmentation at the null's threshold finds zero boundaries. The plant recovers a 4x change in 38 of 40 runs (95 per cent) with mean LLR 50.4, so the scan is not blind.
+  * artifacts: `analysis/lane_800_doublet_changepoints.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
