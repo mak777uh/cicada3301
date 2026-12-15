@@ -1,0 +1,47 @@
+{
+ "plants": [
+  {
+   "variant": "straight",
+   "survived": true,
+   "fires": 372,
+   "score": -31003.0,
+   "died_at": 12956
+  },
+  {
+   "variant": "reversed",
+   "survived": true,
+   "fires": 419,
+   "score": -30998.5,
+   "died_at": 12956
+  },
+  {
+   "variant": "page_reset",
+   "survived": true,
+   "fires": 393,
+   "score": -30999.9,
+   "died_at": 12956
+  },
+  {
+   "variant": "shifted_13",
+   "survived": true,
+   "fires": 359,
+   "score": -30996.1,
+   "died_at": 12956
+  }
+ ],
+ "corpus": {
+  "runes": 13875,
+  "max_drift": 520
+ },
+ "sweep": {
+  "tried": 2838,
+  "survivors": [],
+  "seconds": 47.71,
+  "per_candidate_ms": 16.81
+ },
+ "verdict": {
+  "statement": "Every plant survived, including the page-reset and shifted forms, so a negative here is about the variants and not about the screen. 2838 derived keytext candidates - 87 texts straight, reversed, shifted by each of the 28 offsets, reset at every page, and under two other alphabet maps - were screened in 47.7 s at 16.8 ms each, and 0 survived.",
+  "what_it_settles": "Whether the keytext library is closed as a class or only as a straight read. It is closed as a class under these derivations, at a cost that makes the screen a routine instrument rather than a project.",
+  "caveat": "Derivations covered: reversal, the 28 non-zero offsets, per-page reset, a 1-based map and a reversed alphabet. Not covered: resets at other boundaries, mixing two texts, truncating a text at each word, and any derivation that needs a key the text does not supply. Drift is capped at 520 with at most two fires per position."
+ }
+}

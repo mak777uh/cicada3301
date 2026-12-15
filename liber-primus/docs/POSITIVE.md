@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 619 claims, 521 experiments.
+Records: 620 claims, 522 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4703,6 +4703,17 @@ fires. Cost 0.22 s per candidate, so the whole set in 19 s.
 
 - reproduces: `analysis/lane_816_keytext_repair.py`, `analysis/lane_816_keytext_repair.json`
 - boundary: Why bounded. The rejection is conditional on the mapping (letters a-z to 0..25, the convention the earlier lanes used), on this corpus length, on this repair rate, and on two fires per position with drift capped at 520; another mapping of the same text is a different keystream. What it settles: the earlier keytext negatives are no longer excusable as decoder blindness, since the decoder now represents the doublet law and reads its own plant almost perfectly. What the numbers show structurally: for a wrong keystream almost no fire transition is permitted, so the search collapses to a single path and dies within a handful of runes, while the true keystream needs the DP to find ~360 fires - which is why the screen is cheap and has almost no false positives. Not covered: keystreams derived from the same texts by other mappings, offsets or per-page resets, and any keystream longer than the corpus with structure the letter filter cannot see. related: EXP-728, EXP-729, K-INST-366, K-INST-367.
+
+**K-INST-372** · `bounded`
+
+The keytext library is closed as a class under the derivations tested: none of 2 838 candidates
+- 87 texts read straight, reversed, shifted by each of the 28 non-zero offsets, reset at every
+page, or mapped through a 1-based or reversed alphabet - survives a repair-aware screen against
+the corpus, at 16.8 ms per candidate. Four plants, one per derivation class, read at full length
+with 359 to 419 fires, so the negative is about the candidates and not the screen.
+
+- reproduces: `analysis/lane_817_keytext_variants.py`, `analysis/lane_817_keytext_variants.json`
+- boundary: Why bounded. The derivations are an enumeration of what a text can be turned into without a second key: reversal, offset, page reset, two alphabet maps. Not covered: resets at other boundaries, texts truncated per word, two texts mixed, and any derivation needing material the text does not supply. What it settles: the keytext negatives are now about a decoder that carries the repair and about a class rather than a single reading, and the screen costs a sixtieth of a second, so the instrument is routine. Caveat on the perturbation: at least one of the 28 offsets is not a genuine hypothesis but a truncation, so its rejection is weak evidence - offsets are cheap enough that the distinction is not worth making in the loop, but it should not be read as 28 independent tests. related: EXP-737, K-INST-371, K-INST-366.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

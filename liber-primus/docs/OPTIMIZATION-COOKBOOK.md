@@ -29,6 +29,7 @@ seed. Porting it — or vectorising it, or buying a GPU for it — would have pr
 | OPT-08 | the frame: measure → compose → project → slice → log | both | a sweep can no longer start unmeasured | adopt |
 | OPT-10 | the DP state: drop the coordinates the constraint determines | cpu | 4.692 s/key (drift + last symbol) → 0.870 s/key (drift mod the period only), identical plaintext and score | adopt |
 | OPT-11 | batch independent candidates into one array, advance them together | cpu | 0.870 s/key at K = 1 → 0.02506 s/key at K = 1 024 (34.7×), true key still ranked first | adopt |
+| OPT-12 | compute a search's constraint rows lazily, as the search reaches them | cpu | 220 ms → 16.8 ms per candidate keytext (13.1x): a rejected candidate dies by rune 20 and never needs the other 12 936 rows | adopt |
 
 ## What each answer means in wall time
 

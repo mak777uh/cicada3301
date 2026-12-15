@@ -4,19 +4,27 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **619** — bounded 141, established 376, open 34, superseded 62, unverified 6
+claims: **620** — bounded 142, established 376, open 34, superseded 62, unverified 6
 
-experiments: **521**
+experiments: **522**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-343 — analysis/opt-cookbook.json (changed)
+* K-INST-344 — analysis/opt-cookbook.json (changed)
+* K-INST-344 — docs/OPTIMIZATION-COOKBOOK.md (changed)
+* K-INST-345 — analysis/opt-cookbook.json (changed)
+* K-INST-346 — analysis/opt-cookbook.json (changed)
+* K-INST-367 — analysis/opt-cookbook.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -364,6 +372,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * Bounded because the enumeration covers periods 1 to 4 and no more; period 5 (20.5 million keys, projected 22 minutes from the measured 15 243 keys/s) was still running when this was written. The DP allows at most three fires at a position, which is exact for keys whose longest run of equal adjacent symbols is at most three (K-INST-368) and loose for a key with a longer run. Not covered: longer periods, where the count grows by 29x per step, and non-periodic key material, where the residue reduction does not apply because no phase repeats.
 * **K-INST-371** — bounded negative: None of the 86 candidate keytexts in data/keys is the corpus's keystream under the repair model: each is rejected outright - no letter-valued plaintext path beyond 17 runes - by a drift Viterbi that carries the fire state and reads a plant from the same material at 99.9 per cent with 388 fires. Cost 0.22 s per candidate, so the whole set in 19 s.
   * Why bounded. The rejection is conditional on the mapping (letters a-z to 0..25, the convention the earlier lanes used), on this corpus length, on this repair rate, and on two fires per position with drift capped at 520; another mapping of the same text is a different keystream. What it settles: the earlier keytext negatives are no longer excusable as decoder blindness, since the decoder now represents the doublet law and reads its own plant almost perfectly. What the numbers show structurally: for a wrong keystream almost no fire transition is permitted, so the search collapses to a single pa…
+* **K-INST-372** — bounded negative: The keytext library is closed as a class under the derivations tested: none of 2 838 candidates - 87 texts read straight, reversed, shifted by each of the 28 non-zero offsets, reset at every page, or mapped through a 1-based or reversed alphabet - survives a repair-aware screen against the corpus, at 16.8 ms per candidate. Four plants, one per derivation class, read at full length with 359 to 419 fires, so the negative is about the candidates and not the screen.
+  * Why bounded. The derivations are an enumeration of what a text can be turned into without a second key: reversal, offset, page reset, two alphabet maps. Not covered: resets at other boundaries, texts truncated per word, two texts mixed, and any derivation needing material the text does not supply. What it settles: the keytext negatives are now about a decoder that carries the repair and about a class rather than a single reading, and the screen costs a sixtieth of a second, so the instrument is routine. Caveat on the perturbation: at least one of the 28 offsets is not a genuine hypothesis but…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -2190,6 +2200,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-371** [bounded]: None of the 86 candidate keytexts in data/keys is the corpus's keystream under the repair model: each is rejected outright - no letter-valued plaintext path beyond 17 runes - by a drift Viterbi that carries the fire state and reads a plant from the same material at 99.9 per cent with 388 fires. Cost 0.22 s per candidate, so the whole set in 19 s.
   * Why bounded. The rejection is conditional on the mapping (letters a-z to 0..25, the convention the earlier lanes used), on this corpus length, on this repair rate, and on two fires per position with drift capped at 520; another mapping of the same text is a different keystream. What it settles: the earlier keytext negatives are no longer excusable as decoder blindness, since the decoder now represents the doublet law and reads its own plant almost perfectly. What the numbers show structurally: for a wrong keystream almost no fire transition is permitted, so the search collapses to a single pa…
   * evidence: `analysis/lane_816_keytext_repair.py`*, `analysis/lane_816_keytext_repair.json`*
+* **K-INST-372** [bounded]: The keytext library is closed as a class under the derivations tested: none of 2 838 candidates - 87 texts read straight, reversed, shifted by each of the 28 non-zero offsets, reset at every page, or mapped through a 1-based or reversed alphabet - survives a repair-aware screen against the corpus, at 16.8 ms per candidate. Four plants, one per derivation class, read at full length with 359 to 419 fires, so the negative is about the candidates and not the screen.
+  * Why bounded. The derivations are an enumeration of what a text can be turned into without a second key: reversal, offset, page reset, two alphabet maps. Not covered: resets at other boundaries, texts truncated per word, two texts mixed, and any derivation needing material the text does not supply. What it settles: the keytext negatives are now about a decoder that carries the repair and about a class rather than a single reading, and the screen costs a sixtieth of a second, so the instrument is routine. Caveat on the perturbation: at least one of the 28 offsets is not a genuine hypothesis but…
+  * evidence: `analysis/lane_817_keytext_variants.py`*, `analysis/lane_817_keytext_variants.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4528,6 +4541,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: The drift Viterbi for an arbitrary keystream: state is the drift alone (the printed symbol pins the plaintext), drift capped at 520 against the ~359 fires the deficit implies, at most two fires per position. Plant first: a plant whose keystream is self_reliance.txt, English plaintext, 12 956 runes, s = 0.807. Then every text in data/keys at least as long as the corpus, each with shuffled-order nulls.
   * result: Plant reads 0.999 with 388 fires. All 86 keytexts rejected outright - no letter-valued plaintext path beyond 17 runes, median 17, 0 survivors - at 0.22 s per candidate, 4.5 per second, 19.0 s for the set. Shuffled-order nulls reject identically.
   * artifacts: `analysis/lane_816_keytext_repair.py`
+* **EXP-738-KEYTEXT-VARIANTS** [pass] Is the keytext library closed as a class - derived forms included - or only as a straight read?
+  * method: Lazy drift Viterbi: the constraint row for a position is computed when the search reaches it instead of for all 12 956 positions up front. Four plants, one per derivation class (straight, reversed, per-page reset, offset 13), each enciphered with the same generator the sweep uses. Then 87 texts x (straight, reversed, 28 non-zero offsets, per-page reset, a 1-based map, a reversed alphabet) screened against the corpus.
+  * result: All four plants survive with 359 to 419 fires and scores near -31 000. 2 838 derived candidates screened in 47.7 s at 16.8 ms each, zero survivors. The plant guard also caught a bug in the generator (position counted twice), which is why the first run of the sweep was refused.
+  * artifacts: `analysis/lane_817_keytext_variants.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

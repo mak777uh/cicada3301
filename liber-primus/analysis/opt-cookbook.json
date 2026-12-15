@@ -170,6 +170,24 @@
    ],
    "date": "2026-12-15",
    "speedup": 34.7
+  },
+  {
+   "id": "OPT-12",
+   "lever": "compute a search's constraint rows lazily, as the search reaches them",
+   "device": "cpu",
+   "measured": true,
+   "before": "220 ms per candidate: the constraint matrix for all 12 956 positions built before the search starts",
+   "after": "16.8 ms per candidate (13x), because a rejected candidate dies by rune 20 and never needs the rest",
+   "speedup": 13.1,
+   "unit": "seconds per candidate keytext on a 12 956-rune corpus, numpy on this host",
+   "share_of_task": 1.0,
+   "verdict": "adopt",
+   "why": "The waste was structural rather than arithmetic: the screen rejects in twenty runes, so 99.8 per cent of the precomputed work was thrown away. Anything that dies early should pay only for what it reaches, and a plant per candidate class keeps that honest.",
+   "evidence": [
+    "analysis/lane_817_keytext_variants.py",
+    "analysis/lane_817_keytext_variants.json"
+   ],
+   "date": "2026-12-15"
   }
  ]
 }
