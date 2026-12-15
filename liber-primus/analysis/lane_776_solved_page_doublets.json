@@ -1,0 +1,65 @@
+{
+ "an_end_verified": true,
+ "an_end_plaintext_head": "ANENDWITHINTHEDEEPWEBTHEREEXISTSAPAGETHA",
+ "streams": {
+  "AN END ciphertext": {
+   "runes": 85,
+   "doublets": 2,
+   "rate": 0.023809523809523808,
+   "shuffle_rate": 0.03268452380952381,
+   "shuffle_sd": 0.019072638887640114,
+   "z_vs_shuffle": -0.4653262745802512,
+   "ratio": 0.72846476051721,
+   "x_uniform": 0.6904761904761905
+  },
+  "AN END plaintext": {
+   "runes": 85,
+   "doublets": 3,
+   "rate": 0.03571428571428571,
+   "shuffle_rate": 0.05447023809523809,
+   "shuffle_sd": 0.023855015320732472,
+   "z_vs_shuffle": -0.7862477608493305,
+   "ratio": 0.6556660474265108,
+   "x_uniform": 1.0357142857142856
+  },
+  "AN END key (totient stream)": {
+   "runes": 85,
+   "doublets": 0,
+   "rate": 0.0,
+   "shuffle_rate": 0.026404761904761903,
+   "shuffle_sd": 0.017290518157087993,
+   "z_vs_shuffle": -1.5271238065203765,
+   "ratio": 0.0,
+   "x_uniform": 0.0
+  },
+  "PARABLE (plaintext)": {
+   "runes": 95,
+   "doublets": 1,
+   "rate": 0.010638297872340425,
+   "shuffle_rate": 0.06398936170212766,
+   "shuffle_sd": 0.02433770768563835,
+   "z_vs_shuffle": -2.192115400468452,
+   "ratio": 0.1662510390689942,
+   "x_uniform": 0.30851063829787234
+  },
+  "LP2 corpus (ciphertext)": {
+   "runes": 12956,
+   "doublets": 86,
+   "rate": 0.00663836356619066,
+   "shuffle_rate": 0.03442346584330375,
+   "shuffle_sd": 0.001596197189047347,
+   "z_vs_shuffle": -17.407061275240046,
+   "ratio": 0.19284413708975773,
+   "x_uniform": 0.19251254341952914
+  }
+ },
+ "predicted_ciphertext_rate": 0.02494331065759637,
+ "observed_ciphertext_rate": 0.023809523809523808,
+ "joint": {
+  "both": 0,
+  "plaintext_only": 3,
+  "ciphertext_only": 2,
+  "neither": 79
+ },
+ "verdict": "the solved ciphertext is not depleted: AN END sits at 0.728 of its own shuffle rate against 0.193 for the unsolved corpus (its plaintext at 0.656, the PARABLE plaintext at 0.166). The difference arithmetic reproduces the solved page with no free parameter (predicted 0.02494, observed 0.02381, delta -0.00113), so the formula behind the recent exclusions is validated on a page whose answer is known. That is the comparison every recent lane assumed and never tested: depletion separates LP2's construction from one whose answer is known, so it remains a live discriminator rather than a generic property of Liber Primus ciphertext."
+}

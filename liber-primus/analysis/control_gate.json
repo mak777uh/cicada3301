@@ -1,6 +1,6 @@
 {
- "experiments": 473,
- "negatives": 227,
+ "experiments": 475,
+ "negatives": 228,
  "with_control": 141,
  "without_control": [
   "EXP-209-WORD-STATS",
@@ -88,7 +88,8 @@
   "EXP-680-KEY-DELTA-FLOOR",
   "EXP-682-FILTER-ARRANGEMENT",
   "EXP-683-FILTER-MODULATED",
-  "EXP-687-DOUBLET-VOID-MAP"
+  "EXP-687-DOUBLET-VOID-MAP",
+  "EXP-688-PLAINTEXT-DOUBLET-BASELINE"
  ],
  "single_keyword": [
   "EXP-206-FLAG-DECODE",

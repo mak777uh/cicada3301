@@ -804,5 +804,8 @@ positions periodic in a way a key period would explain?
   → It does not
 - **EXP-687-DOUBLET-VOID-MAP** — Do the doublet voids align with the page structure of the canon?
   → Nothing page-aligned
+- **EXP-688-PLAINTEXT-DOUBLET-BASELINE** — What is the doublet rate of a rune stream known to be plaintext, and what does that make of the corpus's
+deficit?
+  → Ordinary writing is already depleted, and the corpus is depleted further
 
-Total: 227 eliminated or failed.
+Total: 228 eliminated or failed.

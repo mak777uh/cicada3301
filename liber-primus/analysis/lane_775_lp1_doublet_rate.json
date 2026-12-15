@@ -1,0 +1,85 @@
+{
+ "corpus": {
+  "stream": "LP2 corpus",
+  "length": 12956,
+  "doublets": 86,
+  "rate": 0.00663836356619066,
+  "triples": 0,
+  "shuffled_rate": 0.03450135082979545,
+  "shuffled_sd": 0.0016015238474216531,
+  "z_vs_shuffled": -17.397797296907157,
+  "ratio": 0.19240880158401663,
+  "x_uniform": 0.19251254341952914
+ },
+ "rows": [
+  {
+   "stream": "LP1 solved plaintext",
+   "length": 1768,
+   "doublets": 49,
+   "rate": 0.027730616864742503,
+   "triples": 0,
+   "shuffled_rate": 0.060543293718166385,
+   "shuffled_sd": 0.005224974220462146,
+   "z_vs_shuffled": -6.279969138397322,
+   "ratio": 0.45802953823144515,
+   "x_uniform": 0.8041878890775326
+  },
+  {
+   "stream": "C20 tier-1 read",
+   "length": 1859,
+   "doublets": 63,
+   "rate": 0.03390742734122713,
+   "triples": 0,
+   "shuffled_rate": 0.0573721743810549,
+   "shuffled_sd": 0.005578897641877466,
+   "z_vs_shuffled": -4.205982713088671,
+   "ratio": 0.5910082319003729,
+   "x_uniform": 0.9833153928955867
+  },
+  {
+   "stream": "KJV (LP1-length)",
+   "length": 1768,
+   "doublets": 57,
+   "rate": 0.03225806451612903,
+   "triples": 0,
+   "shuffled_rate": 0.07261035653650255,
+   "shuffled_sd": 0.006315926232512528,
+   "z_vs_shuffled": -6.38897455968561,
+   "ratio": 0.4442625825685392,
+   "x_uniform": 0.9354838709677419
+  },
+  {
+   "stream": "KJV (corpus-length)",
+   "length": 12956,
+   "doublets": 339,
+   "rate": 0.026167502894635274,
+   "triples": 1,
+   "shuffled_rate": 0.06470802778849864,
+   "shuffled_sd": 0.002073161693152191,
+   "z_vs_shuffled": -18.59021658617638,
+   "ratio": 0.4043934545519613,
+   "x_uniform": 0.7588575839444229
+  },
+  {
+   "stream": "LP2 corpus",
+   "length": 12956,
+   "doublets": 86,
+   "rate": 0.00663836356619066,
+   "triples": 0,
+   "shuffled_rate": 0.03450135082979545,
+   "shuffled_sd": 0.0016015238474216531,
+   "z_vs_shuffled": -17.397797296907157,
+   "ratio": 0.19240880158401663,
+   "x_uniform": 0.19251254341952914
+  }
+ ],
+ "uniform_rate": 0.034482758620689655,
+ "shuffles": 400,
+ "verdict": "plaintext in runes is already depleted, and the corpus is depleted further. The solved pages' plaintext runs at 0.02773 against 0.06054 for a shuffle of its own symbols (ratio 0.458, z -6.28); the C20 read at 0.03391 (ratio 0.591); real English at 0.02617 (ratio 0.404); the unsolved corpus at 0.00664 (ratio 0.192). Two conclusions, of different kinds. First a correction to how this anomaly has been stated: frequency skew alone puts any real text well above 1/29, and adjacent repeats are already suppressed about twofold in ordinary writing, so the honest baseline for a *ciphertext* remains the uniform 1/29 - which is why the exclusions keyed to it stand - but the corpus is 2.4 times further depleted than the plaintext witness, and that is the figure a claim about text has to quote. Second, the corpus's excess over every plaintext witness is a factor of 2.4 and it is uniform in placement, so the construction removes doublets and language does not explain it. The arithmetic behind that reading is validated on the solved AN END page in lane_776.",
+ "ratios": {
+  "LP1_plaintext": 0.45802953823144515,
+  "C20_read": 0.5910082319003729,
+  "KJV_corpus_length": 0.4043934545519613,
+  "corpus": 0.19240880158401663
+ }
+}

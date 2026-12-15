@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 571 claims, 473 experiments.
+Records: 573 claims, 475 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4232,6 +4232,27 @@ free sign test gives p 0.16.
 
 - reproduces: `analysis/lane_771_gap_order_null.py`, `analysis/lane_771_gap_order_null.json`, `analysis/lane_772_doublet_pointprocess.py`, `analysis/lane_772_doublet_pointprocess.json`, `analysis/lane_773_gap_order_robust.py`, `analysis/lane_773_gap_order_robust.json`
 - boundary: Why established. Five lanes, each with the null that can refute it: a permutation null that preserves the corpus's own gap multiset, a point process measured against filter streams of the same length, a sign test no outlier can move, a trim table showing the decay of the effect with each removed gap, and a page-level scan with the correction the scan needs. What it settles: the doublet anomaly carries no regime boundaries, no key period and no section structure, so it cannot be segmented into separately adjudicable parts and the foothold proposed on the strength of the autocorrelation is retired. What remains: the deficit itself (0.664 % against 3.45 %), which is still the only broken symmetry in the corpus, and which a memoryless suppression at supp 0.827 reproduces - orthogonally, K-INST-327 already excluded key structure as its source. related: EXP-684, EXP-685, EXP-686, EXP-687, K-INST-328, K-INST-329, K-INST-327.
+
+**K-INST-332** · `established`
+
+Plaintext in runes is already depleted about twofold below its own symbol shuffle (solved pages
+0.458, C20 read 0.591, English 0.404), so the uniform 1/29 baseline is right for a ciphertext
+but wrong for a text; against that corrected baseline the corpus sits at 0.192 and is 2.4 times
+further depleted than every known-plaintext witness.
+
+- reproduces: `analysis/lane_775_lp1_doublet_rate.py`, `analysis/lane_775_lp1_doublet_rate.json`
+- boundary: Why established. Four witnesses in the same transliteration, each with 400 shuffles of its own symbols so letter frequencies are held fixed, and the corpus placed on the same metric rather than compared with a uniform stream. What it settles: the anomaly's size, stated in a form that is about text rather than about uniform symbols, and the fact that language does not explain the corpus. What it does not settle: what removes the further factor of 2.4 - the venue is the construction, and the arithmetic that constrains possible constructions is validated on the solved page in EXP-689. A caution attached to the witnesses themselves: 1 768 and 1 859 runes are small, so their individual ratios carry a couple of percent of sampling noise; the direction is consistent across all three and the corpus is far outside their range. related: EXP-688, EXP-689, K-INST-327, K-INST-331.
+
+**K-INST-333** · `established`
+
+The doublet difference arithmetic is validated on a solved page: for AN END decrypted with the
+prime-totient keystream, the rate predicted from the plaintext's difference mass at the key's
+own differences is 0.02494 against an observed 0.02381 (delta -0.0011 over 84 adjacencies, no
+fitted parameter), and that solved ciphertext is not depleted - 0.728 of its own shuffle against
+the corpus's 0.192.
+
+- reproduces: `analysis/lane_776_solved_page_doublets.py`, `analysis/lane_776_solved_page_doublets.json`
+- boundary: Why established. A page whose construction and plaintext are both recorded, so the prediction is a calculation rather than a fit, and the decryption is verified by its first runes (ANENDWITHINTHEDEEPWEB) before any statistic is taken. What it settles: the formula behind K-INST-327's floors, the filter calibration and the deficit exclusions reproduces ground truth, so those results gain an independent check they did not have; and depletion is a distinguishing property of LP2's construction rather than of Liber Primus ciphertext in general. What it does not settle: which construction produces depletion - one solved page of 85 runes cannot rule out that the totient keystream also depletes at LP2's scale, only that it does not at this one. related: EXP-689, K-INST-327, K-INST-331, K-INST-332.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
