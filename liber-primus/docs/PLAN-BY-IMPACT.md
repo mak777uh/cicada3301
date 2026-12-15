@@ -6,7 +6,7 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
-| 1 | `P4-CLOCK` | 0.1 | 30.00 | maybe | measured |
+| 1 | `P4-CLOCK` | 0.3 | 11.11 | maybe | measured |
 | 2 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
 | 3 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
 | 4 | `P6-C17` | 3.0 | 0.33 | no | estimate |
@@ -28,7 +28,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 
 | item | hours | score |
 |---|---|---|
-| `P4-CLOCK` | 0.1 | 30.00 |
+| `P4-CLOCK` | 0.3 | 11.11 |
 | `P11-LEAN` | 0.5 | 4.00 |
 | `P13-KEYSEARCH` | 1.0 | 3.00 |
 | `P10-GPU` | 12.0 | 0.17 |
@@ -67,18 +67,19 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **What it buys.** A named bounded space that has never been read end to end with the current instrument; either a hit or a closure with measured power.
 
-**Cost.** 0.1 h — measured 2026-12-16: the cap-3 screen is 0.150 s per 1 024-key batch, so the whole 1 336 959-key space is 0.0545 h serial and 0.0045 h on twelve threads (EXP-763, K-INST-386) - 3.3 minutes of compute, and the 0.1 h is the family wiring and the modelling decision that the screen cannot make. Worst case if every key were read whole: 942 h, which no sweep pays. Was blocked on an unreadable null and an unpriced screen; both closed (K-INST-366, K-INST-385).
+**Cost.** 0.3 h — measured 2026-12-16: 0.00876 s per keystream at cap 3 on the drift axis, so 1 336 959 keystreams are 3.25 h serial and 0.27 h on twelve threads (EXP-764, K-INST-387). Not the residue screen's minutes: a clock keystream does not repeat, so the state is the drift (521 cells) rather than the drift mod 40 (EXP-763). Worst case if every keystream were read whole: 1286 h. Remaining work is the stream convention - per key against per page - not the compute.
 
 **The probe that decides it** (done). Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min.
 
 **How it gets cheaper.**
-- batch 1 024 keys per solver step: the batch axis is the only axis that matters, and the residue axis is 40 wide
-- roll the residue axis, never pad it: the drift is cyclic mod the period, and padding loses the true key's path
-- cap the fires at three per position, which corpus-length plants require (K-INST-385)
-- stop a batch when its last key dies, so the price is what a sweep pays rather than what a survivor pays
+- batch 256 keystreams per step: the batch axis is what removes the Python overhead
+- pad the drift axis and roll the residue axis - they are different machines, and mixing them up loses the key
+- cap the fires at three per position: 4 triples in 518 240 plant positions mean 0.1 expected at corpus length
+- stop a batch when its last keystream dies, which is position 83 of 12 956 and why the sweep is hours not days
+- generate each family's keystream inside the batch loop rather than materialising 80 million symbols
 - checkpoint per family so the lane can be stopped and resumed
 
-**Evidence it rests on.** `analysis/lane_834_fire_multiplicity.json`, `analysis/lane_835_batch_cap3.json`, `analysis/map-ledger.jsonl`
+**Evidence it rests on.** `analysis/lane_834_fire_multiplicity.json`, `analysis/lane_835_batch_cap3.json`, `analysis/lane_836_drift_cap3.json`, `analysis/map-ledger.jsonl`
 
 ## 2. Poll Lean every cycle and give each surviving construction the lemma it needs
 

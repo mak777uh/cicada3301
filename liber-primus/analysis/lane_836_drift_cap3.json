@@ -1,0 +1,30 @@
+{
+ "cap": 3,
+ "max_drift": 520,
+ "length": 12956,
+ "plant_fires": 377,
+ "gate": {
+  "segment_200_batched_vs_brute_max_abs": 0.0,
+  "segment_200_same_finite_pattern": true,
+  "segment_200_cap2_batched_vs_lane816_max_abs": 0.0
+ },
+ "gate_passes": true,
+ "price": {
+  "batch_keys": 256,
+  "seconds_per_batch": 2.24,
+  "seconds_per_key": 0.00876,
+  "batch_stopped_at_position": 83,
+  "stream_length": 12956,
+  "seconds_one_keystream_read_whole": 3.463,
+  "clock_space_serial_hours": 3.25,
+  "clock_space_hours_on_12_threads": 0.27,
+  "clock_space_serial_hours_if_read_whole": 1286.0
+ },
+ "plant_survives_cap3": true,
+ "plant_survives_cap2": true,
+ "verdict": {
+  "statement": "The clock hypothesis is not the period-one hypothesis and does not inherit its price. With the drift as state, 520 cells wide and growing rather than wrapping, and cap 3, a batch of 256 keystreams over the whole corpus costs 2.24 s - 0.00876 s per keystream - so 1 336 959 of them are 3.2 hours serial and 0.3 on twelve threads, against the 0.0545 hours the residue screen gave. The gates hold: the batched screen equals a hand-written dictionary recurrence (max |difference| 0.0) and lane_816's cap-2 decoder where the caps agree (0.0). Both caps read this plant to the end (cap 3 True, cap 2 True) because it carries no triple fire, which is why the cap question was settled on multiplicity rather than on this plant.",
+  "what_it_settles": "`P4-CLOCK` was priced at minutes by the residue screen and that price does not transfer: the families' keystreams do not repeat, so the state is the drift, thirteen times wider, and the sweep is a 3.2-hour purchase on this host rather than a three-minute one. It is still cheaper than the 1 742 hours the pre-repair screen implied and it is priced rather than blocked, but the honest figure for the clock space is hours, not minutes.",
+  "caveat": "Random keystreams are a proxy for the clock families; a family whose keystream keeps the letter path alive longer costs more, and the whole-stream figure (3.463 s per keystream) bounds that from above. The batch stops when its last member dies (position 83 of 12956), so the per-key figure is an upper bound for a real sweep. The stream priced is the corpus concatenated, the convention `lane_816` and the probe use, not one page per key; a per-page sweep is a different multiplication and is not measured here."
+ }
+}

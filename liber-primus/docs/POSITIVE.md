@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 641 claims, 547 experiments.
+Records: 642 claims, 548 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4961,6 +4961,20 @@ of rolling forbids a fire from residue 39 to 0 and loses the true key its path.
 
 - reproduces: `analysis/lane_835_batch_cap3.py`, `analysis/lane_835_batch_cap3.json`
 - boundary: Why this is the row `P4-CLOCK` needed. Its blocker was never the size of the space, it was that a null read with a blind or unfaithful instrument says nothing; `K-INST-366` gave the readability and `K-INST-385` gave the cap, and this gives the price, which is 3.3 minutes serial rather than 9.3 hours. What the number rests on: a wrong key dies within tens of runes under the hard letter mask - the mask is the screen's own formulation, and the batch price is an upper bound because each batch stops at its last survivor, so the figure cannot be too low through that route. What it does not settle, and this is the honest state of the row: which stream the clock keys are applied to. The probe's convention is one corpus-length stream per key, which is what is priced here; a sweep that applies each key to each unread page separately, or that uses the families' own 900-symbol keystreams with the drift modulo 900 rather than 40, is a different and larger job - 22 times the state width at 900, which is still under a day but is not this measurement. So the queue's remaining work on the clock hypothesis is a modelling decision and a family wiring, not compute. related: K-INST-366, K-INST-367, K-INST-385, EXP-762, EXP-729.
+
+**K-INST-387** · `bounded`
+
+The clock space does not inherit the residue screen's price. A clock family's keystream does not
+repeat, so the DP state is the drift itself - 521 cells in lane 816's convention - rather than
+the drift modulo a period in 40, and at cap 3 the batched screen costs 0.00876 s per keystream:
+1 336 959 keystreams are 3.25 hours serial and 0.27 hours on twelve threads, against the 0.0545
+hours the residue screen gave and the 1 742 hours the pre-repair screen implied. The batch price
+is an upper bound for a real sweep, because a batch runs until its last member dies (position 83
+of 12 956), and the worst case - a keystream read to the last rune - is 3.463 s, which is 1 286
+hours if every key survived.
+
+- reproduces: `analysis/lane_836_drift_cap3.py`, `analysis/lane_836_drift_cap3.json`
+- boundary: Why the two prices differ by sixty times and both are right. The residue screen's 40-cell state exists because the key repeats: a fire at residue 39 lands on residue 0 through the ordinary transition, and lane 835's gate showed that an implementation which forbids that wrap loses the true key entirely. A clock keystream does not repeat, so nothing wraps, the drift is a fire count and only grows, and the state is 521 wide - which is why the same code shape must pad here and roll there, and why a row that quotes one price for 'the repair screen' is quoting a hypothesis rather than an instrument. What this does not settle: the stream the keys are applied to. The price is for the corpus concatenated, the convention the probe and lane 816 use; a sweep that applies each second to each unread page separately is a different multiplication, and the families' own symbol counts per second may be shorter than the 13 476 symbols the concatenation needs, so tiling is part of the model rather than an implementation detail. related: K-INST-352, K-INST-366, K-INST-367, K-INST-371, K-INST-385, K-INST-386, EXP-763.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

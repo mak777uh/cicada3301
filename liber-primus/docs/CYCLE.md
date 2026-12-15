@@ -6,7 +6,7 @@ Three kinds of research, three currencies, one decision. The program that writes
 
 ## The decision
 
-**`P4-CLOCK`** - HARDWARE lane, 30.00 per hour, 0.1 h.
+**`P4-CLOCK`** - HARDWARE lane, 11.11 per hour, 0.3 h.
 
 > Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measur
 
@@ -28,7 +28,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 | row | lane | score | hours | state |
 |---|---|---|---|---|
-| `P4-CLOCK` | HARDWARE | 30.00 | 0.1 | priced |
+| `P4-CLOCK` | HARDWARE | 11.11 | 0.3 | priced |
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | priced |
 | `P13-KEYSEARCH` | UNASSIGNED | 3.00 | 1.0 | priced |
 | `P6-C17` | WEB | 0.33 | 3.0 | probe pending |
@@ -41,5 +41,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 391 established, 145 bounded, 34 open, 65 superseded.
+Ledger at this reading: 391 established, 146 bounded, 34 open, 65 superseded.
 
