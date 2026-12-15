@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 562 claims, 461 experiments.
+Records: 563 claims, 462 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4132,6 +4132,17 @@ key cycle, and the strict-filter walk is the mechanism.
 
 - reproduces: `docs/C20-TIER1-ISSUE.md`, `analysis/c20/tier1_read_full.txt`, `analysis/c20/read_tier1.py`, `analysis/c20/tier1_spec.json`
 - boundary: Why established. The check was run on the maintainer's tree with his script, which is the strongest form of external verification this project can obtain short of replication from scratch, and the digest is committed rather than asserted. Why this is not unlimited: only tier 1 is crossed. Tiers 2 and 3 were not submitted - the word sweep we ran fails its own plant control, so it is a weak null rather than evidence, and filing it would be the failure the upstream doctrine warns against. The phase path is kept in the record as a description with this dated attribution, and the 1 881 against 1 882 serialization question is left open with the maintainer. related: EXP-675, K-INST-265, K-INST-280, K-INST-282.
+
+**K-INST-323** · `established`
+
+This project now caps its own CPU use at four workers (LP2_CPU_BUDGET) with long runs under nice
+-n 10, and analysis/check_cpu_budget.py refuses a launch that would exceed the cap or that
+starts on a machine whose load average is already above ten. The previous twelve-worker setting
+is withdrawn as a default on usability grounds, while the throughput plateau it was derived from
+(0.099 units/s at twelve, 0.100 at fifteen) stands as a measurement.
+
+- reproduces: `analysis/check_cpu_budget.py`, `AGENTS.md`, `analysis/preflight.sh`
+- boundary: Why established. The behaviour is code with three verified cases - allow four, refuse twelve, allow two - and it runs in the preflight as a standing check rather than as advice in a document. What it corrects is a category error this project made twice in one day: a throughput measurement was treated as a permission. What it does not do: it cannot stop a run that is already inside the budget from being heavy, and it deliberately never kills a process, because stopping work is a decision rather than a check. related: EXP-676, docs/DEVICE-MATRIX.md (the same lesson applied per device).
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

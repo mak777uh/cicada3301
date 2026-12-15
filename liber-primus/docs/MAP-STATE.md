@@ -4,19 +4,23 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **562** — bounded 130, established 337, open 34, superseded 55, unverified 6
+claims: **563** — bounded 130, established 338, open 34, superseded 55, unverified 6
 
-experiments: **461**
+experiments: **462**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-294 — analysis/preflight.sh (changed)
+* K-INST-321 — analysis/preflight.sh (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1980,6 +1984,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-322** [established]: C20 tier 1 is externally verified: the maintainer's committed checker, run from a fresh clone on our tier1_read_full.txt, returns 1 881 runes, 19 blocks and the committed whole-text digest 132773a4419afcc8... with FULL MATCH and exit 0, so the reading does not depend on our rune table, serialization or hashing. The adjudication also fixes the boundary this page must respect: the plaintext is certain, the phase path is a description of how it sits against the key cycle, and the strict-filter walk is the mechanism.
   * Why established. The check was run on the maintainer's tree with his script, which is the strongest form of external verification this project can obtain short of replication from scratch, and the digest is committed rather than asserted. Why this is not unlimited: only tier 1 is crossed. Tiers 2 and 3 were not submitted - the word sweep we ran fails its own plant control, so it is a weak null rather than evidence, and filing it would be the failure the upstream doctrine warns against. The phase path is kept in the record as a description with this dated attribution, and the 1 881 against 1 8…
   * evidence: `docs/C20-TIER1-ISSUE.md`*, `analysis/c20/tier1_read_full.txt`*, `analysis/c20/read_tier1.py`*, `analysis/c20/tier1_spec.json`*
+* **K-INST-323** [established]: This project now caps its own CPU use at four workers (LP2_CPU_BUDGET) with long runs under nice -n 10, and analysis/check_cpu_budget.py refuses a launch that would exceed the cap or that starts on a machine whose load average is already above ten. The previous twelve-worker setting is withdrawn as a default on usability grounds, while the throughput plateau it was derived from (0.099 units/s at twelve, 0.100 at fifteen) stands as a measurement.
+  * Why established. The behaviour is code with three verified cases - allow four, refuse twelve, allow two - and it runs in the preflight as a standing check rather than as advice in a document. What it corrects is a category error this project made twice in one day: a throughput measurement was treated as a permission. What it does not do: it cannot stop a run that is already inside the budget from being heavy, and it deliberately never kills a process, because stopping work is a decision rather than a check. related: EXP-676, docs/DEVICE-MATRIX.md (the same lesson applied per device).
+  * evidence: `analysis/check_cpu_budget.py`*, `AGENTS.md`*, `analysis/preflight.sh`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4078,6 +4085,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: The maintainer cloned Dukotah/cicada3301, took analysis/c20/tier1_read_full.txt from our tree as the plaintext input, and ran challenges/c20_mock_book.py --tier 1 against the committed block hashes and the committed whole-text digest. The adjudication text was then read for what it accepts and what it corrects, and the correction was propagated into our own documentation.
   * result: Crossed: 1 881 runes, 19 blocks, sha256 132773a4419afcc850448b8e470537ff837a10b7a666542403642f919a8eecdd, FULL MATCH, exit 0, with the reveal and the credit to this fork announced (second crossing after #39). The correction accepted: the plaintext is certain, the phase path is a description rather than a mechanism, and the strict-filter walk is the mechanism - it permits at most three moves per printed rune and exactly one of the fifty-two walks from the fixed state hashes. Recorded in docs/C20-TIER1-ISSUE.md as a dated constraint; the open question put back to the maintainer is which seriali…
   * artifacts: `docs/C20-TIER1-ISSUE.md`
+* **EXP-676-CPU-BUDGET-GATE** [pass] Can a ceiling on this project's own CPU use be enforced before a launch, rather than discovered when the desktop freezes?
+  * method: The budget is an environment variable with a default of four workers and a load-average ceiling of ten. A gate reads /proc for known heavy scripts of this project, extracts the --nproc each declares, sums them against the budget, compares the machine's load average with the ceiling, and exits non-zero with a printed reason instead of launching. It is run by hand before a sweep and by the preflight as a standing check. It never terminates a process.
+  * result: Three behaviours verified on the day it was written: with nothing of ours running and load 3.76 it allows up to four workers; --nproc 12 is refused with the budget and the remedy named; --nproc 2 is allowed. The twelve-worker setting that the throughput plateau recommended is no longer reachable by accident, which is the point - the plateau measurement stands as a measurement of throughput and is not withdrawn, but it never spoke to whether taking the machine is acceptable.
+  * artifacts: `analysis/check_cpu_budget.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

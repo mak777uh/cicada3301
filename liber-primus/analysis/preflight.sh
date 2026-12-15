@@ -31,6 +31,7 @@ run "citation lint"                    python3 analysis/lint_citations.py
 run "tier 1 reader (hash match)"       python3 analysis/c20/read_tier1.py
 run "documented numbers vs artifacts"  python3 analysis/check_doc_numbers.py
 run "runtime rule still in the tree"   python3 analysis/check_runtime_rule.py
+run "cpu budget respected"             python3 analysis/check_cpu_budget.py
 run "gate scripts import cleanly"      python3 analysis/check_imports.py
 run "inherited rig: solved pages"      python3 tests/validate.py
 run "oracle self-test"                 python3 verify_solution.py --selftest

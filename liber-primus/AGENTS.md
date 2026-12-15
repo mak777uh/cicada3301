@@ -16,6 +16,15 @@ nothing.
   keyword first by 5.1 nats at a hundredth of the cost).
 - Make sweeps resumable: an interrupted run must still be a result.
 
+And the hard limit, which outranks the fifteen-minute budget: **this machine is shared, and it freezes when it is saturated.**
+
+- Never take the whole CPU. On this host `--nproc` is capped at **4** (env `LP2_CPU_BUDGET`, default 4) and every long run goes under
+  `nice -n 10`, so the checks and the person at the keyboard keep their cores.
+- Check before launching: `python3 analysis/check_cpu_budget.py` reads the load average and the `--nproc` of anything already running,
+  and refuses a launch that would exceed the budget.
+- The old ceiling of twelve workers was measured against throughput and it was wrong about the machine's usability: twelve workers on
+  eight physical cores, next to another project's compiler, is what froze the desktop. Throughput is not the only cost.
+
 Measured: 244 candidates/s single-process (21 min a tier) became 1 400/s forked (4 min a tier), same code, same answer.
 
 ## 1. Environment
