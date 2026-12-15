@@ -1,0 +1,34 @@
+{
+ "plant": {
+  "plaintext_runes": 4000,
+  "key_period": 40,
+  "supp": 0.807,
+  "doublets": 31,
+  "doublet_rate": 0.00775,
+  "would_be_doublets_unfiltered": 137.9,
+  "fires": 126,
+  "fires_expected_from_rate": 106.9
+ },
+ "controls": {
+  "no_filter_alignment_free": {
+   "sites": 106,
+   "truth_z": -76.42
+  },
+  "filtered_with_true_alignment": {
+   "sites": 31,
+   "truth_z": 2.54
+  }
+ },
+ "screen": {
+  "sites": 31,
+  "truth_z_analyst_case": -1.47,
+  "null_mean": -107.121,
+  "null_sd": 3.243,
+  "nats_per_site": -0.1539
+ },
+ "power": {
+  "equations_are_correct": false,
+  "false_positives_per_million_at_3sigma": 1349.9,
+  "statement": "The equations themselves do not separate the true key (2.5 sigma with true alignment), so the derivation in ELEPHANT.md section 5 is wrong or the prior is too flat to carry evidence at 86 sites. Do not point this at the corpus."
+ }
+}

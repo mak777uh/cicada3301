@@ -1,0 +1,238 @@
+{
+ "corpus": {
+  "pages": 55,
+  "runes": 12956
+ },
+ "unigram": {
+  "counts": [
+   458,
+   450,
+   455,
+   458,
+   424,
+   443,
+   438,
+   401,
+   414,
+   446,
+   471,
+   450,
+   399,
+   445,
+   458,
+   434,
+   442,
+   445,
+   439,
+   436,
+   460,
+   454,
+   492,
+   439,
+   482,
+   445,
+   448,
+   470,
+   460
+  ],
+  "chi2": 26.36,
+  "df": 28,
+  "p_approx": 0.5534,
+  "min": 399,
+  "max": 492
+ },
+ "bigram": {
+  "off_diagonal_pairs": 12815,
+  "expected_per_cell": 15.78,
+  "chi2_off": 1299.04,
+  "df_off": 811,
+  "collision_sum": 202710,
+  "cells": 812,
+  "diagonal_pairs": 86,
+  "diagonal_expected": 446.7,
+  "off_cell_min": 5,
+  "off_cell_max": 29,
+  "off_cells_zero": 29
+ },
+ "bigram_null": {
+  "iid_mean": 1257.8,
+  "iid_sd": 42.8,
+  "iid_max": 1344.8,
+  "repair_mean": 1263.2,
+  "repair_sd": 36.0,
+  "repair_max": 1323.9
+ },
+ "windows": {
+  "count": 16,
+  "width": 1500,
+  "step": 750,
+  "q_mean": 0.00674,
+  "q_sd": 0.0027,
+  "q_min": 0.00201,
+  "q_max": 0.01139,
+  "r2_mean": 0.03441,
+  "model_mean": 0.03529,
+  "resid_model_mean": -0.00088,
+  "resid_model_sd": 0.00471,
+  "resid_flat_mean": -7e-05,
+  "corr_q_r2": 0.609,
+  "corr_q_model": -0.999,
+  "corr_q_model_vs_r2": -0.589,
+  "resid_model_z": -0.74
+ },
+ "rows": [
+  {
+   "start": 0,
+   "q": 0.00603,
+   "r2": 0.03297,
+   "model": 0.03532,
+   "flat": 0.03448,
+   "resid_model": -0.00235,
+   "resid_flat": -0.00151
+  },
+  {
+   "start": 750,
+   "q": 0.00737,
+   "r2": 0.03634,
+   "model": 0.03524,
+   "flat": 0.03448,
+   "resid_model": 0.00109,
+   "resid_flat": 0.00186
+  },
+  {
+   "start": 1500,
+   "q": 0.00603,
+   "r2": 0.02961,
+   "model": 0.03532,
+   "flat": 0.03448,
+   "resid_model": -0.00571,
+   "resid_flat": -0.00487
+  },
+  {
+   "start": 2250,
+   "q": 0.00268,
+   "r2": 0.03028,
+   "model": 0.03553,
+   "flat": 0.03448,
+   "resid_model": -0.00525,
+   "resid_flat": -0.0042
+  },
+  {
+   "start": 3000,
+   "q": 0.00201,
+   "r2": 0.02826,
+   "model": 0.03557,
+   "flat": 0.03448,
+   "resid_model": -0.00731,
+   "resid_flat": -0.00622
+  },
+  {
+   "start": 3750,
+   "q": 0.00536,
+   "r2": 0.02961,
+   "model": 0.03536,
+   "flat": 0.03448,
+   "resid_model": -0.00575,
+   "resid_flat": -0.00487
+  },
+  {
+   "start": 4500,
+   "q": 0.00938,
+   "r2": 0.03908,
+   "model": 0.03514,
+   "flat": 0.03448,
+   "resid_model": 0.00395,
+   "resid_flat": 0.0046
+  },
+  {
+   "start": 5250,
+   "q": 0.01139,
+   "r2": 0.04441,
+   "model": 0.03504,
+   "flat": 0.03448,
+   "resid_model": 0.00938,
+   "resid_flat": 0.00993
+  },
+  {
+   "start": 6000,
+   "q": 0.01004,
+   "r2": 0.04099,
+   "model": 0.0351,
+   "flat": 0.03448,
+   "resid_model": 0.00589,
+   "resid_flat": 0.00651
+  },
+  {
+   "start": 6750,
+   "q": 0.00804,
+   "r2": 0.03571,
+   "model": 0.03521,
+   "flat": 0.03448,
+   "resid_model": 0.00051,
+   "resid_flat": 0.00123
+  },
+  {
+   "start": 7500,
+   "q": 0.00938,
+   "r2": 0.03302,
+   "model": 0.03514,
+   "flat": 0.03448,
+   "resid_model": -0.00212,
+   "resid_flat": -0.00146
+  },
+  {
+   "start": 8250,
+   "q": 0.00603,
+   "r2": 0.03499,
+   "model": 0.03532,
+   "flat": 0.03448,
+   "resid_model": -0.00033,
+   "resid_flat": 0.00051
+  },
+  {
+   "start": 9000,
+   "q": 0.00268,
+   "r2": 0.03903,
+   "model": 0.03553,
+   "flat": 0.03448,
+   "resid_model": 0.0035,
+   "resid_flat": 0.00455
+  },
+  {
+   "start": 9750,
+   "q": 0.00804,
+   "r2": 0.03634,
+   "model": 0.03521,
+   "flat": 0.03448,
+   "resid_model": 0.00113,
+   "resid_flat": 0.00186
+  },
+  {
+   "start": 10500,
+   "q": 0.0087,
+   "r2": 0.03024,
+   "model": 0.03517,
+   "flat": 0.03448,
+   "resid_model": -0.00493,
+   "resid_flat": -0.00424
+  },
+  {
+   "start": 11250,
+   "q": 0.00469,
+   "r2": 0.02965,
+   "model": 0.0354,
+   "flat": 0.03448,
+   "resid_model": -0.00575,
+   "resid_flat": -0.00483
+  }
+ ],
+ "verdict": {
+  "marginal_uniform": true,
+  "bigram_chi2": 1299.04,
+  "bigram_chi2_z_vs_iid": 0.96,
+  "bigram_chi2_z_vs_memory_one": 1.0,
+  "transitions_uniform_beyond_the_model": true,
+  "memory_one_parabola_fits": true,
+  "statement": "the printed stream is a memory-one process with a uniform marginal: one suppressed self-transition and nothing else at the level of symbol equality, and no bigram structure beyond what that model produces. Every statistic at distance >= 2 is noise by construction, and the only parameter that varies along the book is a single scalar rather than a structure"
+ }
+}

@@ -4,25 +4,33 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **597** — bounded 136, established 366, open 34, superseded 55, unverified 6
+claims: **601** — bounded 138, established 368, open 34, superseded 55, unverified 6
 
-experiments: **499**
+experiments: **503**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 12 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-294 — analysis/preflight.sh (changed)
+* K-INST-312 — docs/SCRIPTS.md (changed)
+* K-INST-321 — analysis/preflight.sh (changed)
+* K-INST-323 — analysis/preflight.sh (changed)
+* K-INST-342 — analysis/preflight.sh (changed)
+* K-INST-353 — analysis/lane_791_closure_map.json (changed)
+* K-INST-353 — docs/CLOSURE-MAP.md (changed)
+* K-INST-354 — analysis/lane_791_closure_map.json (changed)
+* K-INST-354 — docs/CLOSURE-MAP.md (changed)
+* K-INST-358 — docs/ELEPHANT.md (changed)
+* K-INST-359 — docs/ELEPHANT.md (changed)
+* K-INST-360 — docs/ELEPHANT.md (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -358,6 +366,10 @@ Drifted:
   * Why bounded. The count is mechanical - claims whose text names a keystream and does not mention a repair - so it is a population, not a verdict: each of the 66 needs its own decision, and some are unaffected because their exclusion never rested on pointwise alignment. What it settles: the map has an open column, and the reopened block is large enough to matter for the schedule. What it does not settle: which of the 66 actually lose their force. That is a per-claim reading job, and its cheapest form is a pre-registered re-scan of the families that are cheap to re-run, priced before they start.…
 * **K-INST-357** — bounded negative: Any construction that reaches the corpus's 86 adjacent repeats from an English plaintext by destroying repeats has to touch at least 152 positions (1.17 per cent of 12 956) if English carries 389, and at least 167 (1.29 per cent) if it carries 420 - because one destroyed position removes at most two, which is a theorem, and the English counts are measured on two texts in this tree.
   * Why bounded rather than established: the d-fold statement (d deletions move the count by at most 2d) is argued from the local bound and is not yet proved by induction over subsequences, so a construction that deletes with structure - runs, blocks, a threshold rather than isolated positions - is not yet covered by the theorem, only by the arithmetic. What it settles: a number a V-DELETE or V-SILENT fit has to respect, which is testable against the plants this project already runs, and which no sweep can produce. What it does not settle: whether the answer is a deletion at all - the bound const…
+* **K-INST-360** — bounded negative: A pad of period L whose key advances on a fired suppression is a stepping wheel, not a periodic-key cipher with noise: the key index at position i is i plus the number of fires before i, so the phase drifts with the fire count. Periodic-key negatives that assume one key advance per printed position therefore do not cover the stepping family, and the clock space is priced at 1 742 hours as if they did.
+  * Why bounded. The reframing is an argument from the object in K-STAT-21 and the cipher definition, and it has not been measured: no plant yet shows that a phase-consistency test recovers a stepping key above chance. What it settles: the shape of the space the existing periodic negatives leave open, and the reason a sweep over 29^L key symbols is the wrong instrument for it - the constraint problem is over phases and step counts, which is small. What it does not settle: the power of that test, or whether the fires are frequent enough (about 359 in 12 901 positions) to make phases separately obs…
+* **K-INST-361** — bounded negative: The tree carries two different definitions of the unsolved corpus and statistics do not always say which one they use: 55 pages and 12 956 runes (the one the sweeps and the ledger's round numbers use) and 58 pages and 13 556 runes (the one EXP-297 measured). The same lag-1 statistic reads 86 of 12 901 = 0.193 of expectation on the first and 104 of 13 556 = 0.225 on the second - a 16 per cent difference in the headline ratio, produced by the corpus rather than by the measurement.
+  * Why bounded. The two counts are both correct on their own corpus; what is unresolved is which corpus the project means, and nothing in the tree says. What it settles: a ratio quoted from one definition cannot be compared with a z computed on the other, and the difference is large enough to move a conclusion that turns on a factor. What it does not settle: which definition is right - that is a decision about what the 55 pages are, and it belongs to the map, not to a lane. Until it is decided, every statistic should name its corpus in the claim text, which is why K-STAT-30 names its runes. rela…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -843,6 +855,18 @@ Drifted:
 * **K-STAT-26** [established]: Repeated whole words do not exceed a within-word shuffle null at any minimum length
   * recomputed: 260 repeats at minlen 1, 175 at 2, 20 at 3 and 0 at 4, against null means 267.9 / 184.3 / 17.0 / 0.5 and 95th percentiles 284.1 / 201.1 / 27.0 / 2.0, the null shuffling runes inside each word so lengths and the monogram are preserved. The map's older figures (488 / 197 / 16 / 0) differ because the segmentation behind them did; the conclusion is unchanged in both. A codebook or repeated-passage construction would have to beat these nulls, and does not
   * evidence: `analysis/audit_pass2.json`*
+
+### 2. Statistics of the corpus and what they exclude
+
+* **K-INST-358** [established]: The doublet deficit is a property of the stream and not of the word: inside words 60 of 9 640 pairs are repeats (0.622 per cent, a factor 5.54 below uniform) and across word breaks 26 of 3 261 (0.797 per cent, a factor 4.32); the two proportions differ by 1.06 sigma, so no mechanism has to see spaces to explain the deficit.
+  * Why established. Exhaustive counts on the canonical 55 pages, 12 956 runes, and a two-proportion test. The naive comparison of the two z scores gives 6.9 and is not a test - it double-counts the shared 1/29 baseline, and the first version of this lane made exactly that mistake before being corrected in the same run. What it settles: word-level explanations are not needed, which removes a family of codebook and word-substitution readings from the surviving set. What it does not settle: whether a word-level mechanism is excluded *given* a stream-level one that mimics it - nothing here can see t…
+  * evidence: `analysis/lane_796_doublet_site_split.py`*, `analysis/lane_796_doublet_site_split.json`*, `docs/ELEPHANT.md`*
+* **K-INST-360** [bounded]: A pad of period L whose key advances on a fired suppression is a stepping wheel, not a periodic-key cipher with noise: the key index at position i is i plus the number of fires before i, so the phase drifts with the fire count. Periodic-key negatives that assume one key advance per printed position therefore do not cover the stepping family, and the clock space is priced at 1 742 hours as if they did.
+  * Why bounded. The reframing is an argument from the object in K-STAT-21 and the cipher definition, and it has not been measured: no plant yet shows that a phase-consistency test recovers a stepping key above chance. What it settles: the shape of the space the existing periodic negatives leave open, and the reason a sweep over 29^L key symbols is the wrong instrument for it - the constraint problem is over phases and step counts, which is small. What it does not settle: the power of that test, or whether the fires are frequent enough (about 359 in 12 901 positions) to make phases separately obs…
+  * evidence: `analysis/lane_798_repair_screen.py`*, `docs/ELEPHANT.md`*, `lean/lp2/LP2/Periodic.lean`*
+* **K-INST-361** [bounded]: The tree carries two different definitions of the unsolved corpus and statistics do not always say which one they use: 55 pages and 12 956 runes (the one the sweeps and the ledger's round numbers use) and 58 pages and 13 556 runes (the one EXP-297 measured). The same lag-1 statistic reads 86 of 12 901 = 0.193 of expectation on the first and 104 of 13 556 = 0.225 on the second - a 16 per cent difference in the headline ratio, produced by the corpus rather than by the measurement.
+  * Why bounded. The two counts are both correct on their own corpus; what is unresolved is which corpus the project means, and nothing in the tree says. What it settles: a ratio quoted from one definition cannot be compared with a z computed on the other, and the difference is large enough to move a conclusion that turns on a factor. What it does not settle: which definition is right - that is a decision about what the 55 pages are, and it belongs to the map, not to a lane. Until it is decided, every statistic should name its corpus in the claim text, which is why K-STAT-30 names its runes. rela…
+  * evidence: `analysis/lane_795_lag_profile.json`*, `analysis/lane_796_doublet_site_split.json`*, `docs/ELEPHANT.md`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -2103,6 +2127,9 @@ Drifted:
 * **K-INST-357** [bounded]: Any construction that reaches the corpus's 86 adjacent repeats from an English plaintext by destroying repeats has to touch at least 152 positions (1.17 per cent of 12 956) if English carries 389, and at least 167 (1.29 per cent) if it carries 420 - because one destroyed position removes at most two, which is a theorem, and the English counts are measured on two texts in this tree.
   * Why bounded rather than established: the d-fold statement (d deletions move the count by at most 2d) is argued from the local bound and is not yet proved by induction over subsequences, so a construction that deletes with structure - runs, blocks, a threshold rather than isolated positions - is not yet covered by the theorem, only by the arithmetic. What it settles: a number a V-DELETE or V-SILENT fit has to respect, which is testable against the plants this project already runs, and which no sweep can produce. What it does not settle: whether the answer is a deletion at all - the bound const…
   * evidence: `lean/lp2/LP2/Deletion.lean`*, `analysis/lane_792_english_doublets.json`*, `docs/LEAN-LOOP.md`*
+* **K-INST-359** [established]: The relation a surviving doublet implies, p_i - p_(i-1) = k_(a(i-1)) - k_(a(i)), is vacuous as a screen: it holds at every position by the definition of an additive print, so evaluating it at the 86 doublet sites adds no information about the plaintext. On a plant with a period-40 key the true key scores -76.4 sigma below random keys when the alignment is free and +2.5 sigma when the true key-index trace is supplied, i.e. the statistic measures the key's own difference pattern rather than the plaintext.
+  * Why established. It is a plant with a known answer, three controls in the same lane, and the mechanism of the failure is stated: at a doublet the implied difference is fixed by the key, which is why the truth scores worse than random on an unfiltered plant. What it settles: an instrument that looked exact and cheap has no power, and the repair leaves no per-site exact trace usable against an unknown plaintext. What it does not settle: whether some other function of the same sites has power - this tests one statistic, not the site set. Recorded rather than deleted so the next reader does not r…
+  * evidence: `analysis/lane_798_repair_screen.py`*, `analysis/lane_798_repair_screen.json`*, `docs/ELEPHANT.md`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4353,6 +4380,22 @@ Drifted:
   * method: Wrote analysis/lane_794_lean_loop.py: it resolves every excluded class the closure map labels T to a theorem that exists in the tree and has a pinned footprint, refuses otherwise, computes the constraints that follow from a theorem plus a measurement instead of restating them, and lists the lemma each surviving class still needs. It generates docs/LEAN-LOOP.md and is a preflight section, so the page cannot drift from the tree.
   * result: Four T-classes resolve to four theorems with pinned footprints (two kernel-only plus propext, one native_decide and labelled as such). The derived table carries the substitution factor and the deletion incidence without either being typed by hand. The unproved carriers list is empty; the unpinned-footprint list went from one entry to none once lane 756 re-pinned. Lean is now a loop with a contract rather than a directory with theorems in it.
   * artifacts: `analysis/lane_794_lean_loop.py`
+* **EXP-714-LAG-PROFILE** [pass] At which lags does the corpus repeat itself more or less often than a uniform 29-ary stream, not just at lag one?
+  * method: Counted adjacent equal symbols at every lag from 1 to 40, inside pages only, and compared each lag against 200 iid simulations of the same page lengths and against 40 simulations of the soft repair at the strength the deficit implies (s=0.807).
+  * result: Lag 1 is 86/12 901 = 0.667 per cent, z = -16.2 against iid and -0.32 against the repair null. Lags 2 to 40 average 3.4371 per cent against an iid 3.4481 per cent, 41 per cent of them above the null, max |z| 2.89, none beyond 3 sigma. One spike and a flat tail: a local repair on an iid base, not a window and not a deletion.
+  * artifacts: `analysis/lane_795_lag_profile.py`
+* **EXP-715-SITE-SPLIT** [pass] Is the doublet deficit a property of the stream, or of the word - do the pairs inside words behave like the pairs that span a space?
+  * method: Split every adjacent pair of the 12 956 runes into the 9 640 inside words and the 3 261 that span a word break, compared each with 1/29, and compared the two proportions with a two-proportion test rather than by subtracting their z scores.
+  * result: Inside words 60/9 640 = 0.622 per cent (z = -15.2, a factor 5.54 below uniform); across breaks 26/3 261 = 0.797 per cent (z = -8.3, factor 4.32); two-proportion z = -1.06. The deficit does not know where the spaces are, so it is not a word-level effect. The naive difference of the two z scores is 6.9 and is not a test at all.
+  * artifacts: `analysis/lane_796_doublet_site_split.py`
+* **EXP-716-MEMORY-ONE** [pass] Is the printed stream a memory-one object - uniform margin, uniform transitions apart from the self-transition, nothing at distance two - and could one model produce every statistic measured so far?
+  * method: Chi-square on the 29-bin unigram table; chi-square on the 812 off-diagonal bigram cells against 40 iid and 40 repair simulations rather than against a theoretical p (the cells are a multinomial draw, not a structure); and a windowed test of the memory-one prediction R(2) = q^2 + (1-q)^2/28 in 16 overlapping 1 500-rune windows.
+  * result: Unigram chi-square 26.36 on 28 df (p 0.55, bins 399-492 against 446.8 expected). Bigram chi-square 1 299 against a null of 1 257.8 +- 42.8 iid and 1 263.2 +- 36.0 repair: z = +0.96 and +1.00, flat. Windowed parabola residual +-0.74 sigma. A first-order chain with q = 0.00667 predicts every measured statistic: the corpus is indistinguishable from an iid uniform 29-ary stream whose adjacent equalities are suppressed by a factor 5.17.
+  * artifacts: `analysis/lane_797_memory_one.py`
+* **EXP-717-REPAIR-SCREEN-PLANT** [pass] Does the relation a surviving doublet implies - p_i - p_(i-1) = k_(j-1) - k_j - identify the key, or is it vacuous?
+  * method: Built the plant: 4 000 runes of English, a key of period 40, the soft filter at s = 0.807. Scored the implied plaintext difference at every doublet site against an English difference prior, for the true key and for 400 random keys, three ways: no filter, filtered with the true key-index trace supplied, and the analyst's case with the alignment assumed one index per position.
+  * result: No filter, alignment free: the truth scores -76.4 sigma below random keys, because at a doublet site the implied difference is fixed by the key's own difference pattern and not by the plaintext. Filtered with the true alignment: +2.5 sigma, still short of 3. Analyst's case: -1.5 sigma. The relation holds at every position by definition of the cipher, so stating it at the 86 doublets adds no information: the screen was never measuring the plaintext.
+  * artifacts: `analysis/lane_798_repair_screen.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 597 claims, 499 experiments.
+Records: 601 claims, 503 experiments.
 
 ## 0. Recorded by experiments
 
@@ -844,6 +844,41 @@ Repeated whole words do not exceed a within-word shuffle null at any minimum len
 
 - reproduces: `analysis/audit_pass2.json`
 - boundary: recomputed: 260 repeats at minlen 1, 175 at 2, 20 at 3 and 0 at 4, against null means 267.9 / 184.3 / 17.0 / 0.5 and 95th percentiles 284.1 / 201.1 / 27.0 / 2.0, the null shuffling runes inside each word so lengths and the monogram are preserved. The map's older figures (488 / 197 / 16 / 0) differ because the segmentation behind them did; the conclusion is unchanged in both. A codebook or repeated-passage construction would have to beat these nulls, and does not
+
+## 2. Statistics of the corpus and what they exclude
+
+**K-INST-358** · `established`
+
+The doublet deficit is a property of the stream and not of the word: inside words 60 of 9 640
+pairs are repeats (0.622 per cent, a factor 5.54 below uniform) and across word breaks 26 of 3
+261 (0.797 per cent, a factor 4.32); the two proportions differ by 1.06 sigma, so no mechanism
+has to see spaces to explain the deficit.
+
+- reproduces: `analysis/lane_796_doublet_site_split.py`, `analysis/lane_796_doublet_site_split.json`, `docs/ELEPHANT.md`
+- boundary: Why established. Exhaustive counts on the canonical 55 pages, 12 956 runes, and a two- proportion test. The naive comparison of the two z scores gives 6.9 and is not a test - it double-counts the shared 1/29 baseline, and the first version of this lane made exactly that mistake before being corrected in the same run. What it settles: word-level explanations are not needed, which removes a family of codebook and word-substitution readings from the surviving set. What it does not settle: whether a word-level mechanism is excluded *given* a stream-level one that mimics it - nothing here can see that. related: EXP-715, K-STAT-21, K-INST-353.
+
+**K-INST-360** · `bounded`
+
+A pad of period L whose key advances on a fired suppression is a stepping wheel, not a periodic-
+key cipher with noise: the key index at position i is i plus the number of fires before i, so
+the phase drifts with the fire count. Periodic-key negatives that assume one key advance per
+printed position therefore do not cover the stepping family, and the clock space is priced at 1
+742 hours as if they did.
+
+- reproduces: `analysis/lane_798_repair_screen.py`, `docs/ELEPHANT.md`, `lean/lp2/LP2/Periodic.lean`
+- boundary: Why bounded. The reframing is an argument from the object in K-STAT-21 and the cipher definition, and it has not been measured: no plant yet shows that a phase-consistency test recovers a stepping key above chance. What it settles: the shape of the space the existing periodic negatives leave open, and the reason a sweep over 29^L key symbols is the wrong instrument for it - the constraint problem is over phases and step counts, which is small. What it does not settle: the power of that test, or whether the fires are frequent enough (about 359 in 12 901 positions) to make phases separately observable. related: EXP-717, K-STAT-21, K-INST-352, cycleSymbol_period.
+
+**K-INST-361** · `bounded`
+
+The tree carries two different definitions of the unsolved corpus and statistics do not always
+say which one they use: 55 pages and 12 956 runes (the one the sweeps and the ledger's round
+numbers use) and 58 pages and 13 556 runes (the one EXP-297 measured). The same lag-1 statistic
+reads 86 of 12 901 = 0.193 of expectation on the first and 104 of 13 556 = 0.225 on the second -
+a 16 per cent difference in the headline ratio, produced by the corpus rather than by the
+measurement.
+
+- reproduces: `analysis/lane_795_lag_profile.json`, `analysis/lane_796_doublet_site_split.json`, `docs/ELEPHANT.md`
+- boundary: Why bounded. The two counts are both correct on their own corpus; what is unresolved is which corpus the project means, and nothing in the tree says. What it settles: a ratio quoted from one definition cannot be compared with a z computed on the other, and the difference is large enough to move a conclusion that turns on a factor. What it does not settle: which definition is right - that is a decision about what the 55 pages are, and it belongs to the map, not to a lane. Until it is decided, every statistic should name its corpus in the claim text, which is why K-STAT-30 names its runes. related: K-STAT-21, K-STAT-30, EXP-714.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -4527,6 +4562,18 @@ this tree.
 
 - reproduces: `lean/lp2/LP2/Deletion.lean`, `analysis/lane_792_english_doublets.json`, `docs/LEAN-LOOP.md`
 - boundary: Why bounded rather than established: the d-fold statement (d deletions move the count by at most 2d) is argued from the local bound and is not yet proved by induction over subsequences, so a construction that deletes with structure - runs, blocks, a threshold rather than isolated positions - is not yet covered by the theorem, only by the arithmetic. What it settles: a number a V-DELETE or V-SILENT fit has to respect, which is testable against the plants this project already runs, and which no sweep can produce. What it does not settle: whether the answer is a deletion at all - the bound constrains the family it applies to and says nothing about filters that act before the print. related: EXP-712, K-INST-356, K-INST-355, K-INST-353.
+
+**K-INST-359** · `established`
+
+The relation a surviving doublet implies, p_i - p_(i-1) = k_(a(i-1)) - k_(a(i)), is vacuous as a
+screen: it holds at every position by the definition of an additive print, so evaluating it at
+the 86 doublet sites adds no information about the plaintext. On a plant with a period-40 key
+the true key scores -76.4 sigma below random keys when the alignment is free and +2.5 sigma when
+the true key-index trace is supplied, i.e. the statistic measures the key's own difference
+pattern rather than the plaintext.
+
+- reproduces: `analysis/lane_798_repair_screen.py`, `analysis/lane_798_repair_screen.json`, `docs/ELEPHANT.md`
+- boundary: Why established. It is a plant with a known answer, three controls in the same lane, and the mechanism of the failure is stated: at a doublet the implied difference is fixed by the key, which is why the truth scores worse than random on an unfiltered plant. What it settles: an instrument that looked exact and cheap has no power, and the repair leaves no per-site exact trace usable against an unknown plaintext. What it does not settle: whether some other function of the same sites has power - this tests one statistic, not the site set. Recorded rather than deleted so the next reader does not rediscover it as an idea. related: EXP-717, K-STAT-21, K-INST-360.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

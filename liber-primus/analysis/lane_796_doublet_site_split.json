@@ -1,0 +1,37 @@
+{
+ "pages": 55,
+ "runes": 12956,
+ "words": 3316,
+ "page_breaks": 54,
+ "sites": {
+  "within_word": {
+   "pairs": 9640,
+   "hits": 60,
+   "rate": 0.006224,
+   "uniform_rate": 0.034483,
+   "expected_hits": 332.4,
+   "z": -15.21,
+   "deficit_factor": 5.54
+  },
+  "word_break": {
+   "pairs": 3261,
+   "hits": 26,
+   "rate": 0.007973,
+   "uniform_rate": 0.034483,
+   "expected_hits": 112.4,
+   "z": -8.3,
+   "deficit_factor": 4.32
+  }
+ },
+ "total": {
+  "hits": 86,
+  "pairs": 12901,
+  "rate": 0.006666,
+  "z_vs_uniform": -17.32
+ },
+ "verdict": {
+  "naive_z_gap_is_not_a_test": 6.91,
+  "two_proportion_z": -1.06,
+  "statement": "the deficit is a property of the stream: both kinds of site are suppressed alike, and the two proportions do not differ beyond noise"
+ }
+}
