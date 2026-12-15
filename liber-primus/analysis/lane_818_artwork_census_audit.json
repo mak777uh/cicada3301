@@ -1,0 +1,117 @@
+{
+ "package": "artwork-census-package",
+ "checks": {
+  "C1_marks_36": {
+   "claim": 36,
+   "got": 36,
+   "pass": true
+  },
+  "C2_thirteen_dot_33": {
+   "claim": 33,
+   "got": 28,
+   "pass": false
+  },
+  "C3_ten_dot_4_on_36_38_49_56": {
+   "claim": 4,
+   "got": 4,
+   "pages": [
+    36,
+    38,
+    49,
+    56
+   ],
+   "pass": true
+  },
+  "C4_dots_457": {
+   "claim": 457,
+   "got": 457,
+   "pass": true
+  },
+  "C5_flowers": {
+   "pages": 16,
+   "signatures_left_filled_left_ghosts_right_filled_right_ghosts": {
+    "4/0/6/0": 10,
+    "4/0/7/0": 5,
+    "4/0/8/0": 1
+   },
+   "ghost_field_present": false,
+   "prose": "five filled on the right of every page, three filled plus two ghosts on the left",
+   "pass": false,
+   "note": "the shipped raw detection carries no ghost field and reports four left and six to eight right detections per page, so the prose's five/three-plus-two is a human reading of the exhibits rather than something the package's data reproduces"
+  },
+  "C6_ghost_layer": {
+   "pages": 58,
+   "heaviest": [
+    [
+     32,
+     394400
+    ],
+    [
+     22,
+     385814
+    ],
+    [
+     55,
+     334910
+    ],
+    [
+     26,
+     204165
+    ],
+    [
+     24,
+     203816
+    ],
+    [
+     25,
+     203515
+    ],
+    [
+     53,
+     132316
+    ],
+    [
+     50,
+     80754
+    ]
+   ],
+   "pass": true
+  },
+  "C7_rebuild_byte_identical": {
+   "testable": false,
+   "why": "the 58 page images are not in the package, so nothing about detection can be re-run here"
+  }
+ },
+ "forms_present": null,
+ "page_span": [
+  0,
+  57
+ ],
+ "forms": {
+  "13 dots [4, 5, 4]": 28,
+  "10 dots [3, 4, 3]": 4,
+  "13 dots [4, 9]": 2,
+  "4 dots [1, 2, 1]": 1,
+  "23 dots [4, 5, 5, 5, 4]": 1
+ },
+ "oddities": {
+  "arithmetic_conflict": "prose says 33 thirteen-dot and 4 ten-dot marks out of 36; that is 37 marks unless one of the two counts is wrong",
+  "marks_not_in_either_form": 4,
+  "unlisted_forms": {
+   "13 dots [4, 9]": [
+    7,
+    23
+   ],
+   "4 dots [1, 2, 1]": [
+    7
+   ],
+   "23 dots [4, 5, 5, 5, 4]": [
+    57
+   ]
+  }
+ },
+ "verdict": {
+  "statement": "The zip's SHA-256 matches the one posted (ed5c2d2d...3237cf) and the census arithmetic is regenerable from the shipped JSON. 4 of 6 checkable claims hold: all but C2_thirteen_dot_33, C5_flowers. What does not hold is C2_thirteen_dot_33, C5_flowers. Not verified at all: the byte-identical rebuild, which needs the page images.",
+  "what_it_settles": "Whether the numbers in the artwork census can be regenerated from the package rather than taken on trust. That is the reviewable half; the detection itself needs the source images and is out of reach here."
+ }
+}

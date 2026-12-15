@@ -46,6 +46,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E32 | doublet rate as a function of the order of permutation and thinning | permute-then-suppress 0.587-0.602 % (-1.1 to -0.9 sigma); suppress-then-permute 0.849 % (+2.5 sigma); suppress only 0.625 % | the same generator with no permutation at all | instrument | the reading that the deficit excludes the structural family in general: it excludes disorder applied after the thinning only |
 | E33 | survival of candidate keytexts under a repair-aware decoder | 0 of 86 survive past 17 runes (median 17), 0.22 s each; plant from the same material read at 99.9 % with 388 fires | shuffled-order versions of the same keystreams, which reject identically | instrument | every one of the 86 keytexts as the keystream under this mapping, this length and this repair rate |
 | E34 | survival of derived keytext candidates under a repair-aware screen, and the cost of one candidate | 0 of 2 838 survive; 16.8 ms per candidate (220 ms before the rows were computed lazily); four plants read at full length with 359-419 fires | four plants, one per derivation class, enciphered by the same generator the sweep uses | instrument | the keytext library as a class under reversal, the 28 offsets, per-page reset and two alphabet maps |
+| E35 | reproducibility of the artwork census prose from its shipped data | 6 claims checked: 4 hold exactly, 2 fail (13-dot count 28 not 33; flower counts absent from the JSON), 1 untestable without the page images | the package's own JSON, recomputed independently | data | the 13-dot form being uniform across 33 marks; the flower counts being a detector output rather than a human reading of the exhibits |
 
 ## The surviving families, and which rows bear on each
 
@@ -53,8 +54,8 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34 | 20 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34 | 20 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35 | 21 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35 | 21 |
 | `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34 | 18 |
 | `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34 | 14 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
@@ -95,6 +96,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E32** (instrument): state the residual space precisely: base stream, rearrangement, thinning - three stages where only the last is observable, which is the honest statement of what a solver is up against and the right frame for C17's denominator
 - **E33** (instrument): run the same screen over derived variants of the same material - reversed, offset, per-page reset, alphabet folded onto 29 - since the screen costs a fifth of a second and the library is already here
 - **E34** (instrument): the screen is now cheap enough to run over generated keystreams rather than library texts - short-seed PRNG families at the corpus length, which is where the priced spaces actually live
+- **E35** (data): if the images are ever supplied, run the rebuild claim; until then cite the dot census and ghost layer with the hash and cite the flowers as a reading
 
 ## Rows that are about the instruments, not the cipher
 
@@ -104,5 +106,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 34 observations, 32 claims cited, 10 instruments, 28 experiments exempt with a written reason.
+Rows: 35 observations, 33 claims cited, 10 instruments, 28 experiments exempt with a written reason.
 

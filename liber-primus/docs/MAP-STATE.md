@@ -4,27 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **620** — bounded 142, established 376, open 34, superseded 62, unverified 6
+claims: **621** — bounded 143, established 376, open 34, superseded 62, unverified 6
 
-experiments: **522**
+experiments: **523**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-343 — analysis/opt-cookbook.json (changed)
-* K-INST-344 — analysis/opt-cookbook.json (changed)
-* K-INST-344 — docs/OPTIMIZATION-COOKBOOK.md (changed)
-* K-INST-345 — analysis/opt-cookbook.json (changed)
-* K-INST-346 — analysis/opt-cookbook.json (changed)
-* K-INST-367 — analysis/opt-cookbook.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -374,6 +366,8 @@ Drifted:
   * Why bounded. The rejection is conditional on the mapping (letters a-z to 0..25, the convention the earlier lanes used), on this corpus length, on this repair rate, and on two fires per position with drift capped at 520; another mapping of the same text is a different keystream. What it settles: the earlier keytext negatives are no longer excusable as decoder blindness, since the decoder now represents the doublet law and reads its own plant almost perfectly. What the numbers show structurally: for a wrong keystream almost no fire transition is permitted, so the search collapses to a single pa…
 * **K-INST-372** — bounded negative: The keytext library is closed as a class under the derivations tested: none of 2 838 candidates - 87 texts read straight, reversed, shifted by each of the 28 non-zero offsets, reset at every page, or mapped through a 1-based or reversed alphabet - survives a repair-aware screen against the corpus, at 16.8 ms per candidate. Four plants, one per derivation class, read at full length with 359 to 419 fires, so the negative is about the candidates and not the screen.
   * Why bounded. The derivations are an enumeration of what a text can be turned into without a second key: reversal, offset, page reset, two alphabet maps. Not covered: resets at other boundaries, texts truncated per word, two texts mixed, and any derivation needing material the text does not supply. What it settles: the keytext negatives are now about a decoder that carries the repair and about a class rather than a single reading, and the screen costs a sixtieth of a second, so the instrument is routine. Caveat on the perturbation: at least one of the 28 offsets is not a genuine hypothesis but…
+* **K-INST-373** — bounded negative: The artwork census package (zip SHA-256 ed5c2d2d...3237cf) was audited against its own shipped JSON: 36 section-break marks with 457 dots, the 10-dot [3,4,3] form on exactly pages 36, 38, 49 and 56, and a 58-page ghost ranking led by pages 32, 22, 55, 26, 24, 25 and 53 all reproduce exactly. Two claims do not: the 13-dot [4,5,4] form occurs 28 times rather than 33, with three further forms unlisted (13-dot [4,9] on pages 7 and 23, 4-dot [1,2,1] on page 7, 23-dot [4,5,5,5,4] on page 57), and the flower counts of 5 filled right and 3 filled plus 2 ghosts left are absent from the shipped raw det…
+  * Why bounded. The audit covers the package's arithmetic and nothing about its detection, because the 58 page images are not shipped: the claim that build-dot-census rebuilds dot-census.json byte-identical is therefore unverified here and is recorded as unverified rather than assumed. What it settles for our use: the dot census and the ghost layer can be cited with a hash and a reproduction path, the flower asymmetry cannot be cited as a measurement until the exhibits are tied to a detector output, and page 7 needs an answer about whether its two same-y entries are one mark split or two marks. …
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -2203,6 +2197,9 @@ Drifted:
 * **K-INST-372** [bounded]: The keytext library is closed as a class under the derivations tested: none of 2 838 candidates - 87 texts read straight, reversed, shifted by each of the 28 non-zero offsets, reset at every page, or mapped through a 1-based or reversed alphabet - survives a repair-aware screen against the corpus, at 16.8 ms per candidate. Four plants, one per derivation class, read at full length with 359 to 419 fires, so the negative is about the candidates and not the screen.
   * Why bounded. The derivations are an enumeration of what a text can be turned into without a second key: reversal, offset, page reset, two alphabet maps. Not covered: resets at other boundaries, texts truncated per word, two texts mixed, and any derivation needing material the text does not supply. What it settles: the keytext negatives are now about a decoder that carries the repair and about a class rather than a single reading, and the screen costs a sixtieth of a second, so the instrument is routine. Caveat on the perturbation: at least one of the 28 offsets is not a genuine hypothesis but…
   * evidence: `analysis/lane_817_keytext_variants.py`*, `analysis/lane_817_keytext_variants.json`*
+* **K-INST-373** [bounded]: The artwork census package (zip SHA-256 ed5c2d2d...3237cf) was audited against its own shipped JSON: 36 section-break marks with 457 dots, the 10-dot [3,4,3] form on exactly pages 36, 38, 49 and 56, and a 58-page ghost ranking led by pages 32, 22, 55, 26, 24, 25 and 53 all reproduce exactly. Two claims do not: the 13-dot [4,5,4] form occurs 28 times rather than 33, with three further forms unlisted (13-dot [4,9] on pages 7 and 23, 4-dot [1,2,1] on page 7, 23-dot [4,5,5,5,4] on page 57), and the flower counts of 5 filled right and 3 filled plus 2 ghosts left are absent from the shipped raw det…
+  * Why bounded. The audit covers the package's arithmetic and nothing about its detection, because the 58 page images are not shipped: the claim that build-dot-census rebuilds dot-census.json byte-identical is therefore unverified here and is recorded as unverified rather than assumed. What it settles for our use: the dot census and the ghost layer can be cited with a hash and a reproduction path, the flower asymmetry cannot be cited as a measurement until the exhibits are tied to a detector output, and page 7 needs an answer about whether its two same-y entries are one mark split or two marks. …
+  * evidence: `analysis/lane_818_artwork_census_audit.py`*, `analysis/lane_818_artwork_census_audit.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4545,6 +4542,10 @@ Drifted:
   * method: Lazy drift Viterbi: the constraint row for a position is computed when the search reaches it instead of for all 12 956 positions up front. Four plants, one per derivation class (straight, reversed, per-page reset, offset 13), each enciphered with the same generator the sweep uses. Then 87 texts x (straight, reversed, 28 non-zero offsets, per-page reset, a 1-based map, a reversed alphabet) screened against the corpus.
   * result: All four plants survive with 359 to 419 fires and scores near -31 000. 2 838 derived candidates screened in 47.7 s at 16.8 ms each, zero survivors. The plant guard also caught a bug in the generator (position counted twice), which is why the first run of the sweep was refused.
   * artifacts: `analysis/lane_817_keytext_variants.py`
+* **EXP-739-ARTWORK-AUDIT** [pass] Does the shipped artwork census regenerate its own prose numbers from its own JSON, and does the archive match the hash posted?
+  * method: Downloaded the attachment, hashed it, then recomputed every checkable claim from data/redmark-census.json, data/flower-detect-raw.json and data/light-hunt-census.json: mark count, dot total, form census by (n, pattern), the 10-dot form's pages, the per-page flower detection signatures, and the per-page ghost ranking. The byte-identical rebuild claim needs the 58 page images, which the package does not contain, so it was not attempted rather than attempted and fudged.
+  * result: SHA-256 matches (ed5c2d2d...3237cf). 36 marks, 457 dots, 10-dot [3,4,3] on exactly pages 36/38/49/56 and a 58-page ghost ranking led by 32, 22, 55, 26, 24, 25, 53 all reproduce. The 13-dot [4,5,4] count is 28, not 33, and three further forms appear on pages 7, 23 and 57 that the prose does not list. The flower counts (5 right, 3 filled plus 2 ghosts left) do not appear in the shipped JSON, which has no ghost field and reports 4 left and 6-8 right detections per page.
+  * artifacts: `analysis/lane_818_artwork_census_audit.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

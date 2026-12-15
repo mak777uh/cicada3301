@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 620 claims, 522 experiments.
+Records: 621 claims, 523 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4714,6 +4714,20 @@ with 359 to 419 fires, so the negative is about the candidates and not the scree
 
 - reproduces: `analysis/lane_817_keytext_variants.py`, `analysis/lane_817_keytext_variants.json`
 - boundary: Why bounded. The derivations are an enumeration of what a text can be turned into without a second key: reversal, offset, page reset, two alphabet maps. Not covered: resets at other boundaries, texts truncated per word, two texts mixed, and any derivation needing material the text does not supply. What it settles: the keytext negatives are now about a decoder that carries the repair and about a class rather than a single reading, and the screen costs a sixtieth of a second, so the instrument is routine. Caveat on the perturbation: at least one of the 28 offsets is not a genuine hypothesis but a truncation, so its rejection is weak evidence - offsets are cheap enough that the distinction is not worth making in the loop, but it should not be read as 28 independent tests. related: EXP-737, K-INST-371, K-INST-366.
+
+**K-INST-373** · `bounded`
+
+The artwork census package (zip SHA-256 ed5c2d2d...3237cf) was audited against its own shipped
+JSON: 36 section-break marks with 457 dots, the 10-dot [3,4,3] form on exactly pages 36, 38, 49
+and 56, and a 58-page ghost ranking led by pages 32, 22, 55, 26, 24, 25 and 53 all reproduce
+exactly. Two claims do not: the 13-dot [4,5,4] form occurs 28 times rather than 33, with three
+further forms unlisted (13-dot [4,9] on pages 7 and 23, 4-dot [1,2,1] on page 7, 23-dot
+[4,5,5,5,4] on page 57), and the flower counts of 5 filled right and 3 filled plus 2 ghosts left
+are absent from the shipped raw detection, which has no ghost field and reports 4 left and 6 to
+8 right per page.
+
+- reproduces: `analysis/lane_818_artwork_census_audit.py`, `analysis/lane_818_artwork_census_audit.json`
+- boundary: Why bounded. The audit covers the package's arithmetic and nothing about its detection, because the 58 page images are not shipped: the claim that build-dot-census rebuilds dot- census.json byte-identical is therefore unverified here and is recorded as unverified rather than assumed. What it settles for our use: the dot census and the ghost layer can be cited with a hash and a reproduction path, the flower asymmetry cannot be cited as a measurement until the exhibits are tied to a detector output, and page 7 needs an answer about whether its two same-y entries are one mark split or two marks. Credit: Juno & Eugene, whose work this audits; the discrepancy is reported to them rather than corrected silently.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
