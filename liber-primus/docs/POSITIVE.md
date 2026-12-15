@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 663 claims, 565 experiments.
+Records: 664 claims, 566 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1141,6 +1141,17 @@ random keystreams reaches the same length with more candidates above the bar (34
 
 - reproduces: `analysis/lane_852_hash_keys.py`, `analysis/lane_852_hash_keys.json`
 - boundary: Why this closes a claim that was reopened rather than established. K-EX-18 and K-OPEN-18 were reopened by the audit because the hash and RNG families had been screened with an instrument whose power could not be stated; a negative from an instrument of unknown power is not a negative. This lane states its power twice: the plants read the full corpus, and the null runs the same sieve on the same number of keystreams that cannot be right. The null is the decisive half - 344 random keystreams clear the bar against 310 real ones - because it says the bar is not a filter at all on a 64-rune prefix, which is why stage 2, the full 12 956-rune screen, is what carries the negative, and every survivor dies there. What is not covered: keys outside the vocabulary used (five thousand words and the puzzle's own terms), constructions other than the four, and any passphrase that is a sentence rather than a word. related: K-EX-18, K-OPEN-18, K-STAT-53, K-INST-395.
+
+**K-STAT-58** · `established`
+
+Autokey is excluded, and by enumeration rather than by a screen: ciphertext autokey makes the
+plaintext the step stream (iid uniform, K-STAT-55), and plaintext autokey at lags 1 and 2 has 29
+and 841 free parameters, whose best decode reads 198 runes of 12 956 - at or below what 40
+random corpora reach under the same procedure. Plants read the whole corpus with agreement
+1.0000, so the recurrence is sound and the corpus simply does not satisfy it.
+
+- reproduces: `analysis/lane_853_autokey.py`, `analysis/lane_853_autokey.json`
+- boundary: Why this class was worth its minutes. Autokey was the one live family whose parameter count is small enough to enumerate, and the ledger had carried it as 'not excluded' for days because it looked like a search problem. It is not: p_i = c_i - p_(i-1) (or - p_(i-2)) computes the whole plaintext from the start values, so the family costs 871 decodes and no decoder. The negative is carried by the plaintext-alphabet constraint - the same constraint that makes the clock sweep cheap (OPT-09) - and the null is the same procedure on random text, which is what keeps a 26-rune chance read from being reported as a hit. What this does not cover: autokey composed with the repair rule, where 'advancing the key' has no index to advance, so that composition needs its own model before it can be tested. related: K-STAT-55, K-STAT-53, K-INST-395, K-STAT-57.
 
 ## 2. The doublet deficit and what repairs it
 

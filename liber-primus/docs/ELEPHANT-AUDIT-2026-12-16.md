@@ -218,6 +218,22 @@ plaintext-dependent feedback (autokey), alphabets outside the keyword constructi
 has named. That last item is the honest one: the audit can now say the keystream is uniform, memoryless, iid and not derived from the clock,
 and it cannot say what it *is*.
 
+## 6f. Autokey excluded by enumeration, not by a screen (`E72`, `K-STAT-58`)
+
+Autokey sat on the live list for days because it looked like a search. It is not. `c_i = p_i + p_(i−1)` gives `p_i = (c_i − p_(i−1)) mod 29`, so
+the whole plaintext follows from the start values: **1** decode for ciphertext autokey, **29** at lag 1, **841** at lag 2. That is an afternoon of
+arithmetic, and it comes with its own null (the same recurrence on 40 random corpora), because a uniform stream reads tens of runes of letters by
+chance.
+
+Result: the best read over all 871 decodes is **198 of 12 956** runes, and every configuration sits at or below its null (43/56/90 at 26 values,
+99/100/136 at 27, 83/279/298 at 28). Plants are recovered exactly — lag 1 and lag 2 both read 12 956/12 956 with agreement **1.0000** — so the
+recurrence is sound and the corpus simply does not satisfy it. Ciphertext autokey also closes by argument: its plaintext *is* the step stream,
+which §6c measured to be iid uniform.
+
+The live list is now two classes and an admission: the filter's repair (V-DELETE), alphabets outside the keyword construction, and the
+possibility that the derivation is something nobody has named. Autokey *inside* the repair rule is not on the list as excluded — it is not even
+defined, since a repair advances a keystream index and autokey has none, and that model is now an explicit invitation to outside readers.
+
 ## 7. Audit of the audit
 
 

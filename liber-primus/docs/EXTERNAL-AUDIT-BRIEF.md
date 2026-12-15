@@ -1,7 +1,9 @@
 # External audit brief — Liber Primus, 12 956 runes
 
 **For an outside agent, running on any model, who will try to break this work.**
-Commit `67c7fe9`, 2026-12-16. Repo root: `repo/liber-primus` (in WSL: `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus`).
+Updated 2026-12-16. The tree it describes carries rows `E01`–`E72`, 1 230 ledger records (664 claims, 566 experiments) and a green preflight of
+36 checks; run `python3 analysis/elephant_view.py --check` and `bash analysis/preflight.sh` to confirm you are reading the same state.
+Repo root: `repo/liber-primus` (in WSL: `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus`).
 
 You are not being asked to agree. You are asked to **reproduce, refute, or extend**. Every number below has a script and a JSON
 beside it; if a number does not reproduce, that is the finding and we want it.
@@ -159,6 +161,7 @@ derivable.
 | Keytexts as steps (194 forms) | E63 | best z 2.60 vs 3.25 expected |
 | Keyed alphabets (Quagmire/Gromark) | E67/E68 | 98 alphabets × 104 keys, 0 read; plants 100 % |
 | Hash-keyed keystreams (20 076) | E71 | 0 reach the corpus; null 344 ≥ bar vs 310 |
+| Autokey: ciphertext, and plaintext at lags 1–2 | E72 | closed form, 871 decodes; best read 198 of 12 956, at or below the null (43/56/90 at 26 values, 99/100/136 at 27, 83/279/298 at 28); plants recovered with agreement 1.0000 |
 | `π(n)` as keystream, under any alphabet | E69 | fire budget: 1 105 fires vs 359 |
 | Number-theoretic streams as symbols | E42 | 0 of 13 with repair and plants |
 | Printed integers as seeds | E46 | 71 candidates, 0 |
@@ -173,11 +176,11 @@ Chain reading (§3.6, confirmed with χ² 801.4/784); image key hunt closed publ
 
 ## 5. What is **not** verified, and where auditors have already been wrong
 
-### 5.1 Three live classes
+### 5.1 What is still live
 1. **V-DELETE / the filter's own repair** — the one place where ciphertext and plaintext still touch. Bounds computed: a deletion floor of
    152 positions (1.17 %), and the live fit passes it at 2.4×. Not swept.
-2. **Autokey / plaintext-dependent feedback** — not excluded by anything here; the community's class tests say plain autokey does not fit, and
-   we have not independently confirmed that.
+2. **Autokey composed with the repair rule** — plain autokey is now excluded (E72), but the composition has no keystream index to advance, so it
+   needs its own model before it can be tested at all.
 3. **Alphabets outside the keyword construction** — a general permutation is 29! and unreachable; the open case is an alphabet chosen so that a
    plaintext step becomes rare, plus a matching key.
 4. **A derivation nobody has named.** This is the honest remainder, and the most likely one.
@@ -238,9 +241,12 @@ Ranked by what would change our conclusions fastest. Each is stated so that it c
    spacing gives ac(1) = +0.083, z 0.90 after conditioning — we say no signal); word-boundary effects (ratio 1.21, inside a 0.83–1.27 null band).
 3. **Attack V-DELETE properly.** Bounds exist (152 positions), a decoder exists (`lane_836`), and nobody has swept the space with a measured
    recovery. If you have compute, this is the highest-value purchase left.
-4. **Break our filter-strength estimate.** `s` is inferred two ways that agree (0.8129 vs 0.807 ± 0.038). If you can show they are not
+4. **Model autokey *inside* the repair rule.** Plain autokey is closed by enumeration (E72), but the composition is not even defined yet: the
+   repair rule advances a keystream index, and autokey has none. A defensible model of "what the encoder does when the redraw would repeat" under
+   plaintext feedback is a real contribution — and then it costs 871 decodes to test.
+5. **Break our filter-strength estimate.** `s` is inferred two ways that agree (0.8129 vs 0.807 ± 0.038). If you can show they are not
    independent, or that a different repair rule fits equally well with fewer parameters, that changes the map.
-5. **Check the transcriptions.** The whole tree is one text. `analysis/lane_838b_transcription_split.py` compares two transcriptions after a
+6. **Check the transcriptions.** The whole tree is one text. `analysis/lane_838b_transcription_split.py` compares two transcriptions after a
    2 797-rune shift; a third independent transcription would settle an earlier disagreement about pages 2, 3, 13, 14.
 
 ---

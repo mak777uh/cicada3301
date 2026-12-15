@@ -1,0 +1,183 @@
+{
+ "runes": 12956,
+ "allowed": [
+  26,
+  27,
+  28
+ ],
+ "results": {
+  "letters": {
+   "ciphertext_autokey": {
+    "parameters": 1,
+    "best_read": 12,
+    "letter_fraction": 0.8947124662292552
+   },
+   "plaintext_autokey_lag1": {
+    "parameters": 1,
+    "starts": 29,
+    "best_read": 26,
+    "best_start": [
+     12
+    ],
+    "reads_hist": {
+     "max": 26,
+     "mean": 6.758620689655173
+    },
+    "starts_dead_immediately": 3,
+    "score": -4.23562837756057
+   },
+   "plaintext_autokey_lag2": {
+    "parameters": 2,
+    "starts": 841,
+    "best_read": 74,
+    "best_start": [
+     17,
+     0
+    ],
+    "reads_hist": {
+     "max": 74,
+     "mean": 8.517241379310345
+    },
+    "starts_dead_immediately": 87,
+    "score": -4.20524273020749
+   }
+  },
+  "letters+space": {
+   "ciphertext_autokey": {
+    "parameters": 1,
+    "best_read": 30,
+    "letter_fraction": 0.9299884214588962
+   },
+   "plaintext_autokey_lag1": {
+    "parameters": 1,
+    "starts": 29,
+    "best_read": 63,
+    "best_start": [
+     26
+    ],
+    "reads_hist": {
+     "max": 63,
+     "mean": 13.10344827586207
+    },
+    "starts_dead_immediately": 2,
+    "score": -4.238602513173066
+   },
+   "plaintext_autokey_lag2": {
+    "parameters": 2,
+    "starts": 841,
+    "best_read": 144,
+    "best_start": [
+     3,
+     0
+    ],
+    "reads_hist": {
+     "max": 144,
+     "mean": 14.713436385255648
+    },
+    "starts_dead_immediately": 58,
+    "score": -4.20827445153576
+   }
+  },
+  "letters+space+1": {
+   "ciphertext_autokey": {
+    "parameters": 1,
+    "best_read": 46,
+    "letter_fraction": 0.9667309918950212
+   },
+   "plaintext_autokey_lag1": {
+    "parameters": 1,
+    "starts": 29,
+    "best_read": 198,
+    "best_start": [
+     5
+    ],
+    "reads_hist": {
+     "max": 198,
+     "mean": 30.413793103448278
+    },
+    "starts_dead_immediately": 1,
+    "score": -4.19824594667766
+   },
+   "plaintext_autokey_lag2": {
+    "parameters": 2,
+    "starts": 841,
+    "best_read": 144,
+    "best_start": [
+     3,
+     0
+    ],
+    "reads_hist": {
+     "max": 144,
+     "mean": 28.17241379310345
+    },
+    "starts_dead_immediately": 29,
+    "score": -4.20827445153576
+   }
+  }
+ },
+ "null": {
+  "letters": {
+   "ciphertext": {
+    "max": 43,
+    "mean": 9.475
+   },
+   "lag1": {
+    "max": 56,
+    "mean": 32.2
+   },
+   "lag2": {
+    "max": 90,
+    "mean": 57.625
+   }
+  },
+  "letters+space": {
+   "ciphertext": {
+    "max": 99,
+    "mean": 19.475
+   },
+   "lag1": {
+    "max": 100,
+    "mean": 50.825
+   },
+   "lag2": {
+    "max": 136,
+    "mean": 85.85
+   }
+  },
+  "letters+space+1": {
+   "ciphertext": {
+    "max": 83,
+    "mean": 23.2
+   },
+   "lag1": {
+    "max": 279,
+    "mean": 116.525
+   },
+   "lag2": {
+    "max": 298,
+    "mean": 191.5
+   }
+  }
+ },
+ "plants": {
+  "lag1": {
+   "read": 12956,
+   "start": [
+    18
+   ],
+   "agreement_with_truth": 1.0
+  },
+  "lag2": {
+   "read": 12956,
+   "start": [
+    18,
+    19
+   ],
+   "agreement_with_truth": 1.0
+  }
+ },
+ "score_reference": {
+  "note": "scores are per-trigram log-probabilities from lane_834's model; English is around -2 to -3, noise around -6"
+ },
+ "verdict": "Autokey is not a search: ciphertext autokey has no free parameter (the plaintext would be the step stream, which K-STAT-55 measured to be iid uniform), plaintext autokey lag 1 has 29 and lag 2 has 841. Under the plaintext-alphabet constraint the best of them reads 198 runes of 12956, against a null maximum of 298 on random corpora of the same length, so the class is excluded by the constraint before any language model is consulted."
+}

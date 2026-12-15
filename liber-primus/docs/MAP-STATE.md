@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **663** — bounded 141, established 398, open 51, superseded 67, unverified 6
+claims: **664** — bounded 141, established 399, open 51, superseded 67, unverified 6
 
-experiments: **565**
+experiments: **566**
 
 ## Frontier
 
@@ -1010,6 +1010,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-57** [established]: Hash-keyed keystreams are closed: 20 076 candidates over 5 019 keys in four constructions (SHA-256 counter mode both orders, SHAKE-128, mt19937 seeded by the hash) read at most the 64-rune prefix they were given, no survivor reaches the corpus, and an equally sized null of random keystreams reaches the same length with more candidates above the bar (344 against 310).
   * Why this closes a claim that was reopened rather than established. K-EX-18 and K-OPEN-18 were reopened by the audit because the hash and RNG families had been screened with an instrument whose power could not be stated; a negative from an instrument of unknown power is not a negative. This lane states its power twice: the plants read the full corpus, and the null runs the same sieve on the same number of keystreams that cannot be right. The null is the decisive half - 344 random keystreams clear the bar against 310 real ones - because it says the bar is not a filter at all on a 64-rune prefix…
   * evidence: `analysis/lane_852_hash_keys.py`*, `analysis/lane_852_hash_keys.json`*
+* **K-STAT-58** [established]: Autokey is excluded, and by enumeration rather than by a screen: ciphertext autokey makes the plaintext the step stream (iid uniform, K-STAT-55), and plaintext autokey at lags 1 and 2 has 29 and 841 free parameters, whose best decode reads 198 runes of 12 956 - at or below what 40 random corpora reach under the same procedure. Plants read the whole corpus with agreement 1.0000, so the recurrence is sound and the corpus simply does not satisfy it.
+  * Why this class was worth its minutes. Autokey was the one live family whose parameter count is small enough to enumerate, and the ledger had carried it as 'not excluded' for days because it looked like a search problem. It is not: p_i = c_i - p_(i-1) (or - p_(i-2)) computes the whole plaintext from the start values, so the family costs 871 decodes and no decoder. The negative is carried by the plaintext-alphabet constraint - the same constraint that makes the clock sweep cheap (OPT-09) - and the null is the same procedure on random text, which is what keeps a 26-rune chance read from being re…
+  * evidence: `analysis/lane_853_autokey.py`*, `analysis/lane_853_autokey.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4886,6 +4889,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: analysis/lane_852_hash_keys.py: for 5 019 keys (the puzzle's own vocabulary plus the ten thousand commonest English words), four constructions - SHA-256 in counter mode with the key first and with the counter first, SHAKE-128 over the key, and mt19937 seeded by the hash - each sieved on the first 64 runes by read length, all survivors read whole at cap 3 on the 521-cell axis, and the identical sieve run on as many random keystreams as there are candidates.
   * result: 20076 hash-keyed keystreams over 5019 keys and 4 constructions, sieved on a 64-rune prefix: longest read 64 (the prefix limit), 310 at or above the 48 bar, and stage 2 puts every one of them short of the 12 956-rune corpus. The null settles what that is worth: the identical sieve on 20076 random keystreams reaches 64 as well and puts 344 above the bar - more than the hash family does. Plants read [12956, 12956, 12956] of 12 956 with [341, 414, 355] fires.
   * artifacts: `analysis/lane_852_hash_keys.py`, `analysis/lane_852_hash_keys.json`
+* **EXP-782-AUTOKEY** [pass] Is autokey excluded - plaintext autokey at lag 1 and lag 2, and ciphertext autokey - now that the family can be enumerated in closed form rather than searched?
+  * method: analysis/lane_853_autokey.py: for each variant the plaintext is computed by its own recurrence from every admissible start (1 for ciphertext autokey, 29 at lag 1, 841 at lag 2), judged by how far it stays inside the plaintext alphabet at three sizes (26, 27, 28 values) and by a 26x26 bigram score, with the identical procedure run on 40 random corpora as the null and two plants enciphered by autokey to prove the recurrence reads a plant exactly.
+  * result: Autokey is decidable, not searchable: 1 + 29 + 841 decodes cover the family. Best read over all of them is 198 of 12 956 runes, and every configuration stays at or below the maximum the same procedure reaches on 40 random corpora (letters 43/56/90, letters+space 99/100/136, letters+space+1 83/279/298 against the corpus's 12/26/74, 30/63/144 and 46/198/144). Plants are recovered exactly: lag 1 and lag 2 both read 12 956/12 956 with agreement 1.0000, so the recurrence is not the reason the corpus fails. Ciphertext autokey is closed by argument as well: its plaintext is the step stream, which K-…
+  * artifacts: `analysis/lane_853_autokey.py`, `analysis/lane_853_autokey.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
