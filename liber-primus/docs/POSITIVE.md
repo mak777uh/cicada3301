@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 631 claims, 537 experiments.
+Records: 632 claims, 538 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3703,6 +3703,20 @@ construction the screen does not model.
 
 - reproduces: `analysis/lane_826_prime_keystreams.py`, `analysis/lane_826_prime_keystreams.json`
 - boundary: Why bounded rather than established: thirteen named sequences are a small sample of the class 'nature supplies the numbers', and the test is one-sided - it rejects a sequence used position-for-position, starting at its first term, in the stated base. A shift of the same sequence, a different base, a different mapping of the decimal digit stream, or the sequence used to order a transposition instead of to key an addition are all different hypotheses, and the screen prices each at about 0.2 s, so extending the sample is cheap rather than expensive. What it does say: the motif cannot be read as a Vigenere key drawn from a natural sequence, which was the reading under which '3301 is prime' would have been the answer. The two collapsed generators are worth keeping in the record for a reason of method: factorials mod 29 are zero from the 29th term on, and the sieve indicator has two symbols, so both are the absence of a keystream; screening them would have produced a rejection that meant nothing and a number that looked like a result.
+
+**K-INST-381** · `bounded`
+
+The integers the puzzle itself printed are not key material for the corpus. 22 documented
+numbers - 3 301, 509, 503 and their product 845 145 127; the 2013 material 1 033 (a pause in the
+Cicada OS's run of primes), 761 (761.mp3) and 167 (its duration in seconds); the three puzzle
+years with the factors they force (2^2 * 503, 3 * 11 * 61, 2 * 19 * 53); the 5x5 and 7x7 magic-
+square orders; and the book-cipher telephone number 2 143 909 608 - used as seeds of MT19937,
+SHA-256 chain and drand48, as their printed decimal digits, and in base 29, give 71 candidates
+of which none reaches a letter-valued plaintext past the median of rune 6, with 66 plants
+reading their own streams at full length.
+
+- reproduces: `analysis/lane_829_documented_numbers.py`, `analysis/lane_829_documented_numbers.json`
+- boundary: Why bounded: the set is what this record can attribute to the puzzle from published accounts, and each number is used in its natural form - no offsets, no orderings other than the one stated, no two numbers mixed. A number printed where this record has not read, or the same number used after a permutation, is another hypothesis and prices at about a second per candidate. What it does say: 'the key is 3301', 'the year is the seed', 'the product in the URL is the keystream' - the three readings the primeness motif invites most directly - are excluded at the corpus's own construction. What it does not touch, and the map keeps it: the same numbers as *positions* rather than as key material - 509 x 503 as a grid, 13 and 17 as column counts, 5x5 and 7x7 magic squares as routings - which are layout hypotheses, and a layout cannot be tested by a screen that assumes the printed order.
 
 ## 5. Instruments and their limits
 

@@ -4,36 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **631** — bounded 142, established 384, open 34, superseded 65, unverified 6
+claims: **632** — bounded 143, established 384, open 34, superseded 65, unverified 6
 
-experiments: **537**
+experiments: **538**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 15 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-309 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-319 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-319 — lean/lp2/README.md (changed)
-* K-INST-320 — lean/lp2/LP2/Main.lean (changed)
-* K-INST-320 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-321 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-321 — lean/lp2/README.md (changed)
-* K-INST-324 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-324 — lean/lp2/README.md (changed)
-* K-INST-326 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-356 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-362 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-376 — lean/lp2/AXIOMS.txt (changed)
-* K-INST-376 — lean/lp2/README.md (changed)
-* K-INST-380 — lean/lp2/AXIOMS.txt (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -387,6 +370,8 @@ Drifted:
   * Why bounded. The audit covers the package's arithmetic and nothing about its detection, because the 58 page images are not shipped: the claim that build-dot-census rebuilds dot-census.json byte-identical is therefore unverified here and is recorded as unverified rather than assumed. What it settles for our use: the dot census and the ghost layer can be cited with a hash and a reproduction path, the flower asymmetry cannot be cited as a measurement until the exhibits are tied to a detector output, and page 7 needs an answer about whether its two same-y entries are one mark split or two marks. …
 * **K-INST-379** — bounded negative: The primeness motif is arithmetically real and supplies no keystream. 13 and 17 are the periodic cicada cycles, 3 301 is prime, 509 and 503 are both prime with a gap of six, and the corpus is 12 956 = 2^2 * 41 * 79 runes across 73 prime pages - but none of the thirteen sequences the motif names, used literally as a keystream at the corpus's own construction, spells English past rune 7, while every one of them reads its own plant at full length. The exclusion is per sequence and hard (0.43 per cent of uniform random keystreams reach 64 runes), and it is bounded: it says nothing about the motif…
   * Why bounded rather than established: thirteen named sequences are a small sample of the class 'nature supplies the numbers', and the test is one-sided - it rejects a sequence used position-for-position, starting at its first term, in the stated base. A shift of the same sequence, a different base, a different mapping of the decimal digit stream, or the sequence used to order a transposition instead of to key an addition are all different hypotheses, and the screen prices each at about 0.2 s, so extending the sample is cheap rather than expensive. What it does say: the motif cannot be read as …
+* **K-INST-381** — bounded negative: The integers the puzzle itself printed are not key material for the corpus. 22 documented numbers - 3 301, 509, 503 and their product 845 145 127; the 2013 material 1 033 (a pause in the Cicada OS's run of primes), 761 (761.mp3) and 167 (its duration in seconds); the three puzzle years with the factors they force (2^2 * 503, 3 * 11 * 61, 2 * 19 * 53); the 5x5 and 7x7 magic-square orders; and the book-cipher telephone number 2 143 909 608 - used as seeds of MT19937, SHA-256 chain and drand48, as their printed decimal digits, and in base 29, give 71 candidates of which none reaches a letter-val…
+  * Why bounded: the set is what this record can attribute to the puzzle from published accounts, and each number is used in its natural form - no offsets, no orderings other than the one stated, no two numbers mixed. A number printed where this record has not read, or the same number used after a permutation, is another hypothesis and prices at about a second per candidate. What it does say: 'the key is 3301', 'the year is the seed', 'the product in the URL is the keystream' - the three readings the primeness motif invites most directly - are excluded at the corpus's own construction. What it do…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -1822,6 +1807,9 @@ Drifted:
 * **K-INST-379** [bounded]: The primeness motif is arithmetically real and supplies no keystream. 13 and 17 are the periodic cicada cycles, 3 301 is prime, 509 and 503 are both prime with a gap of six, and the corpus is 12 956 = 2^2 * 41 * 79 runes across 73 prime pages - but none of the thirteen sequences the motif names, used literally as a keystream at the corpus's own construction, spells English past rune 7, while every one of them reads its own plant at full length. The exclusion is per sequence and hard (0.43 per cent of uniform random keystreams reach 64 runes), and it is bounded: it says nothing about the motif…
   * Why bounded rather than established: thirteen named sequences are a small sample of the class 'nature supplies the numbers', and the test is one-sided - it rejects a sequence used position-for-position, starting at its first term, in the stated base. A shift of the same sequence, a different base, a different mapping of the decimal digit stream, or the sequence used to order a transposition instead of to key an addition are all different hypotheses, and the screen prices each at about 0.2 s, so extending the sample is cheap rather than expensive. What it does say: the motif cannot be read as …
   * evidence: `analysis/lane_826_prime_keystreams.py`*, `analysis/lane_826_prime_keystreams.json`*
+* **K-INST-381** [bounded]: The integers the puzzle itself printed are not key material for the corpus. 22 documented numbers - 3 301, 509, 503 and their product 845 145 127; the 2013 material 1 033 (a pause in the Cicada OS's run of primes), 761 (761.mp3) and 167 (its duration in seconds); the three puzzle years with the factors they force (2^2 * 503, 3 * 11 * 61, 2 * 19 * 53); the 5x5 and 7x7 magic-square orders; and the book-cipher telephone number 2 143 909 608 - used as seeds of MT19937, SHA-256 chain and drand48, as their printed decimal digits, and in base 29, give 71 candidates of which none reaches a letter-val…
+  * Why bounded: the set is what this record can attribute to the puzzle from published accounts, and each number is used in its natural form - no offsets, no orderings other than the one stated, no two numbers mixed. A number printed where this record has not read, or the same number used after a permutation, is another hypothesis and prices at about a second per candidate. What it does say: 'the key is 3301', 'the year is the seed', 'the product in the URL is the keystream' - the three readings the primeness motif invites most directly - are excluded at the corpus's own construction. What it do…
+  * evidence: `analysis/lane_829_documented_numbers.py`*, `analysis/lane_829_documented_numbers.json`*
 
 ### 5. Instruments and their limits
 
@@ -4653,6 +4641,10 @@ Drifted:
   * method: lean/lp2/LP2/SilentBound.lean: define `dbl last l`, the adjacent equal pairs the silent printer will produce in l given the symbol printed before it, prove it equals the doublets of the printed stream with that symbol in front, then bound it by the hidden count plus the symbols already hidden, by induction carrying NoAdj l and the seam hypothesis 'hs = 0 -> NoAdjFrom last l'. Built with lake; footprints printed by #print axioms in Main.lean and pinned into AXIOMS.txt.
   * result: The bound compiles for arbitrary lists: silent_print_doublets_le_hidden, from dbl_le_hidden, from dbl_eq_adjCount and the two adjacency lemmas. Core now 13 modules, 61 theorems, 53 kernel-only, 123 axiom entries, 29 definitions, 11 examples, 8 native; AXIOMS.txt re-pinned at 61 theorems and 115 axioms. Footprints: propext and Quot.sound for the count lemmas, plus Classical.choice for the two inequalities.
   * artifacts: `lean/lp2/LP2/SilentBound.lean`
+* **EXP-754-DOCUMENTED-NUMBERS** [pass] Do the integers the Cicada puzzles actually printed - 3 301, 509, 503, their product 845 145 127, the 2013 numbers 1 033, 761, 167, the years and their factors - supply key material for the corpus when used as a seed, as digits or in base 29?
+  * method: analysis/lane_829_documented_numbers.py: the documented set with its derivation kept in the artifact, each integer used as a seed for the three generator families this project has reference checks for, as the concatenated decimal digits reduced mod 29, and in base 29; the primes up to 3301 as the cycled stream the Cicada OS printed; every candidate screened against the 12 956-rune corpus with the repair carried at its own run cap, with a plant per generator.
+  * result: 22 documented integers (2, 3, 5, 7, 11, 19, 53, 61, 167, 503, 509, 761, 1033, 2012, 2013, 2014, 3301, 256027, 1660403, 1680209, 845145127, 2143909608) used three ways - as seeds of MT19937, SHA-256 chain and drand48, as the printed decimal digits, and in base 29 - give 77 candidates, of which 71 are screened (the rest collapse to a run of one value and are recorded as the absence of a keystream). None survives: the median death is at rune 6, and 66 of them read their own plant at full length, so the rejections are about the candidates.
+  * artifacts: `analysis/lane_829_documented_numbers.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

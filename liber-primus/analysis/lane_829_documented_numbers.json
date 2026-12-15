@@ -1,0 +1,819 @@
+{
+ "documented": {
+  "3301": "the name, prime",
+  "509": "first image width, prime",
+  "503": "first image height, prime; also 2012 / 4",
+  "845145127": "3301 * 509 * 503, the 2012 site",
+  "2012": "the year of the first puzzle",
+  "2013": "the year of the second puzzle",
+  "2014": "the year of the third puzzle",
+  "61": "2013 / 33, prime",
+  "53": "2014 / 38, prime",
+  "19": "2014 / 106, prime",
+  "11": "2013 / 183, prime",
+  "2": "common factor of 2012 and 2014",
+  "3": "common factor of 2013, prime",
+  "1033": "prime; the Cicada OS printed the primes up to 3301 with a pause at 1033, and a 5x5 magic square sums to it",
+  "761": "prime; the file name of 761.mp3, The Instar Emergence, in the Cicada OS",
+  "167": "prime; the duration in seconds of 761.mp3",
+  "2143909608": "the 2012 telephone number found through the Liber AL book cipher",
+  "5": "the order of the magic square that sums to 1033",
+  "7": "the order of the magic square that sums to 3301",
+  "1680209": "3301 * 509",
+  "1660403": "3301 * 503",
+  "256027": "509 * 503"
+ },
+ "candidates": [
+  {
+   "candidate": "seed 2/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 3,
+   "why": "common factor of 2012 and 2014"
+  },
+  {
+   "candidate": "seed 2/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "why": "common factor of 2012 and 2014"
+  },
+  {
+   "candidate": "seed 2/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 10,
+   "why": "common factor of 2012 and 2014"
+  },
+  {
+   "candidate": "seed 3/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 2,
+   "why": "common factor of 2013, prime"
+  },
+  {
+   "candidate": "seed 3/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "common factor of 2013, prime"
+  },
+  {
+   "candidate": "seed 3/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 14,
+   "why": "common factor of 2013, prime"
+  },
+  {
+   "candidate": "seed 5/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 22,
+   "why": "the order of the magic square that sums to 1033"
+  },
+  {
+   "candidate": "seed 5/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 5,
+   "why": "the order of the magic square that sums to 1033"
+  },
+  {
+   "candidate": "seed 5/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 22,
+   "why": "the order of the magic square that sums to 1033"
+  },
+  {
+   "candidate": "seed 7/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 13,
+   "why": "the order of the magic square that sums to 3301"
+  },
+  {
+   "candidate": "seed 7/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 18,
+   "why": "the order of the magic square that sums to 3301"
+  },
+  {
+   "candidate": "seed 7/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 58,
+   "why": "the order of the magic square that sums to 3301"
+  },
+  {
+   "candidate": "seed 11/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 3,
+   "why": "2013 / 183, prime"
+  },
+  {
+   "candidate": "seed 11/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "2013 / 183, prime"
+  },
+  {
+   "candidate": "seed 11/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 7,
+   "why": "2013 / 183, prime"
+  },
+  {
+   "candidate": "seed 19/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 2,
+   "why": "2014 / 106, prime"
+  },
+  {
+   "candidate": "seed 19/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "2014 / 106, prime"
+  },
+  {
+   "candidate": "seed 19/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "2014 / 106, prime"
+  },
+  {
+   "candidate": "seed 53/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 3,
+   "why": "2014 / 38, prime"
+  },
+  {
+   "candidate": "seed 53/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 32,
+   "why": "2014 / 38, prime"
+  },
+  {
+   "candidate": "seed 53/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 19,
+   "why": "2014 / 38, prime"
+  },
+  {
+   "candidate": "seed 61/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 15,
+   "why": "2013 / 33, prime"
+  },
+  {
+   "candidate": "seed 61/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 10,
+   "why": "2013 / 33, prime"
+  },
+  {
+   "candidate": "seed 61/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "2013 / 33, prime"
+  },
+  {
+   "candidate": "seed 167/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 14,
+   "why": "prime; the duration in seconds of 761.mp3"
+  },
+  {
+   "candidate": "seed 167/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "prime; the duration in seconds of 761.mp3"
+  },
+  {
+   "candidate": "seed 167/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 16,
+   "why": "prime; the duration in seconds of 761.mp3"
+  },
+  {
+   "candidate": "seed 503/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "first image height, prime; also 2012 / 4"
+  },
+  {
+   "candidate": "seed 503/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 16,
+   "why": "first image height, prime; also 2012 / 4"
+  },
+  {
+   "candidate": "seed 503/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 19,
+   "why": "first image height, prime; also 2012 / 4"
+  },
+  {
+   "candidate": "seed 509/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 3,
+   "why": "first image width, prime"
+  },
+  {
+   "candidate": "seed 509/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 16,
+   "why": "first image width, prime"
+  },
+  {
+   "candidate": "seed 509/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 19,
+   "why": "first image width, prime"
+  },
+  {
+   "candidate": "seed 761/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 2,
+   "why": "prime; the file name of 761.mp3, The Instar Emergence, in the Cicada OS"
+  },
+  {
+   "candidate": "seed 761/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 14,
+   "why": "prime; the file name of 761.mp3, The Instar Emergence, in the Cicada OS"
+  },
+  {
+   "candidate": "seed 761/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 2,
+   "why": "prime; the file name of 761.mp3, The Instar Emergence, in the Cicada OS"
+  },
+  {
+   "candidate": "seed 1033/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 4,
+   "why": "prime; the Cicada OS printed the primes up to 3301 with a pause at 1033, and a 5x5 magic square sums to it"
+  },
+  {
+   "candidate": "seed 1033/sha256",
+   "cap": 6,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 4,
+   "why": "prime; the Cicada OS printed the primes up to 3301 with a pause at 1033, and a 5x5 magic square sums to it"
+  },
+  {
+   "candidate": "seed 1033/drand48",
+   "cap": 5,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 12,
+   "why": "prime; the Cicada OS printed the primes up to 3301 with a pause at 1033, and a 5x5 magic square sums to it"
+  },
+  {
+   "candidate": "seed 2012/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 10,
+   "why": "the year of the first puzzle"
+  },
+  {
+   "candidate": "seed 2012/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 7,
+   "why": "the year of the first puzzle"
+  },
+  {
+   "candidate": "seed 2012/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "the year of the first puzzle"
+  },
+  {
+   "candidate": "seed 2013/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "the year of the second puzzle"
+  },
+  {
+   "candidate": "seed 2013/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 20,
+   "why": "the year of the second puzzle"
+  },
+  {
+   "candidate": "seed 2013/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "the year of the second puzzle"
+  },
+  {
+   "candidate": "seed 2014/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 26,
+   "why": "the year of the third puzzle"
+  },
+  {
+   "candidate": "seed 2014/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "the year of the third puzzle"
+  },
+  {
+   "candidate": "seed 2014/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 3,
+   "why": "the year of the third puzzle"
+  },
+  {
+   "candidate": "seed 3301/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 27,
+   "why": "the name, prime"
+  },
+  {
+   "candidate": "seed 3301/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 4,
+   "why": "the name, prime"
+  },
+  {
+   "candidate": "seed 3301/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 4,
+   "why": "the name, prime"
+  },
+  {
+   "candidate": "seed 256027/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "509 * 503"
+  },
+  {
+   "candidate": "seed 256027/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 2,
+   "why": "509 * 503"
+  },
+  {
+   "candidate": "seed 256027/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 6,
+   "why": "509 * 503"
+  },
+  {
+   "candidate": "seed 1660403/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 7,
+   "why": "3301 * 503"
+  },
+  {
+   "candidate": "seed 1660403/sha256",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "3301 * 503"
+  },
+  {
+   "candidate": "seed 1660403/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 13,
+   "why": "3301 * 503"
+  },
+  {
+   "candidate": "seed 1680209/mt",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 8,
+   "why": "3301 * 509"
+  },
+  {
+   "candidate": "seed 1680209/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 2,
+   "why": "3301 * 509"
+  },
+  {
+   "candidate": "seed 1680209/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 45,
+   "why": "3301 * 509"
+  },
+  {
+   "candidate": "seed 845145127/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 18,
+   "why": "3301 * 509 * 503, the 2012 site"
+  },
+  {
+   "candidate": "seed 845145127/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 9,
+   "why": "3301 * 509 * 503, the 2012 site"
+  },
+  {
+   "candidate": "seed 845145127/drand48",
+   "cap": 4,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 14,
+   "why": "3301 * 509 * 503, the 2012 site"
+  },
+  {
+   "candidate": "seed 2143909608/mt",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 6,
+   "why": "the 2012 telephone number found through the Liber AL book cipher"
+  },
+  {
+   "candidate": "seed 2143909608/sha256",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "the 2012 telephone number found through the Liber AL book cipher"
+  },
+  {
+   "candidate": "seed 2143909608/drand48",
+   "cap": 3,
+   "plant_reads": true,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 4,
+   "why": "the 2012 telephone number found through the Liber AL book cipher"
+  },
+  {
+   "candidate": "digits of all documented numbers",
+   "cap": 3,
+   "plant_reads": null,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "the numbers as printed, concatenated"
+  },
+  {
+   "candidate": "digits of 3301509503",
+   "cap": 3,
+   "plant_reads": null,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "the three primes in the order the puzzle names them"
+  },
+  {
+   "candidate": "primes <= 3301 cycled",
+   "cap": 1,
+   "plant_reads": null,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "the primes the Cicada OS printed, as the stream the screen sees"
+  },
+  {
+   "candidate": "base29 3301",
+   "cap": 1,
+   "alphabet": 3,
+   "degenerate": true,
+   "plant_reads": null,
+   "survives": null,
+   "score": null,
+   "fires": null,
+   "died_at": null,
+   "why": "the name, prime"
+  },
+  {
+   "candidate": "base29 509",
+   "cap": 1,
+   "alphabet": 2,
+   "degenerate": true,
+   "plant_reads": null,
+   "survives": null,
+   "score": null,
+   "fires": null,
+   "died_at": null,
+   "why": "first image width, prime"
+  },
+  {
+   "candidate": "base29 503",
+   "cap": 1,
+   "alphabet": 2,
+   "degenerate": true,
+   "plant_reads": null,
+   "survives": null,
+   "score": null,
+   "fires": null,
+   "died_at": null,
+   "why": "first image height, prime; also 2012 / 4"
+  },
+  {
+   "candidate": "base29 845145127",
+   "cap": 1,
+   "plant_reads": null,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 14,
+   "why": "3301 * 509 * 503, the 2012 site"
+  },
+  {
+   "candidate": "base29 1033",
+   "cap": 1,
+   "alphabet": 3,
+   "degenerate": true,
+   "plant_reads": null,
+   "survives": null,
+   "score": null,
+   "fires": null,
+   "died_at": null,
+   "why": "prime; the Cicada OS printed the primes up to 3301 with a pause at 1033, and a 5x5 magic square sums to it"
+  },
+  {
+   "candidate": "base29 761",
+   "cap": 1,
+   "alphabet": 2,
+   "degenerate": true,
+   "plant_reads": null,
+   "survives": null,
+   "score": null,
+   "fires": null,
+   "died_at": null,
+   "why": "prime; the file name of 761.mp3, The Instar Emergence, in the Cicada OS"
+  },
+  {
+   "candidate": "base29 167",
+   "cap": 1,
+   "alphabet": 2,
+   "degenerate": true,
+   "plant_reads": null,
+   "survives": null,
+   "score": null,
+   "fires": null,
+   "died_at": null,
+   "why": "prime; the duration in seconds of 761.mp3"
+  },
+  {
+   "candidate": "base29 2143909608",
+   "cap": 2,
+   "plant_reads": null,
+   "survives": false,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "why": "the 2012 telephone number found through the Liber AL book cipher"
+  }
+ ],
+ "screened": 71,
+ "survivors": [],
+ "plants_reading": 66,
+ "median_death_at": 6,
+ "verdict": {
+  "statement": "All 71 candidates built from the 22 integers the puzzle itself printed are rejected: 71 seeded streams across the three generator families with reference checks, the printed digit strings, and the base-29 forms, none reaching a letter-valued plaintext past the median of rune 6, with 66 plants reading their own stream at full length.",
+  "what_it_settles": "Whether the documented integers of the puzzle - 3 301, 509, 503, their product 845 145 127, and the years and factors around them - supply key material when used the way a number becomes a stream: as a seed, as its printed digits, or in base 29. They do not, at the corpus's own construction and prefix test.",
+  "caveat": "The set is what this record can attribute to the puzzle from published accounts; a number printed somewhere this record has not read is not covered. Each seed is used in its natural form without offsets, and the digit stream in the order the numbers are listed, so an offset, a different ordering, or a second source mixed in is another hypothesis."
+ }
+}
