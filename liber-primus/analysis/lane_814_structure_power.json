@@ -1,0 +1,113 @@
+{
+ "generator": {
+  "runes": 12956,
+  "supp": 0.807,
+  "baseline_doublet_rate": 0.00625
+ },
+ "corpus": {
+  "doublet_rate": 0.00667,
+  "pairs": 12955,
+  "sigma": 0.000715,
+  "three_sigma_upper": 0.00882
+ },
+ "named_transforms": {
+  "columnar_width5": {
+   "runes": 12956,
+   "doublet_rate": 0.03605,
+   "excess_over_corpus_sigma": 41.1,
+   "max_abs_lag_z": 1.82,
+   "at_lag": 4
+  },
+  "stride_3": {
+   "runes": 4319,
+   "doublet_rate": 0.03173,
+   "excess_over_corpus_sigma": 35.0,
+   "max_abs_lag_z": 2.17,
+   "at_lag": 5
+  }
+ },
+ "dose_response": {
+  "12956": {
+   "block": 12956,
+   "adjacency_kept": 0.9999,
+   "doublet_rate": 0.00625,
+   "excess_over_corpus_sigma": -0.6,
+   "visible": false
+  },
+  "4000": {
+   "block": 4000,
+   "adjacency_kept": 0.9998,
+   "doublet_rate": 0.00625,
+   "excess_over_corpus_sigma": -0.6,
+   "visible": false
+  },
+  "1000": {
+   "block": 1000,
+   "adjacency_kept": 0.999,
+   "doublet_rate": 0.00618,
+   "excess_over_corpus_sigma": -0.7,
+   "visible": false
+  },
+  "400": {
+   "block": 400,
+   "adjacency_kept": 0.9975,
+   "doublet_rate": 0.00641,
+   "excess_over_corpus_sigma": -0.4,
+   "visible": false
+  },
+  "100": {
+   "block": 100,
+   "adjacency_kept": 0.99,
+   "doublet_rate": 0.00648,
+   "excess_over_corpus_sigma": -0.3,
+   "visible": false
+  },
+  "50": {
+   "block": 50,
+   "adjacency_kept": 0.98,
+   "doublet_rate": 0.00687,
+   "excess_over_corpus_sigma": 0.3,
+   "visible": false
+  },
+  "20": {
+   "block": 20,
+   "adjacency_kept": 0.95,
+   "doublet_rate": 0.00741,
+   "excess_over_corpus_sigma": 1.0,
+   "visible": false
+  },
+  "10": {
+   "block": 10,
+   "adjacency_kept": 0.9,
+   "doublet_rate": 0.00849,
+   "excess_over_corpus_sigma": 2.5,
+   "visible": false
+  },
+  "4": {
+   "block": 4,
+   "adjacency_kept": 0.75,
+   "doublet_rate": 0.01088,
+   "excess_over_corpus_sigma": 5.9,
+   "visible": true
+  },
+  "2": {
+   "block": 2,
+   "adjacency_kept": 0.5,
+   "doublet_rate": 0.02239,
+   "excess_over_corpus_sigma": 22.0,
+   "visible": true
+  },
+  "1": {
+   "block": 1,
+   "adjacency_kept": 0.0,
+   "doublet_rate": 0.03389,
+   "excess_over_corpus_sigma": 38.1,
+   "visible": true
+  }
+ },
+ "verdict": {
+  "statement": "The lag profile is blind to the selection-and-permutation family, as arithmetic says it must be: a width-5 columnar read leaves max |z| over lags [1, 2, 3, 4, 5, 8, 12, 20, 40] at 1.82 and a stride-3 walk at 2.17, both inside noise. What excludes that family is the doublet rate, and the power comes from the suppression being an adjacency property: a full shuffle puts the rate at 0.0339 against the corpus's 0.00667, which is 38 sigma, and the dose response says the corpus tolerates a rate no higher than 0.00882, so at most 12 per cent of the original adjacencies may be destroyed. A fixed-phase dot mask, a columnar read and a stride walk all destroy essentially every one of them: the two named transforms sit at 0.0360 and 0.0317, i.e. 41 and 35 sigma.",
+  "what_it_settles": "Which evidence excludes which family: flatness excludes repeat-creating structure out to about 57 symbols, and the doublet rate excludes position-selecting structure because it destroys the adjacency that produced the deficit. It also gives the tolerable amount of disorder, which is the number a structural hypothesis has to fit.",
+  "caveat": "The dose-response is measured on one generator with the corpus's suppression; the corpus bound uses 3 sigma on 12 955 pairs and treats the 86 doublets as the only constraint, which is exactly the assumption the deficit-honesty work already rests on. Block permutation is one way to lose adjacency, not the only one: a mask that keeps a fixed phase destroys all of it, so the bound is conservative for masks and tight for a mildly disordered read."
+ }
+}

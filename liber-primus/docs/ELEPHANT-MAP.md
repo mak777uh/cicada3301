@@ -42,6 +42,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E28 | character accuracy of a repair-aware DP on a plant, key known and fires hidden | 0.999 repair-aware against 0.075 for the same decode ignoring the fires; 95 fires recovered from the ciphertext alone | the baseline that differs in one variable - whether the key drift is in the DP state | instrument | the reading that the repair makes the construction unreadable: it does not, given a key; the 2-4 per cent plant recovery of the earlier drift decoders as evidence about the cipher |
 | E29 | seconds per candidate key for a repair-aware screen, and the resulting price of the clock space | 0.870 s at one key, 0.02506 s at a batch of 1 024 (35x); clock space 1 742.5 h serial becomes 9.3 h serial, 0.78 h on twelve threads | the same DP with the state the earlier lane used, timed on the same plant and host | instrument | the reading that a key-space screen is bound by months of compute rather than by arithmetic: the bound was the decoder's state, not the space |
 | E30 | are repaired periodic keys excluded, and by what - statistics or enumeration | repaired lag-4 IoC 1.686 against 1.749 unrepaired (89 per cent of the signal kept); 732 540 keys of period 1-4 enumerated, 0 survivors, 47.6 s | the same plant with the suppression set to zero, one variable changed | statistic | the claim that the flat lag profile cannot see a repaired periodic key: it loses 11 per cent of the signal, not the signal; every repaired periodic key of period 1 to 4, by enumeration rather than by argument |
+| E31 | power of the lag profile against the doublet rate over selection and permutation constructions | lag max |z| 1.82 and 2.17; doublet rate 3.605 % (41 sigma) and 3.173 % (35 sigma) against the corpus's 0.667 %; tolerable adjacency loss ~12 % | the same generator without the transform, which is the corpus-like stream itself | instrument | the reading that the flat lag profile is the evidence against masks, strides and columnar reads: it has no power there; any construction that destroys more than about 12 per cent of adjacent pairs, at 3 sigma on the doublet rate |
 
 ## The surviving families, and which rows bear on each
 
@@ -49,9 +50,9 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30 | 16 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30 | 16 |
-| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30 | 14 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31 | 17 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31 | 17 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31 | 15 |
 | `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29 | 11 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
@@ -87,14 +88,15 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E28** (instrument): run the repair-aware DP over the priced spaces - the clock key-pages and the MT seed families - with the fire count as the screen, since a candidate that cannot produce ~359 fires at 0.807 is rejected before any language model is consulted
 - **E29** (instrument): lift the one-fire-per-position restriction, then point the screen at the clock key-pages and read what survives
 - **E30** (statistic): the difference identity (K-INST-368) as a key-recovery handle rather than only as a decoder bound - a candidate key is inconsistent when the positions demanding a difference it does not contain exceed the fire budget
+- **E31** (instrument): test the bound on the corpus per page, since page-level reordering would destroy adjacency inside a page and the deficit is measured whole-book
 
 ## Rows that are about the instruments, not the cipher
 
-Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367).
+Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-42).
 
 ## Debt: experiments recorded since 2026-12-15 with no row
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 30 observations, 28 claims cited, 6 instruments, 28 experiments exempt with a written reason.
+Rows: 31 observations, 29 claims cited, 7 instruments, 28 experiments exempt with a written reason.
 

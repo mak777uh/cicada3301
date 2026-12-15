@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 616 claims, 518 experiments.
+Records: 617 claims, 519 experiments.
 
 ## 0. Recorded by experiments
 
@@ -915,6 +915,19 @@ periodic keys, and at ~3 sigma it is blind only beyond a period of about 56 symb
 
 - reproduces: `analysis/lane_813_ioc_blind.json`, `analysis/lane_811_repaired_periods.json`, `analysis/lane_808_repair_decode.json`
 - boundary: This corrects my own premise, recorded so the correction is not lost: the sweep of repaired periodic keys was launched as an exclusion of a class I had argued the statistics could not see, and the measurement says the statistics could see it. What the sweep then is: an independent, exhaustive confirmation for periods 1 to 4 (K-INST-369), and a delimitation of where the lag profile stops working, which is the part that matters for what to try next. Numbers: P(fire) = 0.0277 from 359 fires over 12 956 positions; the null standard deviation of the equal-pair fraction is 29 sqrt(q(1-q)/(n-p)) with q = 1/29; a 3-sigma threshold on the measured 0.686 signal gives the 56-symbol bound. Not covered: periods between that bound and the corpus length, where the test is blind and only the doublet structure remains as evidence. related: EXP-730, EXP-731, K-STAT-21, K-INST-369.
+
+**K-STAT-42** · `established`
+
+LP2's doublet deficit, not its flatness, is what excludes every position-selecting or position-
+permuting construction. On a stream carrying the same suppression, a width-5 columnar read
+raises the doublet rate from 0.667 to 3.605 per cent (41.1 sigma over 12 955 pairs) and a
+stride-3 walk to 3.173 per cent (35.0 sigma), while the lag profile stays at noise (max |z| 1.82
+and 2.17 over lags 1 to 40). The block-permutation dose-response puts the tolerable loss of
+adjacency at about 12 per cent: past that the rate exceeds the corpus's 0.882 per cent ceiling
+at 3 sigma.
+
+- reproduces: `analysis/lane_814_structure_power.py`, `analysis/lane_814_structure_power.json`
+- boundary: Why established. The dose-response is monotone and measured on the same generator, the two named transforms are measured in the same file, and the statistic that carries the power is identified rather than assumed - the reason is structural, since suppression is a property of adjacency and a permutation destroys adjacency. What it changes. The project's summary was that the corpus is flat everywhere and that this flatness is the evidence against structural hypotheses; the flatness has no power here, and the deficit excludes the family at 35 to 41 sigma. So the one broken symmetry does two jobs: it is the only carrier of information and the only instrument with power over the structural class. Not covered: disorder that preserves most adjacencies (below ~12 per cent loss), which this bound cannot see; whether the corpus's own per-page structure is consistent with the bound; and other generators for the same dose-response.
 
 ## 2. The doublet deficit and what repairs it
 

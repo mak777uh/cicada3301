@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **616** — bounded 140, established 375, open 34, superseded 61, unverified 6
+claims: **617** — bounded 140, established 376, open 34, superseded 61, unverified 6
 
-experiments: **518**
+experiments: **519**
 
 ## Frontier
 
@@ -893,6 +893,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-41** [established]: The soft repair does not hide a periodic key from the lag test: on one plant and the same key, the lag-4 IoC x29 falls only from 1.749 to 1.686 when the suppression goes from 0 to 0.807, while the doublet rate falls from 3.87 to 0.74 per cent. The signal survives because the drift is sticky - a fire occurs at ~2.8 per cent of positions, so phases agree over a gap of p with probability (1 - 0.028)^p. Consequence: the corpus's flat lag profile does exclude repaired periodic keys, and at ~3 sigma it is blind only beyond a period of about 56 symbols.
   * This corrects my own premise, recorded so the correction is not lost: the sweep of repaired periodic keys was launched as an exclusion of a class I had argued the statistics could not see, and the measurement says the statistics could see it. What the sweep then is: an independent, exhaustive confirmation for periods 1 to 4 (K-INST-369), and a delimitation of where the lag profile stops working, which is the part that matters for what to try next. Numbers: P(fire) = 0.0277 from 359 fires over 12 956 positions; the null standard deviation of the equal-pair fraction is 29 sqrt(q(1-q)/(n-p)) wit…
   * evidence: `analysis/lane_813_ioc_blind.json`*, `analysis/lane_811_repaired_periods.json`*, `analysis/lane_808_repair_decode.json`*
+* **K-STAT-42** [established]: LP2's doublet deficit, not its flatness, is what excludes every position-selecting or position-permuting construction. On a stream carrying the same suppression, a width-5 columnar read raises the doublet rate from 0.667 to 3.605 per cent (41.1 sigma over 12 955 pairs) and a stride-3 walk to 3.173 per cent (35.0 sigma), while the lag profile stays at noise (max |z| 1.82 and 2.17 over lags 1 to 40). The block-permutation dose-response puts the tolerable loss of adjacency at about 12 per cent: past that the rate exceeds the corpus's 0.882 per cent ceiling at 3 sigma.
+  * Why established. The dose-response is monotone and measured on the same generator, the two named transforms are measured in the same file, and the statistic that carries the power is identified rather than assumed - the reason is structural, since suppression is a property of adjacency and a permutation destroys adjacency. What it changes. The project's summary was that the corpus is flat everywhere and that this flatness is the evidence against structural hypotheses; the flatness has no power here, and the deficit excludes the family at 35 to 41 sigma. So the one broken symmetry does two job…
+  * evidence: `analysis/lane_814_structure_power.py`*, `analysis/lane_814_structure_power.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -4503,6 +4506,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Ran the period-5 arm (20 511 149 keys) of analysis/lane_811_repaired_periods.py in the background on the same host, with the round-27 sweep holding twelve of sixteen threads, and priced it from the measured period-4 rate of 65.6 microseconds per key.
   * result: Projection 22 minutes; 45 minutes elapsed with no completion, so at least 2.0x the projection. Stopped rather than continued: period 5 sits inside the range the lag profile already excludes (below about 57 symbols, K-STAT-41), so the arm was confirmation, not new information, and it was holding the machine against the checks that guard the record. Per-period growth is therefore bounded by 4 to 5 being a factor the 29x key count does not amortise.
   * artifacts: `analysis/lane_811_repaired_periods.py`
+* **EXP-735-STRUCTURE-POWER** [pass] Which statistic has power against position-selecting and position-permuting constructions - flatness or the doublet deficit?
+  * method: A generator carrying the corpus's suppression (0.807, redraw on an adjacent repeat), 12 956 runes. Measured the lag profile (lags 1, 2, 3, 4, 5, 8, 12, 20, 40) and the doublet rate for a width-5 columnar read, a stride-3 walk, and a block-permutation dose-response over block sizes 1 to 12 956, which destroys a fraction 1/k of the original adjacencies. The corpus's own 3-sigma upper bound on the doublet rate (0.667 per cent over 12 955 pairs) is the acceptance line.
+  * result: Lag profile blind: max |z| 1.82 (columnar) and 2.17 (stride). Doublet rate decisive: 3.605 per cent (41.1 sigma) and 3.173 per cent (35.0 sigma), against a corpus rate of 0.667 per cent and a 3-sigma ceiling of 0.882 per cent. Dose-response crosses the ceiling between 75 and 90 per cent of adjacencies kept, so the tolerable loss is about 12 per cent.
+  * artifacts: `analysis/lane_814_structure_power.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
