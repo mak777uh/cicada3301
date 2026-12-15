@@ -1,0 +1,18 @@
+[
+ {
+  "id": "K-COR-87",
+  "reason": "analyses the loader itself: this claim is the finding about the contaminated corpus, so inheriting it is not a defect"
+ },
+ {
+  "id": "K-INST-367",
+  "reason": "prices a screen in seconds per key; the price depends on the stream's length, not on whether the stream is the book"
+ },
+ {
+  "id": "K-INST-387",
+  "reason": "prices the drift screen in seconds per keystream; measured on the loader's stream but a price is length-dependent only"
+ },
+ {
+  "id": "K-INST-352",
+  "reason": "probes the cost of one key-page decision; the figure is a rate, not a verdict about the corpus"
+ }
+]

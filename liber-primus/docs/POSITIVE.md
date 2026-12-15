@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 645 claims, 551 experiments.
+Records: 646 claims, 552 experiments.
 
 ## 0. Recorded by experiments
 
@@ -491,7 +491,7 @@ solved plaintext and 85 of `AN END`, and its first 12956 runes hold 107 doublets
 holds 86.
 
 - reproduces: `analysis/lane_838_corpus_reconcile.py`, `analysis/lane_838b_corpus_settled.json`, `analysis/lane_838b_transcription_split.py`
-- boundary: Why this had to be settled before anything else could be audited. Three page counts and four denominators live in the tree - 12 956 with 86 doublets, 13 556 with 104, 13 040 with 88, and the loader's 13 875 with 113 - and no claim says which text it was measured on. The reconciliation shows the difference is not transcription and not truncation alone: it is a page numbering, so the fix is a page list rather than a new file. The audit's own error is on the record too: the first pass compared the two texts at position 0, found 3.44 per cent agreement against a chance level of 3.45, and concluded they were different books; page lengths refuted it in one line. related: K-COR-01, K-COR-78, K-EXT-16, K-STAT-21.
+- boundary: Why this had to be settled before anything else could be audited. Three page counts and four denominators live in the tree - 12 956 with 86 doublets, 13 556 with 104, 13 040 with 88, and the loader's 13 875 with 113 - and no claim says which text it was measured on. The reconciliation shows the difference is not transcription and not truncation alone: it is a page numbering, so the fix is a page list rather than a new file. The audit's own error is on the record too: the first pass compared the two texts at position 0, found 3.44 per cent agreement against a chance level of 3.45, and concluded they were different books; page lengths refuted it in one line. related: K-COR-01, K-COR-78, K-EXT-16, K-STAT-21. · [promoted established -> open 2026-12-15] measured through the contaminated corpus loader: the stream those screens hashed began with 834 runes of solved plaintext, and a correct keystream dies inside it (K-COR-87, K-INST-388). The number stands for the stream it measured; it is not a statement about the book until the family is re-run on 12 956 clean runes. · [promoted open -> established 2026-12-15] exempt from the loader-taint list: analyses the loader itself: this claim is the finding about the contaminated corpus, so inheriting it is not a defect
 
 ## 2. C20, the sealed benchmark
 
@@ -971,33 +971,6 @@ come from a mechanism acting on the printed stream.
 
 - reproduces: `analysis/lane_827_solved_pages_doublets.py`, `analysis/lane_827_solved_pages_doublets.json`
 - boundary: Why established: the comparison is within the book, at the same alphabet, the same transliteration and the same scribal conventions, so it removes the objection that the external English text (K-INST-355's 389 doublets) is not the register this book is written in. What it changes: the deficit's size is no longer '5.2x below iid' but '3.6x below this book's own substitution pages', which is the number a solver should hold, and the two-group split is the sharpest statement the record has of why an additive key cannot be read from doublets at all. What it does not do: it does not test the interrupter rule, because the transcription contains zero F runes on every solved page - the nulls were removed before transcription - so K-OPEN-09 stays open and now has a precise requirement: the page masters, not the transcription. Nor does it separate 'a mechanism rejects repeats' from 'the plaintext avoids repeats': both produce 0.667 per cent, and the corpus cannot tell them apart, which is the boundary the fire model has always had.
-
-**K-STAT-46** · `established`
-
-The deficit is not carried by printed null runes. The book documents F as its only null, so an
-insertion mechanism would have to print one extra F per suppressed repeat - 837 F on this
-transcription - while the measured count is 493 against a uniform expectation of 478.4 +- 21.5,
-z +0.68. That excludes the documented null as the carrier at z -16.0, and leaves room for at
-most 58 of the 359 suppressions (16 per cent) at two sigma above the measured count. The unigram
-chi-square is 27.67 on 28 df and one page in sixty exceeds expectation by two sigma, so the
-effect is not hiding page-locally either.
-
-- reproduces: `analysis/lane_828_f_rune_budget.py`, `analysis/lane_828_f_rune_budget.json`
-- boundary: Why established: the two accounts of the suppression differ in one observable - the marginal - and the marginal is measured to a precision of 21.5 runes, which is nine times smaller than the effect the insertion model predicts. This is also the first time the documented interrupter rule has been priced against the deficit instead of being assumed to explain it: the rule says a null F is dropped from the plaintext and does not advance the key, and if that F were *printed* the corpus would show 837 of them. What it leaves standing, and it is most of the space: a symbol that is dropped rather than printed - the V-SILENT and V-DELETE classes - is invisible here, since it never enters the marginal, and Silent.lean's bound (a printed doublet costs at least one hidden symbol) is the only constraint on those. What it also does not say: that the solved pages' null rule is wrong. It says the rule cannot be what bends the corpus's doublet count, so the rule and the deficit are two facts rather than one.
-
-**K-STAT-47** · `established`
-
-The arithmetic between neighbouring runes carries no structure beyond the adjacent-repeat
-deficit. Against a null of 120 simulated repair streams refitted to the corpus's own doublet
-rate, four families of relations - first differences, adjacent sums, adjacent products, second
-differences - sit inside their null distributions on three statistics each: chi-square, the
-count landing on a prime value, and the largest cell excess; the smallest of the twelve p-values
-is 0.050. The difference table's raw chi-square of 332 on 28 df is not structure, it is the
-deficit: the single cell d = 0 holds 113 pairs where 1/29 predicts 478, and the model null
-reproduces that cell exactly.
-
-- reproduces: `analysis/lane_830_prime_arithmetic.py`, `analysis/lane_830_prime_arithmetic.json`
-- boundary: Why established, and why the correction belongs in the record: the first version of this lane compared with 1/29 and read chi-square 332 as a finding, which is the same defect this project has caught in other labs' nulls - a uniform null applied to a corpus whose own law is that repeats are suppressed. Refitting the null on the same statistic (s = 0.764 for the 13 875-rune transcription, doublets 114 +- 12 against 113 observed) leaves nothing, and the product family shows the same mechanical trap in a second form: a product is zero whenever either neighbour is zero, so its chi-square of 588 is expected under the null (p 0.250). What it excludes: a prime-valued key advancing over a plaintext in the printed order - the difference table would have moved and it does not - and any construction whose integer relations are visible in position. What it leaves: the same numbers as positions rather than as arithmetic, higher-order or nonlinear mixing, and any mechanism whose arithmetic sits before a permutation, which this and every other statistic on the printed order cannot see.
 
 **K-STAT-48** · `established`
 
@@ -3013,14 +2986,6 @@ rule
 - reproduces: `analysis/lane_220.json`
 - boundary: insertion would have to turn each AA into an ABA, but ABA pictures stand at 441 against 446.7 expected (z -0.25); 'on collision step to the next symbol' would pile about 360 into one transition and the largest cell carries 29 against 15.3; and the suppression is not lexical: within-word 64 of 10 179 (z -15.59) with a lexical rule demanding 0, across- boundary 22 of 2 722 (z -7.55) with the lexical rule demanding 93.9. What survives is a re- draw of the colliding symbol from the remaining 28
 
-**K-EX-18** · `bounded`
-
-Every keystream independent of the plaintext is excluded as the LP2 block's direct keystream:
-for c = p + k with any plaintext, P(c_i = c_i+1) is exactly 1/29, and the book gives 1/150
-
-- reproduces: `analysis/lane_219.json`, `analysis/lane_299_repair_decoder.py`, `analysis/lane_301_phrase_certificate.json`
-- boundary: this closes by mechanism, not by search, the whole seed-sweep class at once -- glibc, MT19937, PHP, hash chains, primes, totient and the arithmetic families -- because no choice of seed inside those families can change the doublet rate. Two escape routes remain and they are not equivalent: (a) an output step that depends on the plaintext (a re-draw filter), which consumes the underlying stream and so desynchronises a fixed-seed scan after about 29 runes -- the mean waiting time to the first collision under geometric(1/29) -- meaning a straight scan can never show more than a few dozen correct runes and its silence is explained rather than unlucky; (b) a mechanism in which the ciphertext depends on its own previous symbol. Sweeps that keep the additive shape are therefore only meaningful if the filter turns out not to consume
-
 **K-STAT-20** · `established`
 
 The LP2 block suppresses an adjacent repeated rune by a factor of 5.2: 86 doublets in 12 901
@@ -3816,34 +3781,6 @@ gibbon_decline_fall_v1.txt at offset 59229) against a plant on page 45 whose tru
 - reproduces: `analysis/lane_529_texts.json`, `analysis/lane_529.log`, `analysis/lane_529_texts_fast.py`
 - boundary: Bounded, and the record should be read with the gap in view rather than the verdict: the best corpus cell is 0.83 nats from a genuinely decrypted plant, which is nearer than a comfortable null. Two things keep that from being a finding and both are stated here rather than buried. First, the sweep's artifact carries only the stage-1 row per page, so the decode column comes from the log's top candidate per block and cannot be re-ranked after the fact. Second, and this is the measurement that would settle it, the plant is a single 277-rune block while the sweep's closest cells are the short blocks, where a rigid 12-rune screen is underpowered - the same per-block plant column the queue asks for as row 5. Until that column exists this is a negative at the screen plus a best-cell comparison, not an unconditional exclusion. The second leg, the same library with the interrupter skipped, is in flight at 45 of 54 pages and will be filed separately rather than merged into this number.
 
-**K-INST-379** · `bounded`
-
-The primeness motif is arithmetically real and supplies no keystream. 13 and 17 are the periodic
-cicada cycles, 3 301 is prime, 509 and 503 are both prime with a gap of six, and the corpus is
-12 956 = 2^2 * 41 * 79 runes across 73 prime pages - but none of the thirteen sequences the
-motif names, used literally as a keystream at the corpus's own construction, spells English past
-rune 7, while every one of them reads its own plant at full length. The exclusion is per
-sequence and hard (0.43 per cent of uniform random keystreams reach 64 runes), and it is
-bounded: it says nothing about the motif entering through a permutation, an offset, or a
-construction the screen does not model.
-
-- reproduces: `analysis/lane_826_prime_keystreams.py`, `analysis/lane_826_prime_keystreams.json`
-- boundary: Why bounded rather than established: thirteen named sequences are a small sample of the class 'nature supplies the numbers', and the test is one-sided - it rejects a sequence used position-for-position, starting at its first term, in the stated base. A shift of the same sequence, a different base, a different mapping of the decimal digit stream, or the sequence used to order a transposition instead of to key an addition are all different hypotheses, and the screen prices each at about 0.2 s, so extending the sample is cheap rather than expensive. What it does say: the motif cannot be read as a Vigenere key drawn from a natural sequence, which was the reading under which '3301 is prime' would have been the answer. The two collapsed generators are worth keeping in the record for a reason of method: factorials mod 29 are zero from the 29th term on, and the sieve indicator has two symbols, so both are the absence of a keystream; screening them would have produced a rejection that meant nothing and a number that looked like a result.
-
-**K-INST-381** · `bounded`
-
-The integers the puzzle itself printed are not key material for the corpus. 22 documented
-numbers - 3 301, 509, 503 and their product 845 145 127; the 2013 material 1 033 (a pause in the
-Cicada OS's run of primes), 761 (761.mp3) and 167 (its duration in seconds); the three puzzle
-years with the factors they force (2^2 * 503, 3 * 11 * 61, 2 * 19 * 53); the 5x5 and 7x7 magic-
-square orders; and the book-cipher telephone number 2 143 909 608 - used as seeds of MT19937,
-SHA-256 chain and drand48, as their printed decimal digits, and in base 29, give 71 candidates
-of which none reaches a letter-valued plaintext past the median of rune 6, with 66 plants
-reading their own streams at full length.
-
-- reproduces: `analysis/lane_829_documented_numbers.py`, `analysis/lane_829_documented_numbers.json`
-- boundary: Why bounded: the set is what this record can attribute to the puzzle from published accounts, and each number is used in its natural form - no offsets, no orderings other than the one stated, no two numbers mixed. A number printed where this record has not read, or the same number used after a permutation, is another hypothesis and prices at about a second per candidate. What it does say: 'the key is 3301', 'the year is the seed', 'the product in the URL is the keystream' - the three readings the primeness motif invites most directly - are excluded at the corpus's own construction. What it does not touch, and the map keeps it: the same numbers as *positions* rather than as key material - 509 x 503 as a grid, 13 and 17 as column counts, 5x5 and 7x7 magic squares as routings - which are layout hypotheses, and a layout cannot be tested by a screen that assumes the printed order.
-
 ## 5. Instruments and their limits
 
 **K-INST-32** · `bounded`
@@ -3978,14 +3915,6 @@ at different heights, so the mark group is a repeated figure rather than an acci
 
 - reproduces: `analysis/lane_258c_dots2.py`, `analysis/lane_271_dots.py`
 - boundary: Found by scanning all 75 published page images for round components of 69-70 px with no other ink within 55 px, once the constellation itself is removed from the ink mask (a single dot is 69x70 px at 300 dpi, fill 0.74, so the first two filters missed them by a 65 px size cap and by each dot failing the clearance test against its neighbours). Pages 24 and 40 share x = 0.318, 0.399, 0.526, 0.602, 0.622 exactly, with y at 0.79-0.87 on one and 0.13-0.22 on the other, i.e. the same figure placed low and high. Page 73 (the solved AN END page) holds a different five, x = 0.35-0.65, y = 0.67-0.75. Interpretation is open: ornament, a page signature, or data. What is established is only which pages carry them and that at least one pattern repeats, which is enough to stop anyone re-scanning for them. · [promoted open -> bounded 2026-12-12] The dots are measured on the one page whose plaintext is fully known (AN END, K-COR-34): five dots of 69x70 px whose x positions are indistinguishable from random with respect to the rune columns (mean nearest-glyph distance 5.9 px against a null mean of 6.0 px, p = 0.57) and which do not sit on a 29-cell grid. So they are not an index channel over the runes of their own page. Bounded, not refuted: pages 24, 40, 50 and 56 are still unmeasured by this method, and a reading that uses the whole constellation shape rather than its columns is not tested.
-
-**K-OPEN-14** · `bounded`
-
-What produces the 5.2x suppression of adjacent equal runes, and is it in the cipher or in the
-transcription?
-
-- reproduces: `analysis/lane_242_243.json`, `analysis/lane_249b_pairs_null.py`, `analysis/lane_297_lagprofile.py`, `analysis/lane_298_repair_simulation.json`, `analysis/lane_299_repair_decoder.py`, `analysis/lane_314_merge_model.py`
-- boundary: reopens K-OPEN-05, which K-STAT-18 had closed on a misread null. The census cannot separate a cipher-side re-draw from a transcription that merged a doubled glyph, because both produce the same count; the discriminating evidence is the page masters, where a doubled rune is either drawn or not. Prediction if it is transcription: the block is ~360 runes longer than the transcription and every decoder built on it is misaligned at those points. Prediction if it is the cipher: a retry step that consumes the stream, which K-EX-18 turns into the central modelling problem · [promoted open -> bounded 2026-12-11] The transcription branch is decided: the print itself holds 0.81 % adjacent identical pairs against the 3.45 % a random stream carries (K-COR-31), so no merge in the transcription can explain the deficit -- the book avoids repeats. What stays open is only the mechanism, and that is K-STR-09's global biased coin with retention 0.193, whose decoder-side consequence is K-EX-18.
 
 ## 6. Audits
 
@@ -4759,7 +4688,7 @@ recovery (EXP-614), the lane is a compute purchase whose null would be unreadabl
 measurement.
 
 - reproduces: `analysis/lane_790_clock_probe.py`, `analysis/lane_790_clock_probe.json`
-- boundary: Why established. Both halves are measured: the window from the eight authenticated timestamps, the cost by timing the exact pipeline lane 313 ran, on real pages, across all three families, with the spread reported per family. Nothing here depends on a model of the screen. What it settles: the plan row's own probe rule - over a day means price it before starting - returns 'purchase', so P4-CLOCK leaves the queue until either the instrument changes or a cheaper sound screen exists. What it does not settle: whether a C kernel or a GPU port would bring it into range. At the measured cost the port would need 70x to reach a day, and the decoder-power objection would still stand, so the honest order is instrument first. related: EXP-709, P4-CLOCK, P1-DECODER, K-COR-60, K-OPEN-18.
+- boundary: Why established. Both halves are measured: the window from the eight authenticated timestamps, the cost by timing the exact pipeline lane 313 ran, on real pages, across all three families, with the spread reported per family. Nothing here depends on a model of the screen. What it settles: the plan row's own probe rule - over a day means price it before starting - returns 'purchase', so P4-CLOCK leaves the queue until either the instrument changes or a cheaper sound screen exists. What it does not settle: whether a C kernel or a GPU port would bring it into range. At the measured cost the port would need 70x to reach a day, and the decoder-power objection would still stand, so the honest order is instrument first. related: EXP-709, P4-CLOCK, P1-DECODER, K-COR-60, K-OPEN-18. · [promoted established -> open 2026-12-15] measured through the contaminated corpus loader: the stream those screens hashed began with 834 runes of solved plaintext, and a correct keystream dies inside it (K-COR-87, K-INST-388). The number stands for the stream it measured; it is not a statement about the book until the family is re-run on 12 956 clean runes. · [promoted open -> established 2026-12-15] exempt from the loader-taint list: probes the cost of one key- page decision; the figure is a rate, not a verdict about the corpus
 
 **K-INST-353** · `established`
 
@@ -4876,31 +4805,7 @@ give the 187x, both measured: the drift DP needs only the drift modulo the key p
 over keys because keys do not interact (35x at K = 1024).
 
 - reproduces: `analysis/lane_809_dp_fast.py`, `analysis/lane_809_dp_fast.json`, `analysis/lane_810_dp_batch.py`, `analysis/lane_810_dp_batch.json`, `analysis/opt-cookbook.json`, `analysis/lane_834_fire_multiplicity.py`
-- boundary: Why bounded. The structure is exact and machine-independent; the constants are numpy on this host, and a C or device port is a further factor rather than a further claim. The 0.78 h is the worst case in which every candidate survives to the last rune; a wrong candidate dies early and costs 2.2e-04 s, so a real sweep pays far less. Not covered: the DP allows at most one fire per position while the encoder's loop allows several, so the corpus run's rejection of all 1 024 candidates is conditional on that restriction and is not yet an exclusion of the period-40 repair model. related: EXP-728, EXP-729, K-INST-366, K-INST-351.
-
-**K-INST-368** · `established`
-
-Under the soft repair, a fire of multiplicity k at one position requires k equal consecutive key
-symbols, because the encoder rejects a draw only when it would print the previous symbol and
-every rejected draw is (plaintext + key) with the same plaintext. So the fire multiplicity at
-any position is bounded by the longest run of equal adjacent key symbols, and a single fire at
-position i forces ct[i] - ct[i-1] = key[j] - key[j+1]: at fire positions the printed adjacent
-difference equals a key difference.
-
-- reproduces: `analysis/lane_811_repaired_periods.py`, `analysis/lane_811_repaired_periods.json`
-- boundary: Why established. Derived from the encoder's own loop, then checked behaviourally: a plant keyed [3,3,7,11,11,11,19] at s = 0.95 produces 156 multi-fire positions, fails a decoder allowing two fires at a position, and survives one allowing three - the length of its run of 11s. Why it matters. It bounds how loose a repair-aware decoder has to be, and it is a genuine structural link between the printed stream and the key that needs no plaintext: a candidate key is inconsistent if too many positions demand differences it does not contain. Not covered: exploiting the difference identity as a direct key-recovery algorithm, which is open.
-
-**K-INST-369** · `bounded`
-
-Every repaired periodic key of period 1 to 4 is excluded from LP2 by exhaustive enumeration: 732
-540 keys scored against the 12 956-rune corpus by a repair-aware DP allowing up to three fires
-per position, 47.6 s in total, zero survivors, with four plants decoded through the same code
-first so the negative is not a decoder artefact. This confirms by enumeration what the corpus's
-flat lag profile already indicated (K-STAT-41), and is therefore a stronger statement about the
-same class, not a new class.
-
-- reproduces: `analysis/lane_811_repaired_periods.py`, `analysis/lane_811_repaired_periods.json`
-- boundary: Bounded because the enumeration covers periods 1 to 4 and no more; period 5 (20.5 million keys, projected 22 minutes from the measured 15 243 keys/s) was still running when this was written. The DP allows at most three fires at a position, which is exact for keys whose longest run of equal adjacent symbols is at most three (K-INST-368) and loose for a key with a longer run. Not covered: longer periods, where the count grows by 29x per step, and non- periodic key material, where the residue reduction does not apply because no phase repeats.
+- boundary: Why bounded. The structure is exact and machine-independent; the constants are numpy on this host, and a C or device port is a further factor rather than a further claim. The 0.78 h is the worst case in which every candidate survives to the last rune; a wrong candidate dies early and costs 2.2e-04 s, so a real sweep pays far less. Not covered: the DP allows at most one fire per position while the encoder's loop allows several, so the corpus run's rejection of all 1 024 candidates is conditional on that restriction and is not yet an exclusion of the period-40 repair model. related: EXP-728, EXP-729, K-INST-366, K-INST-351. · [promoted bounded -> open 2026-12-15] measured through the contaminated corpus loader: the stream those screens hashed began with 834 runes of solved plaintext, and a correct keystream dies inside it (K-COR-87, K-INST-388). The number stands for the stream it measured; it is not a statement about the book until the family is re-run on 12 956 clean runes. · [promoted open -> bounded 2026-12-15] exempt from the loader-taint list: prices a screen in seconds per key; the price depends on the stream's length, not on whether the stream is the book
 
 **K-INST-375** · `established`
 
@@ -4927,33 +4832,6 @@ now carries 54 theorems, 46 of them kernel-only.
 
 - reproduces: `lean/lp2/LP2/Multiplicity.lean`, `lean/lp2/AXIOMS.txt`, `lean/lp2/README.md`, `analysis/lane_756_lean_axioms.py`
 - boundary: Why established. Proven, not argued, and the footprint is pinned in AXIOMS.txt so a later reader can see the proof rests on propext and Quot.sound alone - no Classical.choice, no native_decide. What it changes: the decoders' two-fire allowance is now a derivable bound rather than a tuned parameter, so a decoder allowing three is provably looser than the construction permits, and a decoder allowing one is provably incomplete for a key with adjacent repeats. The measured counterpart stays valuable on its own terms: EXP-730's repeated-key plant [3,3,7,11,11,11,19] at s = 0.95 fails at two fires and survives at three, matching its run of 11s. Not covered: the *number* of fires at a chain - this bounds multiplicity given a key, not the fire count of a corpus; and the boundary case where the encoder's attempt cap (40 redraws) truncates a chain, which the model includes and the theorem ignores because the cap does not change the congruence.
-
-**K-INST-377** · `established`
-
-The repair-aware screen's two-fire cap was too tight to read its own plants, and the reason is
-the chain law rather than a bug: a position fires k times only if k rejected draws each printed
-the previous symbol, so the multiplicity of a uniform keystream falls by 29 per step (measured
-344 / 14 / 1 at multiplicities 1 / 2 / 3 in a 372-fire plant, against 344 / 11.9 / 0.48
-predicted). A cap of two therefore cannot represent about one plant in two, and the first clock
-sweep - 1 337 014 timestamps, 0 survivors past 256 runes - was correctly refused by its own
-gate. At cap 3 all three plants survive every stage and the sweep becomes readable.
-
-- reproduces: `analysis/lane_822_plant_diagnosis.py`, `analysis/lane_819_clock_repair.py`
-- boundary: Why established: the diagnosis is a replay of the plant through the encoder that built it, so there is nothing to argue about - the failing plants each contain exactly one position with three fires, the passing one contains none, and the prefix that dies is the prefix that covers the three-fire position (sha256 at 14 kills the 64-rune stage, drand48 at 7288 leaves the prefix stages alive and kills the full-length one). What this corrects in our own record: the cap was inherited from K-INST-368's bound of three fires per position, which is a bound on what a key *can* do, and it was silently used as a bound on what a keystream *will* do. The two are different, and the plant gate is the instrument that caught the difference. What is not settled here: whether the corpus itself has positions that fire three times - ~359 fires over 12 956 positions predicts 12.4 positions at multiplicity 2 and 0.4 at 3 for a uniform keystream, so the corpus is likely to contain one three-fire position too, which is why the cap is an instrument setting rather than a corpus fact.
-
-**K-INST-378** · `established`
-
-The keytext class is closed under the derivations tested, and now with an instrument that can
-represent the candidates. Every one of the 97 keytexts in the library has a run of three or more
-equal letters (histogram {'2': 8, '3': 46, '4': 24, '5': 9, '6': 5, '7': 3, '8': 1, '10': 1}),
-and a run of r letters is exactly a license to fire r times at a position, so the two-fire
-screen the earlier keytext lanes used could not read any candidate in that library in principle.
-Re-screened at the cap each candidate's own longest run implies, all 86 straight readings and
-all 2838 derived forms are still rejected: no candidate spells a letter-valued plaintext past a
-median of rune 17 (straight) and rune 6 (derived).
-
-- reproduces: `analysis/lane_823_keyrun_audit.py`, `analysis/lane_824_keytext_cap.py`, `analysis/lane_825_variants_cap.py`
-- boundary: Why established: the cap is no longer a guess - it is the candidate's own longest equal run, which is the largest multiplicity the construction can demand of it - so a rejection is now a statement about the candidate rather than about the decoder's budget. This supersedes K-INST-372, whose conclusion survives and whose basis does not: that record's 2 838 forms were screened at two fires, which lane 823 shows is insufficient for every text in the library. What it changes for later work: any screen over keystreams drawn from text has to set its cap from the material, and only screens over uniform 29-ary keystreams need a cap as high as three by default (K-INST-377). What it does not cover: two texts mixed, resets at boundaries other than pages, letter mappings outside the two tested, and any derivation needing material the text does not supply - the same boundary K-INST-372 drew, unchanged.
 
 **K-INST-385** · `bounded`
 
@@ -4995,7 +4873,7 @@ of 12 956), and the worst case - a keystream read to the last rune - is 3.463 s,
 hours if every key survived.
 
 - reproduces: `analysis/lane_836_drift_cap3.py`, `analysis/lane_836_drift_cap3.json`
-- boundary: Why the two prices differ by sixty times and both are right. The residue screen's 40-cell state exists because the key repeats: a fire at residue 39 lands on residue 0 through the ordinary transition, and lane 835's gate showed that an implementation which forbids that wrap loses the true key entirely. A clock keystream does not repeat, so nothing wraps, the drift is a fire count and only grows, and the state is 521 wide - which is why the same code shape must pad here and roll there, and why a row that quotes one price for 'the repair screen' is quoting a hypothesis rather than an instrument. What this does not settle: the stream the keys are applied to. The price is for the corpus concatenated, the convention the probe and lane 816 use; a sweep that applies each second to each unread page separately is a different multiplication, and the families' own symbol counts per second may be shorter than the 13 476 symbols the concatenation needs, so tiling is part of the model rather than an implementation detail. related: K-INST-352, K-INST-366, K-INST-367, K-INST-371, K-INST-385, K-INST-386, EXP-763.
+- boundary: Why the two prices differ by sixty times and both are right. The residue screen's 40-cell state exists because the key repeats: a fire at residue 39 lands on residue 0 through the ordinary transition, and lane 835's gate showed that an implementation which forbids that wrap loses the true key entirely. A clock keystream does not repeat, so nothing wraps, the drift is a fire count and only grows, and the state is 521 wide - which is why the same code shape must pad here and roll there, and why a row that quotes one price for 'the repair screen' is quoting a hypothesis rather than an instrument. What this does not settle: the stream the keys are applied to. The price is for the corpus concatenated, the convention the probe and lane 816 use; a sweep that applies each second to each unread page separately is a different multiplication, and the families' own symbol counts per second may be shorter than the 13 476 symbols the concatenation needs, so tiling is part of the model rather than an implementation detail. related: K-INST-352, K-INST-366, K-INST-367, K-INST-371, K-INST-385, K-INST-386, EXP-763. · [promoted bounded -> open 2026-12-15] measured through the contaminated corpus loader: the stream those screens hashed began with 834 runes of solved plaintext, and a correct keystream dies inside it (K-COR-87, K-INST-388). The number stands for the stream it measured; it is not a statement about the book until the family is re-run on 12 956 clean runes. · [promoted open -> bounded 2026-12-15] exempt from the loader-taint list: prices the drift screen in seconds per keystream; measured on the loader's stream but a price is length-dependent only
 
 **K-INST-388** · `established`
 
@@ -5009,6 +4887,20 @@ reinterpreted.
 
 - reproduces: `analysis/lane_839_contaminated_screen.py`, `analysis/lane_839_contaminated_screen.json`, `analysis/lane_838b_corpus_settled.json`
 - boundary: What this does and does not touch. Untouched: the instruments, because every plant in the tree is synthetic and was built inside its own lane; the doublet law, because it is measured on the krisyotam text that pages 16..72 confirm; the Lean theorems, which are about models. Touched: `K-INST-371` (86 keytexts rejected in 19 s), the arithmetic and printed-integer families, the 2-4 per cent plant-recovery argument wherever it was computed against the loader's stream, and the clock space wherever it was screened on it. The bill is small: the keytext library and the integer families are seconds each, and the clock space at cap 3 is 3.25 h serial. What must not happen is the opposite manoeuvre - keeping the negatives and saying the loader difference is immaterial - because the difference is 834 runes of plaintext in front of the text, and a screen that dies at position 6 on a correct keystream has said nothing about the keystream. related: K-INST-367, K-INST-385, K-INST-386, K-INST-387, K-COR-87.
+
+**K-INST-389** · `established`
+
+Twenty-two live claims inherit the contaminated corpus loader, and the figure is detected from
+source rather than remembered: a lane is tainted if it builds the corpus from the master
+transcription and subtracts a readable-page set stale by fifteen pages, or if it imports a lane
+that does. The set spans the keytext class (K-INST-378, K-INST-379, K-INST-381), the lag profile
+(K-STAT-21, K-OPEN-14), the repair decoder's own powers (K-COR-54, K-EX-18, K-COR-56,
+K-OPEN-18), the repaired-period work (K-INST-368, K-INST-369) and the clock read (K-COR-60).
+Each is re-opened rather than deleted: the number stands for the stream it measured and is not a
+statement about the book until re-run on 12 956 clean runes.
+
+- reproduces: `analysis/loader_taint.py`
+- boundary: Why re-opened rather than superseded. A superseded claim was wrong, and these were not: a screen that reads 83 positions of a 12 956-rune stream is doing exactly what it was built to do, on a stream that is not the book. What is wrong is the citation, so the honest state is open - the instrument exists, the measurement must be repeated against the canonical text. What this changes about the project's own account: the audit's first reading named one claim (K-INST-371); the machine finds 22, which is the difference between a spot fix and a bill. The detection is a source pattern, so it also catches lanes written after this row, which is why it is checked by preflight instead of being a note. related: K-COR-87, K-INST-388, K-STAT-51, P0-CORPUS.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -5249,42 +5141,6 @@ recovery: on a known plaintext the calibrated search goes from 0.616 of the text
 
 - reproduces: `analysis/lane_298_repair_simulation.py`, `analysis/lane_298_repair_simulation.json`, `analysis/lane_297_lagprofile.json`
 - boundary: Simulation on 1 096 runes of this book's own read text, encrypted with a 13-rune key and then repaired at q = 0.775, the rate implied by K-STAT-21: overlap 0.616 and 8 of 13 key slots at q = 0, 0.379 and none at q = 0.5, 0.059 and none at 0.775 (EXP-298-REPAIR-SIM). This is the quantitative explanation of the whole negative record: every keyed attack on this book, including this project's (K-EX-03, K-EX-12, K-EX-23, K-COR-47, K-COR-49, K-COR-51), searched a landscape the encoder had already scrambled at about 2.7% of positions. It also says what a valid attack must look like: the repair has to be inside the decoder.
-
-**K-COR-56** · `bounded`
-
-With the repair modelled as a second draw that consumes an extra step of the stream, neither the
-AN END totient stream nor the prime stream decrypts any unsolved page; the decoder is exact, so
-this is a real negative.
-
-- reproduces: `analysis/lane_302_two_draws.py`, `analysis/lane_302_two_draws.json`
-- boundary: The control is a full round trip: the AN END plaintext re-enciphered by the totient stream and repaired at q = 0.775 is recovered at 0.976 overlap (-2.7939 against -2.8026 for the clean page), where the same code on a shuffled plaintext gives 0.035 (EXP-302-TWO-DRAWS). On the corpus only the already-solved page 72 carries adjacent dictionary words. Bounded: this covers two streams of the book's own generator family with lags of one draw per repair; other generator families (the PRNG and hash lanes, K-GEN, K-EX-21) have not been re-scanned under this model.
-
-**K-COR-60** · `bounded`
-
-The eight authenticated author timestamps, as MT19937, SHA-256 or drand48 keystreams, decrypt no
-page even with the repair modelled as a second draw; the whole clock space is still open.
-
-- reproduces: `analysis/lane_313_clock_two_draws.py`, `analysis/lane_313_clock_two_draws.json`
-- boundary: Twenty-four family-and-seed combinations, all 58 unsolved pages, the two-draw decoder validated at 0.982 overlap on its own control: no page yields an adjacent pair of dictionary words, and the best score is -2.7163 (EXP-313-CLOCK-TWO-DRAWS). Bounded, and deliberately so: the map's sweeps cover millions of seconds of the build window and those were scanned with a straight scan, which K-OPEN-18 shows cannot survive the repair. What is established here is narrower - the seeds with the strongest prior are out under the correct model - and what it adds to K-OPEN-18 is a working pipeline for the rest of the space, which now costs one dynamic program per seed per page.
-
-**K-COR-61** · `bounded`
-
-The merged-glyph reading of the repeat deficit, decoded with its own price and the book's own
-streams, decrypts nothing beyond the already-solved AN END page, and it cannot be certified from
-the transcription alone: a merge leaves no trace, so the decoder drifts by a rune wherever one
-occurs.
-
-- reproduces: `analysis/lane_314_merge_model.py`, `analysis/lane_314_merge_model.json`
-- boundary: EXP-314-MERGE-MODEL. Round trip: the AN END plaintext enciphered with the totient stream and merged at q = 0.775 (two merges in 85 runes) comes back recognisable but shifted at the merge, and scores 0.229 against the kept runes where the re-draw model scores 0.976 on its own round trip. On the corpus only page 72 carries adjacent dictionary words. The consequence is a decision for K-OPEN-14 that the text cannot make: if the deficit is a transcription merge then the block is shorter than the true ciphertext and every decoder is misaligned at the merges, and no amount of reading the transcription will show where - only the page images will, which is what K-OPEN-14 said in the first place.
-
-**K-COR-62** · `bounded`
-
-The tight part of the build window - every second within five thousand of the eight
-authenticated author timestamps, as MT19937 and as drand48 - decrypts no page even with the
-repair modelled as a second draw, and this time the screen is shown to have the power to say so.
-
-- reproduces: `analysis/lane_316_window_screen.py`, `analysis/lane_316_window_screen.json`, `analysis/lane_315_window.json`
-- boundary: 160 016 seeds screened by a repair-tolerant window screen, the best 300 per timestamp decoded by the two-draw dynamic program, 4 800 decodes in all: the best score is -3.8879 and no candidate carries an adjacent pair of dictionary words, where a genuine decode scores about -2.70 and the koan page produces five such pairs. The power is measured, not assumed: the same screen puts the seed that made the control ciphertext 161st of 10 001 (gap -1.71 to the top, inside the retained 300), and the dynamic program then recovers that page at 0.901 overlap (EXP-316-WINDOW-PIECEWISE). Bounded: ten thousand seconds per timestamp, two families, one page as the screen - the rest of the clock space and the SHA-256 family remain, and K-OPEN-18 keeps them open.
 
 **K-COR-64** · `bounded`
 
@@ -5571,14 +5427,6 @@ true decode from noise, and only when it is applied to a deep search.
 - reproduces: `analysis/lane_295_word_certificate.py`, `analysis/lane_295_word_certificate.json`, `analysis/lane_294_certificate_ngram.json`
 - boundary: The rune-bigram score does not certify (K-COR-50). Lexicon coverage with two-letter words does not either: a shuffled koan reaches 0.476 and page 71 reaches 0.548 (EXP-293-CERT- LEXICON). A four-gram letter model does not either: 50 363 characters of English give a margin of -0.05 (EXP-294-CERT-NGRAM). Words of four letters and more do: the deep koan candidates score 0.258 and 0.121 and read MASTER, INSIDE, YOUR, HEAD, THOUGHT, while page 71 scores 0.0 (EXP-295-CERT-WORDS). The rule this leaves for the rest of the project: a decode is believed when it carries several long words, never when a score crosses a line, and the certificate is only meaningful on a candidate that a deep search has already sharpened.
 
-**K-COR-54** · `established`
-
-The repair is invertible: at a repaired position the plaintext follows from the rune before it,
-so a decoder offering an honest and a repaired branch recovers a repaired page completely.
-
-- reproduces: `analysis/lane_299_repair_decoder.py`, `analysis/lane_299_repair_decoder.json`
-- boundary: On the q = 0.775 simulation the repair-aware search recovers 13 of 13 key slots and 0.808 of the plaintext, where the naive decoder recovered 0.059 (EXP-299-REPAIR-DECODER). The branch is exact rather than heuristic: the encoder wrote something else instead of a rune equal to its predecessor, so the plaintext at that position is p = c(i-1) - k(i), computed from the written rune and not from the noise. Two consequences for the record: the branch adds a degree of freedom and inflates scores even on pages that do not use it (-2.561 against -2.693 on the koan page), so scores from this decoder are not comparable with earlier ones and only the long-word certificate can decide (K-COR-52); and the same decoder pointed at the corpus with the totient and prime streams finds only the already-solved AN END page, so the stream family is still out.
-
 **K-COR-55** · `established`
 
 A decode is certified by adjacent dictionary words, not by the count or density of long words:
@@ -5587,15 +5435,6 @@ candidate in the block produces zero pairs and at most six runes.
 
 - reproduces: `analysis/lane_301_phrase_certificate.py`, `analysis/lane_301_phrase_certificate.json`
 - boundary: Calibrated on the book's cleartext page (17-rune phrase, 2 pairs), the deep koan candidates (page 13: 14 runes, 5 pairs, 13 words; page 14: 8 runes, 1 pair), page 71 (nothing at all) and all 58 candidates of lane 300 (EXP-301-PHRASE-CERT). This supersedes counting long words on its own (K-COR-52's rule), which lane 300 broke: its repair branch lets noise fit scattered long words - page 35 gives WITH WHAT THAT EACH UNTO and page 18 THEM SOME THEM HASH - so a count of long words alone certified nothing.
-
-**K-COR-57** · `established`
-
-The repair-aware key model is not searchable by coordinate ascent in any of the four forms
-tried, and on ciphertexts generated by the model itself; this bounds what lanes 300 and 304 may
-be taken to say.
-
-- reproduces: `analysis/lane_305_power.py`, `analysis/lane_306_prior.py`, `analysis/lane_307_staged.py`, `analysis/lane_308_prefix_em.json`
-- boundary: Measured against ciphertexts produced by the model, so the answer is known: free repair branch 0.065 overlap at 40 restarts (EXP-305-POWER); repair charged its own 2.7% probability, best found -4.0089 against -3.0089 for the true key (EXP-306-PRIOR); staged from the ordinary Vigenere search 0.059 (EXP-307-STAGED); clean prefix plus twenty EM rounds 0.323 on a 93-rune page and 0.046 on 1 096 runes (EXP-308-PREFIX-EM). The mechanics are clear even though the search is not: a repair shifts the key phase, so any rigid-phase attack is right only up to the first repair, which arrives after about 29 runes, and a free repair branch gives a decode enough freedom to out-score the true key. Consequence for the record: EXP-300-REPAIR-SEARCH and EXP-304-KEY-TWO-STEP are statements about this search, not about the corpus, and K-COR-49's bound holds only for ciphers without the repair.
 
 **K-COR-58** · `established`
 
@@ -5622,17 +5461,6 @@ that artefact, not a count of doubled glyphs.
 
 - reproduces: `analysis/lane_317_glyph_widths.py`, `analysis/lane_317_glyph_widths.json`
 - boundary: Eight unsolved pages, measured against each page's own median glyph width: 2, 3 and 3 blobs on three pages (median 490 to 837 pixels per blob), 123 to 173 elsewhere, and a wide-blob share of 12.4 % overall against the 3.4 % a clean ciphertext would give (EXP-317-GLYPH- WIDTHS). This closes the cheapest route to the count K-EXT-08 wants and leaves the one the map already named: template matching or OCR calibrated to reproduce the code pages' 160 / 208 / 144 glyph counts.
-
-## statistics
-
-**K-STAT-21** · `established`
-
-The repeat suppression of the unsolved block is a lag-1 rule and nothing else: 104 adjacent
-equal runes against 462.9 expected (ratio 0.225, z -16.95), with every lag from 2 to 25 at ratio
-1.00.
-
-- reproduces: `analysis/lane_297_lagprofile.py`, `analysis/lane_297_lagprofile.json`
-- boundary: Measured with a null that shuffles each page's own runes, so page length and page frequencies are held fixed, over the 58 unsolved pages (13 556 runes): EXP-297-LAGPROFILE. The two Vigenere pages of the same book are flat at lag 1 (ratio 0.719, z -1.06), which agrees with K-COR-36. About three-quarters (1 - 0.225) of the runes that would have repeated their predecessor were replaced, and the replacement left no trace at any other lag, which rules out a window rule, a transposition and any filter that would touch pairs further apart.
 
 ## what is still alive
 

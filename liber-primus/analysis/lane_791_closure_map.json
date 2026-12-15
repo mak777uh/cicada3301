@@ -1,10 +1,10 @@
 {
  "claims": {
-  "established": 394,
+  "established": 387,
   "superseded": 66,
-  "bounded": 145,
+  "bounded": 136,
   "unverified": 6,
-  "open": 34
+  "open": 51
  },
  "reopened_block": [
   "K-COR-16",
@@ -12,7 +12,6 @@
   "K-COR-31",
   "K-COR-35",
   "K-COR-37",
-  "K-COR-61",
   "K-COR-80",
   "K-COR-82",
   "K-COR-87",
@@ -23,7 +22,6 @@
   "K-EX-13",
   "K-EX-14",
   "K-EX-15",
-  "K-EX-18",
   "K-EX-19",
   "K-EX-21",
   "K-EX-25",
@@ -69,9 +67,7 @@
   "K-INST-351",
   "K-INST-356",
   "K-INST-358",
-  "K-INST-379",
   "K-INST-380",
-  "K-INST-381",
   "K-INST-383",
   "K-INST-386",
   "K-INST-388",
@@ -87,7 +83,7 @@
   "K-STAT-45",
   "K-STAT-50"
  ],
- "reopened_count": 79,
+ "reopened_count": 75,
  "excluded": [
   {
    "class": "Monoalphabetic substitution, any key",

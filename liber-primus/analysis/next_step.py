@@ -8,6 +8,11 @@ sat untouched, and no check was in a position to say so, because nothing was lau
 Deliberately not clever: it reads analysis/plan-by-impact.jsonl, ranks by the same weight/hours the plan document uses, and says which rows are
 already probed, blocked, or trivial. If the answer is wrong, the fix is to change a weight in that file, in public, and re-run.
 
+Two things the weights cannot express are added below, both discovered by the audit of 2026-12-16: a *precedence*, because a sweep of the
+corpus is not a measurement while the corpus the screens hashed into is the contaminated one, and a *void*, because a row that leans on an
+instrument the audit retired is not available however good its score. The state those are judged against comes from the machine view,
+analysis/elephant-view.json, so this is where the map is looked at rather than remembered.
+
     python3 analysis/next_step.py
     python3 analysis/next_step.py --json
 """
@@ -19,6 +24,23 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PLAN = os.path.join(HERE, "plan-by-impact.jsonl")
+VIEW = os.path.join(HERE, "elephant-view.json")
+
+# Prerequisites the score cannot hold: a row waits until the row it names is finished. The corpus fix is owed by every sweep, because
+# the corpus the screens loaded began with 834 runes of solved plaintext (K-COR-87, K-INST-388) and no null from those screens is a
+# statement about the book until it is re-run.
+PRECEDENCE = {
+    "P4-CLOCK": ["P0-CORPUS"],
+    "P13-KEYSEARCH": ["P0-CORPUS"],
+}
+
+
+def view_state():
+    """The map's own summary, or None if it has never been built - which the caller reports rather than assumes away."""
+    if not os.path.exists(VIEW):
+        return None
+    with open(VIEW, encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 def ranked():
@@ -42,6 +64,12 @@ def ranked():
                 if r.get("done_note"):
                     r["note"] = "DONE"       # finished work must not keep winning the queue
             rows.append(r)
+    done = {r["id"] for r in rows if r.get("done_note")}
+    for r in rows:
+        held = [q for q in PRECEDENCE.get(r["id"], []) if q not in done]
+        if held:
+            r["held_on"] = held
+            r["note"] = "HELD on %s" % ", ".join(held)
     rows.sort(key=lambda r: (-(r["score"] if r["score"] is not None else -1), r["id"]))
     return rows
 
@@ -54,9 +82,17 @@ def main():
     if a.json:
         print(json.dumps(rows, indent=1))
         return 0
-    live = [r for r in rows if r["score"] is not None and not r["note"].startswith(("BLOCKED", "unscheduled"))
+    live = [r for r in rows if r["score"] is not None and not r["note"].startswith(("BLOCKED", "unscheduled", "HELD"))
             and not r.get("done_note")]
+    view = view_state()
     print("the queue, ranked by impact per hour (%d rows, %d schedulable)" % (len(rows), len(live)))
+    if view is None:
+        print("  the map has not been built: python3 analysis/elephant_view.py")
+    else:
+        c = view["corpus"]
+        print("  on: %d runes, %d doublets, filter %.4f, %d void(s) - %s"
+              % (c["runes"], c["doublets"], c["filter_strength"], len(view["voids"]["explicit"]),
+                 view["law"]["consequence"]))
     for i, r in enumerate(rows, 1):
         score = "  n/a " if r["score"] is None else "%5.2f" % r["score"]
         print("  %2d. %-18s %s/h  %4s h  %-22s %s"
