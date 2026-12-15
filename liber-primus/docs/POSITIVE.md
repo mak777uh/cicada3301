@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 639 claims, 545 experiments.
+Records: 640 claims, 546 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4844,7 +4844,7 @@ give the 187x, both measured: the drift DP needs only the drift modulo the key p
 (it reproduces the published decoder's plaintext exactly, same score), and the Viterbi batches
 over keys because keys do not interact (35x at K = 1024).
 
-- reproduces: `analysis/lane_809_dp_fast.py`, `analysis/lane_809_dp_fast.json`, `analysis/lane_810_dp_batch.py`, `analysis/lane_810_dp_batch.json`, `analysis/opt-cookbook.json`
+- reproduces: `analysis/lane_809_dp_fast.py`, `analysis/lane_809_dp_fast.json`, `analysis/lane_810_dp_batch.py`, `analysis/lane_810_dp_batch.json`, `analysis/opt-cookbook.json`, `analysis/lane_834_fire_multiplicity.py`
 - boundary: Why bounded. The structure is exact and machine-independent; the constants are numpy on this host, and a C or device port is a further factor rather than a further claim. The 0.78 h is the worst case in which every candidate survives to the last rune; a wrong candidate dies early and costs 2.2e-04 s, so a real sweep pays far less. Not covered: the DP allows at most one fire per position while the encoder's loop allows several, so the corpus run's rejection of all 1 024 candidates is conditional on that restriction and is not yet an exclusion of the period-40 repair model. related: EXP-728, EXP-729, K-INST-366, K-INST-351.
 
 **K-INST-368** · `established`
@@ -4933,6 +4933,21 @@ median of rune 17 (straight) and rune 6 (derived).
 
 - reproduces: `analysis/lane_823_keyrun_audit.py`, `analysis/lane_824_keytext_cap.py`, `analysis/lane_825_variants_cap.py`
 - boundary: Why established: the cap is no longer a guess - it is the candidate's own longest equal run, which is the largest multiplicity the construction can demand of it - so a rejection is now a statement about the candidate rather than about the decoder's budget. This supersedes K-INST-372, whose conclusion survives and whose basis does not: that record's 2 838 forms were screened at two fires, which lane 823 shows is insufficient for every text in the library. What it changes for later work: any screen over keystreams drawn from text has to set its cap from the material, and only screens over uniform 29-ary keystreams need a cap as high as three by default (K-INST-377). What it does not cover: two texts mixed, resets at boundaries other than pages, letter mappings outside the two tested, and any derivation needing material the text does not supply - the same boundary K-INST-372 drew, unchanged.
+
+**K-INST-385** · `bounded`
+
+The one-fire cap does not degrade the repair-aware screen, it kills it: at the corpus's own
+length and suppression the encoder fires twice or more at 0.000712 of positions, so a period-40
+stream of 12 956 runes contains a double fire with probability 0.9999, and under the screen's
+own hard letter mask the cap-1 decoder given the true key has no path beyond the first one - it
+died at rune 5 909 of 12 956. The sweep that rejected all 1 024 period-40 candidates would
+therefore have rejected its own true key, so it does not exclude the period-40 repair model; it
+measures the cap. Cap 3 reads 0.9994 of the whole plant and costs +14 per cent on the wrong keys
+a sweep actually pays for (0.0198 s against 0.0174), which puts the 1 336 959-key clock space at
+7.35 hours serial or 0.61 hours on twelve threads.
+
+- reproduces: `analysis/lane_834_fire_multiplicity.py`, `analysis/lane_834_fire_multiplicity.json`
+- boundary: Why this is an instrument row rather than a finding about the cipher: it says nothing about whether the block is a repaired stream, only that a negative on the repair model was taken with a screen that could not represent the model at the length it was tested at. What it settles: `K-INST-367`'s own caveat is not a restriction but a wall, and its price survives - the 0.025 s per candidate is true for cap 1 and becomes 0.020-0.028 s at cap 3 on the wrong keys a sweep spends its time on, because a wrong key dies within a handful of runes and pays numpy overhead rather than positions, which is also why the corrected cap is only 14 per cent dearer. What the plant does not flatter: the trigram is built from the same text the plant comes from, so the decoders are helped; the decoy comparison is what keeps that honest, and there the ranking rule had to be stated to be measured - a candidate that dies is rejected rather than scored, and survivors are compared per position, because a hypothesis dying at rune 3 has run up only three runes of cost and a cumulative score ranks suicide above survival (the first version of this lane made exactly that error and put the true key last of 25). Not covered: a corpus plaintext more repetitive than this trigram fires more often, so 9.22 doubles at corpus length is a floor, and the 4 triples in 518 240 positions put 0.1 expected triples at corpus length, which is why cap 3 rather than cap 2 is the safe instrument. The period-40 repair model now stands unexcluded and unread, and the sweep that would read it is cheaper than the row it corrects. related: K-INST-366, K-INST-367, K-INST-371, EXP-729, EXP-737.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

@@ -1,5 +1,5 @@
 {
- "written_at": "2026-12-15T14:10:58Z",
+ "written_at": "2026-12-15T14:30:10Z",
  "lanes": {
   "WEB": {
    "cursor": null,
@@ -14,7 +14,7 @@
    "workers": 12,
    "best_pmax": 7.670723299260088,
    "claim_bar": 7.6342,
-   "checkpoint_age_s": 31210.9,
+   "checkpoint_age_s": 32362.7,
    "candidate_file": true
   },
   "LEAN": {
@@ -32,7 +32,7 @@
   "workers": 12,
   "best_pmax": 7.670723299260088,
   "claim_bar": 7.6342,
-  "checkpoint_age_s": 31210.9,
+  "checkpoint_age_s": 32362.7,
   "candidate_file": true
  },
  "candidate_signature": {
@@ -42,12 +42,12 @@
   "best_pmax": 7.3437
  },
  "decision": {
-  "id": "P11-LEAN",
-  "lane": "LEAN",
-  "score": 4.0,
-  "hours": 0.5,
+  "id": "P4-CLOCK",
+  "lane": "HARDWARE",
+  "score": 4.92,
+  "hours": 0.61,
   "yields_reading": "maybe",
-  "probe": "Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does no",
+  "probe": "Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measur",
   "probe_status": "done"
  }
 }

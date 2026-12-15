@@ -6,12 +6,13 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 
 | # | item | hours | score | can it read? | hours measured? |
 |---|---|---|---|---|---|
-| 1 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
-| 2 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
-| 3 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 4 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 5 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 6 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 1 | `P4-CLOCK` | 0.6 | 4.92 | maybe | measured |
+| 2 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
+| 3 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
+| 4 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 5 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 6 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 7 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -27,6 +28,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 
 | item | hours | score |
 |---|---|---|
+| `P4-CLOCK` | 0.6 | 4.92 |
 | `P11-LEAN` | 0.5 | 4.00 |
 | `P13-KEYSEARCH` | 1.0 | 3.00 |
 | `P10-GPU` | 12.0 | 0.17 |
@@ -59,10 +61,24 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 ## Recorded but blocked on input
 
-- `P4-CLOCK` — A named bounded space that has never been read end to end with the current instrument; either a hit or a closure with measured power. **Cost basis.** blocked on instrument: probe measured 1 336 959 keys at 0.0782 s per key-page = 1 742 h on this host (analysis/lane_790_clock_probe.json), and EXP-614's 2-4% plant recovery means a null here would be unreadable. Unblocks when P1-DECODER lands or a sound cheap screen exists
 - `P8-MEDIA` — Nothing yet, because there is no video: measured on 2026-12-15, this tree and the operator's download folder hold no LP source video, and the host has neither ffmpeg nor OpenCV. Recorded as a conditional item so the idea is not lost and so nobody re-proposes it as if it were ready. **Cost basis.** blocked on input: needs the video's path and its properties (duration, fps, resolution), which decide whether frame extraction is a 20-minute job or a 12-hour one
 
-## 1. Poll Lean every cycle and give each surviving construction the lemma it needs
+## 1. Sweep the remaining clock space under a repair-tolerant screen, and settle the glibc state convention (K-GEN-02)
+
+**What it buys.** A named bounded space that has never been read end to end with the current instrument; either a hit or a closure with measured power.
+
+**Cost.** 0.6 h — measured 2026-12-16: 0.020 s per candidate key at cap 3 on this host, so the 1 336 959-key space is 0.61 h on twelve threads and 7.35 h serial (EXP-762). Was blocked on two things and both are now closed - the null is readable because a DP carrying key drift and the last emitted symbol reads 99.9 per cent of a plant at a known key (K-INST-366), and the cheap screen is sound at corpus length only at a cap of three fires per position (K-INST-385), which it now carries. The price is for one corpus-length stream per key, the convention the probe and P13 both use; a sweep that applies each key to the unread pages separately multiplies it by the page count, and that price is not measured here.
+
+**The probe that decides it** (done). Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min.
+
+**How it gets cheaper.**
+- C kernel for the dense screen, Python only on survivors
+- one null per family, not per offset
+- checkpoint per family so the lane can be stopped
+
+**Evidence it rests on.** `analysis/lane_834_fire_multiplicity.json`, `analysis/map-ledger.jsonl`
+
+## 2. Poll Lean every cycle and give each surviving construction the lemma it needs
 
 **What it buys.** The only one of the three kinds of research that removes a class without searching it, and the only one whose marginal cost is seconds: the core builds without Mathlib. Two classes left the space this way (substitution, strict keyskip) and a third constraint came out with a number attached (152 positions). analysis/lane_794_lean_loop.py refuses a class labelled 'proved' that no theorem carries, so the loop cannot quietly become a folder.
 
@@ -78,23 +94,24 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `lean/lp2/AXIOMS.txt`, `docs/LEAN-LOOP.md`, `analysis/lane_794_lean_loop.py`
 
-## 2. Screen the priced key spaces with the batched repair-aware DP
+## 3. Screen the priced key spaces with the batched repair-aware DP
 
 **What it buys.** Rejects a whole key family in one pass at 0.025 s per candidate: a candidate whose implied fire pattern cannot be realised with the corpus's doublet structure is refused before any language model runs, and a candidate that survives arrives with its plaintext already repaired rather than garbled by the fires.
 
-**Cost.** 1.0 h — measured 2026-12-15: the screen is 0.025 s per candidate key batched at K = 1024 (EXP-729), so the clock space is 0.78 h on twelve threads worst case and the hour goes to lifting the one-fire restriction and wiring the families, not to compute
+**Cost.** 1.0 h — measured 2026-12-16: the screen is 0.020 s per candidate key at cap 3 and 0.017 s at cap 1 (EXP-762), so the clock space is 0.61 h on twelve threads instead of 0.54 - the one-fire restriction this row's hour was meant to lift is lifted, and it was not cosmetic: at cap 1 the screen has no path past the first double fire, which occurs 9.22 times per corpus-length stream (K-INST-385). The hour now goes to wiring the families, not to the cap.
 
 **The probe that decides it** (done). Time the Python DP on one key page and multiply by the clock space; if a C port is needed to make the lane cheaper than the 1 742-hour full decode, say so before starting. 20 min.
 
 **How it gets cheaper.**
 - state is the drift modulo the key period - 40 cells per position, and the last symbol is not part of it (OPT-10)
 - batch 1 024 keys per step, because keys do not interact: 35x on the CPU alone (OPT-11)
-- the batch axis is the GPU axis, so a device port would reuse the shape rather than rewrite it
+- cap the fires at three per position, not one: cap 1 loses the true key at corpus length (K-INST-385)
+- screen with the score only and decode the survivors: a wrong key dies within a handful of runes, so the sweep pays numpy overhead rather than positions
 - plant-and-recover every port before pointing it at the corpus, as EXP-728 did
 
-**Evidence it rests on.** `analysis/lane_808_repair_decode.json`, `analysis/lane_798_repair_screen.py`, `docs/ELEPHANT.md`
+**Evidence it rests on.** `analysis/lane_798_repair_screen.py`, `analysis/lane_808_repair_decode.json`, `analysis/lane_834_fire_multiplicity.json`, `docs/ELEPHANT.md`
 
-## 3. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 4. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -107,7 +124,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 4. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 5. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -120,7 +137,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 5. A GPU pass over the keystream spaces, if a device is ever attached
+## 6. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -137,7 +154,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 6. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 7. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

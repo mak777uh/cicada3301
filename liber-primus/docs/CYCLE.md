@@ -6,9 +6,9 @@ Three kinds of research, three currencies, one decision. The program that writes
 
 ## The decision
 
-**`P11-LEAN`** - LEAN lane, 4.00 per hour, 0.5 h.
+**`P4-CLOCK`** - HARDWARE lane, 4.92 per hour, 0.6 h.
 
-> Add the next lemma in the queue (d deletions move the count by at most 2d) and see whether it closes in one sitting. If it does, the incidence law becomes a test rather than an estimate; if it does no
+> Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measur
 
 The cheapest way to unpriced the board is `P7-ROUNDS` (2.0 h, WEB lane): Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min.
 
@@ -28,18 +28,18 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 | row | lane | score | hours | state |
 |---|---|---|---|---|
+| `P4-CLOCK` | HARDWARE | 4.92 | 0.6 | priced |
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | priced |
 | `P13-KEYSEARCH` | UNASSIGNED | 3.00 | 1.0 | priced |
 | `P6-C17` | WEB | 0.33 | 3.0 | probe pending |
 | `P7-ROUNDS` | WEB | 0.25 | 2.0 | probe pending |
 | `P10-GPU` | HARDWARE | 0.17 | 12.0 | probe pending |
 | `P5-PUBLISH` | WEB | 0.17 | 6.0 | probe pending |
-| `P4-CLOCK` | HARDWARE | - | - | blocked: blocked on instrument: probe measured 1 336 959 keys at 0.0782 s per key-page = 1 742 h on this host (analysis/lane_790_clock_probe.json), and EXP-614 |
 | `P8-MEDIA` | UNASSIGNED | - | - | blocked: blocked on input: needs the video's path and its properties (duration, fps, resolution), which decide whether frame extraction is a 20-minute job or a |
 | `P2-MARSAGLIA` | HARDWARE | - | - | done: done 2026-12-15: the sweep had already finished - 756/756 units, 17 639 963 712 offsets =  |
 | `P9-GNHITS` | HARDWARE | - | - | done: done 2026-12-15: counts distinct seeds, reports raw lines beside it, skips a re-scored see |
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 391 established, 143 bounded, 34 open, 65 superseded.
+Ledger at this reading: 391 established, 144 bounded, 34 open, 65 superseded.
 

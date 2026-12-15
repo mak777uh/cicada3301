@@ -1,0 +1,658 @@
+{
+ "supp": 0.807,
+ "period": 40,
+ "length": 12956,
+ "penalty": -9.210340371976182,
+ "fire_profile": {
+  "plants": 40,
+  "printed_runes": 518240,
+  "multiplicity_histogram": {
+   "0": 503721,
+   "1": 14146,
+   "2": 369,
+   "3": 4,
+   "4": 0,
+   "5": 0
+  },
+  "per_plant": [
+   {
+    "single": 335,
+    "double": 16,
+    "triple": 0
+   },
+   {
+    "single": 388,
+    "double": 7,
+    "triple": 0
+   },
+   {
+    "single": 350,
+    "double": 27,
+    "triple": 0
+   },
+   {
+    "single": 411,
+    "double": 5,
+    "triple": 0
+   },
+   {
+    "single": 338,
+    "double": 5,
+    "triple": 0
+   },
+   {
+    "single": 409,
+    "double": 4,
+    "triple": 0
+   },
+   {
+    "single": 361,
+    "double": 5,
+    "triple": 0
+   },
+   {
+    "single": 387,
+    "double": 17,
+    "triple": 0
+   },
+   {
+    "single": 344,
+    "double": 0,
+    "triple": 0
+   },
+   {
+    "single": 290,
+    "double": 10,
+    "triple": 0
+   },
+   {
+    "single": 375,
+    "double": 15,
+    "triple": 0
+   },
+   {
+    "single": 278,
+    "double": 19,
+    "triple": 0
+   },
+   {
+    "single": 336,
+    "double": 4,
+    "triple": 0
+   },
+   {
+    "single": 416,
+    "double": 3,
+    "triple": 0
+   },
+   {
+    "single": 344,
+    "double": 7,
+    "triple": 0
+   },
+   {
+    "single": 318,
+    "double": 30,
+    "triple": 0
+   },
+   {
+    "single": 349,
+    "double": 9,
+    "triple": 0
+   },
+   {
+    "single": 422,
+    "double": 0,
+    "triple": 0
+   },
+   {
+    "single": 356,
+    "double": 5,
+    "triple": 0
+   },
+   {
+    "single": 334,
+    "double": 3,
+    "triple": 0
+   },
+   {
+    "single": 376,
+    "double": 12,
+    "triple": 0
+   },
+   {
+    "single": 324,
+    "double": 16,
+    "triple": 0
+   },
+   {
+    "single": 307,
+    "double": 7,
+    "triple": 0
+   },
+   {
+    "single": 341,
+    "double": 13,
+    "triple": 0
+   },
+   {
+    "single": 359,
+    "double": 0,
+    "triple": 0
+   },
+   {
+    "single": 325,
+    "double": 20,
+    "triple": 0
+   },
+   {
+    "single": 319,
+    "double": 7,
+    "triple": 0
+   },
+   {
+    "single": 312,
+    "double": 14,
+    "triple": 0
+   },
+   {
+    "single": 337,
+    "double": 9,
+    "triple": 0
+   },
+   {
+    "single": 328,
+    "double": 29,
+    "triple": 0
+   },
+   {
+    "single": 439,
+    "double": 1,
+    "triple": 0
+   },
+   {
+    "single": 327,
+    "double": 11,
+    "triple": 4
+   },
+   {
+    "single": 385,
+    "double": 0,
+    "triple": 0
+   },
+   {
+    "single": 354,
+    "double": 4,
+    "triple": 0
+   },
+   {
+    "single": 354,
+    "double": 16,
+    "triple": 0
+   },
+   {
+    "single": 350,
+    "double": 0,
+    "triple": 0
+   },
+   {
+    "single": 354,
+    "double": 0,
+    "triple": 0
+   },
+   {
+    "single": 392,
+    "double": 0,
+    "triple": 0
+   },
+   {
+    "single": 394,
+    "double": 5,
+    "triple": 0
+   },
+   {
+    "single": 328,
+    "double": 14,
+    "triple": 0
+   }
+  ],
+  "fires_per_position": 0.028016,
+  "double_fire_rate": 0.00071203,
+  "expected_double_fires_at_corpus_length": 9.22,
+  "probability_of_no_double_fire_at_corpus_length": 0.0001
+ },
+ "price": {
+  "cap1": {
+   "seconds_true_key_full_length": 0.578,
+   "seconds_per_wrong_key": 0.017367,
+   "clock_space_serial_hours_wrong_key_cost": 6.45,
+   "clock_space_hours_on_12_threads": 0.54
+  },
+  "cap3": {
+   "seconds_true_key_full_length": 2.469,
+   "seconds_per_wrong_key": 0.019797,
+   "clock_space_serial_hours_wrong_key_cost": 7.35,
+   "clock_space_hours_on_12_threads": 0.61
+  }
+ },
+ "plants": [
+  {
+   "seed": 834,
+   "printed_runes": 12956,
+   "fires": 359,
+   "singles": 355,
+   "doubles": 2,
+   "first_double_fire": 5909,
+   "double_fire_positions": [
+    5909,
+    7537
+   ],
+   "hard_cap1": {
+    "positions_decoded": 5909,
+    "died_at": 5909,
+    "score": -13581.9,
+    "accuracy": 0.9993,
+    "errors": 4,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": null
+   },
+   "hard_cap2": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30080.6,
+    "accuracy": 0.9994,
+    "errors": 8,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": 0.9994
+   },
+   "hard_cap3": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30080.6,
+    "accuracy": 0.9994,
+    "errors": 8,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": 0.9994
+   },
+   "soft_cap1": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30212.1,
+    "accuracy": 0.9958,
+    "errors": 55,
+    "accuracy_before_first_double_fire": 0.9961,
+    "accuracy_after_first_double_fire": 0.9955
+   },
+   "soft_cap2": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30080.6,
+    "accuracy": 0.9994,
+    "errors": 8,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": 0.9994
+   },
+   "soft_cap3": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30080.6,
+    "accuracy": 0.9994,
+    "errors": 8,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": 0.9994
+   },
+   "rank_cap1_clean_prefix": {
+    "prefix_length": 5909,
+    "true_score": -13581.9,
+    "true_score_per_position": -2.2985,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9993
+   },
+   "rank_cap3_clean_prefix": {
+    "prefix_length": 5909,
+    "true_score": -13581.9,
+    "true_score_per_position": -2.2985,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9993
+   },
+   "rank_cap1_whole": {
+    "prefix_length": 12956,
+    "true_score": -13581.9,
+    "true_score_per_position": -2.2985,
+    "true_survives": false,
+    "true_died_at": 5909,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9997
+   }
+  },
+  {
+   "seed": 835,
+   "printed_runes": 12956,
+   "fires": 330,
+   "singles": 330,
+   "doubles": 0,
+   "first_double_fire": 12956,
+   "double_fire_positions": [],
+   "hard_cap1": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30075.5,
+    "accuracy": 0.9993,
+    "errors": 9,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": null
+   },
+   "hard_cap2": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30075.5,
+    "accuracy": 0.9993,
+    "errors": 9,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": null
+   },
+   "hard_cap3": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30075.5,
+    "accuracy": 0.9993,
+    "errors": 9,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": null
+   },
+   "soft_cap1": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30075.5,
+    "accuracy": 0.9993,
+    "errors": 9,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": null
+   },
+   "soft_cap2": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30075.5,
+    "accuracy": 0.9993,
+    "errors": 9,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": null
+   },
+   "soft_cap3": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30075.5,
+    "accuracy": 0.9993,
+    "errors": 9,
+    "accuracy_before_first_double_fire": 0.9993,
+    "accuracy_after_first_double_fire": null
+   },
+   "rank_cap1_clean_prefix": {
+    "prefix_length": 12956,
+    "true_score": -30075.5,
+    "true_score_per_position": -2.3214,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9993
+   },
+   "rank_cap3_clean_prefix": {
+    "prefix_length": 12956,
+    "true_score": -30075.5,
+    "true_score_per_position": -2.3214,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9993
+   },
+   "rank_cap1_whole": {
+    "prefix_length": 12956,
+    "true_score": -30075.5,
+    "true_score_per_position": -2.3214,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9993
+   }
+  },
+  {
+   "seed": 836,
+   "printed_runes": 12956,
+   "fires": 337,
+   "singles": 337,
+   "doubles": 0,
+   "first_double_fire": 12956,
+   "double_fire_positions": [],
+   "hard_cap1": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30084.6,
+    "accuracy": 0.9995,
+    "errors": 6,
+    "accuracy_before_first_double_fire": 0.9995,
+    "accuracy_after_first_double_fire": null
+   },
+   "hard_cap2": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30084.6,
+    "accuracy": 0.9995,
+    "errors": 6,
+    "accuracy_before_first_double_fire": 0.9995,
+    "accuracy_after_first_double_fire": null
+   },
+   "hard_cap3": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30084.6,
+    "accuracy": 0.9995,
+    "errors": 6,
+    "accuracy_before_first_double_fire": 0.9995,
+    "accuracy_after_first_double_fire": null
+   },
+   "soft_cap1": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30084.6,
+    "accuracy": 0.9995,
+    "errors": 6,
+    "accuracy_before_first_double_fire": 0.9995,
+    "accuracy_after_first_double_fire": null
+   },
+   "soft_cap2": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30084.6,
+    "accuracy": 0.9995,
+    "errors": 6,
+    "accuracy_before_first_double_fire": 0.9995,
+    "accuracy_after_first_double_fire": null
+   },
+   "soft_cap3": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30084.6,
+    "accuracy": 0.9995,
+    "errors": 6,
+    "accuracy_before_first_double_fire": 0.9995,
+    "accuracy_after_first_double_fire": null
+   },
+   "rank_cap1_clean_prefix": {
+    "prefix_length": 12956,
+    "true_score": -30084.6,
+    "true_score_per_position": -2.3221,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9995
+   },
+   "rank_cap3_clean_prefix": {
+    "prefix_length": 12956,
+    "true_score": -30084.6,
+    "true_score_per_position": -2.3221,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9995
+   },
+   "rank_cap1_whole": {
+    "prefix_length": 12956,
+    "true_score": -30084.6,
+    "true_score_per_position": -2.3221,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9995
+   }
+  },
+  {
+   "seed": 837,
+   "printed_runes": 12956,
+   "fires": 381,
+   "singles": 381,
+   "doubles": 0,
+   "first_double_fire": 12956,
+   "double_fire_positions": [],
+   "hard_cap1": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30085.9,
+    "accuracy": 0.9999,
+    "errors": 1,
+    "accuracy_before_first_double_fire": 0.9999,
+    "accuracy_after_first_double_fire": null
+   },
+   "hard_cap2": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30085.9,
+    "accuracy": 0.9999,
+    "errors": 1,
+    "accuracy_before_first_double_fire": 0.9999,
+    "accuracy_after_first_double_fire": null
+   },
+   "hard_cap3": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30085.9,
+    "accuracy": 0.9999,
+    "errors": 1,
+    "accuracy_before_first_double_fire": 0.9999,
+    "accuracy_after_first_double_fire": null
+   },
+   "soft_cap1": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30085.9,
+    "accuracy": 0.9999,
+    "errors": 1,
+    "accuracy_before_first_double_fire": 0.9999,
+    "accuracy_after_first_double_fire": null
+   },
+   "soft_cap2": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30085.9,
+    "accuracy": 0.9999,
+    "errors": 1,
+    "accuracy_before_first_double_fire": 0.9999,
+    "accuracy_after_first_double_fire": null
+   },
+   "soft_cap3": {
+    "positions_decoded": 12956,
+    "died_at": null,
+    "score": -30085.9,
+    "accuracy": 0.9999,
+    "errors": 1,
+    "accuracy_before_first_double_fire": 0.9999,
+    "accuracy_after_first_double_fire": null
+   },
+   "rank_cap1_clean_prefix": {
+    "prefix_length": 12956,
+    "true_score": -30085.9,
+    "true_score_per_position": -2.3222,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9999
+   },
+   "rank_cap3_clean_prefix": {
+    "prefix_length": 12956,
+    "true_score": -30085.9,
+    "true_score_per_position": -2.3222,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9999
+   },
+   "rank_cap1_whole": {
+    "prefix_length": 12956,
+    "true_score": -30085.9,
+    "true_score_per_position": -2.3222,
+    "true_survives": true,
+    "true_died_at": null,
+    "decoys": 24,
+    "decoys_that_survive": 0,
+    "decoys_that_die": 24,
+    "decoys_ranked_higher": 0,
+    "true_key_rank": 1,
+    "recovers_segment": 0.9999
+   }
+  }
+ ],
+ "verdict": {
+  "statement": "The cap is not a technicality. The encoder fired twice or more at 0.0007 of positions (9.22 expected at corpus length, so P(no double fire) = 0.0001), and under the screen's own hard letter mask the cap-1 decoder did not lose accuracy - it had no path at all past the first such position ([5909, None, None, None]), while cap 3 recovered 0.9993 of the plant. Under a soft floor, where nothing can die, cap 1 kept 0.9955 after the first double fire against cap 3's 0.9993.",
+  "what_it_settles": "It makes `K-INST-367`'s caveat concrete and turns the corpus run into a statement about the screen. A true period-40 stream of corpus length contains a double fire with probability 0.9999, and the cap-1 screen cannot represent one: it either dies or, with a floor, keeps 1.00-1.00 of the plaintext after that point. So the corpus run's rejection of all 1 024 candidates says the corpus is not a period-40 stream decoded by this screen - not that it is not a period-40 stream. Two readings survive, and only the cap-3 run separates them.",
+  "instrument_status": "The screen is not blind, it is short-lived. On clean prefixes the cap-1 screen ranks the true key first of 25 on every plant (ranks [1, 1, 1, 1]), and 24 of the 24 decoy keys die on the prefix while the true key decodes it to 0.9993-0.9999. That is why `K-INST-366`'s 99.9 % at a known key was no fluke: where the stream has no double fire the instrument is excellent. Note the ranking rule this needed - a candidate that dies is rejected, not scored, and survivors are compared per position, because a hypothesis that dies at position 3 has run up only three positions of cost and a cumulative score would rank suicide above survival. The first version of this lane made exactly that mistake and put the true key last.",
+  "price": "The corrected cap is not free. Measured on this host at corpus length: cap 1 costs 0.017367 s per wrong key and 0.578 s for a true key that survives to the last rune; cap 3 costs 0.019797 s and 2.469 s. So the 1 336 959-key clock space is 6.45 hours serial at cap 1 against 7.35 at cap 3 (0.54 and 0.61 hours on twelve threads), which is the factor that `K-INST-367`'s 0.025 s per candidate and 9.3 hours should be multiplied by if that row is kept as a price.",
+  "caveat": "Plants, not the corpus: this measures the instrument and says nothing about whether the block is a repaired stream. The trigram model is built from the same text the plant comes from, which flatters every decoder; the decoy comparison keeps that honest but 24 decoys is a weak bar, so a rank of 1 is mild evidence and a rank above 1 is strong. The fire rate is measured under this trigram's own symbol statistics, and a stream whose plaintext repeats a symbol more often fires more, so %.2f expected double fires at corpus length is a floor for repetitive plaintext, not a ceiling; the same applies to the 4 triple fires seen in 518 240 positions, which put 0.1 expected triples at corpus length and make cap 3, not cap 2, the safe instrument. The death of the cap-1 decoder is a property of the hard letter mask, which is the screen's formulation and not a law of nature: with a floor it degrades instead, as recorded."
+ }
+}

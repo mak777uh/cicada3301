@@ -64,6 +64,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E51 | the count of adjacent equal pairs before and after a silent mechanism, via the identity that the printed stream is the filtered stream and the k-fold deletion bound | adjCount l + 2 * (l.filter p).length ≤ adjCount (l.filter p) + 2 * l.length, restated for silentPrint; with 389 → 86 that forces at least 152 hidden positions, 1.17 per cent of 12 956 - the same floor as a deletion chain | not a measurement: kernel-checked inequalities, footprints pinned at propext and Quot.sound | theorem | any silent construction that hides fewer than 1.17 per cent of positions: it cannot destroy the 303 repeats that separate English from the corpus; the reading that silence is a cheaper route to the deficit than deletion - the two pay the same price, 2d |
 | E52 | the count of adjacent equal pairs after composing a sublist with an injective relabelling, with the bound stated in the number of positions removed | adjCount l + 2 * l'.length ≤ adjCount (l'.map f) + 2 * l.length for l' a sublist of l and f injective; with 389 → 86 that forces at least 152 removed or silenced positions, 1.17 per cent of 12 956, whatever layer sits on top; two deletions in series cost two per position, not two per layer | not a measurement: kernel-checked inequalities, footprints pinned at propext and Quot.sound | theorem | any two-layer construction - substitution over deletion, substitution over a threshold, deletion over deletion - whose fitted rate is below 1.17 per cent of positions: composition cannot reach the corpus's count from English's; the reading that a neutral relabelling could hide a deficit, or that a second layer doubles the allowance |
 | E53 | the corpus's value histogram against the family of value thresholds, with the transcription error rate each threshold would need in order to survive | 29 distinct values present, smallest per-value count 399; printed symbols at or above the threshold: 460 at theta 28 (3.55 per cent of the corpus would need to be misread), 930 at 27 (7.18 per cent), 1823 at 25, 4150 at 20, 12498 at 1; theta 29 hides nothing | none needed: the rule is deterministic, so the mechanism predicts an exact zero and the denominator is the count the rule forbids; four plants confirm a thresholded stream does carry the truncation | statistic | V-SILENT read as a threshold on the printed symbol's own value, at every theta below 29; the preserving reading of the class: theta 29 hides nothing, so it cannot be the deficit |
+| E54 | the encoder's fire multiplicity at corpus length, and what a cap-1 decoder does once a position fires twice | {"0": 503721, "1": 14146, "2": 369, "3": 4, "4": 0, "5": 0} fires over 518240 runes; 0.02802 fires per position, double-fire rate 0.000712, 9.22 doubles expected at 12 956 and P(none) 0.0001; cap 1 on a plant with a double fire: no path past rune 5909, cap 3 reads 0.9994; soft floor cap 1 keeps 0.9955 after the double fire against 0.9994; cap 3 costs +14 per cent on wrong keys | 24 decoy keys per plant: every one dies on the clean prefix while the true key decodes it to 0.9993, 0.9995, 0.9999, so a death is evidence rather than a low score | instrument | the reading that the corpus run's rejection of all 1 024 period-40 candidates excludes the period-40 repair model; the reading that one fire per position is a sufficient cap at corpus length |
 
 ## The surviving families, and which rows bear on each
 
@@ -71,9 +72,9 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48, E49, E50, E51, E52, E53 | 38 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48, E49, E50, E51, E52, E53, E54 | 39 |
 | `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48, E49, E50, E51, E52, E53 | 38 |
-| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48, E49, E50, E51, E52, E53 | 35 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E48, E49, E50, E51, E52, E53, E54 | 36 |
 | `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33, E34, E37, E38, E39, E40, E41, E42, E43, E44, E45, E46, E47, E52 | 26 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
@@ -131,14 +132,15 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E51** (theorem): the queue's third entry, `adjCount_comp`: composition is the one place where the proved pieces do not combine - substitution is exactly neutral, deletion is bounded, and two bounded maps compose only if the bound is stated in the right variable, which is what V-TWOLAYER needs to be excluded or kept honestly
 - **E52** (theorem): the count side of the deletion family is now closed at one number for every layer combination; the queue's remaining entries are the plaintext-dependent feedback family (`adjCount_feedback_injective`) and the run-based sharpening of the silent bound, both of which are discriminators rather than bounds
 - **E53** (statistic): state which value each surviving silent fit thresholds before it can be tested; a fit that thresholds the printed symbol is now excluded by inspection, so the next silent experiment has to be a different object
+- **E54** (instrument): sweep the 1 336 959-key clock space at cap 3 - 7.35 h serial or 0.61 h on twelve threads, measured here - or record why the period-40 model is left unread
 
 ## Rows that are about the instruments, not the cipher
 
-Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-42), E32 (K-STAT-43), E33 (K-INST-371), E34 (K-INST-372), E37 (-), E40 (K-INST-377), E41 (K-INST-378).
+Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-42), E32 (K-STAT-43), E33 (K-INST-371), E34 (K-INST-372), E37 (-), E40 (K-INST-377), E41 (K-INST-378), E54 (K-INST-385).
 
 ## Debt: experiments recorded since 2026-12-15 with no row
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 52 observations, 50 claims cited, 13 instruments, 28 experiments exempt with a written reason.
+Rows: 53 observations, 51 claims cited, 14 instruments, 28 experiments exempt with a written reason.
 
