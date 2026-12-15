@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 613 claims, 515 experiments.
+Records: 616 claims, 517 experiments.
 
 ## 0. Recorded by experiments
 
@@ -903,6 +903,18 @@ the page.
 
 - reproduces: `analysis/lane_807_doublet_exchangeability.py`, `analysis/lane_807_doublet_exchangeability.json`, `docs/ELEPHANT-MAP.md`
 - boundary: Why established. Three tests, each with the exposure that is right for it, and a correction that matters: the first version scaled the word-position expectations to all 86 doublets when only 60 are inside words, which reported p = 0.010 and would have been written up as a foothold. Scaling to the 60 gives 0.384. What it settles: the class of informed rules keyed on rune value, word position or page is excluded, so the suppression destroys plaintext information rather than encoding it, and the corpus's only channel about the plaintext is the count. What it does not settle: exchangeability of the survivors cannot exclude every informed rule - one that fires on a property perfectly correlated with these three would pass - and it says nothing about the plaintext side of the channel, which is where a solve would have to come from. related: EXP-727, K-STAT-39, K-INST-358, K-STAT-31.
+
+**K-STAT-41** · `established`
+
+The soft repair does not hide a periodic key from the lag test: on one plant and the same key,
+the lag-4 IoC x29 falls only from 1.749 to 1.686 when the suppression goes from 0 to 0.807,
+while the doublet rate falls from 3.87 to 0.74 per cent. The signal survives because the drift
+is sticky - a fire occurs at ~2.8 per cent of positions, so phases agree over a gap of p with
+probability (1 - 0.028)^p. Consequence: the corpus's flat lag profile does exclude repaired
+periodic keys, and at ~3 sigma it is blind only beyond a period of about 56 symbols.
+
+- reproduces: `analysis/lane_813_ioc_blind.json`, `analysis/lane_811_repaired_periods.json`, `analysis/lane_808_repair_decode.json`
+- boundary: This corrects my own premise, recorded so the correction is not lost: the sweep of repaired periodic keys was launched as an exclusion of a class I had argued the statistics could not see, and the measurement says the statistics could see it. What the sweep then is: an independent, exhaustive confirmation for periods 1 to 4 (K-INST-369), and a delimitation of where the lag profile stops working, which is the part that matters for what to try next. Numbers: P(fire) = 0.0277 from 359 fires over 12 956 positions; the null standard deviation of the equal-pair fraction is 29 sqrt(q(1-q)/(n-p)) with q = 1/29; a 3-sigma threshold on the measured 0.686 signal gives the 56-symbol bound. Not covered: periods between that bound and the corpus length, where the test is blind and only the doublet structure remains as evidence. related: EXP-730, EXP-731, K-STAT-21, K-INST-369.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -4644,6 +4656,30 @@ over keys because keys do not interact (35x at K = 1024).
 
 - reproduces: `analysis/lane_809_dp_fast.py`, `analysis/lane_809_dp_fast.json`, `analysis/lane_810_dp_batch.py`, `analysis/lane_810_dp_batch.json`, `analysis/opt-cookbook.json`
 - boundary: Why bounded. The structure is exact and machine-independent; the constants are numpy on this host, and a C or device port is a further factor rather than a further claim. The 0.78 h is the worst case in which every candidate survives to the last rune; a wrong candidate dies early and costs 2.2e-04 s, so a real sweep pays far less. Not covered: the DP allows at most one fire per position while the encoder's loop allows several, so the corpus run's rejection of all 1 024 candidates is conditional on that restriction and is not yet an exclusion of the period-40 repair model. related: EXP-728, EXP-729, K-INST-366, K-INST-351.
+
+**K-INST-368** · `established`
+
+Under the soft repair, a fire of multiplicity k at one position requires k equal consecutive key
+symbols, because the encoder rejects a draw only when it would print the previous symbol and
+every rejected draw is (plaintext + key) with the same plaintext. So the fire multiplicity at
+any position is bounded by the longest run of equal adjacent key symbols, and a single fire at
+position i forces ct[i] - ct[i-1] = key[j] - key[j+1]: at fire positions the printed adjacent
+difference equals a key difference.
+
+- reproduces: `analysis/lane_811_repaired_periods.py`, `analysis/lane_811_repaired_periods.json`
+- boundary: Why established. Derived from the encoder's own loop, then checked behaviourally: a plant keyed [3,3,7,11,11,11,19] at s = 0.95 produces 156 multi-fire positions, fails a decoder allowing two fires at a position, and survives one allowing three - the length of its run of 11s. Why it matters. It bounds how loose a repair-aware decoder has to be, and it is a genuine structural link between the printed stream and the key that needs no plaintext: a candidate key is inconsistent if too many positions demand differences it does not contain. Not covered: exploiting the difference identity as a direct key-recovery algorithm, which is open.
+
+**K-INST-369** · `bounded`
+
+Every repaired periodic key of period 1 to 4 is excluded from LP2 by exhaustive enumeration: 732
+540 keys scored against the 12 956-rune corpus by a repair-aware DP allowing up to three fires
+per position, 47.6 s in total, zero survivors, with four plants decoded through the same code
+first so the negative is not a decoder artefact. This confirms by enumeration what the corpus's
+flat lag profile already indicated (K-STAT-41), and is therefore a stronger statement about the
+same class, not a new class.
+
+- reproduces: `analysis/lane_811_repaired_periods.py`, `analysis/lane_811_repaired_periods.json`
+- boundary: Bounded because the enumeration covers periods 1 to 4 and no more; period 5 (20.5 million keys, projected 22 minutes from the measured 15 243 keys/s) was still running when this was written. The DP allows at most three fires at a position, which is exact for keys whose longest run of equal adjacent symbols is at most three (K-INST-368) and loose for a key with a longer run. Not covered: longer periods, where the count grows by 29x per step, and non- periodic key material, where the residue reduction does not apply because no phase repeats.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

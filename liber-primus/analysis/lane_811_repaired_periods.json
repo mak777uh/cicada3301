@@ -1,0 +1,85 @@
+{
+ "limits": {
+  "runes": 13875,
+  "supp": 0.807,
+  "maxfire": 3,
+  "batch": 4096
+ },
+ "plant_and_recover": [
+  {
+   "period": 2,
+   "supp": 0.807,
+   "fires": 331,
+   "multi_fire_positions": 0,
+   "survived": true,
+   "score": -31000.7
+  },
+  {
+   "period": 3,
+   "supp": 0.807,
+   "fires": 333,
+   "multi_fire_positions": 0,
+   "survived": true,
+   "score": -31008.6
+  },
+  {
+   "period": 4,
+   "supp": 0.807,
+   "fires": 293,
+   "multi_fire_positions": 0,
+   "survived": true,
+   "score": -31003.0
+  },
+  {
+   "period": 5,
+   "supp": 0.807,
+   "fires": 400,
+   "multi_fire_positions": 101,
+   "survived": true,
+   "score": -31007.4
+  },
+  {
+   "period": 7,
+   "supp": 0.95,
+   "fires": 576,
+   "multi_fire_positions": 156,
+   "survived": true,
+   "score": -31002.7
+  }
+ ],
+ "sweeps": {
+  "1": {
+   "period": 1,
+   "keys": 29,
+   "survivors": 0,
+   "best": [],
+   "seconds": 0.0
+  },
+  "2": {
+   "period": 2,
+   "keys": 841,
+   "survivors": 0,
+   "best": [],
+   "seconds": 0.1
+  },
+  "3": {
+   "period": 3,
+   "keys": 24389,
+   "survivors": 0,
+   "best": [],
+   "seconds": 1.1
+  },
+  "4": {
+   "period": 4,
+   "keys": 707281,
+   "survivors": 0,
+   "best": [],
+   "seconds": 46.4
+  }
+ },
+ "verdict": {
+  "statement": "Every plant survived the screen, including the one whose key repeats adjacently (multi-fire positions 156), so the sweep's negative is a negative of the class and not of the decoder. The exhaustive sweep of repaired periodic keys with period 1 to 4 covers 732540 keys in 0.0, 0.1, 1.1, 46.4 seconds and leaves 0 survivor(s).",
+  "what_it_settles": "Whether the repaired-period class - the one the flat IoC cannot exclude, because a fire shifts the key phase and destroys the lag correlation - can be closed by enumeration rather than by hope. A survivor is a candidate with its plaintext; no survivors is a bounded exclusion of a class the corpus's statistics alone left open.",
+  "caveat": "At most 3 fires at a position (the encoder's own loop allows more, though it needs equally many repeated key symbols to do so); periods above 4 are not covered here because the enumeration grows by 29x per step."
+ }
+}

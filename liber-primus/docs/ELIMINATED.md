@@ -843,5 +843,7 @@ removing?
 - **EXP-709-CLOCK-PROBE** — Is the clock-space lane a measurement or a compute purchase on this host, and what does one key-page decision
 cost?
   → A purchase, by a factor of seventy
+- **EXP-731-IOC-NOT-BLIND** — Does the repair hide a periodic key from the lag-p IoC, as I assumed when I called the class invisible?
+  → Unrepaired: lag-4 IoC x29 1.749, doublets 3.867 per cent
 
-Total: 240 eliminated or failed.
+Total: 241 eliminated or failed.

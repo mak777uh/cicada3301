@@ -4,31 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **613** — bounded 139, established 373, open 34, superseded 61, unverified 6
+claims: **616** — bounded 140, established 375, open 34, superseded 61, unverified 6
 
-experiments: **515**
+experiments: **517**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 10 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/probe-log.jsonl (changed)
-* K-INST-343 — analysis/opt-cookbook.json (changed)
-* K-INST-344 — analysis/opt-cookbook.json (changed)
-* K-INST-345 — analysis/opt-cookbook.json (changed)
-* K-INST-346 — analysis/opt-cookbook.json (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-367 — analysis/opt-cookbook.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -372,6 +360,8 @@ Drifted:
   * Why bounded. The per-position bound is a theorem and the English count is measured, but the composition needs the d-fold induction that is not written: this is arithmetic on a proved local bound, not a proof about constructions. What it settles: a number a V-DELETE or V-SILENT fit has to respect, checkable against the plants this project already runs, and no sweep can produce it. What it does not settle: whether the mechanism is a deletion at all, and whether a construction that converts repeats rather than removing them (a silent print, a threshold) is covered by the same arithmetic - it is …
 * **K-INST-367** — bounded negative: A repair-aware key screen costs 0.025 s per candidate key on the corpus's own length, so the 1 336 959-key clock space is 9.3 hours serial or 0.78 hours on twelve threads in the worst case, against 1 742 hours for the 4.7 s decode the earlier estimate rested on. Two structural facts give the 187x, both measured: the drift DP needs only the drift modulo the key period as state (it reproduces the published decoder's plaintext exactly, same score), and the Viterbi batches over keys because keys do not interact (35x at K = 1024).
   * Why bounded. The structure is exact and machine-independent; the constants are numpy on this host, and a C or device port is a further factor rather than a further claim. The 0.78 h is the worst case in which every candidate survives to the last rune; a wrong candidate dies early and costs 2.2e-04 s, so a real sweep pays far less. Not covered: the DP allows at most one fire per position while the encoder's loop allows several, so the corpus run's rejection of all 1 024 candidates is conditional on that restriction and is not yet an exclusion of the period-40 repair model. related: EXP-728, EX…
+* **K-INST-369** — bounded negative: Every repaired periodic key of period 1 to 4 is excluded from LP2 by exhaustive enumeration: 732 540 keys scored against the 12 956-rune corpus by a repair-aware DP allowing up to three fires per position, 47.6 s in total, zero survivors, with four plants decoded through the same code first so the negative is not a decoder artefact. This confirms by enumeration what the corpus's flat lag profile already indicated (K-STAT-41), and is therefore a stronger statement about the same class, not a new class.
+  * Bounded because the enumeration covers periods 1 to 4 and no more; period 5 (20.5 million keys, projected 22 minutes from the measured 15 243 keys/s) was still running when this was written. The DP allows at most three fires at a position, which is exact for keys whose longest run of equal adjacent symbols is at most three (K-INST-368) and loose for a key with a longer run. Not covered: longer periods, where the count grows by 29x per step, and non-periodic key material, where the residue reduction does not apply because no phase repeats.
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -900,6 +890,9 @@ Drifted:
 * **K-STAT-40** [established]: The 86 surviving doublets are exchangeable with random sites: p = 0.409 by rune identity (chi-square over 29 bins against each rune's occurrence count), 0.384 by position in the word (first 15, interior 26, last 19 against 18.7, 26.6, 14.8 for the 60 within-word survivors), and 0.447 by page (34 of 55 pages carry at least one, maximum 5, chi-square 54.7 on 55 df). The firing decision therefore shows no dependence on the rune, on where the pair sits in its word, or on the page.
   * Why established. Three tests, each with the exposure that is right for it, and a correction that matters: the first version scaled the word-position expectations to all 86 doublets when only 60 are inside words, which reported p = 0.010 and would have been written up as a foothold. Scaling to the 60 gives 0.384. What it settles: the class of informed rules keyed on rune value, word position or page is excluded, so the suppression destroys plaintext information rather than encoding it, and the corpus's only channel about the plaintext is the count. What it does not settle: exchangeability of t…
   * evidence: `analysis/lane_807_doublet_exchangeability.py`*, `analysis/lane_807_doublet_exchangeability.json`*, `docs/ELEPHANT-MAP.md`*
+* **K-STAT-41** [established]: The soft repair does not hide a periodic key from the lag test: on one plant and the same key, the lag-4 IoC x29 falls only from 1.749 to 1.686 when the suppression goes from 0 to 0.807, while the doublet rate falls from 3.87 to 0.74 per cent. The signal survives because the drift is sticky - a fire occurs at ~2.8 per cent of positions, so phases agree over a gap of p with probability (1 - 0.028)^p. Consequence: the corpus's flat lag profile does exclude repaired periodic keys, and at ~3 sigma it is blind only beyond a period of about 56 symbols.
+  * This corrects my own premise, recorded so the correction is not lost: the sweep of repaired periodic keys was launched as an exclusion of a class I had argued the statistics could not see, and the measurement says the statistics could see it. What the sweep then is: an independent, exhaustive confirmation for periods 1 to 4 (K-INST-369), and a delimitation of where the lag profile stops working, which is the part that matters for what to try next. Numbers: P(fire) = 0.0277 from 359 fires over 12 956 positions; the null standard deviation of the equal-pair fraction is 29 sqrt(q(1-q)/(n-p)) wit…
+  * evidence: `analysis/lane_813_ioc_blind.json`*, `analysis/lane_811_repaired_periods.json`*, `analysis/lane_808_repair_decode.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -2178,6 +2171,12 @@ Drifted:
 * **K-INST-367** [bounded]: A repair-aware key screen costs 0.025 s per candidate key on the corpus's own length, so the 1 336 959-key clock space is 9.3 hours serial or 0.78 hours on twelve threads in the worst case, against 1 742 hours for the 4.7 s decode the earlier estimate rested on. Two structural facts give the 187x, both measured: the drift DP needs only the drift modulo the key period as state (it reproduces the published decoder's plaintext exactly, same score), and the Viterbi batches over keys because keys do not interact (35x at K = 1024).
   * Why bounded. The structure is exact and machine-independent; the constants are numpy on this host, and a C or device port is a further factor rather than a further claim. The 0.78 h is the worst case in which every candidate survives to the last rune; a wrong candidate dies early and costs 2.2e-04 s, so a real sweep pays far less. Not covered: the DP allows at most one fire per position while the encoder's loop allows several, so the corpus run's rejection of all 1 024 candidates is conditional on that restriction and is not yet an exclusion of the period-40 repair model. related: EXP-728, EX…
   * evidence: `analysis/lane_809_dp_fast.py`*, `analysis/lane_809_dp_fast.json`*, `analysis/lane_810_dp_batch.py`*, `analysis/lane_810_dp_batch.json`*, `analysis/opt-cookbook.json`*
+* **K-INST-368** [established]: Under the soft repair, a fire of multiplicity k at one position requires k equal consecutive key symbols, because the encoder rejects a draw only when it would print the previous symbol and every rejected draw is (plaintext + key) with the same plaintext. So the fire multiplicity at any position is bounded by the longest run of equal adjacent key symbols, and a single fire at position i forces ct[i] - ct[i-1] = key[j] - key[j+1]: at fire positions the printed adjacent difference equals a key difference.
+  * Why established. Derived from the encoder's own loop, then checked behaviourally: a plant keyed [3,3,7,11,11,11,19] at s = 0.95 produces 156 multi-fire positions, fails a decoder allowing two fires at a position, and survives one allowing three - the length of its run of 11s. Why it matters. It bounds how loose a repair-aware decoder has to be, and it is a genuine structural link between the printed stream and the key that needs no plaintext: a candidate key is inconsistent if too many positions demand differences it does not contain. Not covered: exploiting the difference identity as a direc…
+  * evidence: `analysis/lane_811_repaired_periods.py`*, `analysis/lane_811_repaired_periods.json`*
+* **K-INST-369** [bounded]: Every repaired periodic key of period 1 to 4 is excluded from LP2 by exhaustive enumeration: 732 540 keys scored against the 12 956-rune corpus by a repair-aware DP allowing up to three fires per position, 47.6 s in total, zero survivors, with four plants decoded through the same code first so the negative is not a decoder artefact. This confirms by enumeration what the corpus's flat lag profile already indicated (K-STAT-41), and is therefore a stronger statement about the same class, not a new class.
+  * Bounded because the enumeration covers periods 1 to 4 and no more; period 5 (20.5 million keys, projected 22 minutes from the measured 15 243 keys/s) was still running when this was written. The DP allows at most three fires at a position, which is exact for keys whose longest run of equal adjacent symbols is at most three (K-INST-368) and loose for a key with a longer run. Not covered: longer periods, where the count grows by 29x per step, and non-periodic key material, where the residue reduction does not apply because no phase repeats.
+  * evidence: `analysis/lane_811_repaired_periods.py`*, `analysis/lane_811_repaired_periods.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4492,6 +4491,14 @@ Drifted:
   * method: Reduced the drift DP to a Viterbi whose state is the drift modulo the key period, because the key index depends on the drift only through the period and the printed symbol pins the plaintext. Checked it against the published decoder (lane_808) on the same plant: identical plaintext, same score. Then batched the recurrence over keys at K = 1, 8, 64, 256, 1024 on a 12 956-rune plant and timed a 1 024-key batch on the real corpus.
   * result: Identical decoding to lane_808, accuracy 0.9998 at 4 000 runes and 0.9996 at 12 956. Per key: 0.870 s at K = 1, 0.02506 s at K = 1024 (35x), true key ranked first in the batch. Clock space 1 336 959 keys: 1 742.5 h serial at 4.692 s/key becomes 9.3 h serial (0.78 h on twelve threads) in the worst case, and 0.08 h serial for candidates rejected early (2.20e-04 s each).
   * artifacts: `analysis/lane_810_dp_batch.py`
+* **EXP-730-REPAIRED-SWEEP** [pass] Can the class of repaired periodic keys be closed by enumeration, and at what cost?
+  * method: Exhaustive enumeration of every key of period 1 to 4 on the 12 956-rune corpus, scored by a DP whose state is the drift modulo the period and which allows up to three fires at a position. Before the sweeps, four plants were decoded through the same code (periods 2, 3, 4, 5 at the corpus suppression, and one with an adjacently repeating key at s = 0.95 that produces 156 multi-fire positions), so a negative cannot be a decoder artefact.
+  * result: All plants survived. 732 540 keys enumerated in 47.6 s total (29 + 841 + 24 389 + 707 281); zero survivors at any period. Multiplicity check: the repeated-key plant fails at maxfire 2 and survives at maxfire 3, matching the longest run of equal adjacent key symbols in its key.
+  * artifacts: `analysis/lane_811_repaired_periods.py`
+* **EXP-731-IOC-NOT-BLIND** [negative] Does the repair hide a periodic key from the lag-p IoC, as I assumed when I called the class invisible?
+  * method: One plant, one key, two arms that differ only in the suppression: s = 0 and s = 0.807. Measured IoC at lags 1, 2, 3, 4, 8, 12, 20 and the doublet rate in each arm.
+  * result: Unrepaired: lag-4 IoC x29 1.749, doublets 3.867 per cent. Repaired: lag-4 IoC x29 1.686, doublets 0.741 per cent. The repair removes the doublets and keeps 89 per cent of the lag-4 signal, because the drift is sticky over a gap of 4.
+  * artifacts: `analysis/lane_813_ioc_blind.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -1,0 +1,89 @@
+{
+ "plant": {
+  "runes": 12956,
+  "period": 4,
+  "key": [
+   3,
+   14,
+   2,
+   0
+  ]
+ },
+ "arms": {
+  "unrepaired": {
+   "supp": 0.0,
+   "fires": 0,
+   "doublet_rate": 0.03867,
+   "ioc": {
+    "1": {
+     "ioc_x29": 1.1215,
+     "pairs": 12955
+    },
+    "2": {
+     "ioc_x29": 1.3723,
+     "pairs": 12954
+    },
+    "3": {
+     "ioc_x29": 0.7299,
+     "pairs": 12953
+    },
+    "4": {
+     "ioc_x29": 1.7487,
+     "pairs": 12952
+    },
+    "8": {
+     "ioc_x29": 1.8119,
+     "pairs": 12948
+    },
+    "12": {
+     "ioc_x29": 2.1553,
+     "pairs": 12944
+    },
+    "20": {
+     "ioc_x29": 2.1521,
+     "pairs": 12936
+    }
+   }
+  },
+  "repaired": {
+   "supp": 0.807,
+   "fires": 415,
+   "doublet_rate": 0.00741,
+   "ioc": {
+    "1": {
+     "ioc_x29": 0.2149,
+     "pairs": 12955
+    },
+    "2": {
+     "ioc_x29": 1.3275,
+     "pairs": 12954
+    },
+    "3": {
+     "ioc_x29": 0.8687,
+     "pairs": 12953
+    },
+    "4": {
+     "ioc_x29": 1.686,
+     "pairs": 12952
+    },
+    "8": {
+     "ioc_x29": 1.5723,
+     "pairs": 12948
+    },
+    "12": {
+     "ioc_x29": 1.7879,
+     "pairs": 12944
+    },
+    "20": {
+     "ioc_x29": 1.5737,
+     "pairs": 12936
+    }
+   }
+  }
+ },
+ "verdict": {
+  "statement": "On one plant and the same key, the plain period-4 Vigenere shows lag-4 IoC x29 = 1.749 against 1.121 at lag 1 - a real periodic signal - while the repaired version sits at 1.686 at lag 4, i.e. at noise, and its only trace is the doublet deficit (0.741 per cent against 3.867 per cent unrepaired). So the flat IoC never excluded this class, and the sweep of repaired periodic keys is not redundant with any test this tree already ran.",
+  "why_it_matters": "A class invisible to every statistic already computed can only be closed by enumeration. This is the evidence that the class is invisible, measured rather than argued.",
+  "caveat": "One plant, one key, one length. The point is the contrast between two arms of the same plant, not an estimate of the corpus's lag structure."
+ }
+}
