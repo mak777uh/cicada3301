@@ -1,0 +1,593 @@
+{
+ "vectors": 64,
+ "moved": 14,
+ "worst_abs_delta": 0.7385259736134826,
+ "rows": [
+  {
+   "seed": 0,
+   "pmax_pre": 2.460673749327229,
+   "pmax_pin": 2.460673749327229,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.066417695696561,
+   "beam_pin": -7.066417695696561
+  },
+  {
+   "seed": 1,
+   "pmax_pre": 2.80445114649808,
+   "pmax_pin": 2.9169256636818583,
+   "delta": 0.11247451718377821,
+   "plaintext_identical": true,
+   "beam_pre": -7.345641061451891,
+   "beam_pin": -7.345641061451891
+  },
+  {
+   "seed": 3301,
+   "pmax_pre": 0.37612271720009527,
+   "pmax_pin": 0.45463079757591657,
+   "delta": 0.0785080803758213,
+   "plaintext_identical": true,
+   "beam_pre": -7.755988353764694,
+   "beam_pin": -7.755988353764694
+  },
+  {
+   "seed": 1325734783,
+   "pmax_pre": 1.0716177858470868,
+   "pmax_pin": 1.0716177858470868,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.308051867070072,
+   "beam_pin": -7.308051867070072
+  },
+  {
+   "seed": 2149309687,
+   "pmax_pre": 6.825835461843649,
+   "pmax_pin": 6.825835461843649,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -6.698656360385845,
+   "beam_pin": -6.698656360385845
+  },
+  {
+   "seed": 4294967295,
+   "pmax_pre": 2.0755636023868727,
+   "pmax_pin": 2.0755636023868727,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.26528931385207,
+   "beam_pin": -7.26528931385207
+  },
+  {
+   "seed": 26829769,
+   "pmax_pre": 1.7037042602599395,
+   "pmax_pin": 1.503542624707424,
+   "delta": -0.20016163555251554,
+   "plaintext_identical": true,
+   "beam_pre": -7.172967529946253,
+   "beam_pin": -7.172967529946253
+  },
+  {
+   "seed": 60183784,
+   "pmax_pre": 1.4905761381734672,
+   "pmax_pin": 1.8483422821926434,
+   "delta": 0.35776614401917617,
+   "plaintext_identical": true,
+   "beam_pre": -7.207760963461192,
+   "beam_pin": -7.207760963461192
+  },
+  {
+   "seed": 62191199,
+   "pmax_pre": 1.7625337438514006,
+   "pmax_pin": 1.7625337438514006,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.654943123536886,
+   "beam_pin": -7.654943123536886
+  },
+  {
+   "seed": 261284339,
+   "pmax_pre": 1.2413814266695222,
+   "pmax_pin": 1.2413814266695222,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.150603299834291,
+   "beam_pin": -7.150603299834291
+  },
+  {
+   "seed": 339228918,
+   "pmax_pre": 0.09503538258718353,
+   "pmax_pin": 0.09503538258718353,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.63800146851579,
+   "beam_pin": -7.63800146851579
+  },
+  {
+   "seed": 419014919,
+   "pmax_pre": 2.0826735186071508,
+   "pmax_pin": 2.0826735186071508,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.4791525270731265,
+   "beam_pin": -7.4791525270731265
+  },
+  {
+   "seed": 446372237,
+   "pmax_pre": 1.0675186229870897,
+   "pmax_pin": 1.0675186229870897,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.640099329119989,
+   "beam_pin": -7.640099329119989
+  },
+  {
+   "seed": 458839089,
+   "pmax_pre": 1.1552945857925316,
+   "pmax_pin": 1.1552945857925316,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.680075665193301,
+   "beam_pin": -7.680075665193301
+  },
+  {
+   "seed": 516162689,
+   "pmax_pre": 3.839384870758328,
+   "pmax_pin": 3.839384870758328,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.301845069054994,
+   "beam_pin": -7.301845069054994
+  },
+  {
+   "seed": 539937321,
+   "pmax_pre": 2.0002858859746317,
+   "pmax_pin": 2.0068852097057563,
+   "delta": 0.006599323731124596,
+   "plaintext_identical": true,
+   "beam_pre": -7.554547636705025,
+   "beam_pin": -7.554547636705025
+  },
+  {
+   "seed": 675481417,
+   "pmax_pre": 2.7141803058074387,
+   "pmax_pin": 2.7141803058074387,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.324797554491044,
+   "beam_pin": -7.324797554491044
+  },
+  {
+   "seed": 709726973,
+   "pmax_pre": 3.1583942449275133,
+   "pmax_pin": 2.6799250604415246,
+   "delta": -0.47846918448598874,
+   "plaintext_identical": true,
+   "beam_pre": -7.263506253370864,
+   "beam_pin": -7.263506253370864
+  },
+  {
+   "seed": 716670133,
+   "pmax_pre": 1.8423384090851282,
+   "pmax_pin": 1.8423384090851282,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -6.770368138097922,
+   "beam_pin": -6.770368138097922
+  },
+  {
+   "seed": 935725051,
+   "pmax_pre": 1.0572669200953118,
+   "pmax_pin": 1.0572669200953118,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.557211634039373,
+   "beam_pin": -7.557211634039373
+  },
+  {
+   "seed": 944626542,
+   "pmax_pre": 1.1601766232647233,
+   "pmax_pin": 1.1601766232647233,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.448405699085577,
+   "beam_pin": -7.448405699085577
+  },
+  {
+   "seed": 999408937,
+   "pmax_pre": 2.1889694576529917,
+   "pmax_pin": 2.1889694576529917,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.422179019018473,
+   "beam_pin": -7.422179019018473
+  },
+  {
+   "seed": 1063188876,
+   "pmax_pre": 0.32229482508365204,
+   "pmax_pin": 0.32229482508365204,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.537398607444959,
+   "beam_pin": -7.537398607444959
+  },
+  {
+   "seed": 1166079053,
+   "pmax_pre": 0.9551533831228876,
+   "pmax_pin": 1.1293838225047323,
+   "delta": 0.1742304393818448,
+   "plaintext_identical": true,
+   "beam_pre": -7.218998673094702,
+   "beam_pin": -7.218998673094702
+  },
+  {
+   "seed": 1229314841,
+   "pmax_pre": 1.2687210519462702,
+   "pmax_pin": 1.2687210519462702,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.2261863181504085,
+   "beam_pin": -7.2261863181504085
+  },
+  {
+   "seed": 1378399482,
+   "pmax_pre": 1.9705502486992037,
+   "pmax_pin": 1.7009727909133372,
+   "delta": -0.2695774577858665,
+   "plaintext_identical": true,
+   "beam_pre": -7.30172400378661,
+   "beam_pin": -7.30172400378661
+  },
+  {
+   "seed": 1380336518,
+   "pmax_pre": 1.1075357401469443,
+   "pmax_pin": 1.1075357401469443,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.147131055324404,
+   "beam_pin": -7.147131055324404
+  },
+  {
+   "seed": 1542191227,
+   "pmax_pre": 1.3960851537885528,
+   "pmax_pin": 1.3960851537885528,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.311644802295479,
+   "beam_pin": -7.311644802295479
+  },
+  {
+   "seed": 1542846250,
+   "pmax_pre": 2.290551163708632,
+   "pmax_pin": 2.290551163708632,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.466273059152774,
+   "beam_pin": -7.466273059152774
+  },
+  {
+   "seed": 1613470560,
+   "pmax_pre": 1.2436789777868744,
+   "pmax_pin": 0.9812059147683735,
+   "delta": -0.26247306301850093,
+   "plaintext_identical": true,
+   "beam_pre": -7.602498829907227,
+   "beam_pin": -7.602498829907227
+  },
+  {
+   "seed": 1648328870,
+   "pmax_pre": 1.7058535211546209,
+   "pmax_pin": 1.7058535211546209,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.554969798354062,
+   "beam_pin": -7.554969798354062
+  },
+  {
+   "seed": 1764253553,
+   "pmax_pre": 0.7908197678670922,
+   "pmax_pin": 0.7908197678670922,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.292883969875499,
+   "beam_pin": -7.292883969875499
+  },
+  {
+   "seed": 1836154087,
+   "pmax_pre": 2.6872594503742144,
+   "pmax_pin": 2.6872594503742144,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.0434234704363226,
+   "beam_pin": -7.0434234704363226
+  },
+  {
+   "seed": 2078198346,
+   "pmax_pre": 0.8452533466925838,
+   "pmax_pin": 0.8452533466925838,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.76648085571826,
+   "beam_pin": -7.76648085571826
+  },
+  {
+   "seed": 2108318707,
+   "pmax_pre": 2.450694702573812,
+   "pmax_pin": 2.450694702573812,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.4337446163122065,
+   "beam_pin": -7.4337446163122065
+  },
+  {
+   "seed": 2135803061,
+   "pmax_pre": 0.010129593502839965,
+   "pmax_pin": 0.010129593502839965,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.689677927126504,
+   "beam_pin": -7.689677927126504
+  },
+  {
+   "seed": 2140671394,
+   "pmax_pre": 0.9290567973346955,
+   "pmax_pin": 0.9290567973346955,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.133984235940864,
+   "beam_pin": -7.133984235940864
+  },
+  {
+   "seed": 2214810986,
+   "pmax_pre": 1.503265582285314,
+   "pmax_pin": 1.503265582285314,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.089255492866709,
+   "beam_pin": -7.089255492866709
+  },
+  {
+   "seed": 2340517643,
+   "pmax_pre": 0.39708575245235717,
+   "pmax_pin": 0.39708575245235717,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.1614425145149925,
+   "beam_pin": -7.1614425145149925
+  },
+  {
+   "seed": 2367366469,
+   "pmax_pre": 1.8202856032233998,
+   "pmax_pin": 1.8202856032233998,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.6214974562302755,
+   "beam_pin": -7.6214974562302755
+  },
+  {
+   "seed": 2394885371,
+   "pmax_pre": 0.9926682786527553,
+   "pmax_pin": 1.0062078855429188,
+   "delta": 0.013539606890163536,
+   "plaintext_identical": true,
+   "beam_pre": -7.168465779319137,
+   "beam_pin": -7.168465779319137
+  },
+  {
+   "seed": 2439592848,
+   "pmax_pre": 1.171020861325646,
+   "pmax_pin": 1.171020861325646,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.749148047030584,
+   "beam_pin": -7.749148047030584
+  },
+  {
+   "seed": 2478435448,
+   "pmax_pre": 1.2255566802900657,
+   "pmax_pin": 1.2255566802900657,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.378064320048305,
+   "beam_pin": -7.378064320048305
+  },
+  {
+   "seed": 2561000175,
+   "pmax_pre": 3.035641816146429,
+   "pmax_pin": 3.035641816146429,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.1269931906111585,
+   "beam_pin": -7.1269931906111585
+  },
+  {
+   "seed": 2585297488,
+   "pmax_pre": 1.4796184064263964,
+   "pmax_pin": 1.4796184064263964,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.028783209064953,
+   "beam_pin": -7.028783209064953
+  },
+  {
+   "seed": 2857499170,
+   "pmax_pre": 1.6821669964363024,
+   "pmax_pin": 1.6821669964363024,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.339660684947128,
+   "beam_pin": -7.339660684947128
+  },
+  {
+   "seed": 3106558684,
+   "pmax_pre": 1.361468597409,
+   "pmax_pin": 1.2350602688360333,
+   "delta": -0.1264083285729667,
+   "plaintext_identical": true,
+   "beam_pre": -7.062665240301833,
+   "beam_pin": -7.062665240301833
+  },
+  {
+   "seed": 3138845519,
+   "pmax_pre": 2.280009703721892,
+   "pmax_pin": 2.280009703721892,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.388651408003856,
+   "beam_pin": -7.388651408003856
+  },
+  {
+   "seed": 3151473367,
+   "pmax_pre": 1.8404010361928989,
+   "pmax_pin": 1.8404010361928989,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.060910521544427,
+   "beam_pin": -7.060910521544427
+  },
+  {
+   "seed": 3159554796,
+   "pmax_pre": 1.4174966508129099,
+   "pmax_pin": 1.4174966508129099,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.202904582934186,
+   "beam_pin": -7.202904582934186
+  },
+  {
+   "seed": 3165815775,
+   "pmax_pre": 1.9986745884034391,
+   "pmax_pin": 1.9986745884034391,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.140211476222551,
+   "beam_pin": -7.140211476222551
+  },
+  {
+   "seed": 3288287851,
+   "pmax_pre": 1.7030503387275506,
+   "pmax_pin": 1.7030503387275506,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.5422071476228965,
+   "beam_pin": -7.5422071476228965
+  },
+  {
+   "seed": 3384789144,
+   "pmax_pre": 2.1942642592302013,
+   "pmax_pin": 2.1942642592302013,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.079663513882581,
+   "beam_pin": -7.079663513882581
+  },
+  {
+   "seed": 3470681854,
+   "pmax_pre": 2.4235950577130634,
+   "pmax_pin": 2.4235950577130634,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.371887479314994,
+   "beam_pin": -7.371887479314994
+  },
+  {
+   "seed": 3511826142,
+   "pmax_pre": 2.5183417022849093,
+   "pmax_pin": 2.5183417022849093,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.407763364238631,
+   "beam_pin": -7.407763364238631
+  },
+  {
+   "seed": 3546910011,
+   "pmax_pre": 1.4507697655658278,
+   "pmax_pin": 1.2975075581855298,
+   "delta": -0.15326220738029805,
+   "plaintext_identical": true,
+   "beam_pre": -7.6439942882818785,
+   "beam_pin": -7.6439942882818785
+  },
+  {
+   "seed": 3911652248,
+   "pmax_pre": 1.2918941098102477,
+   "pmax_pin": 1.2918941098102477,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.321070580411284,
+   "beam_pin": -7.321070580411284
+  },
+  {
+   "seed": 3986811515,
+   "pmax_pre": 1.719654658912863,
+   "pmax_pin": 1.719654658912863,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.32914361263992,
+   "beam_pin": -7.32914361263992
+  },
+  {
+   "seed": 4156072673,
+   "pmax_pre": 0.8930802379349165,
+   "pmax_pin": 0.8930802379349165,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.203759209139643,
+   "beam_pin": -7.203759209139643
+  },
+  {
+   "seed": 4213038842,
+   "pmax_pre": 2.4588481844895584,
+   "pmax_pin": 2.4588481844895584,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.44839650719815,
+   "beam_pin": -7.44839650719815
+  },
+  {
+   "seed": 4229592429,
+   "pmax_pre": 1.2417159613251678,
+   "pmax_pin": 1.2417159613251678,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.346421694558772,
+   "beam_pin": -7.346421694558772
+  },
+  {
+   "seed": 4267930568,
+   "pmax_pre": 1.8945784405662418,
+   "pmax_pin": 1.1560524669527592,
+   "delta": -0.7385259736134826,
+   "plaintext_identical": true,
+   "beam_pre": -7.35167386664294,
+   "beam_pin": -7.35167386664294
+  },
+  {
+   "seed": 4271707376,
+   "pmax_pre": 1.3664480300795039,
+   "pmax_pin": 1.501507695986331,
+   "delta": 0.13505966590682705,
+   "plaintext_identical": true,
+   "beam_pre": -7.254135577812644,
+   "beam_pin": -7.254135577812644
+  },
+  {
+   "seed": 4281410233,
+   "pmax_pre": 1.4315875209867805,
+   "pmax_pin": 1.4315875209867805,
+   "delta": 0.0,
+   "plaintext_identical": true,
+   "beam_pre": -7.0526833315386295,
+   "beam_pin": -7.0526833315386295
+  }
+ ],
+ "archive": "analysis/round27/P0-spec/vectors-pre-pin.json",
+ "workers": 4,
+ "verdict": "The reference is now the pin, and the pre-pin file is kept as history. 14 of 64 vectors moved, worst |delta| 0.738526, and on every one of them the plaintext, beam score, pointer, skip count and character count are unchanged - which is the statement that the decode path was never in question and only the calibration was. V1 from here tests the C port against the Python reference on one instrument, and vectors-pre-pin.json preserves what the gate was comparing against before.",
+ "planted": {
+  "seed": 777,
+  "pmax_pre": 17.93115850976196,
+  "pmax_pin": 17.93115850976196,
+  "delta": 0.0,
+  "plaintext_identical": true
+ }
+}

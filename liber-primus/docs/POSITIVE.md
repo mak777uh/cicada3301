@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 576 claims, 479 experiments.
+Records: 577 claims, 480 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4290,6 +4290,18 @@ split.
 
 - reproduces: `analysis/lane_780_engine_calibration.py`, `analysis/lane_780_engine_calibration.json`, `analysis/lane_781_cy_disagreement.py`, `analysis/lane_781_cy_disagreement.json`, `analysis/round27/P1-engine/PANEL-PIN.md`
 - boundary: Why established. A register-by-register diff against the panel's own calibration, then a Python re-score identifying which side moved (the stored vectors and engine.dat are pre-pin; the reference run through the pin reproduces the engine's deviation to the last digit), then a direct measurement of the consequence instead of an estimate: a diagnostic mode that scores every decode under both pairs. What it settles: the nine remaining V1 failures are the December crisis' residue in the calibration rather than a decoder defect, and their operational size is 3 candidates per 200 000 seeds. What it does not settle: which resolution to take - exporting the pin into the engine, or restoring the pre-pin pair into the panel - because the first turns the stored vectors into a generated artifact and the second edits the instrument of record. Both are written up in P1-engine/PANEL-PIN.md with costs, and the choice is the operator's. related: EXP-693, K-INST-312, the December V1-GATE- FAILURE.
+
+**K-INST-337** · `established`
+
+The R27 engine now runs on the pinned instrument and its gate passes: V1 64/64 vector-exact, V2
+planted screen exact at 17.931158509762 with a 12.93 margin, V3 drill exact. The reference was
+regenerated from the pin (14 of 64 pmax moved by up to 0.7385, every decode artifact unchanged)
+and the pre-pin file survives verbatim as P0-spec/vectors-pre-pin.json; export_data.py now
+selects the nine registers by name out of the panel's twelve and reads MU/SD from the panel's
+own cal(120).
+
+- reproduces: `analysis/lane_782_regenerate_vectors.py`, `analysis/lane_782_regenerate_vectors.json`, `analysis/round27/P1-engine/export_data.py`, `analysis/round27/P1-engine/BUILD.md`, `analysis/round27/P0-spec/vectors-pre-pin.json`
+- boundary: Why established. The gate was executed after the change and its output is the evidence: three independent controls, one of them a planted signal, all exact to 0.000e+00. What it settles: the engine's scores and the oracle's adjudication now describe the same instrument, so a candidate selected at the bar is judged by the numbers that selected it - the split measured in K-INST-336 is closed. What it does not settle: the exact relation's own planted control and vector file, which the S2 PREREG requires before that lane's null may count; the vectors regenerated here are the pair relation's. So S2 is now *resumable* but its null is not yet *admissible*, and the difference is the next step rather than a footnote. related: EXP-694, K-INST-336, the December V1-GATE-FAILURE.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

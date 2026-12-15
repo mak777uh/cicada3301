@@ -4,23 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **576** — bounded 132, established 349, open 34, superseded 55, unverified 6
+claims: **577** — bounded 132, established 350, open 34, superseded 55, unverified 6
 
-experiments: **479**
+experiments: **480**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 2 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-EX-49 — analysis/round27/P1-engine/grind27.c (changed)
-* K-INST-298 — analysis/round27/P1-engine/PANEL-PIN.md (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2030,6 +2026,9 @@ Drifted:
 * **K-INST-336** [established]: The R27 engine and the pinned panel are on two calibrations of the Welsh register: eight of nine registers agree to the last digit and CY differs by 1.16e-2 in mu (1.986413 against 1.998041) and 2.7e-3 in sd, because engine.dat's MU/SD come from vectors.json's pre-rebuild constants while panel.npz's cal(120) is post-rebuild. At the 5.0 candidate bar this moves 13.38 % of decodes, always upward under the pin, by up to 0.416, and gives 19 candidates per 200 000 seeds against 16 - both inside the Gumbel band of 13.9, so the null is safe but the instrument is split.
   * Why established. A register-by-register diff against the panel's own calibration, then a Python re-score identifying which side moved (the stored vectors and engine.dat are pre-pin; the reference run through the pin reproduces the engine's deviation to the last digit), then a direct measurement of the consequence instead of an estimate: a diagnostic mode that scores every decode under both pairs. What it settles: the nine remaining V1 failures are the December crisis' residue in the calibration rather than a decoder defect, and their operational size is 3 candidates per 200 000 seeds. What it…
   * evidence: `analysis/lane_780_engine_calibration.py`*, `analysis/lane_780_engine_calibration.json`*, `analysis/lane_781_cy_disagreement.py`*, `analysis/lane_781_cy_disagreement.json`*, `analysis/round27/P1-engine/PANEL-PIN.md`*
+* **K-INST-337** [established]: The R27 engine now runs on the pinned instrument and its gate passes: V1 64/64 vector-exact, V2 planted screen exact at 17.931158509762 with a 12.93 margin, V3 drill exact. The reference was regenerated from the pin (14 of 64 pmax moved by up to 0.7385, every decode artifact unchanged) and the pre-pin file survives verbatim as P0-spec/vectors-pre-pin.json; export_data.py now selects the nine registers by name out of the panel's twelve and reads MU/SD from the panel's own cal(120).
+  * Why established. The gate was executed after the change and its output is the evidence: three independent controls, one of them a planted signal, all exact to 0.000e+00. What it settles: the engine's scores and the oracle's adjudication now describe the same instrument, so a candidate selected at the bar is judged by the numbers that selected it - the split measured in K-INST-336 is closed. What it does not settle: the exact relation's own planted control and vector file, which the S2 PREREG requires before that lane's null may count; the vectors regenerated here are the pair relation's. So S…
+  * evidence: `analysis/lane_782_regenerate_vectors.py`*, `analysis/lane_782_regenerate_vectors.json`*, `analysis/round27/P1-engine/export_data.py`*, `analysis/round27/P1-engine/BUILD.md`*, `analysis/round27/P0-spec/vectors-pre-pin.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4200,6 +4199,10 @@ Drifted:
   * method: Register-by-register comparison of engine.dat's MU/SD against the pinned panel's own cal(120); then a Python re-score of all nine failing seeds against the stored vectors to identify which side moved; then a diagnostic added to the engine that scores every decode under both Welsh calibrations and reports both candidate counts over 200 000 seeds.
   * result: One register: eight of nine agree to the last digit, CY differs by 1.16e-2 in mu and 2.7e-3 in sd. The stored vectors and engine.dat are pre-pin; the pinned panel is post-rebuild, and the Python reference reproduces the engine's deviation on all nine seeds. At bar 5.0 over 200 000 seeds the pre-pin pair gives 16 candidates and the pinned pair 19, with 13.38 % of decodes moving upward under the pin by up to 0.416. The Gumbel prediction is 13.9, so both sit inside the K2 band - the null is not in danger, but engine-selected and oracle-adjudicated scores are on different instruments.
   * artifacts: `analysis/lane_780_engine_calibration.json`
+* **EXP-694-INSTRUMENT-UNIFIED** [pass] Can the engine and the oracle be put on one instrument without editing the panel or destroying the old reference record, and does the engine's own gate then pass?
+  * method: Reference vectors regenerated with pyref.stage_a_full against the pinned panel (4 processes), the previous file preserved verbatim as vectors-pre-pin.json; export_data.py repaired to select the nine registers by name out of the panel's twelve and to read MU/SD from the panel's own calibration at the screen length; engine rebuilt with the documented flags and re-gated.
+  * result: Yes, and the gate is green for the first time since December: V1 64/64 vector-exact (worst |dpmax| 0.000e+00), V2 planted screen exact at 17.931158509762 (margin 12.93 over the 5.0 bar), V3 drill exact at 2149309687 -> 6.82583546184365. Fourteen of sixty-four pmax values moved by up to 0.7385; every plaintext, beam score, pointer, skip count and character count unchanged. The planted control's own pmax did not move, which confirms the plant's argmax was never the Welsh register.
+  * artifacts: `analysis/lane_782_regenerate_vectors.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

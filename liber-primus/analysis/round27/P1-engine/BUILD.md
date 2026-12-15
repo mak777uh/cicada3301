@@ -8,6 +8,14 @@ Verified 2026-09-07: V1 64/64 vector-exact (worst |Δpmax| = 0.0), V2 planted sc
 6.82583546184365), K4 cross-check 95/95 C-flagged candidates re-scored by
 `runner.stage_a` with **zero** relative difference.
 
+**Re-verified 2026-12-15**, after the instrument was unified: V1 **64/64** vector-exact (worst |dpmax| = 0.0), V2 planted screen exact
+(pmax 17.931158509762, margin 12.93 over bar), V3 drill exact (2149309687 -> 6.82583546184365). Between September and December the gate was red
+on nine vectors, all of them the Welsh calibration: engine.dat took MU/SD from vectors.json's pre-rebuild constants while the panel in the tree
+is post-rebuild. export_data.py now selects the nine registers by name (the panel carries twelve) and reads MU/SD from the panel's own
+cal(L_SCREEN); the reference vectors were regenerated from the pin by analysis/lane_782_regenerate_vectors.py, which keeps the previous file
+verbatim as P0-spec/vectors-pre-pin.json. Fourteen of sixty-four pmax values moved, up to 0.7385; every plaintext, beam score, pointer, skip
+count and character count is unchanged, which is what makes this a calibration change and not a decoder change.
+
 ## Build
 
 ```bash

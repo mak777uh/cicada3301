@@ -42,11 +42,29 @@ def main():
     assert c["L_SCREEN"] == 120 and c["SCREEN_BEAM_W"] == 64
     assert c["sign"] == -1 and c["offset"] == 0
 
+    # The panel.npz in the tree carries twelve registers (GREEK, HEBREW and NORSE besides the nine the engine scores), so the export selects the
+    # nine by NAME instead of asserting a shape the file no longer has. The order is the engine's: NREG and the MU/SD lists are positional, and
+    # reordering here would silently mislabel every register.
+    NINE = ["EN_MODERN", "EN_KJV", "LP1_REAL", "LATIN", "OE", "DE", "CY", "EN_HALFVOWEL", "EN_NOVOWEL"]
     d = np.load(PANEL, allow_pickle=False)
-    regs = [str(s) for s in d["registers"]]
-    assert regs == c["registers"], (regs, c["registers"])
-    lm = np.ascontiguousarray(d["LM"].reshape(len(regs), -1).astype(np.float32))
+    regs_all = [str(s) for s in d["registers"]]
+    idx = [regs_all.index(name) for name in NINE]
+    regs = NINE
+    lm = np.ascontiguousarray(d["LM"].reshape(len(regs_all), -1)[idx].astype(np.float32))
     assert lm.shape == (9, 29 ** 3), lm.shape
+
+    # MU/SD come from the panel's OWN calibration at the screen length, not from the constants recorded when the vectors were made: those
+    # predate the December rebuild and still carry the original Welsh pair, which is what left nine V1 vectors failing while the decode path
+    # was bit-exact (PANEL-PIN.md, "Measured follow-up").
+    grid_n = c["L_SCREEN"]
+    len_grid = d["len_grid"]
+    j = int(np.searchsorted(len_grid, grid_n))
+    i2 = max(j - 1, 0)
+    denom = float(np.log(len_grid[j]) - np.log(len_grid[i2]))
+    t = 0.0 if denom <= 0 else float((np.log(grid_n) - np.log(len_grid[i2])) / denom)
+    mu_pin = [repr(float(d["mu"][i2][k] + t * (d["mu"][j][k] - d["mu"][i2][k]))) for k in idx]
+    sd_pin = [repr(float(np.exp(np.log(d["sd"][i2][k]) + t * (np.log(d["sd"][j][k]) - np.log(d["sd"][i2][k])))))
+              for k in idx]
     blob = lm.astype("<f4").tobytes()          # row-major, register-major, LE
     with open(OUT_LM, "wb") as f:
         f.write(blob)
@@ -61,8 +79,8 @@ def main():
     L.append("QGRAM_FLOOR " + c["quadgram"]["floor"])
     L.append("QGRAM_NENTRIES %d" % c["quadgram"]["n_entries"])
     L.append("NREG %d" % len(regs))
-    L.append("MU " + " ".join(c["panel_mu_n120"]))
-    L.append("SD " + " ".join(c["panel_sd_n120"]))
+    L.append("MU " + " ".join(mu_pin))
+    L.append("SD " + " ".join(sd_pin))
     L.append("CAND_BAR %r" % float(c["SCREEN_BAR"]))
     L.append("CLAIM_BAR_PAIR " + c["claim_bar_pair_1e6"])
     L.append("CLAIM_BAR_EXACT 7.6341931878728095")   # SPEC S2: vecbeam.keyskip1+I2|pmax|L120
