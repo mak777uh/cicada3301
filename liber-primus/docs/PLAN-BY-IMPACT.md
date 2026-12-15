@@ -10,10 +10,12 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 2 | `P0-CORPUS` | 0.4 | 7.50 | maybe | measured |
 | 3 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
 | 4 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
-| 5 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 6 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 7 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 8 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 5 | `P14-CHAIN` | 1.5 | 2.00 | maybe | estimate |
+| 6 | `P15-OLP` | 0.5 | 2.00 | maybe | estimate |
+| 7 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 8 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 9 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 10 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -33,6 +35,8 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | `P0-CORPUS` | 0.4 | 7.50 |
 | `P11-LEAN` | 0.5 | 4.00 |
 | `P13-KEYSEARCH` | 1.0 | 3.00 |
+| `P14-CHAIN` | 1.5 | 2.00 |
+| `P15-OLP` | 0.5 | 2.00 |
 | `P10-GPU` | 12.0 | 0.17 |
 
 **The tie-break that used to be interpretability has been spent, by measurement.** A clock-space or pad sweep returns a negative that only means something if the decoder can see the construction it swept. That was open when this section first said so - the drift decoders recovered 2 and 4 per cent of a plant (EXP-614) - and it closed on 2026-12-15: a DP carrying (key drift, last emitted symbol) reads 99.9 per cent of a plant once the key is known, against 7.5 per cent for the same decode without that state (EXP-728, K-INST-366). So no item has to precede the sweeps any more, and the obstacle the sweeps address - the key - is exactly what is left. The order above is therefore cost per point of weight, with no interpretability override.
@@ -53,6 +57,8 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 
 | item | budget it decides | what the probe measures |
 |---|---|---|
+| `P15-OLP` | 0.5 h | Fetch their facts page and diff its claim list against ours. 20 min. |
+| `P14-CHAIN` | 1.5 h | Encode a plant under a chain keystream and confirm the differential screen reads it while the symbol screen does not. 30 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
@@ -132,7 +138,36 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_798_repair_screen.py`, `analysis/lane_808_repair_decode.json`, `analysis/lane_834_fire_multiplicity.json`, `docs/ELEPHANT.md`
 
-## 5. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 5. Build the differential screen the chain reading needs, and point it at the families already priced
+
+**What it buys.** The public labs' reading of the corpus - each rune the previous plus a step from a flat keystream - is not excluded by anything we have, and our drift screen cannot see it: it searches a symbol keystream, so a correct chain key dies in it exactly as a wrong one does (K-STAT-52). A differential screen (c_i - c_(i-1) against a step keystream, with the same repair state) makes every family we have already enumerated searchable under the other reading, for the price of one instrument.
+
+**Cost.** 1.5 h — estimate: one lane to write the screen, one plant-and-recover to measure its power, then the existing family lists run through it at the measured drift-screen rate (0.00876 s per keystream, K-INST-387)
+
+**The probe that decides it** (pending). Encode a plant under a chain keystream and confirm the differential screen reads it while the symbol screen does not. 30 min.
+
+**How it gets cheaper.**
+- reuse the drift kernel with the step stream as the observation, so the repair state is the same object
+- measure power on plants before any family: a screen that cannot read a chain plant excludes nothing
+- run the families already enumerated (keytexts, printed integers, arithmetic streams, clock window) rather than inventing new ones
+
+**Evidence it rests on.** `analysis/lane_842_step_model.json`, `analysis/lane_841_keytext_clean.json`
+
+## 6. Compare this ledger against open-liber-primus, and spend its distributed shards on the spaces we have priced
+
+**What it buys.** Two ledgers of the same negatives exist and have never been compared: ours, and a shared machine-checked one with a replay protocol. The comparison is where a disagreement between labs becomes visible, and the shards are the only free compute this problem has - the clock space is 0.27 h on twelve threads here and would be a donation there.
+
+**Cost.** 0.5 h — estimate: their import path takes a contributor's record, and the comparison is a diff of two machine-readable ledgers
+
+**The probe that decides it** (pending). Fetch their facts page and diff its claim list against ours. 20 min.
+
+**How it gets cheaper.**
+- import rather than re-derive: their protocol is replay-based, which is what our ledger already is
+- send the priced-but-unswept spaces to the shards instead of running them locally
+
+**Evidence it rests on.** `analysis/map-ledger.jsonl`, `analysis/elephant-view.json`
+
+## 7. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -145,7 +180,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 6. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 8. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -158,7 +193,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 7. A GPU pass over the keystream spaces, if a device is ever attached
+## 9. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -175,7 +210,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 8. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 10. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

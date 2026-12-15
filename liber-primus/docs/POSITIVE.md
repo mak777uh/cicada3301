@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 647 claims, 553 experiments.
+Records: 652 claims, 555 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1030,6 +1030,19 @@ of it in one parameter.
 
 - reproduces: `analysis/lane_837_elephant_audit.py`, `analysis/lane_837_elephant_audit.json`, `analysis/corpus_canonical.py`
 - boundary: Why this is the row the audit was for. It closes the question the closure map could only circle: the map listed the doublet deficit as the sharpest single result and used it to exclude the additive family, and `K-OPEN-18` noticed that under a re-draw the statistic belongs to the filter. This measures what the statistic does belong to and finds the model that owns it, with no residual to explain - occupancy saturates (840 of 841 possible 2-grams), the tail is zero where the model says zero, and the per-symbol split is alphabet- blind at p 0.30, so no structure is left over for a second mechanism. What it does not say: which keystream, and therefore which plaintext. With the keystream uniform the ciphertext is independent of the plaintext and no statistic can recover it - the audit's honest answer to whether the book can be read from its own text is no, and the search has to be over derivations of the keystream rather than over properties of the ciphertext. What it changes in practice: the 77 claims that excluded a family by its doublet rate are inadmissible as stated (they exclude the unfiltered form of that family and nothing else), and the filter is what makes the search affordable, because a wrong derived keystream dies within tens of positions. related: K-INST-335, K-OPEN-18, K-STAT-17, K-STAT-23, K-STAT-24, K-COR-87.
+
+**K-STAT-52** · `established`
+
+The step into a position is independent of the rune before it: chi-square 801.4 on 784 degrees
+of freedom (z 0.45), with the step flat over the 28 non-zero values (chi-square 41.4 on 27) and
+zero 86 times in 12 955. A public lab reads that as evidence for a chain cipher - each rune the
+previous plus a non-zero step from a flat keystream - and the reading is not excluded, but it is
+a re-description rather than a rival: a chain with strictly non-zero steps prints no doublets at
+all, so it needs a zero-step mass of 0.0066, which is our filter strength inverted. What it does
+change is the object a screen must search.
+
+- reproduces: `analysis/lane_842_step_model.py`, `analysis/lane_842_step_model.json`
+- boundary: Why this is a finding and not a footnote. Two models can describe the same corpus from opposite ends - c_i = c_(i-1) + s_i with a rare zero step, and c_i = p_i + k_i with a suppressed repeat - and both reproduce a flat step, uniform marginals and a 0.66 per cent doublet rate, so no statistic on the corpus chooses between them; the choice is made by what a search can see. Our drift screen looks for a symbol keystream, and under the chain reading the keystream is a sequence of steps, which that screen cannot represent: c_i - c_(i-1) is uniform whether or not a step keystream is right, so a correct chain key would die in our screen exactly like a wrong one. That is the gap this row records, and the fix is a differential screen whose power is measured on plants before it is pointed at anything. What is not in doubt: the corpus's statistics, which both readings have to reproduce, and which are one parameter and one lag of departure from an i.i.d. uniform stream (K-STAT-51). related: K-INST-335, K-STAT-51, K-OPEN-18.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5018,6 +5031,55 @@ non-identifiability rather than asserting a calligrapher.
 
 - reproduces: `analysis/check_status_consistency.py`, `STATUS-NOW.json`, `liber-primus/docs/FRONT-DOOR-CORRECTIONS.md`
 - boundary: What the audit was right about and what it missed. Right: the doors had drifted (October dates, rounds 28/44/45/48 named as current) and no existing check compared a round or a status date - the drift class the project had already written up in PARKED-SWEEPS, mirrored. Missed: this fork holds only rounds 1-30 because it is 35 commits behind upstream, so the honest fix is not to name Round 49 but to name 30 and say who has the rest; and the fork's default branch was current, not stale (EXP-650). Left deliberately: upstream's own LEDGER.json reproduce-command gap and its strict-mode errors are upstream's files, not this fork's registry, and are not touched here.
+
+## 9. What the community has measured, and how it compares
+
+**K-EXT-17** · `bounded`
+
+A public lab reports the chain reading as the only family reproducing the fingerprint: each rune
+the previous rune plus a non-zero step from a flat, aperiodic keystream, with the step uniform
+on 1..28 and independent of the rune before it. We reproduce the statistic (step zero 86 of 12
+955, flat over 28 values at chi-square 41.4 on 27 df, independent of the previous rune at 801.4
+on 784) and record that the reading is a re-description of our filtered additive model, not a
+rival - but a different search object, which our screen cannot represent (K-STAT-52).
+
+- reproduces: `analysis/lane_842_step_model.py`
+- boundary: External claim, recorded as data and dated: Leo-Y-Zhang/LiberPrimusAnalysis, README and docs/REPORT.md, read 2026-12-16. Held as bounded because it is another lab's measurement, not ours; the parts we could reproduce are marked in the text with our own numbers, and the parts we could not are cited rather than adopted.
+
+**K-EXT-18** · `bounded`
+
+A public lab has hunted the key in the page images and closed it: outguess over all 75 images
+with no key and 96 keys recovers every known 2014 payload and nothing else, the page-56 SHA-512
+matches none of 697 000 archive candidates, and neither the no-key payloads, the 2014 growing
+string nor the raw image bytes is the keystream. We hold no image key-source work, so this is
+coverage we can cite rather than repeat.
+
+- reproduces: `analysis/lane_842_step_model.py`
+- boundary: External claim, recorded as data and dated: Leo-Y-Zhang/LiberPrimusAnalysis, outguess/RESULTS.md, read 2026-12-16. Held as bounded because it is another lab's measurement, not ours; the parts we could reproduce are marked in the text with our own numbers, and the parts we could not are cited rather than adopted.
+
+**K-EXT-19** · `bounded`
+
+A public lab reports 1.24 billion decoder tests with 46 of 76 lanes closed null and every key
+family anyone has named for the pages excluded at the stated detection limits, and notes that a
+page pair sharing a keystream would show in the raw between-page IoC at under 2 sigma across 1
+485 pairs - i.e. that test has almost no power, which is consistent with our K-STAT-19, where
+the measured between-page IoC sits 27 sigma below the shared-key prediction rather than above
+it.
+
+- reproduces: `analysis/lane_842_step_model.py`
+- boundary: External claim, recorded as data and dated: RiskAverseTech/cicada-ioc, README and closing statement, read 2026-12-16. Held as bounded because it is another lab's measurement, not ours; the parts we could reproduce are marked in the text with our own numbers, and the parts we could not are cited rather than adopted.
+
+**K-EXT-20** · `bounded`
+
+A shared, machine-checked ledger for this problem exists outside this repository: open-liber-
+primus publishes Facts, Possible ciphers and Ideas per section, a verification protocol that
+charges for every bit of a recipe and requires a replayable search, and a distributed brute-
+force with named shards. It also has an import path for a contributor's existing work, which
+makes it the natural place to compare our ledger - and the only source of free compute for the
+spaces we have priced and not swept.
+
+- reproduces: `analysis/lane_842_step_model.py`
+- boundary: External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, README and help/import paths, read 2026-12-16. Held as bounded because it is another lab's measurement, not ours; the parts we could reproduce are marked in the text with our own numbers, and the parts we could not are cited rather than adopted.
 
 ## audit flags
 

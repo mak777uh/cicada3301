@@ -10,7 +10,7 @@ Three kinds of research, three currencies, one decision. The program that writes
 
 > Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measur
 
-The cheapest way to unpriced the board is `P7-ROUNDS` (2.0 h, WEB lane): Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min.
+The cheapest way to unpriced the board is `P15-OLP` (0.5 h, UNASSIGNED lane): Fetch their facts page and diff its claim list against ours. 20 min.
 
 ## The three lanes, as the artifacts report them
 
@@ -32,6 +32,8 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | `P0-CORPUS` | UNASSIGNED | 7.50 | 0.4 | priced |
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | priced |
 | `P13-KEYSEARCH` | UNASSIGNED | 3.00 | 1.0 | priced |
+| `P14-CHAIN` | UNASSIGNED | 2.00 | 1.5 | probe pending |
+| `P15-OLP` | UNASSIGNED | 2.00 | 0.5 | probe pending |
 | `P6-C17` | WEB | 0.33 | 3.0 | probe pending |
 | `P7-ROUNDS` | WEB | 0.25 | 2.0 | probe pending |
 | `P10-GPU` | HARDWARE | 0.17 | 12.0 | probe pending |
@@ -42,5 +44,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 388 established, 136 bounded, 51 open, 66 superseded.
+Ledger at this reading: 389 established, 140 bounded, 51 open, 66 superseded.
 

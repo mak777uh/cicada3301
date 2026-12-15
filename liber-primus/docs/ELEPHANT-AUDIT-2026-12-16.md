@@ -115,7 +115,34 @@ have seen the target. The audit sorts them by whether they survive the removal o
 What not to do: any further work whose statistic is the doublet rate, the lag profile or a permutation null. Section 3 says why,
 and section 2 says the model has no free parameters left to fit.
 
-## 6. Audit of the audit
+## 6a. What the rest of the field has, measured against this one
+
+Six public laboratories work the same 12 956 runes. Four things they hold are worth recording, and one of them is a gap in our
+instrument rather than a disagreement about the data (`E62`, `K-EXT-17`..`K-EXT-20`, `K-STAT-52`).
+
+- **The chain reading.** `Leo-Y-Zhang/LiberPrimusAnalysis` reports that the only family reproducing the fingerprint is a chain
+  cipher — each rune the previous rune plus a non-zero step from a flat, aperiodic keystream — and that the step is uniform on
+  1..28 and independent of the rune before it. Measured here: the step is zero 86 times in 12 955 (0.6638 %), flat over the other
+  28 values at χ² 41.4 on 27 df, and **independent of the previous rune at χ² 801.4 on 784 df (z 0.45)**. The claim holds. It is
+  a re-description rather than a rival — a chain with strictly non-zero steps prints no doublets, so it needs a zero-step mass of
+  0.0066, which is our filter strength inverted — but it names a different **search object**: our drift screen searches a
+  keystream of symbols, and a step keystream is invisible to it (`P14-CHAIN`).
+- **The image key hunt.** The same lab closed it: outguess over 75 images with no key and 96 keys recovers every known 2014
+  payload and nothing else, page-56 SHA-512 matches none of 697 000 archive candidates, and none of the no-key payloads, the
+  growing string or the raw image bytes is the keystream. This tree has no image key-source work, so it is coverage to cite.
+- **A billion decoder tests.** `RiskAverseTech/cicada-ioc` reports 1.24 billion decoder tests, 46 of 76 lanes closed null, and
+  notes that a page pair sharing a keystream would show in the raw between-page IoC at under 2σ across 1 485 pairs — the same
+  power problem our `K-STAT-19` documents from the other side.
+- **A shared, replay-checked ledger with distributed shards**, `open-liber-primus`: Facts / Possible ciphers / Ideas per section,
+  a protocol that charges for every bit of a recipe and requires a replayable search, and named brute-force shards. That is the
+  only free compute this problem has, and it has an import path for existing work (`P15-OLP`).
+
+The lesson the comparison teaches is uncomfortable and useful: two labs reached "only a chain cipher fits" and "only a filtered
+additive stream fits" about the same corpus, and **both are right**, because no statistic on the text can separate them — the
+separation is made by which screen you can build.
+
+## 7. Audit of the audit
+
 
 Two mistakes were made inside this pass and are recorded rather than tidied away:
 

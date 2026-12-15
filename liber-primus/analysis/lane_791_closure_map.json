@@ -1,8 +1,8 @@
 {
  "claims": {
-  "established": 388,
+  "established": 389,
   "superseded": 66,
-  "bounded": 136,
+  "bounded": 140,
   "unverified": 6,
   "open": 51
  },
@@ -26,6 +26,9 @@
   "K-EX-21",
   "K-EX-25",
   "K-EXT-07",
+  "K-EXT-17",
+  "K-EXT-18",
+  "K-EXT-19",
   "K-GEN-04",
   "K-GEN-07",
   "K-INST-08",
@@ -82,9 +85,10 @@
   "K-STAT-39",
   "K-STAT-43",
   "K-STAT-45",
-  "K-STAT-50"
+  "K-STAT-50",
+  "K-STAT-52"
  ],
- "reopened_count": 76,
+ "reopened_count": 80,
  "excluded": [
   {
    "class": "Monoalphabetic substitution, any key",
