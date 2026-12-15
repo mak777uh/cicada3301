@@ -1,7 +1,7 @@
 {
- "experiments": 490,
- "negatives": 238,
- "with_control": 145,
+ "experiments": 492,
+ "negatives": 239,
+ "with_control": 146,
  "without_control": [
   "EXP-209-WORD-STATS",
   "EXP-211-PHP-SWEEP",
@@ -180,6 +180,7 @@
   "EXP-690-COINCIDENCE-PROFILE",
   "EXP-693-ENGINE-CALIBRATION-SPLIT",
   "EXP-699-LAUNCH-GATE",
-  "EXP-701-BEAM-MEMCPY"
+  "EXP-701-BEAM-MEMCPY",
+  "EXP-706-HIST-COVERAGE"
  ]
 }

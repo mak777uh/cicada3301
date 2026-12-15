@@ -838,5 +838,7 @@ removing?
   → No gain, and it was reverted
 - **EXP-702-BEAM-WIDTH** — How much work does a narrower beam save, and how many candidates does it lose doing so?
   → A real dial with a real cost
+- **EXP-706-HIST-COVERAGE** — Does the pmax histogram describe the lane it is filed under?
+  → It did not
 
-Total: 238 eliminated or failed.
+Total: 239 eliminated or failed.

@@ -4,24 +4,26 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **587** — bounded 134, established 358, open 34, superseded 55, unverified 6
+claims: **589** — bounded 135, established 359, open 34, superseded 55, unverified 6
 
-experiments: **490**
+experiments: **492**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 3 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 5 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-341 — analysis/launch.py (changed)
-* K-INST-342 — analysis/launch.py (changed)
-* K-INST-342 — tests/test_launch_gate.py (changed)
+* K-EX-49 — analysis/round27/P1-engine/grind27.c (changed)
+* K-INST-338 — analysis/round27/P1-engine/grind27.c (changed)
+* K-INST-339 — analysis/round27/P1-engine/grind27.c (changed)
+* K-INST-343 — analysis/round27/P1-engine/grind27.c (changed)
+* K-INST-345 — analysis/round27/P1-engine/grind27.c (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -353,6 +355,8 @@ Drifted:
   * Why bounded. The curve is measured on an idle box over four independent runs, and the saturation is the hardware: eight physical cores plus hyperthreads, so the plateau is expected and the numbers agree with it. It is bounded rather than established because the 1.42x has not been taken: doing so needs a tool that splits every band at its cursor and rewrites the per-worker histogram rows and candidate attribution with it, and that tool does not exist yet. What it settles: the remaining S2 lane is 7.8-8.3 h at six threads and would be 5.4-6.3 h at sixteen, so thread count is real but second-ord…
 * **K-INST-345** — bounded negative: Beam width in the stage-A screen is a work-versus-retention dial, measured on one 1.4-million-seed band at six threads: width 64 gives 135 candidates at 74 995 seeds/s, width 32 gives 133 at 99 178/s (1.32x), width 16 gives 131 at 135 896/s (1.81x). The best pmax and its seed are identical at every width tested, so what narrowing costs is marginal candidates near the 5.0 bar rather than the top of the distribution.
   * Why bounded, not established. The trade is measured on one band and one relation; a candidate that is lost at width 32 could be the planted kind, so the dial may be turned for a screening pass only after a retention-power test at that width - the same standard EXP-697 and the panel exam were held to. Note also what it does not buy: 1.81x, not 12x. The schedule to thirty minutes needs an order of magnitude, and no width change supplies it. What it settles: width 64 is not required for the head of the distribution, so a GPU port may run a narrow beam per thread without abandoning the strong can…
+* **K-INST-348** — bounded negative: The measured pmax null over 2.09e9 scored seeds puts one noise crosser over the whole 2^32 at 7.349, and one crosser in twenty full sweeps at 8.002 (peaks-over-threshold at 6.10, 148 exceedances, exponential scale 0.2182, checked at three thresholds it was not fitted on). The plan's pinned bar 7.634193 expects 0.27 noise crossers over a full space, so a single crossing - which is what the lane produced at 7.670723 - is what noise does about a quarter of the time.
+  * Why bounded, not established. The fit is a model and its own residuals say so: it under-predicts at one checked threshold (ratio 1.14), over-predicts at another by a factor of two on three events, and is untested beyond 7.6 because nothing there has been seen yet. With 148 exceedances the scale carries roughly 8% of sampling error, which moves the 8.002 bar by about 0.02. What it settles: the null from a full-space sweep is informative at the pinned bar - 0.27 expected false alarms is a defensible price - and the December question about the 7.67 hit was statistically ordinary rather than a si…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -2068,6 +2072,12 @@ Drifted:
 * **K-INST-347** [established]: No run projected beyond the launch budget can start without citing the plan row it serves: analysis/launch.py ranks analysis/plan-by-impact.jsonl by weight over hours, prints the rank and what outranks the cited row, refuses an uncited or outranked run unless the deviation is written down, and records rank, score and justification in analysis/run-plan.jsonl.
   * Why established. The check is exercised in both directions by nine tests plus a command-line test that asserts exit 5, and it fired on the first real use: the resumed S2 sweep serves no plan row, the queue's own top is P9-GNHITS at 2.67/h, and the run now carries that as an explicit exception. What it settles: the ordering question is asked before the hours are spent, which is where it is cheap, rather than after, which is where this session spent its effort today. What it does not settle: whether the weights in the queue are right - the gate enforces the ranking, it does not validate it, and…
   * evidence: `analysis/launch.py`*, `tests/test_launch_gate.py`*, `analysis/plan-by-impact.jsonl`*
+* **K-INST-348** [bounded]: The measured pmax null over 2.09e9 scored seeds puts one noise crosser over the whole 2^32 at 7.349, and one crosser in twenty full sweeps at 8.002 (peaks-over-threshold at 6.10, 148 exceedances, exponential scale 0.2182, checked at three thresholds it was not fitted on). The plan's pinned bar 7.634193 expects 0.27 noise crossers over a full space, so a single crossing - which is what the lane produced at 7.670723 - is what noise does about a quarter of the time.
+  * Why bounded, not established. The fit is a model and its own residuals say so: it under-predicts at one checked threshold (ratio 1.14), over-predicts at another by a factor of two on three events, and is untested beyond 7.6 because nothing there has been seen yet. With 148 exceedances the scale carries roughly 8% of sampling error, which moves the 8.002 bar by about 0.02. What it settles: the null from a full-space sweep is informative at the pinned bar - 0.27 expected false alarms is a defensible price - and the December question about the 7.67 hit was statistically ordinary rather than a si…
+  * evidence: `analysis/lane_787_pmax_null.py`*, `analysis/lane_787_pmax_null.json`*
+* **K-INST-349** [established]: The lane's pmax histogram described 5.7% of the coverage and nothing reported it: hist_S2.u64 summed to 113 666 005 seeds against 1 990 174 428, and its count above 5.0 disagreed with the candidate log by a factor of 17. The loader read a fixed number of worker rows and zeroed the array on any short read, so a histogram written under a different worker count was discarded silently. It now keeps the rows that exist, names the shortfall on stderr, and writes hist_seeds into the aggregate.
+  * Why established. Both disagreements were measured on the committed files - the bin sum against the coverage, and the bin count above 5.0 against the candidate log - and the cause was read in the loader rather than inferred from the numbers. The fix was then built, re-verified (V1 64/64, V2, V3) and put to work: the lane resumes reporting hist_seeds 7 097 812 at coverage 0.4871, so the difference is now visible while it exists. The 113.7 million seeds lost are not recoverable and no claim rests on them; the bar was derived from the candidate log, which was never reset. What it settles: the cla…
+  * evidence: `analysis/round27/P1-engine/grind27.c`*, `analysis/lane_787_pmax_null.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -4282,6 +4292,14 @@ Drifted:
   * method: The launch gate now reads analysis/plan-by-impact.jsonl, ranks it by weight over hours exactly as docs/PLAN-BY-IMPACT.md does, and requires every run projected beyond the budget to name the plan row it serves. If the row is not the top of the queue the gate prints what outranks it and refuses unless the deviation is written down with --justify; a run serving no row at all needs a justification for that. The decision, the rank, the score and the justification are recorded in analysis/run-plan.jsonl with the arithmetic. Twenty-three tests cover the gate, nine of them this check.
   * result: Enforced, and it immediately named the truth about today's own work: run against the live queue, the resumed sweep is refused without a citation because it serves no plan row, and the printed ranking puts P9-GNHITS first at 2.67/h, then P2-MARSAGLIA at 1.00/h, then P4-CLOCK at 0.40/h. The sweep now runs with --serves none --justify recorded beside it, so a reader can see it was a conscious exception rather than the main line.
   * artifacts: `analysis/launch.py`
+* **EXP-705-PMAX-NULL** [pass] Where does noise actually reach in pmax, and what bar makes a full-space null mean something?
+  * method: The lane's candidate log holds every seed at or above 5.0 - 180 210 of them over the scored coverage - so the tail is measured, not assumed. Fitted by peaks-over-threshold: the highest threshold still carrying at least a hundred exceedances, with the excesses above it fitted by maximum likelihood to an exponential tail, then checked at three thresholds the fit never used.
+  * result: POT at pmax 6.10 on 148 exceedances, scale 0.2182. The fit predicts 30.9 crossers over the full space at 6.60 against 17 observed in this lane (rate ratio 1.14), 3.1 at 7.10 against 3 observed (1.98), 0.32 at 7.60 against 0 observed. From it: the bar at which noise yields one crosser over the whole 2^32 is 7.349, and 8.002 for one crosser in twenty full sweeps. The plan's pinned bar 7.634193 expects 0.27 noise crossers over a full space, so the observed 7.670723 crossing it once is unremarkable - P(at least one) is about 24%.
+  * artifacts: `analysis/lane_787_pmax_null.json`
+* **EXP-706-HIST-COVERAGE** [negative] Does the pmax histogram describe the lane it is filed under?
+  * method: Summed the bins of run/hist_S2.u64 and compared the total with the lane's own coverage in STATUS.json, then read the loader to find out why. Then fixed the loader to keep what rows exist, warn on a shortfall, and report hist_seeds in the aggregate; rebuilt, re-verified the self-test, and restarted the lane with the stale histogram moved aside.
+  * result: It did not. The histogram summed to 113 666 005 seeds against a coverage of 1 990 174 428 - 5.7% of the lane - and a second independent disagreement pointed the same way: 10 583 bins above 5.0 against 180 003 candidate records, a factor of 17. Cause: the loader read a fixed number of worker rows and zeroed the whole array on any short read, so a histogram written under a different worker count was silently discarded and the lane accumulated again from zero. Fixed: rows that exist are kept, the shortfall is named on stderr, hist_seeds is written into the aggregate, and the lane now reports 7 0…
+  * artifacts: `analysis/round27/P1-engine/grind27.c`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

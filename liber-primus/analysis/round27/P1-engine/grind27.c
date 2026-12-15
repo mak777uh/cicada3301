@@ -898,6 +898,11 @@ static void write_status(const Lane *ln, int final) {
     }
     double dt = omp_get_wtime() - G_RUN_T0;
     double thr = dt > 0 ? (double)(done - G_RUN_DONE0) / dt : 0.0;
+    /* How many seeds the pmax histogram actually describes. It can be less than the coverage - a histogram written under a different worker
+       count, or a lane resumed from an older run directory - and until now nothing said so, which is how a null was nearly derived from 6% of
+       the lane without anyone noticing. */
+    uint64_t hseeds = 0;
+    if (G_HIST) for (size_t k = 0; k < (size_t)G_NW * HIST_BINS; k++) hseeds += G_HIST[k];
     fprintf(f, "{\n \"engine\": \"grind27\", \"plan_path\": \"%s\",\n"
                " \"current_lane\": \"%s\", \"relation\": \"%s\", \"reducer_id\": %d,"
                " \"offset\": %d,\n \"from\": %llu, \"to\": %llu,\n"
@@ -926,10 +931,10 @@ static void write_status(const Lane *ln, int final) {
                " \"lane_words_covered\": %llu, \"lane_coverage_fraction\": %.9f,"
                " \"best_pmax\": %.17g, \"best_word\": %llu, \"n_candidates\": %llu,"
                " \"n_claim_bar_hits\": %d, \"n_claim_bar_hits_memory\": %d,"
-               " \"throughput_seeds_per_s\": %.1f},\n",
+               " \"throughput_seeds_per_s\": %.1f, \"hist_seeds\": %llu},\n",
             (unsigned long long)done, (unsigned long long)cov,
             (double)cov / (double)(ln->to - ln->from), best, (unsigned long long)bw,
-            (unsigned long long)cand, nhits_disk, G_NHITS, thr);
+            (unsigned long long)cand, nhits_disk, G_NHITS, thr, (unsigned long long)hseeds);
     fprintf(f, " \"final_flush\": %s, \"updated_unix\": %ld\n}\n",
             final ? "true" : "false", (long)time(NULL));
     fclose(f);
@@ -1012,9 +1017,25 @@ static void load_lane_state(const Lane *ln) {
     snprintf(p, sizeof p, "%s/hist_%s.u64", G_RUNDIR, ln->name);
     FILE *f = fopen(p, "rb");
     if (f) {
-        if (fread(G_HIST, sizeof(uint64_t), (size_t)G_NW * HIST_BINS, f)
-            != (size_t)G_NW * HIST_BINS)
-            memset(G_HIST, 0, sizeof(uint64_t) * (size_t)G_NW * HIST_BINS);
+        /* The old loader read G_NW rows and, on any short read, zeroed the whole array - so a histogram written under a different worker
+           count was silently discarded and the lane went on accumulating from zero. Measured on 2026-12-15: hist_S2 covered 114e6 seeds
+           against a coverage of 1.99e9, and nothing in STATUS showed it. Now the rows that exist are kept, the shortfall is named on stderr,
+           and the aggregate reports hist_seeds so a reader can compare it with the coverage. */
+        long sz = -1;
+        if (fseek(f, 0, SEEK_END) == 0) { sz = ftell(f); rewind(f); }
+        const size_t rowb = sizeof(uint64_t) * HIST_BINS;
+        if (sz > 0 && (size_t)sz % rowb == 0) {
+            int rows = (int)((size_t)sz / rowb);
+            int take = rows < G_NW ? rows : G_NW;
+            size_t got = fread(G_HIST, rowb, (size_t)take, f);
+            if (rows != G_NW)
+                fprintf(stderr, "WARN: %s holds %d worker row(s) but this run has %d; kept %zu row(s) and left the rest empty. The pmax "
+                                "histogram therefore covers less than the lane's coverage - it does not affect the screen.\n",
+                        p, rows, G_NW, got);
+        } else if (sz > 0) {
+            fprintf(stderr, "WARN: %s is %ld bytes, not a whole number of %zu-byte rows; ignoring it rather than reading a torn file.\n",
+                    p, sz, rowb);
+        }
         fclose(f);
     }
     snprintf(p, sizeof p, "%s/top_%s.json", G_RUNDIR, ln->name);

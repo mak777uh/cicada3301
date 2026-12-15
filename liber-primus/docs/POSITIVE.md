@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 587 claims, 490 experiments.
+Records: 589 claims, 492 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4412,6 +4412,29 @@ down, and records rank, score and justification in analysis/run-plan.jsonl.
 
 - reproduces: `analysis/launch.py`, `tests/test_launch_gate.py`, `analysis/plan-by-impact.jsonl`
 - boundary: Why established. The check is exercised in both directions by nine tests plus a command-line test that asserts exit 5, and it fired on the first real use: the resumed S2 sweep serves no plan row, the queue's own top is P9-GNHITS at 2.67/h, and the run now carries that as an explicit exception. What it settles: the ordering question is asked before the hours are spent, which is where it is cheap, rather than after, which is where this session spent its effort today. What it does not settle: whether the weights in the queue are right - the gate enforces the ranking, it does not validate it, and the ranking is meant to be argued with by editing the file, which is why the score is a ratio of two numbers a reader can see. related: EXP-704, K-INST-344, K-INST-346, OPT-08.
+
+**K-INST-348** · `bounded`
+
+The measured pmax null over 2.09e9 scored seeds puts one noise crosser over the whole 2^32 at
+7.349, and one crosser in twenty full sweeps at 8.002 (peaks-over-threshold at 6.10, 148
+exceedances, exponential scale 0.2182, checked at three thresholds it was not fitted on). The
+plan's pinned bar 7.634193 expects 0.27 noise crossers over a full space, so a single crossing -
+which is what the lane produced at 7.670723 - is what noise does about a quarter of the time.
+
+- reproduces: `analysis/lane_787_pmax_null.py`, `analysis/lane_787_pmax_null.json`
+- boundary: Why bounded, not established. The fit is a model and its own residuals say so: it under- predicts at one checked threshold (ratio 1.14), over-predicts at another by a factor of two on three events, and is untested beyond 7.6 because nothing there has been seen yet. With 148 exceedances the scale carries roughly 8% of sampling error, which moves the 8.002 bar by about 0.02. What it settles: the null from a full-space sweep is informative at the pinned bar - 0.27 expected false alarms is a defensible price - and the December question about the 7.67 hit was statistically ordinary rather than a sign of a broken instrument. What it does not settle: what a real hit reads. That is not in doubt: the planted control reads 17.93 against this bar, a separation no tail model is needed for.
+
+**K-INST-349** · `established`
+
+The lane's pmax histogram described 5.7% of the coverage and nothing reported it: hist_S2.u64
+summed to 113 666 005 seeds against 1 990 174 428, and its count above 5.0 disagreed with the
+candidate log by a factor of 17. The loader read a fixed number of worker rows and zeroed the
+array on any short read, so a histogram written under a different worker count was discarded
+silently. It now keeps the rows that exist, names the shortfall on stderr, and writes hist_seeds
+into the aggregate.
+
+- reproduces: `analysis/round27/P1-engine/grind27.c`, `analysis/lane_787_pmax_null.json`
+- boundary: Why established. Both disagreements were measured on the committed files - the bin sum against the coverage, and the bin count above 5.0 against the candidate log - and the cause was read in the loader rather than inferred from the numbers. The fix was then built, re- verified (V1 64/64, V2, V3) and put to work: the lane resumes reporting hist_seeds 7 097 812 at coverage 0.4871, so the difference is now visible while it exists. The 113.7 million seeds lost are not recoverable and no claim rests on them; the bar was derived from the candidate log, which was never reset. What it settles: the class of defect - an instrument reporting health while losing state - has a concrete instance in the histogram, as it had in the hit counter. What it does not settle: whether the histogram is used anywhere else that inherited the same silence; a grep for hist_ across analysis/ is the next reader's first move.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

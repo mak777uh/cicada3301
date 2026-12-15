@@ -12,7 +12,8 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 4 | `P1-DECODER` | 8.0 | 0.38 | maybe | estimate |
 | 5 | `P6-C17` | 3.0 | 0.33 | no | estimate |
 | 6 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 7 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 7 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 8 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -26,6 +27,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | `P2-MARSAGLIA` | 2.0 | 1.00 |
 | `P4-CLOCK` | 5.0 | 0.40 |
 | `P1-DECODER` | 8.0 | 0.38 |
+| `P10-GPU` | 12.0 | 0.17 |
 
 **The tie-break is interpretability, not cost.** A clock-space or pad sweep returns a negative that only means something if 
 the decoder can see the construction it swept; today it cannot - the drift decoders recover 2 % and 4 % of a plant 
@@ -53,13 +55,13 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P4-CLOCK` | 5.0 h | Count how many reachable keys the current screen decides per CPU-second, then multiply by the size of the space. If the product exceeds a day of this host, the lane is a compute purchase, not a measurement, and must be priced before it is started. 15 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
+| `P10-GPU` | 12.0 h | Price one card: take the CPU offsets/s measured in this repository, scale by the published bandwidth-bound rate on the same prefilter, and compare the rental cost of that wall clock with the cost of waiting on the CPU. 15 min once a device can be priced. |
 
 Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|retired --note "<what it measured>"`.
 `retired` removes the row from this file: an item whose probe made it unnecessary is not pending work, it is done.
 
 ## Recorded but blocked on input
 
-- `P10-GPU` — The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. **Cost basis.** blocked on input: this host has no GPU and wsl reports none, so the hours cannot be measured here. A rented card turns the lane into a purchase decision, not a schedule item.
 - `P8-MEDIA` — Nothing yet, because there is no video: measured on 2026-12-15, this tree and the operator's download folder hold no LP source video, and the host has neither ffmpeg nor OpenCV. Recorded as a conditional item so the idea is not lost and so nobody re-proposes it as if it were ready. **Cost basis.** blocked on input: needs the video's path and its properties (duration, fps, resolution), which decide whether frame extraction is a 20-minute job or a 12-hour one
 
 ## 1. Make the round-27 hit counter persistent, so a resume cannot manufacture a contradiction
@@ -149,7 +151,24 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 7. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 7. A GPU pass over the keystream spaces, if a device is ever attached
+
+**What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound.
+
+**Cost.** 12.0 h — estimate from the measured split: the keystream port already works (RTX 3070, bit-exact 200/200, 3.05M-13.9M seeds/s) and buys 1.09x the task, so the hours go to the decode port, which carries 90.7% of the work and is projected at 20-50x. A narrow beam per thread is affordable (width 16 costs 4 candidates of 135) and V1 64/64 must pass before it replaces anything
+
+**The probe that decides it** (pending). Price one card: take the CPU offsets/s measured in this repository, scale by the published bandwidth-bound rate on the same prefilter, and compare the rental cost of that wall clock with the cost of waiting on the CPU. 15 min once a device can be priced.
+
+**How it gets cheaper.**
+- bit-slice the prefilter so 32 offsets are tested per word instead of one per byte
+- build the keystream on the device and stream only survivors back: the bus, not the arithmetic, is the ceiling
+- write the inner loop in CUDA C if throughput is the point; the published comparisons put CuPy and other wrappers below hand-written kernels on exactly this workload
+- give each thread a batch of offsets so no synchronisation sits inside the text loop
+- keep the prefilter lossless on the device: a false negative there is worse than a slow kernel, because it is invisible
+
+**Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
+
+## 8. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 
