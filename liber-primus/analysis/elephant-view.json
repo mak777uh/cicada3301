@@ -39,10 +39,10 @@
   "consequence": "the doublet deficit belongs to the encoder's filter, not to the key"
  },
  "ledger": {
-  "records": 1198,
-  "claims": 646,
+  "records": 1200,
+  "claims": 647,
   "by_epistemic": {
-   "established": 387,
+   "established": 388,
    "superseded": 66,
    "bounded": 136,
    "unverified": 6,
@@ -246,11 +246,11 @@
   }
  },
  "rows": {
-  "count": 59,
+  "count": 60,
   "by_argument": {
    "statistic": 29,
    "theorem": 8,
-   "instrument": 18,
+   "instrument": 19,
    "coverage": 2,
    "data": 2
   }
@@ -268,7 +268,7 @@
     "id": "P0-CORPUS",
     "score": 7.5,
     "hours": 0.4,
-    "probe_status": "pending",
+    "probe_status": "done",
     "hours_basis": "measured 2026-12-16: the loader fix is one page list (K-COR-87), the keytext library screened 86 texts in 19 s under the old loader (K-INST-371), the arithmetic and integer families are of that order, and the clock space"
    },
    {

@@ -53,7 +53,6 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 
 | item | budget it decides | what the probe measures |
 |---|---|---|
-| `P0-CORPUS` | 0.4 h | Load the corpus through the fixed page list, assert 12 956 runes and 86 doublets, then re-run one cheap family (the keytexts) end to end. 10 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
@@ -90,7 +89,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Cost.** 0.4 h — measured 2026-12-16: the loader fix is one page list (K-COR-87), the keytext library screened 86 texts in 19 s under the old loader (K-INST-371), the arithmetic and integer families are of that order, and the clock space at cap 3 is 3.25 h serial / 0.27 h on twelve threads (K-INST-387)
 
-**The probe that decides it** (pending). Load the corpus through the fixed page list, assert 12 956 runes and 86 doublets, then re-run one cheap family (the keytexts) end to end. 10 min.
+**The probe that decides it** (done). Load the corpus through the fixed page list, assert 12 956 runes and 86 doublets, then re-run one cheap family (the keytexts) end to end. 10 min.
 
 **How it gets cheaper.**
 - fix the page list once - pages 16..72 of rtkd_master, or krisyotam truncated at 12 956 - and load through it everywhere

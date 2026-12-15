@@ -28,6 +28,7 @@ EXEMPT = os.path.join(HERE, "loader-taint-exempt.json")
 # The signature of the contaminated loader, in source: it parses the master transcription and then drops a page set.
 STALE_SET = re.compile(r"READABLE\s*=\s*\{[^}]*73[^}]*\}")
 PARSE_MASTER = re.compile(r"parse_master\s*\(")
+LOADS_CORPUS = re.compile(r"=\s*[A-Za-z0-9_.]*load_corpus(?:_with_pages)?\s*\(")
 IMPORT_LANE = re.compile(r"^\s*(?:from\s+(lane_\w+)\s+import|import\s+(lane_\w+))", re.M)
 
 
@@ -52,7 +53,12 @@ def imports_of(text):
 
 
 def taint_of(path, seen=None, depth=2):
-    """Is the corpus this file screens the contaminated one? Follows imports of other lanes, bounded."""
+    """Is the corpus this file screens the contaminated one? Follows imports of other lanes, bounded.
+
+    An import alone is not inheritance: `lane_841` imports `lane_836` for its screening kernel and loads its corpus from
+    `corpus_canonical`, so following any import would mark a clean lane tainted. Inheritance is a *corpus load* through a tainted
+    lane, so the import is followed only when this file also calls a loader by name.
+    """
     seen = seen or set()
     if path in seen or depth < 0:
         return None
@@ -62,6 +68,8 @@ def taint_of(path, seen=None, depth=2):
         return None
     if uses_stale_loader(text):
         return os.path.relpath(path, ROOT)
+    if not LOADS_CORPUS.search(text):
+        return None
     for name in imports_of(text):
         other = os.path.join(HERE, name + ".py")
         if os.path.exists(other):

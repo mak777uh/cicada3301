@@ -1,0 +1,590 @@
+{
+ "canonical_runes": 12956,
+ "keytexts": 97,
+ "survivors": 0,
+ "died_at_median": 13,
+ "died_at_range": [
+  1,
+  42
+ ],
+ "died_at_histogram": {
+  "0": 97
+ },
+ "plants": [
+  {
+   "key": "data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt",
+   "fires": 368,
+   "score": -31001.707640939276,
+   "positions_read": 12956,
+   "read_to_the_end": true
+  },
+  {
+   "key": "data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt",
+   "fires": 348,
+   "score": -31006.639592432977,
+   "positions_read": 12956,
+   "read_to_the_end": true
+  },
+  {
+   "key": "data/keys/armada18/agrippa_occult_philosophy_book3_1651jf.txt",
+   "fires": 379,
+   "score": -31004.67596442752,
+   "positions_read": 12956,
+   "read_to_the_end": true
+  },
+  {
+   "key": "data/keys/armada18/blavatsky_secret_doctrine_v1.txt",
+   "fires": 367,
+   "score": -31002.971496504128,
+   "positions_read": 12956,
+   "read_to_the_end": true
+  }
+ ],
+ "nulls": [
+  {
+   "key": "data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt",
+   "score": null,
+   "died_at": 12
+  },
+  {
+   "key": "data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt",
+   "score": null,
+   "died_at": 6
+  },
+  {
+   "key": "data/keys/armada18/agrippa_occult_philosophy_book3_1651jf.txt",
+   "score": null,
+   "died_at": 2
+  },
+  {
+   "key": "data/keys/armada18/blavatsky_secret_doctrine_v1.txt",
+   "score": null,
+   "died_at": 10
+  },
+  {
+   "key": "data/keys/armada18/cicada_2012_2013_puzzle_texts.txt",
+   "score": null,
+   "died_at": 14
+  },
+  {
+   "key": "data/keys/armada18/cicada_koans_and_lp_sections.txt",
+   "score": null,
+   "died_at": 13
+  }
+ ],
+ "variants_pass": {
+  "candidates": 2910,
+  "survivors": 0,
+  "survivor_list": [],
+  "death_median": 5,
+  "death_range": [
+   1,
+   75
+  ],
+  "death_p95": 26,
+  "form_counts": {
+   "straight": 97,
+   "reversed": 97,
+   "shift": 2716
+  }
+ },
+ "nulls_read_to_end": 0,
+ "per_keytext": [
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt",
+   "score": -Infinity,
+   "died_at": 42
+  },
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt",
+   "score": -Infinity,
+   "died_at": 31
+  },
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book3_1651jf.txt",
+   "score": -Infinity,
+   "died_at": 31
+  },
+  {
+   "file": "data/keys/armada18/blavatsky_secret_doctrine_v1.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/cicada_2012_2013_puzzle_texts.txt",
+   "score": -Infinity,
+   "died_at": 3
+  },
+  {
+   "file": "data/keys/armada18/cicada_koans_and_lp_sections.txt",
+   "score": -Infinity,
+   "died_at": 22
+  },
+  {
+   "file": "data/keys/armada18/cicada_pgp_messages.txt",
+   "score": -Infinity,
+   "died_at": 4
+  },
+  {
+   "file": "data/keys/armada18/crowley_book_of_lies_clean.txt",
+   "score": -Infinity,
+   "died_at": 15
+  },
+  {
+   "file": "data/keys/armada18/crowley_book_of_the_law_hermetic.txt",
+   "score": -Infinity,
+   "died_at": 25
+  },
+  {
+   "file": "data/keys/armada18/crowley_liber777_clean.txt",
+   "score": -Infinity,
+   "died_at": 3
+  },
+  {
+   "file": "data/keys/armada18/dante_inferno_cary.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/dante_inferno_longfellow.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/declaration_of_independence.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/emerson_essays_first_series.txt",
+   "score": -Infinity,
+   "died_at": 8
+  },
+  {
+   "file": "data/keys/armada18/emerson_essays_second_series.txt",
+   "score": -Infinity,
+   "died_at": 7
+  },
+  {
+   "file": "data/keys/armada18/homer_odyssey_butler.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/kjb_ecclesiastes.txt",
+   "score": -Infinity,
+   "died_at": 22
+  },
+  {
+   "file": "data/keys/armada18/kjb_genesis.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/kjb_gospel_john.txt",
+   "score": -Infinity,
+   "died_at": 3
+  },
+  {
+   "file": "data/keys/armada18/kjb_psalms.txt",
+   "score": -Infinity,
+   "died_at": 26
+  },
+  {
+   "file": "data/keys/armada18/kjb_revelation.txt",
+   "score": -Infinity,
+   "died_at": 5
+  },
+  {
+   "file": "data/keys/armada18/levi_history_of_magic.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_call_of_cthulhu.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_charles_dexter_ward.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_colour_out_of_space.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_dunwich_horror.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_mountains_madness.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_shunned_house.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/lp1_english_forward.txt",
+   "score": -Infinity,
+   "died_at": 22
+  },
+  {
+   "file": "data/keys/armada18/lp1_english_reversed.txt",
+   "score": -Infinity,
+   "died_at": 7
+  },
+  {
+   "file": "data/keys/armada18/mabinogion_vol1_guest_edwards_ed.txt",
+   "score": -Infinity,
+   "died_at": 14
+  },
+  {
+   "file": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt",
+   "score": -Infinity,
+   "died_at": 14
+  },
+  {
+   "file": "data/keys/armada18/magna_carta.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/manly_hall_initiates_flame.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/melville_moby_dick.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/plato_republic_jowett.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/poe_complete_works.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/poe_tales_vol2.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/shakespeare_hamlet.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/shakespeare_tempest.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada18/us_constitution.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/aesop_fables.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/arabian_nights_burton_v1.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/arabian_nights_lane.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/aristotle_nicomachean_ethics.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/bacon_novum_organum.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/bhagavad_gita_arnold.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/bible_douay_rheims.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/blavatsky_secret_doctrine_v2.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/bunyan_pilgrims_progress.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/carroll_sylvie_and_bruno.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/cervantes_don_quixote_ormsby.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/cicero_tusculan_disputations.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/dequincey_opium_eater.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/gibbon_decline_fall_v1.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/goethe_faust_taylor.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/gospel_of_buddha_carus.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/grimm_fairy_tales.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/herodotus_histories.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/hesiod_theogony_works.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/homer_iliad.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/kant_critique_pure_reason.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/kjb_ezekiel.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/kjb_isaiah.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/kjb_job.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/leibniz_theodicy.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/lucretius_nature_things.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/mahabharata_v1_ganguli.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/mill_on_liberty.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/milton_paradise_regained.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/nietzsche_twilight_idols.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/ovid_metamorphoses.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/ovid_metamorphoses_viii_xv.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/paine_age_of_reason.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/paine_common_sense.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/plato_symposium.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/plato_timaeus.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/schopenhauer_world_will.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/shelley_frankenstein.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/stoker_dracula.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/suetonius_twelve_caesars.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/tao_te_ching_legge.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/thucydides_peloponnesian_war.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/tyndale_new_testament.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/upanishads_hume.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/virgil_aeneid_dryden.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/virgil_aeneid_latin.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/armada19/voltaire_candide.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/mabinogion.txt",
+   "score": -Infinity,
+   "died_at": 13
+  },
+  {
+   "file": "data/keys/runepoem_oe.txt",
+   "score": -Infinity,
+   "died_at": 10
+  },
+  {
+   "file": "data/keys/runepoem_translit.txt",
+   "score": -Infinity,
+   "died_at": 15
+  },
+  {
+   "file": "data/keys/self_reliance.txt",
+   "score": -Infinity,
+   "died_at": 1
+  },
+  {
+   "file": "data/keys/solved_plaintext.txt",
+   "score": -Infinity,
+   "died_at": 8
+  },
+  {
+   "file": "data/keys/thematic.txt",
+   "score": -Infinity,
+   "died_at": 2
+  },
+  {
+   "file": "data/keys/welsh/welsh_mabinogion.stub.txt",
+   "score": -Infinity,
+   "died_at": 3
+  },
+  {
+   "file": "data/keys/welsh/welsh_mabinogion.txt",
+   "score": -Infinity,
+   "died_at": 14
+  },
+  {
+   "file": "data/keys/words_expanded.txt",
+   "score": -Infinity,
+   "died_at": 3
+  }
+ ],
+ "old_result_on_the_contaminated_stream": {
+  "survivors": 0,
+  "of": 86,
+  "median_death": 17
+ },
+ "verdict": {
+  "statement": "On the canonical 12956 runes, 0 of 97 keytexts keep a letter path to the end of the stream. The median death is at rune 13 (range [1, 42]), against the contaminated loader's 17 - and 17 is what the prefix allows, not what the keystream allows. Plants from the same material read [12956, 12956, 12956, 12956] of 12956 positions, so the screen can find a keytext; 0 of the 20 shuffled nulls reach the end.",
+  "variants": "The derived forms close with it: 2910 candidates - each text straight, reversed, and every non-zero rotation - give 0 survivors, median death at rune 5 (95th percentile 26, worst 75). So the class is closed on the canonical text by an instrument whose plants read 12956 of 12956, not by a loader.",
+  "what_it_settles": "The library's negative is now a measurement of the library, and the way to read it is not distance but survival. Every keytext dies in its first few dozen runes - they are ordinary prose used as a keystream, so a letter-valued path through 12 956 positions is not available to them - and what makes that a negative is that the same screen, on plants enciphered with the same kind of material, reads every position with 348 to 379 fires, against the ~359 a corpus-length stream needs (K-STAT-41). So the discriminator is whether a candidate reaches the end at all, and none of the 97 does, in any of the 30 forms tried.",
+  "caveat": "The trigram model is trained on the same King James text the plants are drawn from, which flatters plants and can only hurt the keytexts; the shuffled nulls are what keep that honest. Cap 3 covers the fires a corpus-length stream needs (K-INST-385), the drift is bounded at 520 as in lane 816, and the keystream is the library text tiled - a different derivation (reversed, offset, per-page) is a different family and is not covered here."
+ }
+}

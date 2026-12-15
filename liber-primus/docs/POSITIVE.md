@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 646 claims, 552 experiments.
+Records: 647 claims, 553 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4901,6 +4901,20 @@ statement about the book until re-run on 12 956 clean runes.
 
 - reproduces: `analysis/loader_taint.py`
 - boundary: Why re-opened rather than superseded. A superseded claim was wrong, and these were not: a screen that reads 83 positions of a 12 956-rune stream is doing exactly what it was built to do, on a stream that is not the book. What is wrong is the citation, so the honest state is open - the instrument exists, the measurement must be repeated against the canonical text. What this changes about the project's own account: the audit's first reading named one claim (K-INST-371); the machine finds 22, which is the difference between a spot fix and a bill. The detection is a source pattern, so it also catches lanes written after this row, which is why it is checked by preflight instead of being a note. related: K-COR-87, K-INST-388, K-STAT-51, P0-CORPUS.
+
+**K-INST-390** · `established`
+
+The keytext library is closed on the canonical text, and by an instrument that can see a key:
+none of the 97 library texts keeps a letter path through the 12 956 rows, in any of the 30 forms
+tried - straight, reversed and every non-zero rotation - for 2910 candidates in all, with deaths
+from rune 1 to 75 (median 5) and no survivor, while plants enciphered with the same library
+material read every one of the 12 956 positions with 348 to 379 fires against the ~359 the
+corpus's own fire count predicts. The earlier figures for this family - 0 of 86 past a median of
+17 runes - were measured on a stream that opened with 834 runes of solved plaintext, and 17 was
+where that prefix ends rather than anything about the keytexts.
+
+- reproduces: `analysis/lane_841_keytext_clean.py`, `analysis/lane_841_keytext_clean.json`, `analysis/corpus_canonical.py`
+- boundary: Why this is a closure and not a re-statement. Three things had to be true for the old null to be unreadable and are now measured: the screen had to be able to find a key if one were right, and four plants from the same material read the whole stream; the corpus had to be the one the ledger's counts describe, and it is loaded by a function that raises otherwise; and the null had to be able to fail, and 20 shuffled keystreams die exactly as the library does. What this does not cover: the per-page-reset and alphabet-shifted forms of K-INST-378, which remain open and cost minutes; keystreams derived from the same texts by a mapping this lane does not produce; and any text not in the library. What it settles about the record: the keytext branch of the loader's bill is paid for the straight family and its rotations, and the rest of that bill is the arithmetic and integer families, which are of the same order. related: K-COR-87, K-INST-388, K-INST-389, K-INST-371, K-INST-378, K-STAT-41, P0-CORPUS.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
