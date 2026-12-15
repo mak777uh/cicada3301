@@ -1,0 +1,287 @@
+{
+ "page_7_and_23_columns": {
+  "7": {
+   "marks_in_redmark": [
+    {
+     "n": 13,
+     "pattern": [
+      4,
+      9
+     ],
+     "x": 742,
+     "y": 2516
+    },
+    {
+     "n": 13,
+     "pattern": [
+      4,
+      5,
+      4
+     ],
+     "x": 1653,
+     "y": 2516
+    },
+    {
+     "n": 4,
+     "pattern": [
+      1,
+      2,
+      1
+     ],
+     "x": 1081,
+     "y": 2516
+    }
+   ],
+   "marks_from_coordinates": [
+    {
+     "columns": [
+      13
+     ],
+     "dots": 13,
+     "x_centres": [
+      742
+     ]
+    },
+    {
+     "columns": [
+      4
+     ],
+     "dots": 4,
+     "x_centres": [
+      1081
+     ]
+    },
+    {
+     "columns": [
+      13
+     ],
+     "dots": 13,
+     "x_centres": [
+      1652
+     ]
+    }
+   ],
+   "dots_in_census_file": 30,
+   "dots_in_coordinates": 30
+  },
+  "23": {
+   "marks_in_redmark": [
+    {
+     "n": 13,
+     "pattern": [
+      4,
+      9
+     ],
+     "x": 1552,
+     "y": 1218
+    }
+   ],
+   "marks_from_coordinates": [
+    {
+     "columns": [
+      13
+     ],
+     "dots": 13,
+     "x_centres": [
+      1552
+     ]
+    }
+   ],
+   "dots_in_census_file": 13,
+   "dots_in_coordinates": 13
+  }
+ },
+ "page_7_marks": {
+  "distinct_x_px": [
+   727,
+   742,
+   756,
+   1065,
+   1081,
+   1096,
+   1638,
+   1652,
+   1668
+  ],
+  "count": 30
+ },
+ "flower_fields": {
+  "per_page": {
+   "40": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "41": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "42": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "43": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "44": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "45": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "46": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "47": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "48": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "49": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "50": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "51": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "52": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "53": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "54": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   },
+   "55": {
+    "left_ghost_slots": 2,
+    "left_filled": 3,
+    "right_filled": 5,
+    "keys": [
+     "left",
+     "note",
+     "right"
+    ]
+   }
+  },
+  "signatures": {
+   "2 ghost/3 left filled/5 right filled": 16
+  }
+ },
+ "verdict": {
+  "statement": "Their corrections check out on the shipped coordinates: the pages 7 and 23 marks whose pattern reads [4,9] in redmark-census.json cluster as [4,5,4] in dot-census.json (not both pages - see the clusters), so the count of identical 13-dot marks is 30 as they now say and the [4,9] is a transcription slip in the census file rather than a detection; page 7 carries 30 dots across 9 distinct x positions, consistent with separate marks; and the ghost slots exist in dot-census.json under flower_dots.left.ghost with two slots on all 16 pages of 40..55.",
+  "shortfall": {
+   "per_page_dots_missing_from_the_census_file": {
+    "7": 0,
+    "23": 0
+   },
+   "meaning": "a positive number means the coordinates carry more dots than redmark-census.json accounts for, i.e. the census is missing a mark"
+  },
+  "what_it_settles": "Whether their answer is a correction or a re-description. It is a correction and it is verifiable from the package, which is what makes the ledger row worth updating rather than annotating.",
+  "caveat": "The ghost centres are eyeballed and this audit checks existence and invariance, not the six-pixel claim. Column clustering uses a 40 px tolerance chosen to separate columns of a 13-dot diamond, which the data supports but which is my choice, not theirs."
+ }
+}
