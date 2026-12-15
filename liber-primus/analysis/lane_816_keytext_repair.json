@@ -1,0 +1,1124 @@
+{
+ "plant": {
+  "accuracy": 0.999,
+  "fires": 388,
+  "keystream": "self_reliance.txt",
+  "score": -Infinity
+ },
+ "corpus": {
+  "runes": 13875,
+  "fires_expected": 359,
+  "supp": 0.807,
+  "max_drift": 520,
+  "maxfire": 2
+ },
+ "files": [
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book1_1651jf.txt",
+   "runes": 292194,
+   "score": null,
+   "fires": -1,
+   "died_at": 7,
+   "seconds": 0.235,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book2_1651jf.txt",
+   "runes": 224050,
+   "score": null,
+   "fires": -1,
+   "died_at": 7,
+   "seconds": 0.226,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/agrippa_occult_philosophy_book3_1651jf.txt",
+   "runes": 370829,
+   "score": null,
+   "fires": -1,
+   "died_at": 7,
+   "seconds": 0.225,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/blavatsky_secret_doctrine_v1.txt",
+   "runes": 1507458,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.281,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/cicada_2012_2013_puzzle_texts.txt",
+   "runes": 1316,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/armada18/cicada_koans_and_lp_sections.txt",
+   "runes": 3235,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/armada18/cicada_pgp_messages.txt",
+   "runes": 1451,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/armada18/crowley_book_of_lies_clean.txt",
+   "runes": 46084,
+   "score": null,
+   "fires": -1,
+   "died_at": 4,
+   "seconds": 0.241,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/crowley_book_of_the_law_hermetic.txt",
+   "runes": 23635,
+   "score": null,
+   "fires": -1,
+   "died_at": 5,
+   "seconds": 0.213,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/crowley_liber777_clean.txt",
+   "runes": 86103,
+   "score": null,
+   "fires": -1,
+   "died_at": 13,
+   "seconds": 0.207,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/dante_inferno_cary.txt",
+   "runes": 171491,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.201,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/dante_inferno_longfellow.txt",
+   "runes": 500068,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.211,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/declaration_of_independence.txt",
+   "runes": 23881,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.232,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/emerson_essays_first_series.txt",
+   "runes": 325238,
+   "score": null,
+   "fires": -1,
+   "died_at": 1,
+   "seconds": 0.191,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/emerson_essays_second_series.txt",
+   "runes": 259210,
+   "score": null,
+   "fires": -1,
+   "died_at": 5,
+   "seconds": 0.219,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/homer_odyssey_butler.txt",
+   "runes": 540809,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.238,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/kjb_ecclesiastes.txt",
+   "runes": 21984,
+   "score": null,
+   "fires": -1,
+   "died_at": 4,
+   "seconds": 0.202,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/kjb_genesis.txt",
+   "runes": 167373,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.252,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/kjb_gospel_john.txt",
+   "runes": 75525,
+   "score": null,
+   "fires": -1,
+   "died_at": 4,
+   "seconds": 0.208,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/kjb_psalms.txt",
+   "runes": 173931,
+   "score": null,
+   "fires": -1,
+   "died_at": 3,
+   "seconds": 0.231,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/kjb_revelation.txt",
+   "runes": 48276,
+   "score": null,
+   "fires": -1,
+   "died_at": 3,
+   "seconds": 0.227,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/levi_history_of_magic.txt",
+   "runes": 858369,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.289,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_call_of_cthulhu.txt",
+   "runes": 71759,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.215,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_charles_dexter_ward.txt",
+   "runes": 223102,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.217,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_colour_out_of_space.txt",
+   "runes": 70527,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.206,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_dunwich_horror.txt",
+   "runes": 95665,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.225,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_mountains_madness.txt",
+   "runes": 211365,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.203,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/lovecraft_shunned_house.txt",
+   "runes": 66329,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.205,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/lp1_english_forward.txt",
+   "runes": 3183,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/armada18/lp1_english_reversed.txt",
+   "runes": 3183,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/armada18/lp1_runes_as_key.txt",
+   "runes": 0,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/armada18/mabinogion_vol1_guest_edwards_ed.txt",
+   "runes": 140043,
+   "score": null,
+   "fires": -1,
+   "died_at": 5,
+   "seconds": 0.202,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/mabinogion_vol2_guest_edwards_ed.txt",
+   "runes": 151706,
+   "score": null,
+   "fires": -1,
+   "died_at": 5,
+   "seconds": 0.193,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/magna_carta.txt",
+   "runes": 77999,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.265,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/manly_hall_initiates_flame.txt",
+   "runes": 75010,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.207,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/melville_moby_dick.txt",
+   "runes": 970452,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.358,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/plato_republic_jowett.txt",
+   "runes": 956255,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.25,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/poe_complete_works.txt",
+   "runes": 2026187,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.296,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/poe_tales_vol2.txt",
+   "runes": 448490,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.241,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/shakespeare_hamlet.txt",
+   "runes": 149571,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.222,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/shakespeare_tempest.txt",
+   "runes": 107756,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.213,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada18/us_constitution.txt",
+   "runes": 37609,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.221,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/aesop_fables.txt",
+   "runes": 180121,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.225,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/arabian_nights_burton_v1.txt",
+   "runes": 760139,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.264,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/arabian_nights_lane.txt",
+   "runes": 1142443,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.238,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/aristotle_nicomachean_ethics.txt",
+   "runes": 515554,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.233,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/bacon_novum_organum.txt",
+   "runes": 444121,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.251,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/bhagavad_gita_arnold.txt",
+   "runes": 106623,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.212,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/bible_douay_rheims.txt",
+   "runes": 4082004,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.357,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/blavatsky_secret_doctrine_v2.txt",
+   "runes": 1781870,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.277,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/bunyan_pilgrims_progress.txt",
+   "runes": 245054,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.222,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/carroll_sylvie_and_bruno.txt",
+   "runes": 290353,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.222,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/cervantes_don_quixote_ormsby.txt",
+   "runes": 1805832,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.267,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/cicero_tusculan_disputations.txt",
+   "runes": 820702,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.218,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/dequincey_opium_eater.txt",
+   "runes": 186825,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.198,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/gibbon_decline_fall_v1.txt",
+   "runes": 901708,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.214,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/goethe_faust_taylor.txt",
+   "runes": 184850,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.202,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/gospel_of_buddha_carus.txt",
+   "runes": 395013,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.204,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/grimm_fairy_tales.txt",
+   "runes": 411626,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.198,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/herodotus_histories.txt",
+   "runes": 174892,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.197,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/hesiod_theogony_works.txt",
+   "runes": 406963,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.2,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/homer_iliad.txt",
+   "runes": 649010,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.209,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/kant_critique_pure_reason.txt",
+   "runes": 1039966,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.213,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/kjb_ezekiel.txt",
+   "runes": 175430,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.193,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/kjb_isaiah.txt",
+   "runes": 166361,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.225,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/kjb_job.txt",
+   "runes": 88630,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.191,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/leibniz_theodicy.txt",
+   "runes": 868403,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.208,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/lucretius_nature_things.txt",
+   "runes": 342721,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.2,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/mahabharata_v1_ganguli.txt",
+   "runes": 708236,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.206,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/mill_on_liberty.txt",
+   "runes": 261895,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.195,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/milton_paradise_regained.txt",
+   "runes": 84769,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.192,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/nietzsche_twilight_idols.txt",
+   "runes": 345358,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.206,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/ovid_metamorphoses.txt",
+   "runes": 568029,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.202,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/ovid_metamorphoses_viii_xv.txt",
+   "runes": 627707,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.204,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/paine_age_of_reason.txt",
+   "runes": 333290,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.195,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/paine_common_sense.txt",
+   "runes": 103466,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.191,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/plato_symposium.txt",
+   "runes": 155292,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.193,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/plato_timaeus.txt",
+   "runes": 340152,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.205,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/schopenhauer_world_will.txt",
+   "runes": 900530,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.211,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/shelley_frankenstein.txt",
+   "runes": 347308,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.198,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/stoker_dracula.txt",
+   "runes": 658425,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.21,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/suetonius_twelve_caesars.txt",
+   "runes": 1082533,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.214,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/tao_te_ching_legge.txt",
+   "runes": 59713,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.191,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/thucydides_peloponnesian_war.txt",
+   "runes": 961797,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.22,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/tyndale_new_testament.txt",
+   "runes": 1427383,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.227,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/upanishads_hume.txt",
+   "runes": 95612,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.208,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/virgil_aeneid_dryden.txt",
+   "runes": 491050,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.205,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/virgil_aeneid_latin.txt",
+   "runes": 382698,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.197,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/armada19/voltaire_candide.txt",
+   "runes": 172350,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.192,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/mabinogion.txt",
+   "runes": 454406,
+   "score": null,
+   "fires": -1,
+   "died_at": 17,
+   "seconds": 0.208,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/runepoem_oe.txt",
+   "runes": 2424,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/runepoem_translit.txt",
+   "runes": 2836,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/self_reliance.txt",
+   "runes": 43824,
+   "score": null,
+   "fires": -1,
+   "died_at": 16,
+   "seconds": 0.201,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/solved_plaintext.txt",
+   "runes": 9294,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/thematic.txt",
+   "runes": 337,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/welsh/welsh_mabinogion.stub.txt",
+   "runes": 11864,
+   "skipped": "shorter than the corpus"
+  },
+  {
+   "file": "data/keys/welsh/welsh_mabinogion.txt",
+   "runes": 524241,
+   "score": null,
+   "fires": -1,
+   "died_at": 5,
+   "seconds": 0.205,
+   "shuffled_nulls": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "data/keys/words_expanded.txt",
+   "runes": 4152,
+   "skipped": "shorter than the corpus"
+  }
+ ],
+ "throughput": {
+  "attempted": 86,
+  "rejected": 86,
+  "survived": 0,
+  "median_death_at": 17,
+  "min_death_at": 1,
+  "max_death_at": 17,
+  "seconds_for_all": 18.98,
+  "candidates_per_second": 4.5
+ },
+ "verdict": {
+  "statement": "With the repair carried, all 86 candidate keytexts are rejected outright: none spells a letter-valued plaintext for more than 17 runes, the median dying at rune 17, and 86 of them at rune 17 or earlier. That is a hard test rather than a score - a wrong keystream cannot even be spelled as letters through the corpus - and the plant, whose keystream is one of these texts, reads at 99.9 per cent with 388 fires, so the decoder is not the limit. Cost: 0.22 s per candidate, 4.5 per second, the whole set in 19.0 s.",
+  "what_it_settles": "Re-tests a class that was measured without the fires, and re-tests it as a hard test rather than a score: under the repair model a wrong keystream dies within a handful of runes, because the plaintext must be a letter at every position and only a few drifts are reachable. So the earlier keytext negatives can no longer be excused as decoder blindness - they are rejections by a decoder that represents the corpus's own doublet law.",
+  "caveat": "Keytexts are read as letters a-z mapped to 0..25, the convention the earlier lanes used; another mapping of the same text is a different keystream and is not covered. Drift is capped at 520, above the ~359 fires the deficit implies, with at most two fires per position. A rejection is conditional on this corpus length, this mapping and this repair rate."
+ }
+}

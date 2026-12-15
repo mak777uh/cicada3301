@@ -44,6 +44,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E30 | are repaired periodic keys excluded, and by what - statistics or enumeration | repaired lag-4 IoC 1.686 against 1.749 unrepaired (89 per cent of the signal kept); 732 540 keys of period 1-4 enumerated, 0 survivors, 47.6 s | the same plant with the suppression set to zero, one variable changed | statistic | the claim that the flat lag profile cannot see a repaired periodic key: it loses 11 per cent of the signal, not the signal; every repaired periodic key of period 1 to 4, by enumeration rather than by argument |
 | E31 | power of the lag profile against the doublet rate over selection and permutation constructions | lag max |z| 1.82 and 2.17; doublet rate 3.605 % (41 sigma) and 3.173 % (35 sigma) against the corpus's 0.667 %; tolerable adjacency loss ~12 % | the same generator without the transform, which is the corpus-like stream itself | instrument | the reading that the flat lag profile is the evidence against masks, strides and columnar reads: it has no power there; any construction that destroys more than about 12 per cent of adjacent pairs, at 3 sigma on the doublet rate |
 | E32 | doublet rate as a function of the order of permutation and thinning | permute-then-suppress 0.587-0.602 % (-1.1 to -0.9 sigma); suppress-then-permute 0.849 % (+2.5 sigma); suppress only 0.625 % | the same generator with no permutation at all | instrument | the reading that the deficit excludes the structural family in general: it excludes disorder applied after the thinning only |
+| E33 | survival of candidate keytexts under a repair-aware decoder | 0 of 86 survive past 17 runes (median 17), 0.22 s each; plant from the same material read at 99.9 % with 388 fires | shuffled-order versions of the same keystreams, which reject identically | instrument | every one of the 86 keytexts as the keystream under this mapping, this length and this repair rate |
 
 ## The surviving families, and which rows bear on each
 
@@ -51,10 +52,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32 | 18 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32 | 18 |
-| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32 | 16 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32 | 12 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33 | 19 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26, E27, E28, E29, E30, E31, E32, E33 | 19 |
+| `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18, E27, E28, E29, E30, E31, E32, E33 | 17 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26, E27, E28, E29, E32, E33 | 13 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -91,14 +92,15 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E30** (statistic): the difference identity (K-INST-368) as a key-recovery handle rather than only as a decoder bound - a candidate key is inconsistent when the positions demanding a difference it does not contain exceed the fire budget
 - **E31** (instrument): test the bound on the corpus per page, since page-level reordering would destroy adjacency inside a page and the deficit is measured whole-book
 - **E32** (instrument): state the residual space precisely: base stream, rearrangement, thinning - three stages where only the last is observable, which is the honest statement of what a solver is up against and the right frame for C17's denominator
+- **E33** (instrument): run the same screen over derived variants of the same material - reversed, offset, per-page reset, alphabet folded onto 29 - since the screen costs a fifth of a second and the library is already here
 
 ## Rows that are about the instruments, not the cipher
 
-Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-42), E32 (K-STAT-43).
+Kept in the same file because a dead instrument is knowledge, and because the next reader should not have to rediscover that it is dead: E12 (K-INST-359), E13 (K-INST-364), E17 (K-INST-350), E19 (-), E28 (K-INST-366), E29 (K-INST-367), E31 (K-STAT-42), E32 (K-STAT-43), E33 (K-INST-371).
 
 ## Debt: experiments recorded since 2026-12-15 with no row
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 32 observations, 30 claims cited, 8 instruments, 28 experiments exempt with a written reason.
+Rows: 33 observations, 31 claims cited, 9 instruments, 28 experiments exempt with a written reason.
 

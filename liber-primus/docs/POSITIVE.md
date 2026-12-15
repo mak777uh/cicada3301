@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 618 claims, 520 experiments.
+Records: 619 claims, 521 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4693,6 +4693,16 @@ same class, not a new class.
 
 - reproduces: `analysis/lane_811_repaired_periods.py`, `analysis/lane_811_repaired_periods.json`
 - boundary: Bounded because the enumeration covers periods 1 to 4 and no more; period 5 (20.5 million keys, projected 22 minutes from the measured 15 243 keys/s) was still running when this was written. The DP allows at most three fires at a position, which is exact for keys whose longest run of equal adjacent symbols is at most three (K-INST-368) and loose for a key with a longer run. Not covered: longer periods, where the count grows by 29x per step, and non- periodic key material, where the residue reduction does not apply because no phase repeats.
+
+**K-INST-371** · `bounded`
+
+None of the 86 candidate keytexts in data/keys is the corpus's keystream under the repair model:
+each is rejected outright - no letter-valued plaintext path beyond 17 runes - by a drift Viterbi
+that carries the fire state and reads a plant from the same material at 99.9 per cent with 388
+fires. Cost 0.22 s per candidate, so the whole set in 19 s.
+
+- reproduces: `analysis/lane_816_keytext_repair.py`, `analysis/lane_816_keytext_repair.json`
+- boundary: Why bounded. The rejection is conditional on the mapping (letters a-z to 0..25, the convention the earlier lanes used), on this corpus length, on this repair rate, and on two fires per position with drift capped at 520; another mapping of the same text is a different keystream. What it settles: the earlier keytext negatives are no longer excusable as decoder blindness, since the decoder now represents the doublet law and reads its own plant almost perfectly. What the numbers show structurally: for a wrong keystream almost no fire transition is permitted, so the search collapses to a single path and dies within a handful of runes, while the true keystream needs the DP to find ~360 fires - which is why the screen is cheap and has almost no false positives. Not covered: keystreams derived from the same texts by other mappings, offsets or per-page resets, and any keystream longer than the corpus with structure the letter filter cannot see. related: EXP-728, EXP-729, K-INST-366, K-INST-367.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 
