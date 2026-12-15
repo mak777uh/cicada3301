@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 626 claims, 533 experiments.
+Records: 627 claims, 534 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3649,6 +3649,20 @@ gibbon_decline_fall_v1.txt at offset 59229) against a plant on page 45 whose tru
 
 - reproduces: `analysis/lane_529_texts.json`, `analysis/lane_529.log`, `analysis/lane_529_texts_fast.py`
 - boundary: Bounded, and the record should be read with the gap in view rather than the verdict: the best corpus cell is 0.83 nats from a genuinely decrypted plant, which is nearer than a comfortable null. Two things keep that from being a finding and both are stated here rather than buried. First, the sweep's artifact carries only the stage-1 row per page, so the decode column comes from the log's top candidate per block and cannot be re-ranked after the fact. Second, and this is the measurement that would settle it, the plant is a single 277-rune block while the sweep's closest cells are the short blocks, where a rigid 12-rune screen is underpowered - the same per-block plant column the queue asks for as row 5. Until that column exists this is a negative at the screen plus a best-cell comparison, not an unconditional exclusion. The second leg, the same library with the interrupter skipped, is in flight at 45 of 54 pages and will be filed separately rather than merged into this number.
+
+**K-INST-379** · `bounded`
+
+The primeness motif is arithmetically real and supplies no keystream. 13 and 17 are the periodic
+cicada cycles, 3 301 is prime, 509 and 503 are both prime with a gap of six, and the corpus is
+12 956 = 2^2 * 41 * 79 runes across 73 prime pages - but none of the thirteen sequences the
+motif names, used literally as a keystream at the corpus's own construction, spells English past
+rune 7, while every one of them reads its own plant at full length. The exclusion is per
+sequence and hard (0.43 per cent of uniform random keystreams reach 64 runes), and it is
+bounded: it says nothing about the motif entering through a permutation, an offset, or a
+construction the screen does not model.
+
+- reproduces: `analysis/lane_826_prime_keystreams.py`, `analysis/lane_826_prime_keystreams.json`
+- boundary: Why bounded rather than established: thirteen named sequences are a small sample of the class 'nature supplies the numbers', and the test is one-sided - it rejects a sequence used position-for-position, starting at its first term, in the stated base. A shift of the same sequence, a different base, a different mapping of the decimal digit stream, or the sequence used to order a transposition instead of to key an addition are all different hypotheses, and the screen prices each at about 0.2 s, so extending the sample is cheap rather than expensive. What it does say: the motif cannot be read as a Vigenere key drawn from a natural sequence, which was the reading under which '3301 is prime' would have been the answer. The two collapsed generators are worth keeping in the record for a reason of method: factorials mod 29 are zero from the 29th term on, and the sieve indicator has two symbols, so both are the absence of a keystream; screening them would have produced a rejection that meant nothing and a number that looked like a result.
 
 ## 5. Instruments and their limits
 
