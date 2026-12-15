@@ -1,0 +1,165 @@
+{
+ "observed_rate": 0.00663836356619066,
+ "doublets": 86,
+ "adjacencies": 12955,
+ "uniform_base": 0.034482758620689655,
+ "curve": [
+  {
+   "supp": 0.6,
+   "measured_rate": 0.014251187598966581
+  },
+  {
+   "supp": 0.65,
+   "measured_rate": 0.011806539433841709
+  },
+  {
+   "supp": 0.7,
+   "measured_rate": 0.010556435258493764
+  },
+  {
+   "supp": 0.75,
+   "measured_rate": 0.009334111175931328
+  },
+  {
+   "supp": 0.78,
+   "measured_rate": 0.007917326443870323
+  },
+  {
+   "supp": 0.8,
+   "measured_rate": 0.007417284773731145
+  },
+  {
+   "supp": 0.82,
+   "measured_rate": 0.006889463010806456
+  },
+  {
+   "supp": 0.84,
+   "measured_rate": 0.006194960691168708
+  },
+  {
+   "supp": 0.86,
+   "measured_rate": 0.005583798649887491
+  },
+  {
+   "supp": 0.88,
+   "measured_rate": 0.004944856515820763
+  },
+  {
+   "supp": 0.9,
+   "measured_rate": 0.004167013917826486
+  },
+  {
+   "supp": 0.93,
+   "measured_rate": 0.0033336111342611888
+  },
+  {
+   "supp": 0.96,
+   "measured_rate": 0.002055726866127733
+  }
+ ],
+ "interval": {
+  "rate_95": [
+   0.0052353305865556485,
+   0.008041396545825672
+  ],
+  "supp_point": 0.8272310613662678,
+  "supp_95": [
+   0.777372852082302,
+   0.8709076564137012
+  ],
+  "candidates": [
+   {
+    "name": "rig encipherment",
+    "value": 0.83,
+    "inside_95": true
+   },
+   {
+    "name": "tier-1 fitted keep",
+    "value": 0.813,
+    "inside_95": true
+   }
+  ]
+ },
+ "verdict": "the deficit pins the suppression strength by calibration, not by formula: simulated at thirteen strengths on 12 000 runes of real plaintext, the rate falls to the corpus's 0.664 % at supp = 0.827 (95 % 0.777-0.871). rig encipherment and tier-1 fitted keep sit inside that interval and neither was fitted to the deficit, so the anomaly is not merely evidence of a suppression rule but of one of the strength this project has been using. The first-order law (1-supp)/29 understates the rate by about 15 % because a suppression advances the key and re-aligns it, which is why the curve exists.",
+ "first_order_estimate": 0.8074874565804708,
+ "curve_error_vs_first_order": [
+  {
+   "supp": 0.6,
+   "measured": 0.014251187598966581,
+   "first_order": 0.013793103448275864,
+   "ratio": 1.033211100925077
+  },
+  {
+   "supp": 0.65,
+   "measured": 0.011806539433841709,
+   "first_order": 0.01206896551724138,
+   "ratio": 0.978256124518313
+  },
+  {
+   "supp": 0.7,
+   "measured": 0.010556435258493764,
+   "first_order": 0.010344827586206898,
+   "ratio": 1.0204554083210637
+  },
+  {
+   "supp": 0.75,
+   "measured": 0.009334111175931328,
+   "first_order": 0.008620689655172414,
+   "ratio": 1.082756896408034
+  },
+  {
+   "supp": 0.78,
+   "measured": 0.007917326443870323,
+   "first_order": 0.007586206896551723,
+   "ratio": 1.0436475766919973
+  },
+  {
+   "supp": 0.8,
+   "measured": 0.007417284773731145,
+   "first_order": 0.006896551724137929,
+   "ratio": 1.0755062921910163
+  },
+  {
+   "supp": 0.82,
+   "measured": 0.006889463010806456,
+   "first_order": 0.006206896551724139,
+   "ratio": 1.1099690406299287
+  },
+  {
+   "supp": 0.84,
+   "measured": 0.006194960691168708,
+   "first_order": 0.005517241379310346,
+   "ratio": 1.122836625274328
+  },
+  {
+   "supp": 0.86,
+   "measured": 0.005583798649887491,
+   "first_order": 0.004827586206896552,
+   "ratio": 1.1566440060481231
+  },
+  {
+   "supp": 0.88,
+   "measured": 0.004944856515820763,
+   "first_order": 0.004137931034482759,
+   "ratio": 1.195006991323351
+  },
+  {
+   "supp": 0.9,
+   "measured": 0.004167013917826486,
+   "first_order": 0.0034482758620689646,
+   "ratio": 1.2084340361696813
+  },
+  {
+   "supp": 0.93,
+   "measured": 0.0033336111342611888,
+   "first_order": 0.0024137931034482743,
+   "ratio": 1.3810674699082077
+  },
+  {
+   "supp": 0.96,
+   "measured": 0.002055726866127733,
+   "first_order": 0.0013793103448275874,
+   "ratio": 1.490401977942605
+  }
+ ]
+}

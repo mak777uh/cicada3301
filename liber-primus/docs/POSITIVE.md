@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 567 claims, 466 experiments.
+Records: 568 claims, 467 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4187,6 +4187,18 @@ five times flatter than ordinary English.
 
 - reproduces: `analysis/lane_767_key_delta_doublets.py`, `analysis/lane_767_key_delta_doublets.json`
 - boundary: Why established. The rate law is exact arithmetic, the formula was validated against simulation on sixteen keys before it was used, and the floor is a minimum over all keys of the period rather than a property of the ones tried. What it settles: the C20 tier-1 reading, where doublets are whatever the arithmetic gives, does not transfer to LP2, so the search for the deficit's cause has one fewer competing explanation and the suppression branch one fewer rival. What it does not settle: the floor is estimated from proxies, and a plaintext with a flat difference spectrum would move it; that possibility is named rather than dismissed. related: EXP-680, K-INST-280 (tier 1 has no filter), K-INST-305 (doublet ordering), K-INST-325.
+
+**K-INST-328** · `bounded`
+
+LP2's doublet deficit pins the strength of any soft anti-repeat filter to supp = 0.827 (95 %
+0.777-0.871), measured by calibrating supp against the printed doublet rate on 12 000 runes of
+real plaintext and inverting the observed 86 in 12 955 through that curve. The two suppression
+values this project already uses - 0.83 in the rig's encipherment and 0.813 fitted on C20 tier 1
+- both sit inside the interval without having been fitted to the deficit, which makes the soft
+filter at that strength the branch to attack.
+
+- reproduces: `analysis/lane_768_suppression_strength.py`, `analysis/lane_768_suppression_strength.json`, `analysis/campaign18_skip/skipdecode.py`
+- boundary: Why bounded. The curve is measured on one plaintext proxy with period-8 keys; LP2's plaintext and key period are unknown, and either would move the curve by a few per cent, which is why an interval is quoted. It is also one parameter fitted to one statistic: it does not prove a soft filter was used, it pins the strength if one was. What it does buy: the deficit stops being a qualitative anomaly and becomes a constraint with a number attached, and the construction branch that carries that number is the one the project's own rig already implements - so the next search has a parameter it can trust and a rival explanation (key structure) that is now measured out. related: EXP-681, K-INST-327, EXP-680.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

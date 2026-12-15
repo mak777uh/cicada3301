@@ -75,9 +75,16 @@ def main():
         bad.append("--nproc %d exceeds the budget of %d (LP2_CPU_BUDGET); use 4 and `nice -n 10`" % (want, BUDGET))
     if running_workers > 0 and running_workers + (want or 0) > BUDGET:
         bad.append("%d worker(s) of this project are already running; the budget is %d" % (running_workers, BUDGET))
+    # A launch is refused when the machine is busy; a standing check only notes it. Conflating the two made the preflight go
+    # red because another project's compiler was running - which is not a fact about this project's discipline and must never
+    # block a commit.
     if L > CEILING:
-        bad.append("machine load %.1f exceeds the ceiling %.1f - something else is already using it, wait or lower the budget"
-                   % (L, CEILING))
+        if want is not None:
+            bad.append("machine load %.1f exceeds the ceiling %.1f - something else is already using it; wait or lower the budget"
+                       % (L, CEILING))
+        else:
+            print("  note: machine load %.1f is above the ceiling %.1f, but that is somebody else's work; a standing check does "
+                  "not fail on it" % (L, CEILING))
 
     for p, c, w in running:
         print("  running: pid %d, %d worker(s): %s" % (p, w, c))
