@@ -16,7 +16,7 @@ Written by hand: the tables are numbers the lanes produce, the argument between 
 | repeat rate, lags 2-40 | mean **3.4371 %** | iid **3.4481 %**; 41 % of lags above; max abs z **2.89**; none beyond 3 sigma | flat |
 | the same split by site: inside a word | 60 / 9 640 = 0.622 %, 5.54x deficit | 1/29 | suppressed |
 | the same split by site: across a word break | 26 / 3 261 = 0.797 %, 4.32x deficit | 1/29 | suppressed just as much (two-proportion z = -1.06) |
-| doublet gap autocorrelation | +0.384, z ~ +3.9 against a constant-strength filter | the model's own null | the strength varies along the book |
+| doublet gap autocorrelation | +0.384 over the concatenated book, **+0.083 within pages** (z +0.90, permutation p 0.23) | the model's own null, and a permutation null | **nothing**: the apparent clustering was 39 page-crossing pseudo-gaps |
 
 Two things about this table are worth saying out loud, because both were gotten wrong before they were gotten right. The bigram
 chi-square of 1 299 looks enormous against its 811 degrees of freedom, and against a *sample* of the same size from either candidate model
@@ -45,7 +45,9 @@ Everything in the table follows from that, and nothing in the table requires any
   the honest statement is *compatible with*, not *proved by*;
 * the longest repeated substring is ~6 runes, which is what an iid 29-ary stream of this length gives anyway: 2 log_29(12956) = 5.6. That
   invariant carries no information and never did;
-* and the one thing the chain does *not* explain is the gap autocorrelation, which says q is not constant along the book.
+* and the one thing that used to look unexplained - the gap autocorrelation - is gone once page breaks are handled (K-STAT-39): 39 of the 85
+gaps differenced across a page boundary, and a doublet cannot span a page, so they were not gaps at all. Within pages, ac(1) = +0.083 with a
+permutation p of 0.23. One parameter, and no residual anomaly.
 
 So the corpus is, at every distance we have measured, an iid uniform 29-ary stream whose adjacent equalities are suppressed by a factor
 **5.17**, with the strength of that suppression drifting slowly.
@@ -136,9 +138,10 @@ was hoped for; the distinction is the reason the row was retired instead of anno
 - It does not claim the repair is what produced the text. It claims the text's shape is *exactly* what a repair produces and nothing else
   measured is. A mechanism nobody has thought of that mimics that shape is not excluded by this page, and by the shape argument it would
   have to mimic it at every lag simultaneously.
-- The gap autocorrelation (+0.384) is a fact the object does not yet explain: the strength drifts. Fitting a drifting q is a two-parameter
-  model against 86 events, and this page declines to fit it - the drift is recorded, not modelled, until a lane can measure it with a
-  calibrated null.
+- **Corrected 2026-12-15.** This page said the strength drifts, on the strength of a gap autocorrelation of +0.384. Measuring within pages
+  instead of across them gives +0.083 with a permutation p of 0.23 (`lane_806_page_breaks.py`, K-STAT-39): 39 of the 85 gaps had been
+  differenced across a page break, where no doublet can exist. Five claims were superseded. The retraction is kept in this list rather than
+  deleted, because a page that quietly improves is a page a reader cannot audit.
 - The stepping-rotor reading is a formulation with a cost, not a result. Its power is unmeasured, and until it is measured, no negative that
   comes from it means anything. The per-site screen that came before it is retracted, which is the reason to trust the ordering.
 

@@ -37,6 +37,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E23 | ac(1) of the gaps for three planted strengths at the corpus's own rate | constant -0.016, plaintext-driven +0.009, key-driven -0.013, estimator sd about 0.10, against the corpus's +0.380 | each plant's own 60 runs, so the estimator's noise is measured rather than assumed | statistic | a strength that varies at word scale or at key scale as the cause of the clustering |
 | E24 | index of dispersion of the doublet count at six window widths | z = -1.42, -1.41, -0.42, +0.89, +1.72, -0.76 for w = 50 to 1600; the counts are Poisson at every scale | 200 memory-one chains at the corpus's rate and page lengths | statistic | a rate that drifts slowly enough to clump events at any scale from 50 to 1600 sites; any rate modulation as the cause of the gap clustering, at the scales measured |
 | E25 | ac(1) of the gaps against a permutation null | +0.3795 against -0.0115 +- 0.1038 over 20 000 shuffles, p = 0.0004 | the observed 85 gaps shuffled among themselves, which assumes nothing about their distribution | statistic | the explanation that the +0.38 was an artefact of the geometric null or of the estimator's variance |
+| E26 | gap autocorrelation and dispersion recomputed with page breaks handled three ways | 44 within-page gaps: ac(1) = +0.0826 (z +0.90, permutation p 0.2334), dispersion z -0.91/-0.70/-0.21, runs z -0.76; 39 of the 85 gaps were page-crossing pseudo-gaps | 200 memory-one chains at the corpus's rate and page lengths, plus 20 000 permutations of the within-page gaps | statistic | the drift, the clustering and the 'memory of one event' as properties of the ciphertext - they were differencing artefacts; any need for a second parameter in the object: one suppressed self-transition explains every measurement |
 
 ## The surviving families, and which rows bear on each
 
@@ -44,10 +45,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20, E21, E22, E23, E24, E25 | 18 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20, E21, E22, E23, E24, E25 | 18 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26 | 12 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E07, E08, E11, E13, E16, E18, E26 | 12 |
 | `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18 | 10 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E06, E09, E10, E13, E15, E20, E21, E22, E23, E24, E25 | 14 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E09, E10, E13, E15, E26 | 8 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -57,7 +58,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E03** (statistic): whether the margin is uniform inside every page, which no row has yet asked
 - **E04** (statistic): the same test restricted to pairs that straddle a word break, where a word-level mechanism would have to show up if one existed
 - **E05** (statistic): a window count large enough to resolve the parabola, which needs a statistic that does not need 1500 runes per window
-- **E06** (statistic): answered in E20, E21 and E22: no boundary, no period, and a memory of one event. The drift is local clustering, and what remains is deciding whether the strength follows the text
+- **E06** (statistic): superseded by E26 (K-STAT-39)
 - **E07** (theorem): the same question for maps that are injective given the prefix (autokey), which has no theorem yet
 - **E08** (theorem): the k-fold induction over subsequences, blocked on the head junction; until it lands the 2.34 per cent is arithmetic on a local bound
 - **E09** (statistic): the same floor for a *stepping* additive print, where the floor becomes a function of the step rate
@@ -71,12 +72,13 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E17** (instrument): the lemma queue in docs/LEAN-LOOP.md, which now has a target per surviving family
 - **E18** (statistic): a relation that reaches the rate AND has a decoder that reads its own plant - the second half is what EXP-614 says is missing
 - **E19** (instrument): the same control for the doublet arithmetic specifically, since the 86 is what carries the weight
-- **E20** (statistic): a statistic for the drift that does not need 1500 runes per window: the gap sequence's own spectrum, or a segmentation on the candidate pmax stream from the sweep rather than on the doublet count
-- **E21** (statistic): done in E22: the autocorrelation function, which needs no period and finds the memory where the periodogram could not
-- **E22** (statistic): answered as far as it goes: E23 shows neither word-scale nor key-scale strength variation reproduces the signature, E24 finds no dispersion at any scale, and E25 confirms the correlation against a distribution-free null - so the shape question is next (E25)
-- **E23** (statistic): a plant whose strength varies at the event scale, since that is the only scale the two failed plants did not cover
-- **E24** (statistic): recompute both statistics with page breaks treated explicitly, since a doublet cannot span a page and the gap series is therefore not stationary
-- **E25** (statistic): a shape statistic that is not an average of products: the run lengths of above- and below-median gaps, which distinguishes clumping from a heavy tail without any model
+- **E20** (statistic): superseded by E26 (K-STAT-39)
+- **E21** (statistic): superseded by E26 (K-STAT-39)
+- **E22** (statistic): superseded by E26 (K-STAT-39)
+- **E23** (statistic): superseded by E26 (K-STAT-39)
+- **E24** (statistic): superseded by E26 (K-STAT-39)
+- **E25** (statistic): superseded by E26 (K-STAT-39)
+- **E26** (statistic): restate what the suppression *is* rather than how it varies: a stochastic keyskip is the only mechanism consistent with one parameter, and its fire rate is what the deficit fixes at 0.807
 
 ## Rows that are about the instruments, not the cipher
 
@@ -86,5 +88,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 25 observations, 21 claims cited, 4 instruments, 28 experiments exempt with a written reason.
+Rows: 26 observations, 22 claims cited, 4 instruments, 28 experiments exempt with a written reason.
 

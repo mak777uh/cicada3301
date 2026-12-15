@@ -1,0 +1,86 @@
+{
+ "corpus": {
+  "pages": 55,
+  "runes": 12956,
+  "doublets": 86,
+  "gaps_within": 44,
+  "gaps_all": 85,
+  "gaps_cross": 39,
+  "ac1_within": 0.0826,
+  "ac1_all": -0.4932,
+  "ac1_cross_alone": -0.133,
+  "runs_within": {
+   "stays": 19,
+   "pairs": 43,
+   "expected": 21.5,
+   "z": -0.76
+  },
+  "runs_all": {
+   "stays": 31,
+   "pairs": 84,
+   "expected": 42.0,
+   "z": -2.4
+  }
+ },
+ "dispersion_within": {
+  "50": {
+   "windows": 236,
+   "mean": 0.318,
+   "index_of_dispersion": 0.926
+  },
+  "100": {
+   "windows": 98,
+   "mean": 0.643,
+   "index_of_dispersion": 0.906
+  },
+  "200": {
+   "windows": 46,
+   "mean": 1.348,
+   "index_of_dispersion": 0.963
+  }
+ },
+ "null": {
+  "ac1_within": {
+   "mean": -0.054,
+   "sd": 0.1517
+  },
+  "dispersion_50": {
+   "mean": 1.011,
+   "sd": 0.093
+  },
+  "dispersion_100": {
+   "mean": 1.01,
+   "sd": 0.149
+  },
+  "dispersion_200": {
+   "mean": 1.008,
+   "sd": 0.216
+  },
+  "stays_z": {
+   "mean": -0.321,
+   "sd": 1.031
+  }
+ },
+ "permutation": {
+  "statistic": "ac1 within-page gaps",
+  "observed": 0.0826,
+  "permutations": 20000,
+  "mean": -0.0225,
+  "sd": 0.1435,
+  "p_value": 0.2334
+ },
+ "z": {
+  "ac1_within": 0.9,
+  "dispersion": {
+   "50": -0.91,
+   "100": -0.7,
+   "200": -0.21
+  },
+  "stays": -0.76
+ },
+ "verdict": {
+  "ac1_within_z": 0.9,
+  "p_permutation": 0.2334,
+  "statement": "The artefact was the page breaks. Measured within pages only, the lag-1 correlation drops to +0.0826 (z +0.90 against the same memory-one null, permutation p = 0.2334) and the gap count falls from 85 to 44, because 39 of the 85 pseudo-gaps straddled a page break. With the correlation at this size and the dispersion at 50:-0.91, 100:-0.70, 200:-0.21, the two statistics no longer contradict each other, and the map's conflict is resolved as a bookkeeping error rather than a property of the cipher."
+ }
+}

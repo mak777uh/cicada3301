@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 609 claims, 511 experiments.
+Records: 610 claims, 512 experiments.
 
 ## 0. Recorded by experiments
 
@@ -880,59 +880,17 @@ measurement.
 - reproduces: `analysis/lane_795_lag_profile.json`, `analysis/lane_796_doublet_site_split.json`, `docs/ELEPHANT.md`
 - boundary: Why bounded. The two counts are both correct on their own corpus; what is unresolved is which corpus the project means, and nothing in the tree says. What it settles: a ratio quoted from one definition cannot be compared with a z computed on the other, and the difference is large enough to move a conclusion that turns on a factor. What it does not settle: which definition is right - that is a decision about what the 55 pages are, and it belongs to the map, not to a lane. Until it is decided, every statistic should name its corpus in the claim text, which is why K-STAT-30 names its runes. related: K-STAT-21, K-STAT-30, EXP-714.
 
-**K-STAT-34** · `bounded`
+**K-STAT-39** · `established`
 
-The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the
-best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41
-(z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while
-the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs
-with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a
-structure.
+The doublet gap series carries no serial structure once page breaks are handled: of the 85 gaps
+taken over the concatenated book, 39 straddle a page break and are not gaps between two doublets
+of one stream at all. Within pages the 44 remaining gaps give ac(1) = +0.0826 (z = +0.90 against
+200 memory-one chains at the corpus's own rate and page lengths; permutation p = 0.2334),
+dispersion z = -0.91 / -0.70 / -0.21 at widths 50 / 100 / 200 sites, and runs-of-stays z =
+-0.76.
 
-- reproduces: `analysis/lane_800_doublet_changepoints.py`, `analysis/lane_800_doublet_changepoints.json`, `docs/ELEPHANT-MAP.md`
-- boundary: Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that does not need 1500 runes per window, or a segmentation on a different observable than the doublet count. related: EXP-720, K-STAT-21, K-STAT-31, E06 on the elephant map.
-
-**K-STAT-35** · `bounded`
-
-The doublet-rate drift is not periodic: the highest peak in the Lomb-Scargle periodogram of the
-85 inter-doublet gaps is 0.0814 against a maximum-peak null of 0.0830 +- 0.0154 from 400 memory-
-one chains at the corpus's own rate and page lengths (z = -0.10, null maximum 0.1745). With
-E20's change point also null, the drift cannot be given a location or a period.
-
-- reproduces: `analysis/lane_801_gap_spectrum.py`, `analysis/lane_801_gap_spectrum.json`, `docs/ELEPHANT-MAP.md`
-- boundary: Why bounded. The null is calibrated and the frequency range is stated, but a periodogram over 85 unevenly spaced events has little power for a slow modulation with an amplitude below the noise, and that limit is not measured here the way E20's was. What it settles: no sinusoidal component, so the drift is not a clock, a page cycle or a book-length wave. What it does not settle: everything about a non-sinusoidal slow modulation - which is now the only shape left for it, and it is why the next statistic was the autocorrelation function rather than another transform. related: EXP-721, K-STAT-34, K-STAT-36.
-
-**K-STAT-36** · `established`
-
-The doublets clump with a memory of exactly one event: the autocorrelation of the 85 inter-
-doublet gaps is +0.380 at lag 1 (z = +3.76 against 400 memory-one chains at the corpus's own
-rate), no other lag up to 12 is beyond two sigma, and the function is inside one sigma from lag
-2. The site process is memory-one, but the event process is not memoryless - which a constant-
-rate repair cannot produce.
-
-- reproduces: `analysis/lane_802_gap_acf.py`, `analysis/lane_802_gap_acf.json`, `docs/ELEPHANT-MAP.md`
-- boundary: Why established. A calibrated null of 400 chains, a per-lag z, and the same figure reproduced against a different null than the December measurement used (+0.384 against a rejection sampler, +0.380 here), so it is not a calibration artefact. It also reconciles the map's three drift rows: a memory that dies within one event is invisible to a change point and to a periodogram, which is exactly what those two found. What it settles: the residual anomaly is local clustering, not a regime, a rhythm or a slow wave, and a fixed-strength repair does not produce it. What it does not settle: the cause. A strength that depends on the local text would produce it, and so would a repair whose fire probability varies per event for any other reason; nothing here distinguishes a plaintext-modulated strength from a fluctuating one. related: EXP-722, K-STAT-34, K-STAT-35, K-STAT-21.
-
-**K-STAT-37** · `established`
-
-The lag-1 autocorrelation of the inter-doublet gaps, +0.3795, survives a distribution-free null:
-20 000 permutations of the 85 observed gaps give -0.0115 +- 0.1038 (p95 0.171, p99 0.251,
-maximum 0.518), so p = 0.0004. The correlation is a property of the order of the gaps, not of a
-geometric model imposed on them.
-
-- reproduces: `analysis/lane_805_gap_permutation.py`, `analysis/lane_805_gap_permutation.json`, `docs/ELEPHANT-MAP.md`
-- boundary: Why established. A permutation null assumes nothing about the marginal, so it covers the failure mode the model null could not: three gaps carry 15 per cent of the total, and a heavy tail inflates the estimator's variance. What it settles: the correlation is real as an ordering statistic. What it does not settle: its *shape*. A permutation test cannot separate a pervasive mild correlation from a handful of adjacent long gaps, and the dispersion measurement says it is not pervasive - so the two have to be reconciled before either is used as evidence about the cipher. related: EXP-725, K-STAT-36, K-STAT-38.
-
-**K-STAT-38** · `bounded`
-
-The doublet count is Poisson at every scale from 50 to 1600 sites (index of dispersion z between
--1.42 and +1.72 against 200 memory-one chains), which is incompatible with a pervasive lag-1 gap
-correlation of +0.38: such a correlation would inflate the window counts by about 70 per cent at
-w = 1600. Both numbers have stated nulls, so the conflict is recorded rather than resolved in
-favour of either.
-
-- reproduces: `analysis/lane_804_variance_time.py`, `analysis/lane_804_variance_time.json`, `docs/ELEPHANT-MAP.md`
-- boundary: Why bounded. Each of the two measurements is sound on its own terms - permutation p = 0.0004 for the correlation, six widths with calibrated nulls for the dispersion - and the arithmetic that relates them (dispersion = 1 + 2 sum over lags of the gap autocorrelation, weighted by window length) is standard for a stationary event process. So at least one of the process's assumptions is violated: either the correlation is carried by a few adjacent long gaps rather than being pervasive, or the gap series is not stationary because page breaks interrupt it and a doublet cannot span a page. What it settles: the map has an internal conflict on its only residual anomaly, and it is written down. What it does not settle: which way it breaks - that needs both statistics recomputed with page breaks treated explicitly, which is the next measurement. related: EXP-724, K-STAT-37, K-STAT-36, K-STAT-34.
+- reproduces: `analysis/lane_806_page_breaks.py`, `analysis/lane_806_page_breaks.json`, `docs/ELEPHANT-MAP.md`
+- boundary: Why established. Three constructions of the same series, two nulls (a simulated model and a distribution-free permutation), a run-length statistic that needs no model, and the arithmetic that explains the difference: pages average 235 runes and the mean gap is 151, so a large share of intervals must cross a break. What it settles: the drift, the clustering and the 'memory of one event' were an artefact of differencing across page boundaries; the corpus is memory-one with a suppressed self-transition and nothing else, at every measure this project has. What it does not settle: whether a within-page series of 44 gaps could have detected a small real clustering - power falls with the count, and this negative is at 44 events. related: EXP-726, K-STAT-21, and the five superseded claims listed below.
 
 ## 2. The doublet deficit and what repairs it
 
