@@ -32,6 +32,8 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E18 | the doublet rate each live relation reproduces, and what a silent print costs | recorded in the two experiments; the relations reach the corpus's rate only at suppressions in the range the soft repair implies | each relation's own plant | statistic | relations that cannot reach 0.664 per cent at any suppression |
 | E19 | the difference arithmetic on a page whose construction is known | reproduces the known page, so the arithmetic every recent exclusion rests on is calibrated on a solved example | a page solved by other means (the tier-1 target) | instrument | - |
 | E20 | change-point scan on the doublet sites, with a planted 4x rate change as the power control | corpus best split LLR 4.77 against a constant-rate null of 4.86 +- 2.41 (z -0.04), zero boundaries at the null's 95th percentile; plant recovered in 38 of 40 runs (mean LLR 50.4) | 200 memory-one chains at q = 86/12901, cut into the corpus's own page lengths, plus 40 planted chains with a 4x rate change | statistic | any claim that the book segments into doublet-density regimes at page scale or half-book scale; the 'segment the book by doublet density' attack as a foothold |
+| E21 | Lomb-Scargle periodogram of the inter-doublet gaps, maximum peak | corpus peak 0.0814 at a period of 4 sites; null 0.0830 +- 0.0154 (max 0.1745): z = -0.10 | 400 memory-one chains at q = 86/12901 cut into the corpus's own page lengths, each taking its own maximum peak | statistic | a sinusoidal component in the drift, at any period from 4 to 6000 sites - so no clock, no page cycle, no book-length wave |
+| E22 | autocorrelation of the inter-doublet gaps at lags 1 to 12 | ac(1) = +0.380, z = +3.76; only lag 1 beyond two sigma; inside one sigma from lag 2; lags 2-12 null | 400 memory-one chains at the corpus's own rate and page structure, per-lag z | statistic | a constant-strength repair as the complete event model (its gaps are memoryless, and these are not); a long-ranged correlation, which would have made E20's and E21's negatives suspect |
 
 ## The surviving families, and which rows bear on each
 
@@ -39,10 +41,10 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 
 | family | what it is | prior | rows that bear on it | rows |
 |---|---|---|---|---|
-| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20 | 13 |
-| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20 | 13 |
+| `V-DELETE` | deletion of plaintext runes under a feedback filter | highest | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20, E21, E22 | 15 |
+| `V-SILENT` | runes hidden by a value threshold | high | E01, E02, E03, E04, E05, E06, E07, E08, E11, E13, E16, E18, E20, E21, E22 | 15 |
 | `V-TWOLAYER` | two applied constructions | medium | E01, E02, E03, E04, E07, E10, E13, E15, E16, E18 | 10 |
-| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E06, E09, E10, E13, E15, E20 | 9 |
+| `autokey` | plaintext-dependent feedback | medium | E01, E04, E05, E06, E09, E10, E13, E15, E20, E21, E22 | 11 |
 | `external-OTP` | an external one-time pad, not from this CD-ROM | cannot be excluded | E09, E14 | 2 |
 
 ## What each row says should happen next
@@ -52,7 +54,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E03** (statistic): whether the margin is uniform inside every page, which no row has yet asked
 - **E04** (statistic): the same test restricted to pairs that straddle a word break, where a word-level mechanism would have to show up if one existed
 - **E05** (statistic): a window count large enough to resolve the parabola, which needs a statistic that does not need 1500 runes per window
-- **E06** (statistic): answered in E20: no locatable boundaries at 95 per cent plant power. What remains is a statistic for a slow modulation, not a segmentation
+- **E06** (statistic): answered in E20, E21 and E22: no boundary, no period, and a memory of one event. The drift is local clustering, and what remains is deciding whether the strength follows the text
 - **E07** (theorem): the same question for maps that are injective given the prefix (autokey), which has no theorem yet
 - **E08** (theorem): the k-fold induction over subsequences, blocked on the head junction; until it lands the 2.34 per cent is arithmetic on a local bound
 - **E09** (statistic): the same floor for a *stepping* additive print, where the floor becomes a function of the step rate
@@ -67,6 +69,8 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E18** (statistic): a relation that reaches the rate AND has a decoder that reads its own plant - the second half is what EXP-614 says is missing
 - **E19** (instrument): the same control for the doublet arithmetic specifically, since the 86 is what carries the weight
 - **E20** (statistic): a statistic for the drift that does not need 1500 runes per window: the gap sequence's own spectrum, or a segmentation on the candidate pmax stream from the sweep rather than on the doublet count
+- **E21** (statistic): done in E22: the autocorrelation function, which needs no period and finds the memory where the periodogram could not
+- **E22** (statistic): distinguish a plaintext-modulated strength from a merely fluctuating one: if the strength follows the local text, it should track a property of the *plaintext candidate* under a fixed key, which is testable on a plant and not on the corpus
 
 ## Rows that are about the instruments, not the cipher
 
@@ -76,5 +80,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 20 observations, 17 claims cited, 4 instruments, 28 experiments exempt with a written reason.
+Rows: 22 observations, 19 claims cited, 4 instruments, 28 experiments exempt with a written reason.
 

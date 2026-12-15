@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 605 claims, 506 experiments.
+Records: 607 claims, 508 experiments.
 
 ## 0. Recorded by experiments
 
@@ -891,6 +891,27 @@ structure.
 
 - reproduces: `analysis/lane_800_doublet_changepoints.py`, `analysis/lane_800_doublet_changepoints.json`, `docs/ELEPHANT-MAP.md`
 - boundary: Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that does not need 1500 runes per window, or a segmentation on a different observable than the doublet count. related: EXP-720, K-STAT-21, K-STAT-31, E06 on the elephant map.
+
+**K-STAT-35** · `bounded`
+
+The doublet-rate drift is not periodic: the highest peak in the Lomb-Scargle periodogram of the
+85 inter-doublet gaps is 0.0814 against a maximum-peak null of 0.0830 +- 0.0154 from 400 memory-
+one chains at the corpus's own rate and page lengths (z = -0.10, null maximum 0.1745). With
+E20's change point also null, the drift cannot be given a location or a period.
+
+- reproduces: `analysis/lane_801_gap_spectrum.py`, `analysis/lane_801_gap_spectrum.json`, `docs/ELEPHANT-MAP.md`
+- boundary: Why bounded. The null is calibrated and the frequency range is stated, but a periodogram over 85 unevenly spaced events has little power for a slow modulation with an amplitude below the noise, and that limit is not measured here the way E20's was. What it settles: no sinusoidal component, so the drift is not a clock, a page cycle or a book-length wave. What it does not settle: everything about a non-sinusoidal slow modulation - which is now the only shape left for it, and it is why the next statistic was the autocorrelation function rather than another transform. related: EXP-721, K-STAT-34, K-STAT-36.
+
+**K-STAT-36** · `established`
+
+The doublets clump with a memory of exactly one event: the autocorrelation of the 85 inter-
+doublet gaps is +0.380 at lag 1 (z = +3.76 against 400 memory-one chains at the corpus's own
+rate), no other lag up to 12 is beyond two sigma, and the function is inside one sigma from lag
+2. The site process is memory-one, but the event process is not memoryless - which a constant-
+rate repair cannot produce.
+
+- reproduces: `analysis/lane_802_gap_acf.py`, `analysis/lane_802_gap_acf.json`, `docs/ELEPHANT-MAP.md`
+- boundary: Why established. A calibrated null of 400 chains, a per-lag z, and the same figure reproduced against a different null than the December measurement used (+0.384 against a rejection sampler, +0.380 here), so it is not a calibration artefact. It also reconciles the map's three drift rows: a memory that dies within one event is invisible to a change point and to a periodogram, which is exactly what those two found. What it settles: the residual anomaly is local clustering, not a regime, a rhythm or a slow wave, and a fixed-strength repair does not produce it. What it does not settle: the cause. A strength that depends on the local text would produce it, and so would a repair whose fire probability varies per event for any other reason; nothing here distinguishes a plaintext-modulated strength from a fluctuating one. related: EXP-722, K-STAT-34, K-STAT-35, K-STAT-21.
 
 ## 2. The doublet deficit and what repairs it
 

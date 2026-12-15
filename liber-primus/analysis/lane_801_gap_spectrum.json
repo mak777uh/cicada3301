@@ -1,0 +1,34 @@
+{
+ "corpus": {
+  "pages": 55,
+  "runes": 12956,
+  "doublets": 86,
+  "gaps": 85,
+  "gap_mean": 150.79,
+  "gap_sd": 142.45
+ },
+ "lomb_scargle": {
+  "peak_power": 0.0814,
+  "peak_period": 3.6,
+  "freqs": 1500,
+  "max_period_tried": 6000
+ },
+ "null": {
+  "runs": 400,
+  "peak_mean": 0.083,
+  "peak_sd": 0.0154,
+  "peak_p95": 0.1095,
+  "peak_max": 0.1745
+ },
+ "z_peak_vs_null": -0.1,
+ "per_page": {
+  "count": 55,
+  "mean": 0.00665,
+  "sd": 0.00559,
+  "min": 0.0,
+  "max": 0.02146
+ },
+ "verdict": {
+  "statement": "No rhythm: the highest peak in the corpus's gap periodogram is 0.0814 (at a period of 4 sites) against a null of 0.0830 +- 0.0154 over 400 constant-rate chains, z -0.10 - and the null's own maximum reaches 0.1745, so the corpus's peak is inside what a memory-one stream produces. The drift is not periodic either, which leaves it as a slow aperiodic modulation or a fluctuation, and retires the last spectral route to giving it a location."
+ }
+}

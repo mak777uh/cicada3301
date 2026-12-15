@@ -1,0 +1,105 @@
+{
+ "corpus": {
+  "pages": 55,
+  "runes": 12956,
+  "gaps": 85,
+  "gap_mean": 150.79,
+  "gap_sd": 142.45
+ },
+ "acf": [
+  {
+   "lag": 1,
+   "ac": 0.3795,
+   "null_mean": -0.0171,
+   "null_sd": 0.1056,
+   "z": 3.76
+  },
+  {
+   "lag": 2,
+   "ac": 0.0241,
+   "null_mean": -0.0115,
+   "null_sd": 0.1039,
+   "z": 0.34
+  },
+  {
+   "lag": 3,
+   "ac": -0.1353,
+   "null_mean": -0.0104,
+   "null_sd": 0.098,
+   "z": -1.27
+  },
+  {
+   "lag": 4,
+   "ac": -0.1236,
+   "null_mean": -0.0106,
+   "null_sd": 0.0999,
+   "z": -1.13
+  },
+  {
+   "lag": 5,
+   "ac": -0.1719,
+   "null_mean": -0.0143,
+   "null_sd": 0.1067,
+   "z": -1.48
+  },
+  {
+   "lag": 6,
+   "ac": -0.0232,
+   "null_mean": -0.0108,
+   "null_sd": 0.1078,
+   "z": -0.12
+  },
+  {
+   "lag": 7,
+   "ac": 0.0562,
+   "null_mean": -0.0166,
+   "null_sd": 0.103,
+   "z": 0.71
+  },
+  {
+   "lag": 8,
+   "ac": 0.0052,
+   "null_mean": -0.0123,
+   "null_sd": 0.0929,
+   "z": 0.19
+  },
+  {
+   "lag": 9,
+   "ac": 0.0496,
+   "null_mean": -0.0149,
+   "null_sd": 0.0941,
+   "z": 0.69
+  },
+  {
+   "lag": 10,
+   "ac": 0.1849,
+   "null_mean": -0.0029,
+   "null_sd": 0.0956,
+   "z": 1.97
+  },
+  {
+   "lag": 11,
+   "ac": 0.0445,
+   "null_mean": -0.0145,
+   "null_sd": 0.0979,
+   "z": 0.6
+  },
+  {
+   "lag": 12,
+   "ac": -0.1646,
+   "null_mean": -0.0114,
+   "null_sd": 0.0934,
+   "z": -1.64
+  }
+ ],
+ "null_runs": 400,
+ "half_life": 2,
+ "verdict": {
+  "ac1_z": 3.76,
+  "lags_beyond_2sigma": [
+   1
+  ],
+  "first_lag_inside_1sigma": 2,
+  "statement": "The correlation is local: ac(1) is +0.380 (z +3.76) and it is inside one sigma by lag 2, with only lags [1] beyond two sigma. So 'short gap follows short gap' holds over a few events and dies, which is a clustered process with a short correlation length rather than a rhythm or a regime - and that is exactly why the change point (which needs a mean shift over long segments) and the periodogram (which needs sinusoids) both came back null. The three rows are consistent, and the drift is now named."
+ }
+}
