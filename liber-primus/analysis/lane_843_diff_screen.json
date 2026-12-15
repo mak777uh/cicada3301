@@ -1,0 +1,355 @@
+{
+ "runes": 12956,
+ "pages": 55,
+ "steps": 12901,
+ "zero_steps": 86,
+ "null_equal_rate": 0.03539980559831596,
+ "maxlag": 4000,
+ "corpus_step_autocorr": {
+  "max_z": 2.503,
+  "max_lag": 20,
+  "hits_at_max": 468,
+  "pairs_at_max": 11801,
+  "lags_over_bar": 0,
+  "bar_z": 4.2,
+  "lags_over_5_3": 0,
+  "top5": [
+   {
+    "lag": 20,
+    "z": 2.503,
+    "hits": 468
+   },
+   {
+    "lag": 44,
+    "z": 2.113,
+    "hits": 411
+   },
+   {
+    "lag": 207,
+    "z": 2.033,
+    "hits": 97
+   },
+   {
+    "lag": 100,
+    "z": 1.976,
+    "hits": 296
+   },
+   {
+    "lag": 186,
+    "z": 1.96,
+    "hits": 134
+   }
+  ]
+ },
+ "corpus_symbol_affine": {
+  "max_z": 5.292,
+  "max_lag": 276,
+  "hits_at_max": 1,
+  "pairs_at_max": 1,
+  "lags_over_bar": 2,
+  "bar_z": 4.2,
+  "lags_over_5_3": 0,
+  "top5": [
+   {
+    "lag": 276,
+    "z": 5.292,
+    "hits": 1
+   },
+   {
+    "lag": 258,
+    "z": 4.44,
+    "hits": 27
+   },
+   {
+    "lag": 208,
+    "z": 3.803,
+    "hits": 110
+   },
+   {
+    "lag": 249,
+    "z": 3.791,
+    "hits": 40
+   },
+   {
+    "lag": 193,
+    "z": 3.666,
+    "hits": 137
+   }
+  ]
+ },
+ "corpus_symbol_affine_permutation_null": [
+  9.165,
+  5.292,
+  5.292
+ ],
+ "plants": {
+  "periodic_37": {
+   "doublets": 0,
+   "step_screen": {
+    "max_z": 593.318,
+    "max_lag": 37,
+    "hits_at_max": 12919,
+    "pairs_at_max": 12919,
+    "lags_over_bar": 757,
+    "bar_z": 4.2,
+    "lags_over_5_3": 757,
+    "top5": [
+     {
+      "lag": 37,
+      "z": 593.318,
+      "hits": 12919
+     },
+     {
+      "lag": 74,
+      "z": 592.468,
+      "hits": 12882
+     },
+     {
+      "lag": 111,
+      "z": 591.617,
+      "hits": 12845
+     },
+     {
+      "lag": 148,
+      "z": 590.764,
+      "hits": 12808
+     },
+     {
+      "lag": 185,
+      "z": 589.91,
+      "hits": 12771
+     }
+    ]
+   },
+   "symbol_screen": {
+    "max_z": 601.465,
+    "max_lag": 37,
+    "hits_at_max": 12920,
+    "pairs_at_max": 12920,
+    "lags_over_bar": 4000,
+    "bar_z": 4.2,
+    "lags_over_5_3": 4000,
+    "top5": [
+     {
+      "lag": 37,
+      "z": 601.465,
+      "hits": 12920
+     },
+     {
+      "lag": 74,
+      "z": 600.603,
+      "hits": 12883
+     },
+     {
+      "lag": 111,
+      "z": 599.74,
+      "hits": 12846
+     },
+     {
+      "lag": 148,
+      "z": 598.876,
+      "hits": 12809
+     },
+     {
+      "lag": 185,
+      "z": 598.01,
+      "hits": 12772
+     }
+    ]
+   }
+  },
+  "periodic_211": {
+   "doublets": 0,
+   "step_screen": {
+    "max_z": 589.309,
+    "max_lag": 211,
+    "hits_at_max": 12745,
+    "pairs_at_max": 12745,
+    "lags_over_bar": 1011,
+    "bar_z": 4.2,
+    "lags_over_5_3": 851,
+    "top5": [
+     {
+      "lag": 211,
+      "z": 589.309,
+      "hits": 12745
+     },
+     {
+      "lag": 422,
+      "z": 584.411,
+      "hits": 12534
+     },
+     {
+      "lag": 633,
+      "z": 579.471,
+      "hits": 12323
+     },
+     {
+      "lag": 844,
+      "z": 574.488,
+      "hits": 12112
+     },
+     {
+      "lag": 1055,
+      "z": 569.462,
+      "hits": 11901
+     }
+    ]
+   },
+   "symbol_screen": {
+    "max_z": 597.401,
+    "max_lag": 211,
+    "hits_at_max": 12746,
+    "pairs_at_max": 12746,
+    "lags_over_bar": 4000,
+    "bar_z": 4.2,
+    "lags_over_5_3": 4000,
+    "top5": [
+     {
+      "lag": 211,
+      "z": 597.401,
+      "hits": 12746
+     },
+     {
+      "lag": 422,
+      "z": 592.436,
+      "hits": 12535
+     },
+     {
+      "lag": 633,
+      "z": 587.428,
+      "hits": 12324
+     },
+     {
+      "lag": 844,
+      "z": 582.378,
+      "hits": 12113
+     },
+     {
+      "lag": 1055,
+      "z": 577.283,
+      "hits": 11902
+     }
+    ]
+   }
+  },
+  "aperiodic_prng": {
+   "doublets": 90,
+   "step_screen": {
+    "max_z": 4.606,
+    "max_lag": 1084,
+    "hits_at_max": 513,
+    "pairs_at_max": 11872,
+    "lags_over_bar": 1,
+    "bar_z": 4.2,
+    "lags_over_5_3": 0,
+    "top5": [
+     {
+      "lag": 1084,
+      "z": 4.606,
+      "hits": 513
+     },
+     {
+      "lag": 2250,
+      "z": 3.609,
+      "hits": 448
+     },
+     {
+      "lag": 2685,
+      "z": 3.119,
+      "hits": 422
+     },
+     {
+      "lag": 889,
+      "z": 3.046,
+      "hits": 489
+     },
+     {
+      "lag": 2709,
+      "z": 3.008,
+      "hits": 419
+     }
+    ]
+   },
+   "symbol_screen": {
+    "max_z": 4.159,
+    "max_lag": 2845,
+    "hits_at_max": 425,
+    "pairs_at_max": 10112,
+    "lags_over_bar": 0,
+    "bar_z": 4.2,
+    "lags_over_5_3": 0,
+    "top5": [
+     {
+      "lag": 2845,
+      "z": 4.159,
+      "hits": 425
+     },
+     {
+      "lag": 2836,
+      "z": 4.14,
+      "hits": 425
+     },
+     {
+      "lag": 821,
+      "z": 4.006,
+      "hits": 499
+     },
+     {
+      "lag": 2370,
+      "z": 3.991,
+      "hits": 440
+     },
+     {
+      "lag": 3491,
+      "z": 3.976,
+      "hits": 397
+     }
+    ]
+   }
+  }
+ },
+ "keytext_steps": {
+  "candidates": 194,
+  "best": {
+   "tag": "bhagavad_gita_arnold.txt:mod29",
+   "rate": 0.03558,
+   "null_mean": 0.03173,
+   "z": 2.6,
+   "n": 12901
+  },
+  "expected_max_z_iid": 3.25,
+  "over_3": 0,
+  "top5": [
+   {
+    "tag": "bhagavad_gita_arnold.txt:mod29",
+    "rate": 0.03558,
+    "z": 2.6
+   },
+   {
+    "tag": "shakespeare_hamlet.txt:1mod28",
+    "rate": 0.03938,
+    "z": 2.56
+   },
+   {
+    "tag": "herodotus_histories.txt:mod29",
+    "rate": 0.03434,
+    "z": 2.28
+   },
+   {
+    "tag": "mill_on_liberty.txt:1mod28",
+    "rate": 0.03953,
+    "z": 2.14
+   },
+   {
+    "tag": "plato_republic_jowett.txt:1mod28",
+    "rate": 0.03829,
+    "z": 2.12
+   }
+  ]
+ },
+ "keytext_plant": {
+  "tag": "agrippa_occult_philosophy_book1_1651jf.txt:mod29",
+  "recovered": 1.0
+ }
+}

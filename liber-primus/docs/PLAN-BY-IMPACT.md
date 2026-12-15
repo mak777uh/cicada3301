@@ -10,7 +10,7 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 2 | `P0-CORPUS` | 0.4 | 7.50 | maybe | measured |
 | 3 | `P11-LEAN` | 0.5 | 4.00 | maybe | measured |
 | 4 | `P13-KEYSEARCH` | 1.0 | 3.00 | maybe | measured |
-| 5 | `P14-CHAIN` | 1.5 | 2.00 | maybe | estimate |
+| 5 | `P14-CHAIN` | 1.0 | 3.00 | maybe | measured |
 | 6 | `P15-OLP` | 0.5 | 2.00 | maybe | estimate |
 | 7 | `P6-C17` | 3.0 | 0.33 | no | estimate |
 | 8 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
@@ -35,7 +35,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | `P0-CORPUS` | 0.4 | 7.50 |
 | `P11-LEAN` | 0.5 | 4.00 |
 | `P13-KEYSEARCH` | 1.0 | 3.00 |
-| `P14-CHAIN` | 1.5 | 2.00 |
+| `P14-CHAIN` | 1.0 | 3.00 |
 | `P15-OLP` | 0.5 | 2.00 |
 | `P10-GPU` | 12.0 | 0.17 |
 
@@ -58,7 +58,6 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | item | budget it decides | what the probe measures |
 |---|---|---|
 | `P15-OLP` | 0.5 h | Fetch their facts page and diff its claim list against ours. 20 min. |
-| `P14-CHAIN` | 1.5 h | Encode a plant under a chain keystream and confirm the differential screen reads it while the symbol screen does not. 30 min. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
@@ -142,9 +141,9 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **What it buys.** The public labs' reading of the corpus - each rune the previous plus a step from a flat keystream - is not excluded by anything we have, and our drift screen cannot see it: it searches a symbol keystream, so a correct chain key dies in it exactly as a wrong one does (K-STAT-52). A differential screen (c_i - c_(i-1) against a step keystream, with the same repair state) makes every family we have already enumerated searchable under the other reading, for the price of one instrument.
 
-**Cost.** 1.5 h — estimate: one lane to write the screen, one plant-and-recover to measure its power, then the existing family lists run through it at the measured drift-screen rate (0.00876 s per keystream, K-INST-387)
+**Cost.** 1.0 h — measured: the screen and its power measurement took one lane (analysis/lane_843, 3 minutes of compute); what remains is one loop over the family lists at the same cost per candidate, and the keytext family is already through it
 
-**The probe that decides it** (pending). Encode a plant under a chain keystream and confirm the differential screen reads it while the symbol screen does not. 30 min.
+**The probe that decides it** (done). Encode a plant under a chain keystream and confirm the differential screen reads it while the symbol screen does not. 30 min.
 
 **How it gets cheaper.**
 - reuse the drift kernel with the step stream as the observation, so the repair state is the same object

@@ -32,7 +32,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | `P0-CORPUS` | UNASSIGNED | 7.50 | 0.4 | priced |
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | priced |
 | `P13-KEYSEARCH` | UNASSIGNED | 3.00 | 1.0 | priced |
-| `P14-CHAIN` | UNASSIGNED | 2.00 | 1.5 | probe pending |
+| `P14-CHAIN` | UNASSIGNED | 3.00 | 1.0 | priced |
 | `P15-OLP` | UNASSIGNED | 2.00 | 0.5 | probe pending |
 | `P6-C17` | WEB | 0.33 | 3.0 | probe pending |
 | `P7-ROUNDS` | WEB | 0.25 | 2.0 | probe pending |
@@ -44,5 +44,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 389 established, 140 bounded, 51 open, 66 superseded.
+Ledger at this reading: 390 established, 140 bounded, 51 open, 66 superseded.
 

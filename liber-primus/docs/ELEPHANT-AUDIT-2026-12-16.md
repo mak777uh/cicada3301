@@ -141,6 +141,28 @@ The lesson the comparison teaches is uncomfortable and useful: two labs reached 
 additive stream fits" about the same corpus, and **both are right**, because no statistic on the text can separate them — the
 separation is made by which screen you can build.
 
+## 6b. The screen that section 6a asked for, built and measured (`E63`, `K-STAT-53`)
+
+The gap `K-STAT-52` recorded was closed in one lane, and the closure is smaller than the row assumed, which is the useful part.
+
+- **Under the chain reading the keystream is directly observable.** `s_i = (c_i − c_(i−1)) mod 29`, so searching a step keystream is a
+  comparison, not a decode. On a chain plant built from a keytext the comparison recovers **1.0000** of the keystream.
+- **A *periodic* step keystream was never a gap.** If the steps repeat with period p then `c_(i+p) = c_i + S_p`, an affine relation of
+  slope 1 at lag p, which the symbol lag sweep already counts: on plants at periods 37 and 211 the step screen scores z **593.3** and
+  **589.3**, the symbol screen **601.5** and **597.4**. The row's own wording — "a chain keystream is invisible to our screens" — is
+  right only for the aperiodic case, and is corrected here rather than in place.
+- **An *aperiodic* step keystream is invisible to both symbol instruments**: on a chain plant with steps from a generator both stay flat
+  (z 4.61 and 4.16 over 4 000 lags), and a shuffled-corpus null for the same statistic reaches **9.16**, so those are not near-misses.
+- **On the corpus the step stream is flat**: autocorrelation over periods 1..4 000 inside pages, max z **2.50** at lag 20, no lag over
+  4.2. The symbol lag sweep over the same periods gives max z **5.29** at lag 276 against shuffled nulls of 9.16 / 5.29 / 5.29 — inside
+  its own null, so the lag profile carries nothing at these periods either way.
+- **First family through the comparison**: the 194 keytext forms as step streams, best z **2.60** against an expected maximum of
+  **3.25** for 194 draws of nothing, none over 3.
+
+What this changes: `P14-CHAIN` drops from 1.5 h to 1 h and its probe is `done` — the instrument exists, its power is exact, and what
+remains is pointing the other family lists at the step stream. What it does not change: the periodic-key exclusion stands (`K-COR-69`,
+`K-INST-367`), because a repeating step is exactly the affine relation those screens already counted.
+
 ## 7. Audit of the audit
 
 

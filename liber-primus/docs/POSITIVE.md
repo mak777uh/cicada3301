@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 652 claims, 555 experiments.
+Records: 653 claims, 556 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1043,6 +1043,21 @@ change is the object a screen must search.
 
 - reproduces: `analysis/lane_842_step_model.py`, `analysis/lane_842_step_model.json`
 - boundary: Why this is a finding and not a footnote. Two models can describe the same corpus from opposite ends - c_i = c_(i-1) + s_i with a rare zero step, and c_i = p_i + k_i with a suppressed repeat - and both reproduce a flat step, uniform marginals and a 0.66 per cent doublet rate, so no statistic on the corpus chooses between them; the choice is made by what a search can see. Our drift screen looks for a symbol keystream, and under the chain reading the keystream is a sequence of steps, which that screen cannot represent: c_i - c_(i-1) is uniform whether or not a step keystream is right, so a correct chain key would die in our screen exactly like a wrong one. That is the gap this row records, and the fix is a differential screen whose power is measured on plants before it is pointed at anything. What is not in doubt: the corpus's statistics, which both readings have to reproduce, and which are one parameter and one lag of departure from an i.i.d. uniform stream (K-STAT-51). related: K-INST-335, K-STAT-51, K-OPEN-18.
+
+**K-STAT-53** · `established`
+
+A step keystream needs no decoder, only a comparison: the steps are observable, so the chain
+reading is searchable exactly. Two of its cases are now measured. A periodic step keystream
+leaves an affine relation of slope 1 at the period, which the symbol lag sweep already counts -
+plants at periods 37 and 211 score z 593.3 and 589.3 on the step screen and 601.5 and 597.4 on
+the symbol screen, so that case was never a gap. An aperiodic step keystream leaves nothing in
+the symbol stream, and there the comparison reads a keytext-built chain plant at 1.0000 while
+both symbol instruments stay flat (z 4.60 and 4.16 over 4 000 lags, inside shuffled-corpus nulls
+of 9.16, 5.29, 5.29). On the corpus the step autocorrelation is flat: max z 2.50 at lag 20 over
+periods 1..4000, no lag over 4.2.
+
+- reproduces: `analysis/lane_843_diff_screen.py`, `analysis/lane_843_diff_screen.json`
+- boundary: This narrows K-STAT-52 rather than confirming it: the sentence that a chain keystream is invisible to our screens holds only for the aperiodic case, and the periodic case was already covered, which is why the residual screen for periodic keys (K-COR-69, K-INST-367) still stands as a real exclusion of chain keys with a repeating step. What is new is a screen with exact power and one family result through it: the 194 keytext forms as step streams, best z 2.60 against an expected maximum of 3.25 for 194 draws of nothing, none over 3. The remaining families (printed integers, arithmetic streams, seeded generators, the clock window) can be pointed at the step stream at the same cost per candidate, and each one carries this comparison's measured power rather than an assumption. related: K-STAT-52, K-COR-69, K-STAT-51, K-INST-390.
 
 ## 2. The doublet deficit and what repairs it
 
