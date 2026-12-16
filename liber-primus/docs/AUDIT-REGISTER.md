@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**83 claims from 6 audits.** confirmed 55, partly 4, refuted 2, executed 2, accepted 2. By state: 69 closed, 14 open.
+**91 claims from 7 audits.** confirmed 56, partly 4, refuted 2, executed 2, accepted 2, open 2. By state: 75 closed, 16 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -122,6 +122,19 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A7-13 | the affine pi-composition is exhausted with power: 812 pi x 5 numeric streams x offsets 0-9 x 55 pages, best -7.461 at the noise floor; full pi (29!) open, needing a difference-chain MCMC | **accepted as external; not tested in this tree** | no lane here composes a permutation with the alphabet. The affine *map* family is covered (the 812 affine transformations, K-STAT-77's neighbour), but pi-composition is a different object | priced as P28; the register does not claim the space is closed |
 | A7-14 | cross-lab check of the within-word echoes: lag 1 at -17 sigma (known suppression), lags 2-4 explained by a keyskip control, lag 5 confirmed as residual at z +3.07, lag 6 not confirmed | **half confirmed, and the half that changes a claim of ours is the null** | lane_880 and K-STAT-85: lag 5 survives our own keyskip null at z +2.06 as well as a shuffle at +2.09, so the audit's mechanistic null is the right one and our earlier blame was misplaced; but the family maximum over twelve lags is reached by a null in 27-34 per cent of draws, so it is a candidate, not a law | K-STAT-85 supersedes K-STAT-44 |
 | A7-15 | the network review: LP unresolved at 75 per cent of the book, four parallel AI laboratories converging on the OTP class, CryptanalysisBench and in-context-learning papers showing LLMs do not break polyalphabetic or algorithmic ciphers | **accepted as external context; no measurement of ours is implied** | nothing here is a result of this tree; the useful consequence is that the agentic plant -> corpus -> null discipline is the stronger method, which is what this tree already does | no action |
+
+## A8
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A8-01 | XOR as a combine rule (c = p XOR k) is the one rule the tree never tried, and it is alive because a non-additive combine leaves the corpus statistics unchanged | **confirmed as a hole, and now closed** | K-INST-404 and lane_881: the XOR drift DP recovers a planted key with a margin of 1.73 nats, so the instrument has power; 664 gematria-seeded keys read nothing under it | recorded; no family left open on this axis |
+| A8-02 | gematria sums of the solved pages' phrases as integer seeds for MT/Python/SHA/RC4 | **measured, negative with power** | K-STAT-86: best -4.426 additive and -4.333 XOR against null maxima -4.446 and -4.493, plant margin 1.7 nats | the numbers as *period* or as a running key are a different object and stay open in P29 |
+| A8-03 | primes mod 29 are confined to 28 values, therefore the ciphertext IoC must rise to 1.036 and the family is excluded by flat IoC | ****right conclusion, invalid reasoning**** | a key confined to 28 of 29 values is still nearly uniform, and a non-uniform plaintext convolved with a nearly uniform key is still nearly uniform - the ciphertext IoC would not move. The family is dead for other reasons: K-COR-35 (no page decodes under the prime stream) and K-STAT-83 (496 combinations inside their own null) | recorded as a wrong argument attached to a right answer, so it is not reused to kill a live family |
+| A8-04 | totient chains collapse to a constant (3301 -> 3300 -> 800 -> ... -> 1), so they cannot repair repeats | **sound, and already covered** | a constant run cannot produce the observed doublet structure; K-COR-35 and the fire budget close it | no action |
+| A8-05 | short periodic keys (DIVINITY at 8, FIRFUMFERENFE at 13, a gematria table at 29) are dead | **confirmed** | K-STAT-53 as corrected by K-STAT-77: periods 1-4 exhausted by enumeration (732 540 keys, 0 survivors) and the lag sweep covers 2..6000 on the concatenated stream | no action |
+| A8-06 | a period of 359 was never covered by the lag statistics | ****wrong**** | K-STAT-77 swept the concatenated stream at lags 2..6000 including 359 against a null of the maximum (3.95 +- 0.29 for the step statistic) | recorded as a stale claim about our coverage, not as a new lane |
+| A8-07 | word gematria of the solved plaintext as a running key for the unsolved pages ('do not edit their numbers') | **open, and not measured here** | K-STAT-76 excludes a natural-language running key by the monogram marginal, but a word-sum stream is *not* natural language: its marginal is nearly uniform, which is exactly the class that test does not reach | priced as P29 |
+| A8-08 | 'shed your circumference' as a border-strip reading, and the instar/spiral order as a reading order | **open** | lane_857 scanned windows for clear text and relabelled English at 45 and 120 runes with power, but not for a border strip or a spiral traversal | left open in P29's neighbour; no claim either way |
 
 ## What the register is for
 

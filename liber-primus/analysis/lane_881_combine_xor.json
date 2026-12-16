@@ -1,0 +1,64 @@
+{
+ "n": 12956,
+ "L": 192,
+ "cap": 1,
+ "drift": 6,
+ "draws": 150,
+ "seeds": {
+  "count": 166,
+  "examples": [
+   [
+    "sacred:3301",
+    3301
+   ],
+   [
+    "sacred:1033",
+    1033
+   ],
+   [
+    "sacred:29",
+    29
+   ],
+   [
+    "sacred:23",
+    23
+   ],
+   [
+    "sacred:137",
+    137
+   ],
+   [
+    "sacred:418",
+    418
+   ]
+  ]
+ },
+ "plant": {
+  "additive": {
+   "true_key_score": -2.889,
+   "null_max": -4.555,
+   "margin": 1.667
+  },
+  "xor": {
+   "true_key_score": -2.883,
+   "null_max": -4.609,
+   "margin": 1.726
+  }
+ },
+ "screens": {
+  "additive": {
+   "best": -4.426,
+   "key": "gem:PR30:dig:EXPERIENCEYOURDEATH/mt",
+   "null_mean": -4.848,
+   "null_max": -4.446,
+   "flagged": false
+  },
+  "xor": {
+   "best": -4.333,
+   "key": "gem:PR30:let:IAMACONSCIOUSNESSINHAB/mtf",
+   "null_mean": -Infinity,
+   "null_max": -4.493,
+   "flagged": false
+  }
+ }
+}

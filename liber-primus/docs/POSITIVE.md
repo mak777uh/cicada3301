@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 712 claims, 579 experiments.
+Records: 714 claims, 580 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1362,6 +1362,15 @@ to a third of draws
 
 - reproduces: `analysis/lane_880_lag5_echo.py`, `analysis/lane_880_lag5_echo.json`
 - boundary: The correction of `K-STAT-44`, and it corrects in both directions at once. **The audit's null is not the fault.** It said 111 observed against 84.3 +- 8.7 from a keyskip simulation with matched word lengths and p_keep, z +3.07; `K-STAT-44` had said the excess was an artefact of the other lab's null and gave z +1.63 against a global shuffle. Run side by side on the pin with one word definition (3 316 words, 12 956 runes in them), lag 5 reads **72 of 1645 pairs, 4.38 %**, against the shuffle's 56.2 +- 7.6 (z +2.09, p 0.025) and against the keyskip null's 56.5 +- 7.5 (z +2.06, p 0.028). The two nulls agree, so the excess does not depend on which one is used - the audit was right to insist on the mechanistic null. **What decides it is the multiplicity they flagged and did not measure.** The statistic is the maximum over lags 2..12, and a null draw reaches the observed maximum (z 2.09) in **0.268 of shuffles and 0.338 of keyskip draws**. So the per-lag anomaly is real, the family is not: this is a candidate, not the third law of the corpus, and the honest statement is that a within-word structure of some kind at short lags remains unexplained but undemonstrated. Lag 4 sits just below lag 5 (110 of 2677 pairs, z +1.69 shuffle, +1.79 keyskip), which is what a scan over twelve correlated lags is supposed to produce.
+
+**K-STAT-86** · `bounded`
+
+The gematria-sum seed family reads nothing under either combine: 664 keys from 166 numbers -
+sacred and summed - land inside their own nulls, and this is the first powered negative on a
+non-additive combine in this tree
+
+- reproduces: `analysis/lane_881_combine_xor.py`, `analysis/lane_881_combine_xor.json`
+- boundary: The paste's live route is 'meaning to number to generator': the gematria sum of a solved page's phrase becomes an integer seed for a uniform generator. Measured here with both prime tables and both parsings (which do change the sums), 35 phrases and the sacred list, four generators, under the additive combine and under XOR. **Additive:** best -4.426 (gem:PR30:dig:EXPERIENCEYOURDEATH/mt) against a null maximum of -4.446 over 150 random keys. **XOR:** best -4.333 (gem:PR30:let:IAMACONSCIOUSNESSINHAB/mtf) against -4.493. Neither is above its null by the plant margin of 1.7 nats, so the family is a powered negative and not a shrug. What it does not cover, and this is the paste's better half: the same numbers used as a *period* or as a running key rather than as a seed, which is a different object and is priced as P29.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5321,8 +5330,17 @@ Every additive negative in this tree is conditional on the encoder writing c = p
 pi(p + k): a permutation of the output alphabet leaves IoC, the doublet deficit, T7 and every
 lag statistic exactly unchanged
 
-- reproduces: `analysis/lean_loop.py`, `analysis/audit-register.jsonl`
+- reproduces: `analysis/lane_794_lean_loop.py`, `analysis/audit-register.jsonl`
 - boundary: The audit's §7.1 draws this from the Lean invariant L1 and it is right, which re-prices rather than refutes the tree's negatives. The argument is short and total: equality of two runes is preserved by any bijection, so the doublet count, its gaps, the IoC and every lag-p pair count are functions of the *equality pattern*, and π moves no equality. Consequently (a) no statistic of this corpus can see π, so the OTP-class verdict holds for π-composed encipherments exactly as for plain ones; (b) every additive decode - totient, MT, V-DELETE, the 200 key texts, all of it - returns noise at π != id even with the right key; (c) nothing in either ledger tests π, so 'the additive families are excluded' silently means 'excluded at π = id'. What this does *not* mean: that π is likely. A 29! space is hostile to a hand- built cipher, and the affine subfamily is already dead by the audit's own sweep. What it does mean is that the conditional belongs in every statement of an additive negative, and it is now in this one.
+
+**K-INST-404** · `established`
+
+A non-additive combine is instrumentable: under c = p XOR k with rejection the decoder's
+constraint is a disjunction - a skipped draw either left 0..28 or repeated the previous print -
+and it still gives a planted key a margin of 1.73 nats
+
+- reproduces: `analysis/lane_881_combine_xor.py`, `analysis/lane_881_combine_xor.json`
+- boundary: The one structural hole the eighth paste names, and it was real: every decoder in this tree assumes c = p + k, so a combine that leaves the ciphertext uniform and the doublet structure intact would have been invisible to all of them. The instrument is a drift DP in which the key advances by 0, 1 or 2 per position and every skipped draw must satisfy `(p XOR k) >= 29 or (p XOR k) == c[i-1]` - the two reasons to redraw are exhaustive, which is what makes the model testable rather than merely posed. Plant: the true key scores **-2.883** against a null maximum of **-4.609**, margin **+1.726 nats**, essentially the additive instrument's +1.667. So the combine is now screened like the others, and what it leaves open is stated: a combine that changes the equality structure itself is still invisible, and XOR was the only natural one that does not.
 
 **K-STAT-68** · `established`
 

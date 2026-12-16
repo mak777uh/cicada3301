@@ -41,6 +41,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | `P23-PAYLOAD-BYTES` | UNASSIGNED | 1.00 | 3.0 | probe pending |
 | `P24-SEGMENT-PREREG` | UNASSIGNED | 1.00 | 2.0 | probe pending |
 | `P27-FLAG-LIST-NULL` | UNASSIGNED | 1.00 | 2.0 | probe pending |
+| `P29-WORD-SUM-RUNNINGKEY` | UNASSIGNED | 1.00 | 3.0 | probe pending |
 | `P22-JAVA-LCG-SELFREF` | UNASSIGNED | 0.67 | 3.0 | probe pending |
 | `P25-CHEAP-GENERATOR-RESIDUE` | UNASSIGNED | 0.67 | 3.0 | probe pending |
 | `P19-ALPHABET-RE-READ` | UNASSIGNED | 0.60 | 5.0 | probe pending |
@@ -55,5 +56,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 430 established, 153 bounded, 52 open, 71 superseded.
+Ledger at this reading: 431 established, 154 bounded, 52 open, 71 superseded.
 

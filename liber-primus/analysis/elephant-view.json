@@ -41,12 +41,12 @@
   "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1291,
-  "claims": 712,
+  "records": 1294,
+  "claims": 714,
   "by_epistemic": {
-   "established": 430,
+   "established": 431,
    "superseded": 71,
-   "bounded": 153,
+   "bounded": 154,
    "unverified": 6,
    "open": 52
   },
@@ -212,7 +212,7 @@
    "K-STR-08"
   ],
   "claims_resting_on_the_doublet_statistic": {
-   "count": 117,
+   "count": 118,
    "ids": [
     "K-AUD-01",
     "K-AUD-04",
@@ -258,7 +258,7 @@
   }
  },
  "rows": {
-  "count": 93,
+  "count": 94,
   "by_argument": {
    "statistic": 29,
    "theorem": 9,
@@ -266,7 +266,7 @@
    "coverage": 8,
    "data": 9,
    "theorem (forced repeats)": 1,
-   "statistics": 13,
+   "statistics": 14,
    "external": 1
   }
  },
@@ -308,6 +308,6 @@
     "hours_basis": "measured: the core builds in seconds and the loop regenerates docs/LEAN-LOOP.md in under a second"
    }
   ],
-  "items": 24
+  "items": 25
  }
 }
