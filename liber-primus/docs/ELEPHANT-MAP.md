@@ -125,6 +125,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E112 | the 27x27 claim's own C++ decoder, run at fixed depth on its matrix (this corpus's first 729 runes) and on a permutation of the same corpus written in the same label vocabulary, comparing the count of word-covered readings and their frequency scores | depth 1: 5 readings both, best -1.463 real vs -4.559 null. depth 3: 5 readings both, best -14.463 real (3 blocks, 15 runes) vs -12.428 null (2 blocks, 6 runes) | a permutation of the same 12 956 runes, first 729 cells, same labels - identical unigram statistics and no structure, indistinguishable to the decoder | statistics | the 27x27 route method as evidence about the ciphertext, in either direction; the reading of the claim's 39 illustrations as a decryption |
 | E113 | power of eight doublet-site statistics over thirty-nine misspecification cells of the C5b generator, each against two hundred shared chance streams, with the Neyman-Pearson ceiling given the true boundaries and rates as the decidability bar | ceiling >= 0.95 in all 39 cells (mean 0.997). best statistic disp16: mean power 0.570, min 0.108 over 33 usable cells. disp16 0.93 at step/4/2.5 and 0.25 at step/64/1.8 where the ceiling is 1.00. same cell alternating 0.55 vs i.i.d. rates 0.38. six shapes unsamplable into the T7 band (2-16 of 40 streams). LP2: disp16 1.336 (p 0.72), zmax 0.921 (p 0.87) | two hundred constant-rate streams from the challenge's own law, rejection-sampled into the same T7 band and 62-110 doublet sites, shared across cells | statistics | the block-dispersion family, and fixed-cut change-point scans, as instruments for session structure at an unknown scale; the plug-in plant control as an upper bound on what a statistic could achieve; the T7 band as a shape-neutral way to build a mechanism class |
 | E114 | the maximum over lags 2..64 of the z-score of the rune-equality count x[i] == x[i+k], against 400 draws of the M1 law | worst lag 11 at z -2.89 (2.982 % against 3.451 %); maximum |z| 2.89, p 0.214; lag 5 at z +0.42 | 400 draws of the admitted law at the same length, the same statistics, with the same family maximum taken | statistics | a rune-level echo at any single lag in 2..64 as a fact about the book; the lag-5 echo as anything but a within-word artefact of a circular null (with K-STAT-32) |
+| E115 | the page-56 AN-END digest against every reading of every object in the iBotPeaches onion mirror (27 objects, 29 039 164 bytes, 88 readings) under SHA-512, SHA3-512 and BLAKE2b-512, plus 114 digests over onion address strings | no match anywhere: 264 content digests and 114 address digests | not applicable - this is an exact search of a finite corpus, not a statistic | exhaustion | the public onion archive, under any of the three named algorithms and any of its decoded readings, as the preimage of the AN-END digest; the value as a commitment to any of the 19 v2 addresses the tree mentions |
 
 ## The surviving families, and which rows bear on each
 
@@ -253,6 +254,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E112** (statistics): run the same null comparison on any future claim of this shape before reading its plaintext
 - **E113** (statistics): posted on #30 as https://github.com/Dukotah/cicada3301/issues/30#issuecomment-7783628873; their reading decides whether the scan over the number of sessions is worth building, and C18 is where the LP2 direction belongs
 - **E114** (statistics): any future echo claim gets the family maximum, not the single lag, or it is not a measurement
+- **E115** (exhaustion): a hit would have to come from a capture outside this mirror; do not rehash the mirror
 
 ## Rows that are about the instruments, not the cipher
 
@@ -262,5 +264,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 113 observations, 138 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 114 observations, 139 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

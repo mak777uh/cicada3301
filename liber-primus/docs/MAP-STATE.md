@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **738** — bounded 158, established 449, open 52, superseded 73, unverified 6
+claims: **739** — bounded 158, established 450, open 52, superseded 73, unverified 6
 
-experiments: **601**
+experiments: **602**
 
 ## Frontier
 
@@ -2716,6 +2716,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-EXT-42** [established]: the C5b misspecification grid is posted on issue #30 with its full table, its ceiling, and the negative verdict on our own statistic (best mean power 0.570, minimum 0.108, against a ceiling of 0.997)
   * **What was sent.** The grid the maintainer asked for on #30, as a comment at https://github.com/Dukotah/cicada3301/issues/30#issuecomment-7783628873: 39 cells, eight statistics, the Neyman-Pearson ceiling as the decidability bar, and the three structural findings the numbers carry - scale has to match the session count (0.93 at four sessions, 0.25 at sixty-four where the ceiling is 1.00), the free scan fails symmetrically (0.25 at 64/1.8, 0.72 at 64/2.5), and the benchmark's alternating prior is the optimistic end of the family (0.55 alternating against 0.38 with i.i.d. rates in the same cell…
   * evidence: `analysis/c5b_misspec_grid.py`*, `analysis/c5b_misspec_grid.json`*, `analysis/c5b_misspec_grid.txt`*
+* **K-EXT-43** [established]: the AN-END page-56 digest is not the preimage of anything in the public onion archive, in any of its readings and under any of the three 512-bit algorithms the community has named: 27 objects, 29039164 bytes, 88 readings and 114 address digests, no match
+  * **What was asked.** The user's question - has the lost onion document ever been searched for - has a short answer and a long one. The short one: yes, and the route is closed by construction, not by fatigue. `analysis/anend_hunt/FINDINGS.md` reconstructs the 2014 chain (each onion's solved content yields the next address: book code -> auqgnxjtvdbll3pv -> RSA -> cu343l33nqaekrnw -> column transposition -> fv7lyucmeozzd5j4 -> avowyfgl5lkzfj3n -> q4utgdi2n4m4uim5 -> ut3qtzbrvs7dtvzp -> ky2khlqdf7qdznac), and by that grammar the AN-END address is produced by solving the pages in between - LP2 page…
+  * evidence: `analysis/lane_898_onion_sha512.py`*, `analysis/lane_898_onion_sha512.json`*, `analysis/anend_hunt/FINDINGS.md`*, `analysis/armada_osint/onions_ibotpeaches/MANIFEST.md`*
 
 ### audit flags
 
@@ -5318,6 +5321,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: observed equality counts x[i] == x[i+k] for k = 2..64 on the pinned corpus, against 400 draws of the M1 law (independent increments, zero at 86/12955, else uniform on the 28 non-zero values), with a z per lag and the maximum |z| compared to the distribution of the same maximum under the law
   * result: The profile is flat. The worst lag is 11 at z -2.89 (2.982 % observed against 3.451 % expected), and the admitted law reaches |z| >= 2.89 in 85 of 400 draws, p 0.214. Lag 5 - the one every echo claim is about - sits at z +0.42 (455 against 445.7). No lag in the family carries an excess the law does not produce.
   * artifacts: `analysis/lane_897_eq_profile.py`, `analysis/lane_897_eq_profile.json`, `analysis/c18_lag5/s01_lag5_eq.py`
+* **EXP-819-ANEND-ARCHIVE-SCAN** [pass] Is the page-56 AN-END digest the hash of anything the public onion archive holds, once each capture is read as what it actually is rather than as a file?
+  * method: every object of the iBotPeaches/cicada_3301 onion mirror fetched and hashed in each of its honest readings - raw bytes, hex-decoded, hex found as the longest run in a body with a header, hex reassembled from line-wrapped dumps, and the gunzip of any of those - under SHA-512, SHA3-512 and BLAKE2b-512, plus six string forms of each of the onion addresses the tree mentions
+  * result: No match. 27 objects, 29039164 bytes, 88 readings x 3 algorithms, and 114 address digests: nothing equals the page-56 value. That extends the standing verdict from raw bytes to the decoded content of the archive - the 8.6 MB JPEG hex, the 13.5 MB PGP-signed MP3 hex and the 5 MB gzip's 3 MB inner JPEG included - and it rules out the SHA-512-only assumption the community search carried.
+  * artifacts: `analysis/lane_898_onion_sha512.py`, `analysis/lane_898_onion_sha512.json`, `analysis/anend_hunt/FINDINGS.md`, `analysis/armada_osint/onions_ibotpeaches/MANIFEST.md`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
