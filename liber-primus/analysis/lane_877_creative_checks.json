@@ -1,0 +1,49 @@
+{
+ "n": 12956,
+ "acrostic": {
+  "word_initial": {
+   "n": 3367,
+   "ioc29": 1.0028
+  },
+  "line_initial": {
+   "n": 604,
+   "ioc29": 1.0889
+  },
+  "page_initial": {
+   "n": 0,
+   "ioc29": null
+  }
+ },
+ "skip": {
+  "max_ioc29": 1.078,
+  "at_step": 64,
+  "null_max_mean": 1.066,
+  "null_max_p95": 1.113,
+  "p_upper": 0.255
+ },
+ "positions": {
+  "prime": 1.003,
+  "fibonacci": 1.064,
+  "square": 1.008,
+  "whole": 0.9999
+ },
+ "doublets_as_message": {
+  "count": 86,
+  "gaps_mod29_ioc29": 1.016,
+  "gaps_mod26_ioc29": 1.271,
+  "runes_after_ioc29": 0.976,
+  "positions_mod29_ioc29": 1.055
+ },
+ "key_reuse": {
+  "max_ioc29": 1.292,
+  "at": [
+   30,
+   55,
+   -1
+  ],
+  "null_max_mean": 1.373,
+  "null_max_max": 1.582,
+  "p_upper": 0.9,
+  "pairs_tested": 2970
+ }
+}

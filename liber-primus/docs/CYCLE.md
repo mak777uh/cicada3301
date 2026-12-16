@@ -35,6 +35,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | `P14-CHAIN` | UNASSIGNED | 3.00 | 1.0 | priced |
 | `P15-OLP` | UNASSIGNED | 2.00 | 0.5 | probe pending |
 | `P20-LOWER-TAIL-GATE` | UNASSIGNED | 2.00 | 1.5 | probe pending |
+| `P26-SOURCE-PDF-OSINT` | UNASSIGNED | 1.50 | 2.0 | probe pending |
 | `P21-FRONTDOOR-STALENESS` | UNASSIGNED | 1.33 | 1.5 | probe pending |
 | `P18-AUTOKEY-BEAM` | UNASSIGNED | 1.00 | 3.0 | probe pending |
 | `P23-PAYLOAD-BYTES` | UNASSIGNED | 1.00 | 3.0 | probe pending |
@@ -52,5 +53,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 428 established, 151 bounded, 52 open, 70 superseded.
+Ledger at this reading: 429 established, 151 bounded, 52 open, 70 superseded.
 

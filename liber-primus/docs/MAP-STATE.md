@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **707** — bounded 151, established 428, open 52, superseded 70, unverified 6
+claims: **708** — bounded 151, established 429, open 52, superseded 70, unverified 6
 
 experiments: **577**
 
@@ -13,10 +13,25 @@ experiments: **577**
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 13 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-312 — docs/PLAN-BY-IMPACT.md (changed)
+* K-INST-312 — docs/SCRIPTS.md (changed)
+* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-313 — docs/PLAN-BY-IMPACT.md (changed)
+* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — docs/PLAN-BY-IMPACT.md (changed)
+* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-396 — analysis/audit-register.jsonl (changed)
+* K-EXT-25 — analysis/audit-register.jsonl (changed)
+* K-EXT-26 — analysis/audit-register.jsonl (changed)
+* K-EXT-27 — analysis/audit-register.jsonl (changed)
+* K-EXT-28 — analysis/audit-register.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1119,6 +1134,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-83** [bounded]: The totient/primes/phi/gaps family is closed on the unsolved block at every offset 0-120, both signs and atbash, with the best of 496 combinations inside its own best-of-grid null
   * `K-COR-35` tested the AN END generator's own variants only to d = 0..3; the audit reports a wider sweep and this lane earns the width. Four fields - the totients of the primes, the primes themselves, the prime gaps, and the cumulative totient - through c - k and c + k, plain and atbash, at offsets 0, 4, ..., 120 as one continuous stream through the block: 496 combinations. Best corpus -4.7613 (gaps, sign +, offset 88), and 40 random keystreams through the identical grid reach -4.823 on average with a **maximum of -4.7113**, i.e. the null's best is better than the corpus's best, p 0.10. The re…
   * evidence: `analysis/lane_876_anend_convention.py`*, `analysis/lane_876_anend_convention.json`*, `analysis/lane_859_repaired_read.py`*
+* **K-STAT-84** [established]: The seventh audit's creative channels reproduce here, and the strongest of them runs below its own null: page-pair key reuse reads IoC 1.292 against a null maximum whose mean is already 1.373
+  * Recounted on the pin rather than read. **Acrostics:** word openings 3367 at IoC 29 = 1.0028, line openings 604 at 1.0889 - the audit's 1.003 and 1.090 to three decimals; the page-opening column is not measurable this way because the transcription's `%` marks precede the page rather than follow it, which is a small gap in this lane and not a result. **Skip-reading** every k-th rune for k = 2..64: the maximum is 1.078 at step 64, against a max-null of 1.066 over 200 filtered-iid draws whose 95th percentile is 1.113, p 0.255. **Special positions:** primes 1.003, squares 1.008, Fibonacci 1.064 (t…
+  * evidence: `analysis/lane_877_creative_checks.py`*, `analysis/lane_877_creative_checks.json`*
 
 ### 2. The doublet deficit and what repairs it
 

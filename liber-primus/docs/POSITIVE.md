@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 707 claims, 577 experiments.
+Records: 708 claims, 577 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1359,6 +1359,14 @@ signs and atbash, with the best of 496 combinations inside its own best-of-grid 
 
 - reproduces: `analysis/lane_876_anend_convention.py`, `analysis/lane_876_anend_convention.json`, `analysis/lane_859_repaired_read.py`
 - boundary: `K-COR-35` tested the AN END generator's own variants only to d = 0..3; the audit reports a wider sweep and this lane earns the width. Four fields - the totients of the primes, the primes themselves, the prime gaps, and the cumulative totient - through c - k and c + k, plain and atbash, at offsets 0, 4, ..., 120 as one continuous stream through the block: 496 combinations. Best corpus -4.7613 (gaps, sign +, offset 88), and 40 random keystreams through the identical grid reach -4.823 on average with a **maximum of -4.7113**, i.e. the null's best is better than the corpus's best, p 0.10. The read ceiling is -2.8912, the planted true key scored on the solved plaintext, so the gap to anything readable is 1.9 nats per rune. The family is therefore closed at this width, and the numbers are on the record so the next reader does not re-derive the grid.
+
+**K-STAT-84** · `established`
+
+The seventh audit's creative channels reproduce here, and the strongest of them runs below its
+own null: page-pair key reuse reads IoC 1.292 against a null maximum whose mean is already 1.373
+
+- reproduces: `analysis/lane_877_creative_checks.py`, `analysis/lane_877_creative_checks.json`
+- boundary: Recounted on the pin rather than read. **Acrostics:** word openings 3367 at IoC 29 = 1.0028, line openings 604 at 1.0889 - the audit's 1.003 and 1.090 to three decimals; the page- opening column is not measurable this way because the transcription's `%` marks precede the page rather than follow it, which is a small gap in this lane and not a result. **Skip- reading** every k-th rune for k = 2..64: the maximum is 1.078 at step 64, against a max-null of 1.066 over 200 filtered-iid draws whose 95th percentile is 1.113, p 0.255. **Special positions:** primes 1.003, squares 1.008, Fibonacci 1.064 (the last differs from the audit's 0.916 because the two index sets differ in where they start, which is worth stating rather than averaging). **The 86 doublet positions as a message:** gaps mod 29 1.016, mod 26 1.271, the runes after them 0.976, the positions mod 29 1.055 - noise in all four readings, which matches `K-STAT-62`'s finding that the positions carry no stationary structure while their spacing does. **Page-pair key reuse:** the maximum over 2970 pairs and two signs is 1.292 at pages [30, 55, -1], exactly the audit's figure, and the null's *mean* is already 1.373 with a maximum of 1.582, p 0.9 - so the corpus sits below what shuffled pages produce, which is the strongest form this negative can take.
 
 ## 2. The doublet deficit and what repairs it
 
