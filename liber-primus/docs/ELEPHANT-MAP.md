@@ -135,6 +135,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E122 | recovery of a number-list plant and of a prose plant by two bigram models carried by the same residue DP, and the same delta on the real corpus | numeric plant 0.9815 / prose arm 0.3865 (mismatched 0.0686 / 0.0602), true key 1 of 41 and 32 of 41; real corpus delta max -0.0164 against plant bar +0.0246 | random period-40 streams, each key its own control, with the plants' decoy distributions as the bar | statistics | a unigram prose model as sufficient for a register screen; the period-40 family as a number list or as bigram-readable prose |
 | E123 | numeric-versus-prose bigram delta of LP2 under 102 period-40 streams built from the puzzle's own integers, read against the plant bar and against the family's own size | max +0.0312 (seed 845145127, sha), z +2.24 in-family, expected family max +0.0558 -> noise; prose arm reads -2.3729 per rune and carries no negative | a family of the same size drawn at random, expressed as the expected maximum (mu + 2.53 sd) of the observed spread | statistics | the sacred-integer period-40 family as a number-list key for LP2; reading a family maximum against the smallest entry in a table |
 | E124 | recovery and true-key rank of the prose trigram on its own plant, and the trigram score of LP2 over the sacred-integer key family read against a family-size bar | plant 0.960, true key 1 of 1, z +37.77; numeric plant 0.072; corpus max -2.6130 against bar -2.5936 (plant true key -2.0145) | random period-40 streams for the plant bar, and the family's own expected maximum for the corpus, both fixed in advance | statistics | the sacred-integer family as a prose key for LP2's first 2 000 runes; the complaint that a prose negative could not be published for want of decoder power |
+| E125 | numeric and prose bigram scores of LP2's first 1500 runes under all sixteen arithmetic keystreams, both signs, with plant-measured decoder power under the same stream shapes | plants 0.988 / 0.989 (numeric), 0.976 / 0.974 (prose); corpus delta max +0.2916 against bar +0.3768; prose max -4.2018 against the plant's -2.6604, i.e. 1.54 nats/rune short | the family's own expected maximum, and random streams through the same decoder for the plant bar | statistics | the sixteen arithmetic keystreams as a number-list key; the sixteen arithmetic keystreams as a prose key, now with the decoder power to say so |
 
 ## The surviving families, and which rows bear on each
 
@@ -273,6 +274,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E122** (statistics): trigram emission for the prose arm, then point the screen at a priced generator family
 - **E123** (statistics): point the screen at a priced generator family, with the family-size null computed in advance
 - **E124** (statistics): run the two-register screen on a priced generator family at full length
+- **E125** (statistics): take the same two-register screen to the PHP and glibc families, where the old exclusion has the same defect
 
 ## Rows that are about the instruments, not the cipher
 
@@ -282,5 +284,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 123 observations, 150 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 124 observations, 151 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

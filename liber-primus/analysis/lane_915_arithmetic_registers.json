@@ -1,0 +1,273 @@
+{
+ "prefix": 1500,
+ "drift_window": 64,
+ "burn": 2,
+ "n_keys": 32,
+ "plants": {
+  "numeric_random_stream": {
+   "recovery": 0.988,
+   "score": -2.184772932749199
+  },
+  "numeric_arithmetic_stream": {
+   "generator": "n^2",
+   "recovery": 0.9886666666666667,
+   "score": -2.184116540264527
+  },
+  "prose_random_stream": {
+   "recovery": 0.976,
+   "score": -2.658783724581498
+  },
+  "prose_arithmetic_stream": {
+   "generator": "n^2",
+   "recovery": 0.974,
+   "score": -2.660391011319359
+  }
+ },
+ "delta_max": 0.2916021171926908,
+ "delta_mean": 0.17301129534000276,
+ "delta_sd": 0.08054224263432413,
+ "expected_family_max": 0.3767831692048428,
+ "best_delta": {
+  "generator": "prime",
+  "sign": 1,
+  "numeric": -3.9907343977764103,
+  "prose": -4.282336514969101,
+  "delta": 0.2916021171926908
+ },
+ "best_prose": {
+  "generator": "sigma(n)",
+  "sign": -1,
+  "numeric": -4.036516851972889,
+  "prose": -4.201840498359097,
+  "delta": 0.16532364638620756
+ },
+ "prose_max": -4.201840498359097,
+ "prose_mean": -4.26907880444183,
+ "rows": [
+  {
+   "generator": "n",
+   "sign": 1,
+   "numeric": -4.2859419269005485,
+   "prose": -4.206161620681025,
+   "delta": -0.07978030621952392
+  },
+  {
+   "generator": "n",
+   "sign": -1,
+   "numeric": -4.2954244673034,
+   "prose": -4.219509602298542,
+   "delta": -0.075914865004858
+  },
+  {
+   "generator": "n^2",
+   "sign": 1,
+   "numeric": -4.052603117120648,
+   "prose": -4.258314441131238,
+   "delta": 0.2057113240105899
+  },
+  {
+   "generator": "n^2",
+   "sign": -1,
+   "numeric": -4.021148938491793,
+   "prose": -4.2500858539899,
+   "delta": 0.22893691549810669
+  },
+  {
+   "generator": "n^3",
+   "sign": 1,
+   "numeric": -4.000953165792903,
+   "prose": -4.24578960352822,
+   "delta": 0.24483643773531671
+  },
+  {
+   "generator": "n^3",
+   "sign": -1,
+   "numeric": -4.0120242398689365,
+   "prose": -4.222463899676079,
+   "delta": 0.2104396598071423
+  },
+  {
+   "generator": "index*prime",
+   "sign": 1,
+   "numeric": -4.010913793219295,
+   "prose": -4.205654430865292,
+   "delta": 0.1947406376459968
+  },
+  {
+   "generator": "index*prime",
+   "sign": -1,
+   "numeric": -3.9957456807215026,
+   "prose": -4.265893034075454,
+   "delta": 0.2701473533539511
+  },
+  {
+   "generator": "phi(n)",
+   "sign": 1,
+   "numeric": -4.028434872257757,
+   "prose": -4.265213819977276,
+   "delta": 0.23677894771951902
+  },
+  {
+   "generator": "phi(n)",
+   "sign": -1,
+   "numeric": -4.034111926930112,
+   "prose": -4.262520196323427,
+   "delta": 0.2284082693933156
+  },
+  {
+   "generator": "prime",
+   "sign": 1,
+   "numeric": -3.9907343977764103,
+   "prose": -4.282336514969101,
+   "delta": 0.2916021171926908
+  },
+  {
+   "generator": "prime",
+   "sign": -1,
+   "numeric": -4.06736892760076,
+   "prose": -4.213907874197613,
+   "delta": 0.14653894659685296
+  },
+  {
+   "generator": "prime-1",
+   "sign": 1,
+   "numeric": -4.009950391830688,
+   "prose": -4.264569168819293,
+   "delta": 0.2546187769886048
+  },
+  {
+   "generator": "prime-1",
+   "sign": -1,
+   "numeric": -4.0531922974977626,
+   "prose": -4.235907003796867,
+   "delta": 0.18271470629910436
+  },
+  {
+   "generator": "prime+1",
+   "sign": 1,
+   "numeric": -4.049199866562764,
+   "prose": -4.2428712597551685,
+   "delta": 0.19367139319240412
+  },
+  {
+   "generator": "prime+1",
+   "sign": -1,
+   "numeric": -4.053331885632809,
+   "prose": -4.209485764348738,
+   "delta": 0.15615387871592912
+  },
+  {
+   "generator": "sigma(n)",
+   "sign": 1,
+   "numeric": -4.032593355213207,
+   "prose": -4.253002024559388,
+   "delta": 0.22040866934618109
+  },
+  {
+   "generator": "sigma(n)",
+   "sign": -1,
+   "numeric": -4.036516851972889,
+   "prose": -4.201840498359097,
+   "delta": 0.16532364638620756
+  },
+  {
+   "generator": "tau(n)",
+   "sign": 1,
+   "numeric": -4.130995507702149,
+   "prose": -4.232851717058543,
+   "delta": 0.10185620935639417
+  },
+  {
+   "generator": "tau(n)",
+   "sign": -1,
+   "numeric": -4.100435514780361,
+   "prose": -4.208092439149835,
+   "delta": 0.10765692436947472
+  },
+  {
+   "generator": "pi(n)",
+   "sign": 1,
+   "numeric": -4.498550588062821,
+   "prose": -4.650485729910677,
+   "delta": 0.15193514184785606
+  },
+  {
+   "generator": "pi(n)",
+   "sign": -1,
+   "numeric": -4.484088461951858,
+   "prose": -4.560711964172191,
+   "delta": 0.07662350222033343
+  },
+  {
+   "generator": "prime gap",
+   "sign": 1,
+   "numeric": -4.11518721979451,
+   "prose": -4.281796195737435,
+   "delta": 0.1666089759429248
+  },
+  {
+   "generator": "prime gap",
+   "sign": -1,
+   "numeric": -4.076670919435586,
+   "prose": -4.2121840796048,
+   "delta": 0.13551316016921344
+  },
+  {
+   "generator": "triangular",
+   "sign": 1,
+   "numeric": -4.062336719359198,
+   "prose": -4.2976553001078335,
+   "delta": 0.23531858074863532
+  },
+  {
+   "generator": "triangular",
+   "sign": -1,
+   "numeric": -4.037639696776176,
+   "prose": -4.226624960899065,
+   "delta": 0.18898526412288952
+  },
+  {
+   "generator": "prime^2",
+   "sign": 1,
+   "numeric": -4.028056801157025,
+   "prose": -4.236890663404812,
+   "delta": 0.20883386224778722
+  },
+  {
+   "generator": "prime^2",
+   "sign": -1,
+   "numeric": -4.063044031139003,
+   "prose": -4.283733894889066,
+   "delta": 0.22068986375006272
+  },
+  {
+   "generator": "fibonacci",
+   "sign": 1,
+   "numeric": -4.153559044326248,
+   "prose": -4.32306145156137,
+   "delta": 0.16950240723512167
+  },
+  {
+   "generator": "fibonacci",
+   "sign": -1,
+   "numeric": -4.152287417220363,
+   "prose": -4.2925877842706734,
+   "delta": 0.14030036705031002
+  },
+  {
+   "generator": "n!",
+   "sign": 1,
+   "numeric": -4.094584163446683,
+   "prose": -4.2694090479163815,
+   "delta": 0.17482488446969846
+  },
+  {
+   "generator": "n!",
+   "sign": -1,
+   "numeric": -4.046534103412305,
+   "prose": -4.22890990210416,
+   "delta": 0.18237579869185527
+  }
+ ],
+ "note": "Absolute drift 0..W with up to BURN fires per position, bigram emissions. The family-size bar is the expected maximum of a family of this size from its own spread, fixed before the scores are read. Plants use the same stream shape (n^2) so that the question is the decoder, not the family."
+}

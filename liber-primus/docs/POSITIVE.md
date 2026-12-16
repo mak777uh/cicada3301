@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 751 claims, 613 experiments.
+Records: 752 claims, 614 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1098,6 +1098,16 @@ joining them makes the fit worse and the word after a stub is shorter, not longe
 
 - reproduces: `analysis/lane_891_slots_repaired.py`, `analysis/lane_891_slots_repaired.json`
 - boundary: K-INST-407 rejected the community's word-preservation thesis on a KJV reference and is superseded by this. **The reference.** On this alphabet the KJV gives **3.73** runes a word and **2.51 per cent** one-rune words; Wells' prose gives **4.03** and **6.51**, and it is Wells' row the sealed mock book's known-faithful marks sit on (4.18/6.0), so that is the register this book belongs to. Against Wells, LP2's 3316 slots give chi-square **127.9 on 11 df (z +24.9)** - large but seven times smaller than the recorded 977 - and the head-count reverses: **3316** slots where **3212** are expected is an *excess* of three per cent, where the KJV implied a deficit of ten. **The stubs are not fragments.** Joining the 240 line- break single-rune slots to the neighbour across the break makes the fit worse, to z **+35.7** forward and **+37.8** backward, and the diagnostic explains it: the word after such a stub averages **3.80** runes against **3.91** overall - shorter - while only the word before it is slightly longer (**+0.21**). A split word leaves a longer remainder, so these are real single-rune words. **What remains.** LP2 has **9.6 per cent** one-rune slots where Wells' prose has **6.5**, and that residual is a statement about the plaintext (a first- person text, or an encoder that occasionally merged words), not about the transcription. The word-slot screen of lane_890 therefore stands, calibrated on the corpus's own lengths rather than on English's.
+
+**K-INST-418** · `bounded`
+
+The arithmetic keystream family is excluded in both registers, not only in English: with a
+decoder that reads 0.989 of a number list and 0.974 of prose under the same stream shapes, the
+best of 32 generator-sign pairs reaches a prose score -4.2018 against -2.6604 for a true decode
+(1.54 nats per rune short) and a register delta +0.2916 against a family-size bar of +0.3768
+
+- reproduces: `analysis/lane_915_arithmetic_registers.py`, `analysis/lane_915_arithmetic_registers.json`
+- boundary: **Why it needed redoing.** `K-EX-13` and `K-EX-14` kept four of sixteen streams and excluded them on a quadgram score, which is a test of English. A plaintext that is a number list would score as noise under the true key, so the old exclusion covered prose and nothing else. **The instrument, measured first.** An absolute-drift DP reads a numeric plant at 0.988 under a random stream and 0.989 under n^2, a prose plant at 0.976 and 0.974; a true decode scores -2.1841 and -2.6604. So the decoder is not the bottleneck for this family, which is the condition the closure map's U column asks for. **The result.** Over 32 generator-sign pairs the delta maximum is +0.2916 (prime, sign +1) against a bar of +0.3768 that a family of that size reaches by chance, and the best prose score is -4.2018 (sigma(n), sign -1) against the plant's -2.6604. **Scale.** 1.54 nats per rune is the distance between a true decode and the best of this family - not a near miss, and larger than the whole spread of the family's own scores. **What it covers.** A 1500-rune prefix, drift up to 64, at most two fires per position, both signs, all sixteen streams: the family as `K-EX-13` defined it, in two registers instead of one. It does not cover drifted or interrupted variants of these streams beyond that window, and it does not cover a stream that is arithmetic in value but filtered by a rule the encoder applies to the plaintext rather than the key.
 
 **K-STAT-40** · `established`
 
