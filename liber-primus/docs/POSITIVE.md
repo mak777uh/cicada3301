@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 746 claims, 608 experiments.
+Records: 747 claims, 609 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3528,6 +3528,18 @@ is imperfect
 
 - reproduces: `analysis/lane_903_reference_rune_lengths.py`, `analysis/lane_903_reference_rune_lengths.json`, `analysis/lane_904_word_length_histogram.py`, `analysis/lane_904_word_length_histogram.json`, `analysis/lane_905_merge_or_split.py`, `analysis/lane_905_merge_or_split.json`
 - boundary: **The shape.** LP2 puts 2.57 per cent of its words at one rune, 14.68 at two, 23.72 at three and 5.79 at eight; Wells puts 6.51, 23.34, 22.31, 3.78, Douay-Rheims 2.26, 26.54, 28.60, 2.90. The deficit is concentrated at exactly two runes and the excess grows with length, which a shift of a mean cannot produce. **The repair test.** A single-parameter merge of Douay-Rheims at 25 per cent reaches a chi-square distance of 0.0336 from LP2's profile, against 0.1403 between Wells and Douay-Rheims and 0.0470 between Wells and Emerson - so the profile is inside the space that imperfect segmentation spans, and it is not evidence of unusual vocabulary. **What this closes.** With K-INST-411 the account is now symmetric: under the any-separator rule the mean word length is inside the prose range (4.418 against 3.781 to 4.090) while the one-rune share is far outside it (3.36 per cent against 2.26 to 6.51); under the continuation rule the one-rune share is inside (2.57 to 3.36) and the mean is outside (4.693 to 4.418). No single reading satisfies both, which is what an imperfect segmentation looks like and what a strange plaintext would not explain by itself. **What it does not do.** It does not say where the missing breaks are, and it does not license reading word structure as evidence about the plaintext until the segmentation is repaired against the page images - which is a transcription task, not a statistical one.
+
+**K-INST-413** · `bounded`
+
+LP2's word-length profile has one tokenization-independent feature and one that belongs to the
+tokenization: the deficit at exactly two runes is 18.73 per cent when every line break is a word
+boundary and 15.05 per cent when only a dash is, against 23.34 to 26.89 in prose registers,
+while the one-rune share moves 3.20 to 9.59 across the same sweep; and the breaks K-INST-412
+fits are uniform in position, since a merge concentrated at line ends would move the edge
+statistic by +2.69 sigma and the observed value is -3.97
+
+- reproduces: `analysis/lane_907_line_positions.py`, `analysis/lane_907_line_positions.json`, `analysis/lane_908_linebreak_fragments.py`, `analysis/lane_908_linebreak_fragments.json`
+- boundary: **The sweep.** The parameter is the rate at which a line break is treated as a word boundary. At 0 the canonical text is split at every non-rune character: 3316 words, mean 3.907, shares at one to eight runes of [9.59, 18.73, 23.79, 16.77, 10.62, 7.39, 5.28, 3.86, 3.98]. At 1 only a dash ends a word: 2777 words, mean 4.665, shares [3.2, 15.05, 23.51, 16.89, 10.55, 8.82, 7.42, 6.05, 8.5] - which is where the independent transcription's 2 769 marks sit, so the sweep's far end is a real transcription and not a model. The registers, untouched by the parameter, are Wells [6.51, 23.34, 22.31, 14.38, 9.38, 8.26, 6.04, 3.78, 6.0], Douay-Rheims [2.26, 26.54, 28.6, 15.91, 9.84, 6.01, 4.63, 2.9, 3.3] and Emerson [3.06, 26.89, 23.84, 13.63, 8.65, 8.11, 5.66, 3.71, 6.46]. **What survives.** The two-rune share is below every register at both ends of the sweep, so the deficit K-INST-412 fitted is not an artefact of splitting, and the merge-like reading of the profile stands on that one bin. **What does not.** The one-rune share is 9.59 per cent at one end and 3.20 at the other, which spans the register range 2.26 to 6.51 from outside to middle: any conclusion that leans on one-rune slots is a conclusion about the tokenization, exactly as K-INST-411 said. The tail above eight runes moves 3.98 to 8.50 the same way. **Where the breaks are not.** With word lengths shuffled inside each line, planting a merge at a quarter of the line ends gives an edge statistic of +2.69 sigma and planting it at every line end gives +20.19, against an observed -3.97: so the merge the profile implies is uniform in position, and the short edge tokens that lane_907 measures (mean 3.42 at a line start against 4.17 inside, one-rune share 21.4 against 3.3 per cent) are the stub words K-INST-408 already found to be genuine rather than halves of split words. **What this leaves.** The magnitude of the merge rate is not identifiable from the transcription alone: 15 per cent of the two-rune bin or 25 per cent of a register's breaks are the same observation seen through two conventions, and settling it needs the page images, not another statistic.
 
 **K-STAT-93** · `established`
 
