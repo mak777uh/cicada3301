@@ -4,19 +4,35 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **752** — bounded 163, established 456, open 52, superseded 75, unverified 6
+claims: **753** — bounded 163, established 457, open 52, superseded 75, unverified 6
 
-experiments: **614**
+experiments: **615**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 14 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-309 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-319 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-320 — lean/lp2/LP2/Main.lean (changed)
+* K-INST-320 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-321 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-324 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-326 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-356 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-362 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-376 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-380 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-382 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-383 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-384 — lean/lp2/AXIOMS.txt (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1783,6 +1799,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-413** [bounded]: LP2's word-length profile has one tokenization-independent feature and one that belongs to the tokenization: the deficit at exactly two runes is 18.73 per cent when every line break is a word boundary and 15.05 per cent when only a dash is, against 23.34 to 26.89 in prose registers, while the one-rune share moves 3.20 to 9.59 across the same sweep; and the breaks K-INST-412 fits are uniform in position, since a merge concentrated at line ends would move the edge statistic by +2.69 sigma and the observed value is -3.97
   * **The sweep.** The parameter is the rate at which a line break is treated as a word boundary. At 0 the canonical text is split at every non-rune character: 3316 words, mean 3.907, shares at one to eight runes of [9.59, 18.73, 23.79, 16.77, 10.62, 7.39, 5.28, 3.86, 3.98]. At 1 only a dash ends a word: 2777 words, mean 4.665, shares [3.2, 15.05, 23.51, 16.89, 10.55, 8.82, 7.42, 6.05, 8.5] - which is where the independent transcription's 2 769 marks sit, so the sweep's far end is a real transcription and not a model. The registers, untouched by the parameter, are Wells [6.51, 23.34, 22.31, 14.38…
   * evidence: `analysis/lane_907_line_positions.py`*, `analysis/lane_907_line_positions.json`*, `analysis/lane_908_linebreak_fragments.py`*, `analysis/lane_908_linebreak_fragments.json`*
+* **K-INST-419** [established]: The doublet deficit is a closed-form measurement of the encoder's filter and of nothing else: with a uniform key the rate is P = (1/29)(1 - s)/(1 - s/29) whatever the plaintext is, so the corpus's 86 doublets in 12955 pairs invert to a suppression s = 0.8129 [0.8326, 0.7932], imply 374 fires and 1.0288 key draws per position - which is 1/(1 - s/29) at that s - and can never rank a plaintext, since the plaintext does not enter the formula
+  * **The identities, proved.** A position is a pair (rejected draws, printed symbol), and every rejected draw prints the previous symbol by the filter's own rule, so `hits = fires + doublets` and `draws = positions + fires` hold with no probability in them (`lean/lp2/LP2/Doublet.lean`, four theorems, kernel-checked). Combining them with `E[hits] = draws/29` gives `28 fires = positions - 29 doublets` as a theorem about integers. **The law, exact.** A doublet needs the draw to equal the previous symbol and the coin to sustain the rejection m times, so P = sum_m (1/29)^(m+1) s^m (1-s) = (1/29)(1-s)…
+  * evidence: `lean/lp2/LP2/Doublet.lean`*, `analysis/lane_916_doublet_law.py`*, `analysis/lane_916_doublet_law.json`*
 * **K-STAT-93** [established]: LP2's rune-equality profile is flat from lag 2 to lag 64: the largest departure over the family is lag 11 at z -2.89, and the admitted law produces a maximum that large in 85 of 400 draws (p 0.214), so no lag carries an echo - lag 5 sits at z +0.42 and the lag-5 story is closed from the absolute side too
   * **What was measured.** Equality counts x[i] == x[i+k], k = 2..64, on the pinned corpus (12 956 runes), against 400 draws of the admitted M1 law, with the family treated as a family: the statistic of interest is the *maximum* of sixty-three z-scores, not any one of them. **The numbers.** Worst lag 11: 386 equalities, 2.982 per cent against 3.451 per cent expected, z -2.89. Maximum |z| 2.89, reached by the law itself in 85 of 400 draws, p 0.214. Lag 5: 455 against 445.7, z +0.42. Lags 2-10 and 12-64 all sit inside +-2.0. **Why it matters.** The lag-5 echo is cited in the wild as one of the book…
   * evidence: `analysis/lane_897_eq_profile.py`*, `analysis/lane_897_eq_profile.json`*, `analysis/c18_lag5/s01_lag5_eq.py`*
@@ -5426,6 +5445,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: all sixteen arithmetic streams, both signs, decoded with an absolute-drift DP (drift 0..64, up to two fires per position) and two bigram emissions - a numeric register and prose - on LP2's first 1500 runes, with plants under a random stream and under n^2 to measure what the decoder can read, and the family-size bar fixed in advance
   * result: Yes. Plants: numeric 0.988 under a random stream and 0.989 under n^2, prose 0.976 and 0.974, at scores of -2.1841 and -2.6604 for a true decode. Corpus, 32 keys: delta max +0.2916 (prime, sign +1) against a family-size bar of +0.3768, and prose score max -4.2018 (sigma(n), sign -1) against the plant's -2.6604 - 1.54 nats per rune short.
   * artifacts: `analysis/lane_915_arithmetic_registers.py`, `analysis/lane_915_arithmetic_registers.json`
+* **EXP-832-DOUBLET-LAW** [pass] Can the doublet deficit be explained by a closed-form law rather than by a fitted simulation, and does that law identify the filter and predict anything unobserved?
+  * method: the counting identities proved in lean/lp2/LP2/Doublet.lean combined with the exactness of a uniform key over 29 symbols, which gives P = (1/29)(1-s)/(1-s/29); checked against the encoder at four suppressions, inverted on the corpus with a counting error bar, and used to compute the fire count and the key consumption the corpus implies
+  * result: The law holds to the simulation's own error at every suppression tried (s = 0: 0.03448 against 0.03455; s = 0.807: 0.00685 against 0.00675 +- 0.00161), and it inverts: 86 doublets in 12955 pairs give s = 0.8129 [0.8326, 0.7932]. It then predicts the unobserved: 374 fires, i.e. 13329.6 draws for 12956 positions = 1.0288 per position, against 1.0288 from 1/(1 - s/29) at the fitted s - the two derivations agree. The solved page inside LP2 goes the other way (0.0455 against the uniform floor 0.0345, implied s negative), which is marginal at 0.035 probability on 45 runes.
+  * artifacts: `lean/lp2/LP2/Doublet.lean`, `analysis/lane_916_doublet_law.py`, `analysis/lane_916_doublet_law.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

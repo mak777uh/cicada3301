@@ -1,0 +1,65 @@
+{
+ "corpus": {
+  "runes": 12956,
+  "doublets": 86,
+  "rate": 0.00663836356619066,
+  "uniform_rate": 0.034482758620689655,
+  "ratio": 0.19251254341952914
+ },
+ "closed_form": {
+  "law": "(1/29)(1-s)/(1-s/29)",
+  "s_hat": 0.8128836739451395,
+  "s_hat_lo": 0.8325826991768909,
+  "s_hat_hi": 0.7931570762052877,
+  "s_hat_exact": "10461/12869"
+ },
+ "simulation_check": [
+  {
+   "s": 0.0,
+   "law": 0.034482758620689655,
+   "simulated_mean": 0.03455030424272735,
+   "simulated_sd": 0.0015848256515655192
+  },
+  {
+   "s": 0.5,
+   "law": 0.017543859649122806,
+   "simulated_mean": 0.0172543135783946,
+   "simulated_sd": 0.0007747903668331919
+  },
+  {
+   "s": 0.807,
+   "law": 0.006845670911219095,
+   "simulated_mean": 0.0067516879219804956,
+   "simulated_sd": 0.0016128547633505474
+  },
+  {
+   "s": 0.95,
+   "law": 0.0017825311942959018,
+   "simulated_mean": 0.0016670834375260481,
+   "simulated_sd": 0.0008318729648995347
+  }
+ ],
+ "plaintext_independence": {
+  "uniform_plaintext": 0.006751687921980495,
+  "structured_plaintext": 0.008002000500125032
+ },
+ "consumption": {
+  "fires": 373.64285714285717,
+  "draws": 13329.642857142857,
+  "draws_per_position": 1.0288393684117674,
+  "law_draws_per_position": 1.0288388377350168
+ },
+ "an_end": {
+  "rate": 0.045454545454545456,
+  "uniform_floor": 0.034482758620689655,
+  "s_implied": null,
+  "p_two_or_more_under_lp2_filter": 0.035194241860334374
+ },
+ "lean": [
+  "hits_eq_fires_add_doublets",
+  "draws_eq_length_add_fires",
+  "doublets_le_draws",
+  "fires_from_doublets"
+ ],
+ "note": "The law is exact given a uniform key and the burn rule; the only fitted quantity is s, and the corpus determines it by inversion rather than by search. The identities it rests on are proved in lean/lp2/LP2/Doublet.lean."
+}

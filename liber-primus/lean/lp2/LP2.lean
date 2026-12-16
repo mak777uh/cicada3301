@@ -5,3 +5,4 @@ import LP2.Certificate
 import LP2.Deletion
 import LP2.Periodic
 import LP2.Silent
+import LP2.Doublet

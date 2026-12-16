@@ -38,6 +38,9 @@ LP2.delete_middle_creates : Quot.sound, propext
 LP2.delete_middle_creates_iff : Quot.sound, propext
 LP2.deletion_delta : Quot.sound, propext
 LP2.diff_shift_invariant : Quot.sound, propext
+LP2.doublet_iff_hit : propext
+LP2.doublets_le_draws : Quot.sound, propext
+LP2.draws_eq_length_add_fires : Quot.sound, propext
 LP2.emit_ne : propext
 LP2.enc_keyFor : Quot.sound, propext
 LP2.enc_key_unique : Quot.sound, propext
@@ -46,8 +49,10 @@ LP2.excess_below_three_sigma : none
 LP2.fire_chain_congruent : Quot.sound, propext
 LP2.fire_key_congruent : Quot.sound, propext
 LP2.fire_twice_needs_repeat : Quot.sound, propext
+LP2.fires_from_doublets : Quot.sound, propext
 LP2.go_noAdj : propext
 LP2.hasDoublet_iff : Quot.sound, propext
+LP2.hits_eq_fires_add_doublets : Quot.sound, propext
 LP2.ite_eq_one_le : Quot.sound, propext
 LP2.junction_le_one : Quot.sound, propext
 LP2.keyDiff_shift_invariant : Quot.sound, propext

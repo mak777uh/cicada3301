@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 752 claims, 614 experiments.
+Records: 753 claims, 615 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3550,6 +3550,17 @@ statistic by +2.69 sigma and the observed value is -3.97
 
 - reproduces: `analysis/lane_907_line_positions.py`, `analysis/lane_907_line_positions.json`, `analysis/lane_908_linebreak_fragments.py`, `analysis/lane_908_linebreak_fragments.json`
 - boundary: **The sweep.** The parameter is the rate at which a line break is treated as a word boundary. At 0 the canonical text is split at every non-rune character: 3316 words, mean 3.907, shares at one to eight runes of [9.59, 18.73, 23.79, 16.77, 10.62, 7.39, 5.28, 3.86, 3.98]. At 1 only a dash ends a word: 2777 words, mean 4.665, shares [3.2, 15.05, 23.51, 16.89, 10.55, 8.82, 7.42, 6.05, 8.5] - which is where the independent transcription's 2 769 marks sit, so the sweep's far end is a real transcription and not a model. The registers, untouched by the parameter, are Wells [6.51, 23.34, 22.31, 14.38, 9.38, 8.26, 6.04, 3.78, 6.0], Douay-Rheims [2.26, 26.54, 28.6, 15.91, 9.84, 6.01, 4.63, 2.9, 3.3] and Emerson [3.06, 26.89, 23.84, 13.63, 8.65, 8.11, 5.66, 3.71, 6.46]. **What survives.** The two-rune share is below every register at both ends of the sweep, so the deficit K-INST-412 fitted is not an artefact of splitting, and the merge-like reading of the profile stands on that one bin. **What does not.** The one-rune share is 9.59 per cent at one end and 3.20 at the other, which spans the register range 2.26 to 6.51 from outside to middle: any conclusion that leans on one-rune slots is a conclusion about the tokenization, exactly as K-INST-411 said. The tail above eight runes moves 3.98 to 8.50 the same way. **Where the breaks are not.** With word lengths shuffled inside each line, planting a merge at a quarter of the line ends gives an edge statistic of +2.69 sigma and planting it at every line end gives +20.19, against an observed -3.97: so the merge the profile implies is uniform in position, and the short edge tokens that lane_907 measures (mean 3.42 at a line start against 4.17 inside, one-rune share 21.4 against 3.3 per cent) are the stub words K-INST-408 already found to be genuine rather than halves of split words. **What this leaves.** The magnitude of the merge rate is not identifiable from the transcription alone: 15 per cent of the two-rune bin or 25 per cent of a register's breaks are the same observation seen through two conventions, and settling it needs the page images, not another statistic.
+
+**K-INST-419** · `established`
+
+The doublet deficit is a closed-form measurement of the encoder's filter and of nothing else:
+with a uniform key the rate is P = (1/29)(1 - s)/(1 - s/29) whatever the plaintext is, so the
+corpus's 86 doublets in 12955 pairs invert to a suppression s = 0.8129 [0.8326, 0.7932], imply
+374 fires and 1.0288 key draws per position - which is 1/(1 - s/29) at that s - and can never
+rank a plaintext, since the plaintext does not enter the formula
+
+- reproduces: `lean/lp2/LP2/Doublet.lean`, `analysis/lane_916_doublet_law.py`, `analysis/lane_916_doublet_law.json`
+- boundary: **The identities, proved.** A position is a pair (rejected draws, printed symbol), and every rejected draw prints the previous symbol by the filter's own rule, so `hits = fires + doublets` and `draws = positions + fires` hold with no probability in them (`lean/lp2/LP2/Doublet.lean`, four theorems, kernel-checked). Combining them with `E[hits] = draws/29` gives `28 fires = positions - 29 doublets` as a theorem about integers. **The law, exact.** A doublet needs the draw to equal the previous symbol and the coin to sustain the rejection m times, so P = sum_m (1/29)^(m+1) s^m (1-s) = (1/29)(1-s)/(1-s/29); at s = 0 it is 1/29, which is the additive floor the map already had, and it falls monotonically to zero, so s is identifiable from P alone. Checked against the encoder at four suppressions, all within one simulation sigma. **The inversion.** 86/12955 gives s = 0.8129, exact value 10461/12869, interval [0.8326, 0.7932] from the counting error. That replaces the fitted 0.807 with a measurement and an error bar. **The prediction.** fires = 374 and draws = 13329.6, i.e. 1.0288 per position, against 1.0288 from 1/(1 - s/29): the bookkeeping identity and the geometric law agree on a quantity nobody has observed. **What it forbids.** The rate depends on s and not on the plaintext, so the deficit can identify the filter and can never rank plaintexts: any screen that reports the doublet statistic as evidence for a decode is measuring its own filter. **The tension, recorded not resolved.** The solved AN END page carries 2 doublets in 44 pairs (0.0455), above the uniform floor 0.0345, so its implied suppression is negative and it shows no filter at all; under LP2's s the probability of two or more is 0.035, so on 45 runes this is marginal and belongs in the map as an open question about whether the filter is the same on both sides of the book.
 
 **K-STAT-93** · `established`
 

@@ -136,6 +136,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E123 | numeric-versus-prose bigram delta of LP2 under 102 period-40 streams built from the puzzle's own integers, read against the plant bar and against the family's own size | max +0.0312 (seed 845145127, sha), z +2.24 in-family, expected family max +0.0558 -> noise; prose arm reads -2.3729 per rune and carries no negative | a family of the same size drawn at random, expressed as the expected maximum (mu + 2.53 sd) of the observed spread | statistics | the sacred-integer period-40 family as a number-list key for LP2; reading a family maximum against the smallest entry in a table |
 | E124 | recovery and true-key rank of the prose trigram on its own plant, and the trigram score of LP2 over the sacred-integer key family read against a family-size bar | plant 0.960, true key 1 of 1, z +37.77; numeric plant 0.072; corpus max -2.6130 against bar -2.5936 (plant true key -2.0145) | random period-40 streams for the plant bar, and the family's own expected maximum for the corpus, both fixed in advance | statistics | the sacred-integer family as a prose key for LP2's first 2 000 runes; the complaint that a prose negative could not be published for want of decoder power |
 | E125 | numeric and prose bigram scores of LP2's first 1500 runes under all sixteen arithmetic keystreams, both signs, with plant-measured decoder power under the same stream shapes | plants 0.988 / 0.989 (numeric), 0.976 / 0.974 (prose); corpus delta max +0.2916 against bar +0.3768; prose max -4.2018 against the plant's -2.6604, i.e. 1.54 nats/rune short | the family's own expected maximum, and random streams through the same decoder for the plant bar | statistics | the sixteen arithmetic keystreams as a number-list key; the sixteen arithmetic keystreams as a prose key, now with the decoder power to say so |
+| E126 | closed-form doublet rate of the repair encoder against the encoder itself at four suppressions, and the inversion of the corpus's doublet count into the suppression, the fire count and the key consumption | law (1/29)(1-s)/(1-s/29) matches simulation at s = 0, 0.5, 0.807, 0.95; corpus 86/12955 -> s = 0.8129 [0.8326, 0.7932]; 374 fires, 1.0288 draws per position against 1.0288 from 1/(1-s/29) | the encoder itself, run at known suppressions, plus the uniform floor 1/29 at s = 0 | theory | a fitted suppression as the only account of the deficit; the doublet statistic as evidence about a plaintext |
 
 ## The surviving families, and which rows bear on each
 
@@ -275,6 +276,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E123** (statistics): point the screen at a priced generator family, with the family-size null computed in advance
 - **E124** (statistics): run the two-register screen on a priced generator family at full length
 - **E125** (statistics): take the same two-register screen to the PHP and glibc families, where the old exclusion has the same defect
+- **E126** (theory): test the fire-multiplicity distribution on the solved page, where the plaintext is known
 
 ## Rows that are about the instruments, not the cipher
 
@@ -284,5 +286,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 124 observations, 151 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 125 observations, 152 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

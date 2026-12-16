@@ -1,3 +1,4 @@
+import LP2.Doublet
 /-
   LP2 / Main.lean  --  the two halves of the answer joined.
 
@@ -144,4 +145,9 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 #print axioms adjCount_silent_then_map
 #print axioms adjCount_comp_two_sublists
 #print axioms two_layer_incidence
+#print axioms hits_eq_fires_add_doublets
+#print axioms draws_eq_length_add_fires
+#print axioms doublet_iff_hit
+#print axioms doublets_le_draws
+#print axioms fires_from_doublets
 end LP2
