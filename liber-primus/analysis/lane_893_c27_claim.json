@@ -1,0 +1,44 @@
+{
+ "canonical_runes": 12956,
+ "example": {
+  "offset": 364,
+  "ciphertext": [
+   21,
+   13,
+   12,
+   3,
+   18
+  ],
+  "key": [
+   14,
+   10,
+   14
+  ],
+  "plaintext": [
+   7,
+   3,
+   27,
+   18,
+   8
+  ],
+  "plaintext_runes": "ᚹᚩᛡᛖᚻ",
+  "letters": "WOIAEH"
+ },
+ "five_rune_words": 20356,
+ "space": {
+  "windows": 2484,
+  "keys": 24389,
+  "rotations": 3,
+  "triples": 181746828,
+  "p_a_random_triple_spells_a_word": 0.0009924358698774017,
+  "expected_word_hits_per_block": 180372.07134363853
+ },
+ "sampled": {
+  "trials": 200000,
+  "hits": 212,
+  "rate": 0.00106,
+  "predicted_rate": 0.0009924358698774017,
+  "expected_hits_over_space": 192651.63767999999
+ },
+ "verdict": "the claim's arithmetic is exact on this corpus, but its *choice* is free: 1.817e+08 (window, key, rotation) triples per block against a 1.060e-03 rate of spelling a five-rune word gives about 192652 dictionary-word fits per block, so a block that reads as an English word is not evidence of a reading. What would be evidence is a rule that fixes the window and the key *before* the word is looked at - that is the only thing to audit, and it is a different document from this one"
+}

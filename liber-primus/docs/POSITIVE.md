@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 732 claims, 596 experiments.
+Records: 733 claims, 597 experiments.
 
 ## 0. Recorded by experiments
 
@@ -568,6 +568,17 @@ plant recovered at its exact offset 4 321
 
 - reproduces: `analysis/c20_runningkey_scan.py`, `analysis/c20_runningkey_tier2.json`, `analysis/c20_runningkey_tier3.json`
 - boundary: Tier 3's brief says the construction is 'keyed from something a solver could in principle find', and the most direct reading of that is a running key from a text. Six candidates were searched at **every offset**, in both combine rules: the **LP2 canon** (12 956 runes of key material in this repository), the three tier ciphertexts, **Wells' prose** and the **KJV**. Nothing: tier 2's best is **-13.7879**, tier 3's **-13.8134**, against null maxima of -13.855 and -13.867 from twelve random key streams each. The scan is not blind - a plant of English under the canon at offset **4 321** is recovered at offset **4 321** with the window's English score (-11.53 on tier 2, -11.63 on tier 3) - so this excludes the family rather than failing to look for it. What it leaves: a key from a text not in this tree, a key that is not text at all, or a construction that mixes the key with something else.
+
+**K-EXT-38** · `bounded`
+
+the 27x27 claim for LP2's first pages is arithmetically exact on this corpus - its worked block
+decodes to WEATHER rune for rune at offset 364 - but its illustrations are not evidence: with
+1.817e+08 (window, key, rotation) triples per block and a five-rune word rate of 1.060e-03,
+about 192652 dictionary-word fits per block are expected, so the claim's auditable content is
+its prediction chain and nothing else
+
+- reproduces: `analysis/lane_893_c27_claim.py`, `analysis/lane_893_c27_claim.json`
+- boundary: **What is verified.** Their grid is this transcription, not a private one: offset (14-1)*27 + (14-1) = **364** in the canonical stream holds **NG P EO O E** (21, 13, 12, 3, 18), and with the key X-I-X rotated left by p = 2 to X-X-I the subtractions give **7, 28, 2, 18, 4** = **W, EA, TH, E, R** = WEATHER. The totient substitution (22 -> 10) and the Mobius-driven rotation are both applied as the claim describes. So the claim is not a transcription error and not an arithmetic error, and this tree records that plainly. **Why it is not yet a reading.** Every block is produced by choosing a five-rune window (any start cell, either direction, 2484 in a 27x27 grid), a three-rune key (24389), and one of three rotations: **1.817e+08** triples. Of the 20511149 possible five-rune strings, **20356** are English words, a rate of **9.924e-04**, and sampling 200 000 random triples from the real corpus confirms it (**1.060e-03**). The expected number of dictionary-word fits per block is therefore about **192652**. Under that space a block reading as English is a near-certainty, and a sentence assembled block by block is not better, because each block's window and key are chosen after its word is known. **What would settle it.** Their own series of documents is titled around *prediction* - next key signature, axis and reading direction, next key centre parity, next ciphertext row parity. A rule that fixes the window and the key before the word is looked at is testable exactly the way this ledger tests everything: predict on the real corpus, and predict the same way on a null stream with LP2's own statistics. If the predictions hold on the first and collapse on the second, the claim is a breakthrough and this ledger's OTP-class verdict is due for a restatement. Until that test exists, the verdict is: not falsified, not established.
 
 ## 2. C20, the sealed benchmark
 

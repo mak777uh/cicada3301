@@ -2664,6 +2664,18 @@
   "file_sha256": "a79fc6bced071dd40fade7e5e2811d848533ca9a252739a5228f721967c0f06c",
   "integrity": true,
   "parsed_runes": 1897,
+  "power": {
+    "L6": {
+      "found_length": 62,
+      "found_per_window": -13.3432,
+      "rank_of_true": 62,
+      "recovery_at_true_length": 0.1136,
+      "runes": 1848,
+      "seconds": 2873.1,
+      "true_length": 6,
+      "true_length_per_window": -13.5979
+    }
+  },
   "printed_runes": 1897,
   "tier": "2",
   "verdict": "tier 2 read at lengths 2-64: best per window -13.4610 at length 64, committed blocks matched 0, whole plaintext not matched"

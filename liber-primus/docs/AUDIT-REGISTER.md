@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**143 claims from 18 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 112 closed, 29 open.
+**146 claims from 19 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 113 closed, 31 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -242,6 +242,14 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 |---|---|---|---|---|
 | A19-01 | LP2's one-rune excess is a plaintext property (more short words, first-person prose) | ****no: it is one extra one-rune word per extra slot, the signature of a splitting mechanism**** | K-INST-409: 101 extra slots and 102 extra one-rune words against Wells' rates; Emerson's prose is a worse reference (z +127.9) than Wells (z +24.9) | settle it against a spaced transcription of the solved pages (P30, blocked on K-INST-405): if apostrophes and hyphens are split there, the corpus's excess is convention, not plaintext |
 | A19-02 | the book's register being Emerson's makes Emerson's prose the right reference for its word statistics | ****no: Emerson fits worse than Wells, and 'Emerson' describes the rhetoric, not the word lengths**** | K-INST-409: Emerson 4.06 runes and 3.07 per cent one-rune (chi-square 611, z +128) against Wells 4.03 and 6.51 (chi-square 128, z +25) | keep Wells as the prose reference; use Emerson only as a plaintext model for rhetoric, which the quadgram mixture already does |
+
+## A20
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A20-01 | the 27x27 claim's arithmetic is wrong or its grid is a private transcription | ****no: both check out exactly on this corpus**** | K-EXT-38: canonical offset 364 holds NG P EO O E and the claim's key X-X-I yields W EA TH E R = WEATHER; the totient and the Mobius rotation are as described | credit the arithmetic and audit the choices - the illustration is not the claim |
+| A20-02 | a five-rune block of LP2 that decodes to an English word under a three-rune key is evidence of a reading | ****no: about 192652 dictionary-word fits per block are expected from the choice space**** | K-EXT-38: 2484 windows x 24389 keys x 3 rotations = 1.817e+08 triples; five-rune word rate 9.924e-04, sampled 1.060e-03 | the only testable part is the prediction chain: apply their rule to fix window and key before the word, on the real corpus and on a null |
+| A20-03 | the prediction documents ('next key signature', 'axis and reading direction') are descriptions of choices already made | ****unresolved: not read yet**** | not measured: twelve documents in Start-reading-here/ describe prediction rules, and this pass audited the arithmetic and the freedom space only | next pass reads those twelve and extracts one rule that can be run mechanically on the corpus and on a null |
 
 ## What the register is for
 
