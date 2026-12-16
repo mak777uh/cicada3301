@@ -1,0 +1,52 @@
+{
+ "registers": {
+  "Wells, The Time Machine": {
+   "words": 35936,
+   "runes": 146048,
+   "mean_len": 4.064113980409617,
+   "one_rune_share": 0.06508793410507568
+  },
+  "Douay-Rheims (committed fallback)": {
+   "words": 992752,
+   "runes": 3753736,
+   "mean_len": 3.7811417151514175,
+   "one_rune_share": 0.02264714651796219
+  },
+  "Emerson, Essays First Series": {
+   "words": 77937,
+   "runes": 318796,
+   "mean_len": 4.090432015602346,
+   "one_rune_share": 0.03056314715731937
+  }
+ },
+ "lp2": {
+  "relikd": {
+   "slots": 2799,
+   "one_rune": 72,
+   "runes": 13136,
+   "mean_len": 4.693104680242944,
+   "one_rune_share": 0.02572347266881029
+  },
+  "krisyotam": {
+   "slots": 2973,
+   "one_rune": 100,
+   "runes": 13136,
+   "mean_len": 4.418432559704002,
+   "one_rune_share": 0.03363605785401951
+  }
+ },
+ "digraphs": {
+  "TH": 2,
+  "EO": 12,
+  "NG": 21,
+  "OE": 22,
+  "AE": 25,
+  "IA": 27,
+  "EA": 28
+ },
+ "files": {
+  "Wells, The Time Machine": "data/wells_time_machine.txt",
+  "Douay-Rheims (committed fallback)": "data/keys/armada19/bible_douay_rheims.txt",
+  "Emerson, Essays First Series": "data/sources/emerson-essays-first-series.txt"
+ }
+}

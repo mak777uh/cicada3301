@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 744 claims, 606 experiments.
+Records: 745 claims, 607 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3507,6 +3507,17 @@ character
 
 - reproduces: `analysis/lane_902_relikd_slots.py`, `analysis/lane_902_relikd_slots.json`, `analysis/lane_901_slot_conventions.py`, `data/sources/relikd_p0-2.txt`
 - boundary: **The witness.** relikd's transcription of these pages writes `•` for a word boundary and breaks lines inside words with no mark. Its own counts: **2769 word marks, 2799 slots, 72 one-rune (2.57 %), mean word length 4.693**. The canonical text carries **2764** `-` marks - the two transcribers agree to 0.2 per cent on how many words the book has - and the same rule gives 2973 slots, 3.36 per cent one-rune, mean 4.418. Splitting at every separator instead gives 3367, 9.62 per cent, 3.901. **So the rule is settled by agreement, not by fit**, which is what K-INST-410 said was needed and could not supply. **What changes in the comparison.** LP2's one-rune share is 2.6-3.4 per cent, and the register matters: Wells' modern prose puts 6.51 per cent of its words at one rune, Emerson 3.07, the KJV 2.51. LP2 sits at the archaic end - where the book's style has always been placed - so there is no surplus of one-rune words at all, and K-INST-409's 'one extra one-rune piece per event' is the splitting rule and nothing else. **What survives as anomalous.** Mean word length: 4.4 to 4.7 runes against 3.73 to 4.06 in all three registers, which is the one word-structure number that really is long - and it is long under either transcription, not under one reading. **What it does not do.** It does not say why the book's words are longer; an OTP- class stream preserves word breaks from its plaintext, so this is a fact about the hidden text's shape, not about the cipher.
+
+**K-INST-412** · `established`
+
+LP2's word-length profile is what a prose register looks like after about a quarter of its word
+breaks are lost, not a different vocabulary: merging Douay-Rheims at 25 per cent reproduces it
+at a distance of 0.0336, below the 0.1403 that separates two real registers - so neither reading
+of the transcription matches prose on both the mean and the one-rune share, and the segmentation
+is imperfect
+
+- reproduces: `analysis/lane_903_reference_rune_lengths.py`, `analysis/lane_903_reference_rune_lengths.json`, `analysis/lane_904_word_length_histogram.py`, `analysis/lane_904_word_length_histogram.json`, `analysis/lane_905_merge_or_split.py`, `analysis/lane_905_merge_or_split.json`
+- boundary: **The shape.** LP2 puts 2.57 per cent of its words at one rune, 14.68 at two, 23.72 at three and 5.79 at eight; Wells puts 6.51, 23.34, 22.31, 3.78, Douay-Rheims 2.26, 26.54, 28.60, 2.90. The deficit is concentrated at exactly two runes and the excess grows with length, which a shift of a mean cannot produce. **The repair test.** A single-parameter merge of Douay-Rheims at 25 per cent reaches a chi-square distance of 0.0336 from LP2's profile, against 0.1403 between Wells and Douay-Rheims and 0.0470 between Wells and Emerson - so the profile is inside the space that imperfect segmentation spans, and it is not evidence of unusual vocabulary. **What this closes.** With K-INST-411 the account is now symmetric: under the any-separator rule the mean word length is inside the prose range (4.418 against 3.781 to 4.090) while the one-rune share is far outside it (3.36 per cent against 2.26 to 6.51); under the continuation rule the one-rune share is inside (2.57 to 3.36) and the mean is outside (4.693 to 4.418). No single reading satisfies both, which is what an imperfect segmentation looks like and what a strange plaintext would not explain by itself. **What it does not do.** It does not say where the missing breaks are, and it does not license reading word structure as evidence about the plaintext until the segmentation is repaired against the page images - which is a transcription task, not a statistical one.
 
 **K-STAT-93** · `established`
 
