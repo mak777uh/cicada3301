@@ -1,0 +1,2059 @@
+{
+ "orphans": 200,
+ "families": 171,
+ "hits_anywhere": 0,
+ "rows": [
+  {
+   "family": "php_era",
+   "files": 8,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 63150208.0,
+   "best": -4.78423,
+   "null_median_of_medians": -4.87008,
+   "hits": 0,
+   "example": "php_era0.json"
+  },
+  {
+   "family": "phpphp_era",
+   "files": 6,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 63150208.0,
+   "best": -4.78032,
+   "null_median_of_medians": -4.87023,
+   "hits": 0,
+   "example": "phpphp_era0_early.json"
+  },
+  {
+   "family": "lane_582_L",
+   "files": 5,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_582_L19.json"
+  },
+  {
+   "family": "lane_340_six_keys_shard",
+   "files": 5,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_340_six_keys_shard0.json"
+  },
+  {
+   "family": "lane_714_reank_tier",
+   "files": 3,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_714_reank_tier2.json"
+  },
+  {
+   "family": "gldel",
+   "files": 2,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 135909376.0,
+   "best": -4.79338,
+   "null_median_of_medians": -4.86963,
+   "hits": 0,
+   "example": "gldel2.json"
+  },
+  {
+   "family": "py27s2_s",
+   "files": 2,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 715819691.0,
+   "best": -4.78509,
+   "null_median_of_medians": -4.86981,
+   "hits": 0,
+   "example": "py27s2_s0.json"
+  },
+  {
+   "family": "lane_618_tier",
+   "files": 2,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_618_tier2_r1024.json"
+  },
+  {
+   "family": "lane_417_page18_shard",
+   "files": 2,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page18_shard0.json"
+  },
+  {
+   "family": "lane_417_page19_shard",
+   "files": 2,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page19_shard0.json"
+  },
+  {
+   "family": "lane_417_page17_shard",
+   "files": 2,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page17_shard0.json"
+  },
+  {
+   "family": "lane_503_corpus",
+   "files": 2,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_503_corpus16.json"
+  },
+  {
+   "family": "lane_592_c20_tier",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_592_c20_tier1_r8192.json"
+  },
+  {
+   "family": "gldel2b",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 626688.0,
+   "best": -4.8064,
+   "null_median_of_medians": -4.86963,
+   "hits": 0,
+   "example": "gldel2b.json"
+  },
+  {
+   "family": "glibc",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 126507008.0,
+   "best": -4.76429,
+   "null_median_of_medians": -4.87021,
+   "hits": 0,
+   "example": "glibc_era.json"
+  },
+  {
+   "family": "php_era5x",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 44885760.0,
+   "best": -4.77489,
+   "null_median_of_medians": -4.87035,
+   "hits": 0,
+   "example": "php_era5x.json"
+  },
+  {
+   "family": "py",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 95410176.0,
+   "best": -4.7681,
+   "null_median_of_medians": -4.86997,
+   "hits": 0,
+   "example": "py27_era.json"
+  },
+  {
+   "family": "py27del",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 135905280.0,
+   "best": -4.81026,
+   "null_median_of_medians": -4.86987,
+   "hits": 0,
+   "example": "py27del2.json"
+  },
+  {
+   "family": "test_full",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.79668,
+   "null_median_of_medians": -4.87014,
+   "hits": 0,
+   "example": "test_full.json"
+  },
+  {
+   "family": "test_screen",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": 57344.0,
+   "best": -4.80559,
+   "null_median_of_medians": -4.87014,
+   "hits": 0,
+   "example": "test_screen.json"
+  },
+  {
+   "family": "gpu_block_py",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.07535,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "gpu_block_py27.json"
+  },
+  {
+   "family": "twooffset_tex",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -3.47694,
+   "null_median_of_medians": -3.58257,
+   "hits": 0,
+   "example": "twooffset_tex_24.json"
+  },
+  {
+   "family": "tex_tail",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -3.48528,
+   "null_median_of_medians": -3.58314,
+   "hits": 0,
+   "example": "tex_tail22.json"
+  },
+  {
+   "family": "clock_cpyth_drift",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.59056,
+   "null_median_of_medians": -4.85473,
+   "hits": 0,
+   "example": "clock_cpyth_drift.json"
+  },
+  {
+   "family": "clock_java_drift",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.58238,
+   "null_median_of_medians": -4.85639,
+   "hits": 0,
+   "example": "clock_java_drift.json"
+  },
+  {
+   "family": "clock_drand48_drift",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.56025,
+   "null_median_of_medians": -4.85409,
+   "hits": 0,
+   "example": "clock_drand48_drift.json"
+  },
+  {
+   "family": "clock_mt_drift",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.58903,
+   "null_median_of_medians": -4.85423,
+   "hits": 0,
+   "example": "clock_mt_drift.json"
+  },
+  {
+   "family": "clock_sha256_drift",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.59446,
+   "null_median_of_medians": -4.85421,
+   "hits": 0,
+   "example": "clock_sha256_drift.json"
+  },
+  {
+   "family": "gpu_v2b_py",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -3.66424,
+   "null_median_of_medians": -4.15104,
+   "hits": 0,
+   "example": "gpu_v2b_py27.json"
+  },
+  {
+   "family": "glibc_drift",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.75851,
+   "null_median_of_medians": -4.87037,
+   "hits": 0,
+   "example": "glibc_drift_28.json"
+  },
+  {
+   "family": "lane_376_seven_control",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -3.1204,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_376_seven_control.json"
+  },
+  {
+   "family": "pad_offsets_761_mp",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.58702,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_761_mp3.json"
+  },
+  {
+   "family": "pad_offsets_761_mp3_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.5931,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_761_mp3_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_761_mp3_diff",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.57984,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_761_mp3_diff.json"
+  },
+  {
+   "family": "pad_offsets_DATA_560",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.59499,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_DATA_560_17.json"
+  },
+  {
+   "family": "pad_offsets_DATA_560_17_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.59455,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_DATA_560_17_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_DATA_560_17_diff",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.5921,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_DATA_560_17_diff.json"
+  },
+  {
+   "family": "pad_offsets_DATA__560",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.59579,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_DATA__560_00.json"
+  },
+  {
+   "family": "pad_offsets_DATA__560_00_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.57169,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_DATA__560_00_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_DATA__560_00_diff",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.5964,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_DATA__560_00_diff.json"
+  },
+  {
+   "family": "pad_offsets_growing_string_bin_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.67927,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_growing_string_bin_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_growing_string_bin_id",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.70084,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_growing_string_bin_id.json"
+  },
+  {
+   "family": "pad_offsets_interconnected_mp",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.58312,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_interconnected_mp3.json"
+  },
+  {
+   "family": "pad_offsets_interconnected_mp3_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.56709,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_interconnected_mp3_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_interconnected_mp3_diff",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.5442,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_interconnected_mp3_diff.json"
+  },
+  {
+   "family": "pad_offsets_mp3stego_mp",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.58729,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_mp3stego_mp3.json"
+  },
+  {
+   "family": "pad_offsets_mp3stego_mp3_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.5556,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_mp3stego_mp3_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_mp3stego_mp3_diff",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.59233,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_mp3stego_mp3_diff.json"
+  },
+  {
+   "family": "pad_offsets_tmp_folly",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.69854,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_tmp_folly.json"
+  },
+  {
+   "family": "pad_offsets_tmp_folly_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.69321,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_tmp_folly_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_tmp_folly_diff",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.68203,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_tmp_folly_diff.json"
+  },
+  {
+   "family": "pad_offsets_usr_local_bin_prime_echo",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.67996,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_usr_local_bin_prime_echo.json"
+  },
+  {
+   "family": "pad_offsets_usr_local_bin_prime_echo_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.63673,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_usr_local_bin_prime_echo_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_usr_local_bin_prime_echo_diff",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.6679,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_usr_local_bin_prime_echo_diff.json"
+  },
+  {
+   "family": "pad_offsets_wisdom_tail_bin_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.71299,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_wisdom_tail_bin_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_wisdom_tail_bin_diff",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.72094,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_wisdom_tail_bin_diff.json"
+  },
+  {
+   "family": "pad_offsets_wisdom_tail_bin_id",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.7088,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_wisdom_tail_bin_id.json"
+  },
+  {
+   "family": "tex_drift",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.75677,
+   "null_median_of_medians": -4.87065,
+   "hits": 0,
+   "example": "tex_drift_29.json"
+  },
+  {
+   "family": "gpu_block_py27_smoke",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.1393,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "gpu_block_py27_smoke.json"
+  },
+  {
+   "family": "pad_offsets_0_jpg_id",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.5984,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_0_jpg_id.json"
+  },
+  {
+   "family": "pad_offsets_1_jpg_id",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.59432,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_1_jpg_id.json"
+  },
+  {
+   "family": "pad_offsets_20_jpg_id",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.60955,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_20_jpg_id.json"
+  },
+  {
+   "family": "pad_offsets_560",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.5511,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_560_13.json"
+  },
+  {
+   "family": "pad_offsets_560_13_cumsum",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.52409,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_560_13_cumsum.json"
+  },
+  {
+   "family": "pad_offsets_560_13_diff",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.54959,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_560_13_diff.json"
+  },
+  {
+   "family": "pad_offsets_57_jpg_id",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.62679,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_57_jpg_id.json"
+  },
+  {
+   "family": "pad_offsets_BOOT__VMLINUZ__id",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.57869,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pad_offsets_BOOT__VMLINUZ__id.json"
+  },
+  {
+   "family": "gpu_block_mt_init_genrand",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -4.16846,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "gpu_block_mt_init_genrand.json"
+  },
+  {
+   "family": "gpu_v2_py",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -3.67375,
+   "null_median_of_medians": -4.14878,
+   "hits": 0,
+   "example": "gpu_v2_py27.json"
+  },
+  {
+   "family": "gpu_v2_py27_badtail",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": -3.67375,
+   "null_median_of_medians": -4.14878,
+   "hits": 0,
+   "example": "gpu_v2_py27_badtail.json"
+  },
+  {
+   "family": "lane_597_c20_majority",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_597_c20_majority.json"
+  },
+  {
+   "family": "lane_384_phrase_keys_shuffled",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_384_phrase_keys_shuffled.json"
+  },
+  {
+   "family": "blind_target_summary",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": 1.09712,
+   "hits": 0,
+   "example": "blind_target_summary.json"
+  },
+  {
+   "family": "pb_t1ea3dEd_stats",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "pb_t1ea3dEd_stats.json"
+  },
+  {
+   "family": "lane_595_c20_polish",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_595_c20_polish.json"
+  },
+  {
+   "family": "lane_596_c20_polish",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_596_c20_polish2.json"
+  },
+  {
+   "family": "php_ref",
+   "files": 1,
+   "shapes": [
+    "list"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "php_ref.json"
+  },
+  {
+   "family": "lane_417_page25_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page25_shard0.json"
+  },
+  {
+   "family": "lane_417_page33_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page33_shard0.json"
+  },
+  {
+   "family": "lane_417_page52_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page52_shard0.json"
+  },
+  {
+   "family": "lane_417_page16_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page16_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page21_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page21_shard0.json"
+  },
+  {
+   "family": "lane_417_page28_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page28_shard0.json"
+  },
+  {
+   "family": "lane_417_page34_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page34_shard0.json"
+  },
+  {
+   "family": "lane_417_page42_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page42_shard0.json"
+  },
+  {
+   "family": "lane_417_page45_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page45_shard0.json"
+  },
+  {
+   "family": "lane_417_page61_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page61_shard0.json"
+  },
+  {
+   "family": "lane_417_page17_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page17_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page20_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page20_shard0.json"
+  },
+  {
+   "family": "lane_417_page27_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page27_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page28_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page28_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page29_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page29_shard0.json"
+  },
+  {
+   "family": "lane_417_page29_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page29_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page35_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page35_shard0.json"
+  },
+  {
+   "family": "lane_417_page41_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page41_shard0.json"
+  },
+  {
+   "family": "lane_417_page46_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page46_shard0.json"
+  },
+  {
+   "family": "lane_417_page57_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page57_shard0.json"
+  },
+  {
+   "family": "lane_417_page59_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page59_shard0.json"
+  },
+  {
+   "family": "lane_417_page62_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page62_shard0.json"
+  },
+  {
+   "family": "lane_417_page20_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page20_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page21_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page21_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page24_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page24_shard0.json"
+  },
+  {
+   "family": "lane_417_page25_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page25_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page27_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page27_shard0.json"
+  },
+  {
+   "family": "lane_417_page31_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page31_shard0.json"
+  },
+  {
+   "family": "lane_417_page32_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page32_shard0.json"
+  },
+  {
+   "family": "lane_417_page37_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page37_shard0.json"
+  },
+  {
+   "family": "lane_417_page39_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page39_shard0.json"
+  },
+  {
+   "family": "lane_417_page47_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page47_shard0.json"
+  },
+  {
+   "family": "lane_417_page64_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page64_shard0.json"
+  },
+  {
+   "family": "lane_417_page24_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page24_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page26_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page26_shard0.json"
+  },
+  {
+   "family": "lane_417_page44_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page44_shard0.json"
+  },
+  {
+   "family": "lane_417_page58_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page58_shard0.json"
+  },
+  {
+   "family": "lane_417_page63_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page63_shard0.json"
+  },
+  {
+   "family": "lane_417_page68_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page68_shard0.json"
+  },
+  {
+   "family": "lane_417_page18_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page18_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page22_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page22_shard0.json"
+  },
+  {
+   "family": "lane_417_page23_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page23_shard0.json"
+  },
+  {
+   "family": "lane_417_page23_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page23_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page26_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page26_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page30_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page30_shard0.json"
+  },
+  {
+   "family": "lane_417_page43_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page43_shard0.json"
+  },
+  {
+   "family": "lane_417_page48_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page48_shard0.json"
+  },
+  {
+   "family": "lane_417_page49_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page49_shard0.json"
+  },
+  {
+   "family": "lane_417_page50_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page50_shard0.json"
+  },
+  {
+   "family": "lane_417_page55_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page55_shard0.json"
+  },
+  {
+   "family": "lane_417_page56_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page56_shard0.json"
+  },
+  {
+   "family": "lane_417_page19_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page19_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page51_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page51_shard0.json"
+  },
+  {
+   "family": "lane_417_page54_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page54_shard0.json"
+  },
+  {
+   "family": "lane_417_page60_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page60_shard0.json"
+  },
+  {
+   "family": "lane_417_page36_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page36_shard0.json"
+  },
+  {
+   "family": "lane_417_page40_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page40_shard0.json"
+  },
+  {
+   "family": "lane_417_page53_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page53_shard0.json"
+  },
+  {
+   "family": "lane_417_page69_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page69_shard0.json"
+  },
+  {
+   "family": "lane_417_page38_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page38_shard0.json"
+  },
+  {
+   "family": "lane_417_page72_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page72_shard0.json"
+  },
+  {
+   "family": "lane_417_page22_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page22_shard0_w8.json"
+  },
+  {
+   "family": "lane_417_page70_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page70_shard0.json"
+  },
+  {
+   "family": "lane_417_page65_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page65_shard0.json"
+  },
+  {
+   "family": "lane_417_page71_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page71_shard0.json"
+  },
+  {
+   "family": "lane_417_page30_shard0_w",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_417_page30_shard0_w8.json"
+  },
+  {
+   "family": "lane_408_page20_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_408_page20_shard4.json"
+  },
+  {
+   "family": "lane_408_page23_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_408_page23_shard7.json"
+  },
+  {
+   "family": "lane_408_page16_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_408_page16_shard0.json"
+  },
+  {
+   "family": "lane_408_page21_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_408_page21_shard5.json"
+  },
+  {
+   "family": "lane_408_page999_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_408_page999_shard99.json"
+  },
+  {
+   "family": "lane_408_page18_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_408_page18_shard2.json"
+  },
+  {
+   "family": "lane_408_page19_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_408_page19_shard3.json"
+  },
+  {
+   "family": "lane_408_page17_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_408_page17_shard1.json"
+  },
+  {
+   "family": "lane_408_page22_shard",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_408_page22_shard6.json"
+  },
+  {
+   "family": "lane_226_hash_digest",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_226_hash_digest29.json"
+  },
+  {
+   "family": "lane_226_hash_s+",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_226_hash_s+1.json"
+  },
+  {
+   "family": "mp3_pad_scan",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "mp3_pad_scan.json"
+  },
+  {
+   "family": "lane_244_profile",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_244_profile.json"
+  },
+  {
+   "family": "flags_drift_rejudge",
+   "files": 1,
+   "shapes": [
+    "list"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "flags_drift_rejudge.json"
+  },
+  {
+   "family": "lane_392_resync_shuffled",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_392_resync_shuffled.json"
+  },
+  {
+   "family": "twolayer_py27_flags",
+   "files": 1,
+   "shapes": [
+    "list"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "twolayer_py27_flags.json"
+  },
+  {
+   "family": "twooffset_py27_flags",
+   "files": 1,
+   "shapes": [
+    "list"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "twooffset_py27_flags.json"
+  },
+  {
+   "family": "vsilent_py27_flags",
+   "files": 1,
+   "shapes": [
+    "list"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "vsilent_py27_flags.json"
+  },
+  {
+   "family": "lane_250_page",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_250_page45.json"
+  },
+  {
+   "family": "lane_544_null",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_544_null.json"
+  },
+  {
+   "family": "glyph_census",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "glyph_census_164.json"
+  },
+  {
+   "family": "lane_195_t7_ordering_lags",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "lane_195_t7_ordering_lags.json"
+  },
+  {
+   "family": "constants_control",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "constants_control.json"
+  },
+  {
+   "family": "corpus_disagreements",
+   "files": 1,
+   "shapes": [
+    "list"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "corpus_disagreements.json"
+  },
+  {
+   "family": "premises_control",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "premises_control.json"
+  },
+  {
+   "family": "_matched_probe",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "_matched_probe.json"
+  },
+  {
+   "family": "_mn_digest",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "_mn_digest29.json"
+  },
+  {
+   "family": "clock_java_growth",
+   "files": 1,
+   "shapes": [
+    "dict"
+   ],
+   "screened_max": null,
+   "best": null,
+   "null_median_of_medians": null,
+   "hits": 0,
+   "example": "clock_java_growth.json"
+  }
+ ]
+}

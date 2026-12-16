@@ -18,13 +18,14 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 10 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 | maybe | estimate |
 | 11 | `P23-PAYLOAD-BYTES` | 3.0 | 1.00 | maybe | estimate |
 | 12 | `P24-SEGMENT-PREREG` | 2.0 | 1.00 | no | estimate |
-| 13 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
-| 14 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 | maybe | estimate |
-| 15 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
-| 16 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 17 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 18 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 19 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 13 | `P27-FLAG-LIST-NULL` | 2.0 | 1.00 | no | estimate |
+| 14 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
+| 15 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 | maybe | estimate |
+| 16 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
+| 17 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 18 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 19 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 20 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -77,6 +78,7 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P21-FRONTDOOR-STALENESS` | 1.5 h | regenerate PROBLEM.json and show that its open list no longer contains a family the ledger marks eliminated. 20 min. |
 | `P24-SEGMENT-PREREG` | 2.0 h | fit K = 2 with the boundary free and report the profile likelihood over positions 500..12 456, against the same profile on 200 null streams. If the corpus curve is inside the null's envelope everywhere, the anomaly is not a boundary and the three causes shrink to transcription. 40 minutes. |
 | `P26-SOURCE-PDF-OSINT` | 2.0 h | search the archived cicada3301.org and the community mirrors for `liber_primus.pdf` (and any `.ps`), record size and SHA-256, and grep the raw bytes for `/Producer`, `/Creator`, `/BaseFont`, `/CreationDate`. 40 minutes. If the producer string is a LaTeX or dvips one, the encoder was likely a script and the sweep families narrow accordingly. |
+| `P27-FLAG-LIST-NULL` | 2.0 h | score the top 10 flags and 10 000 random seeds of the same generator, compare the observed maximum against the maximum of the 10 000, and report the ratio. If the flag is not above the sample's own max, the list dies in 20 minutes. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P18-AUTOKEY-BEAM` | 3.0 h | Decode the audit's plant with beam 10^3 and 10^4 and report recovery; if 10^4 does not recover it, the lane is not worth its hours. 20 min. |
 | `P22-JAVA-LCG-SELFREF` | 3.0 h | run the LCG family alone (three constants, no string hash) through lane_859's decoder with its own plant. 30 min. |
@@ -275,7 +277,22 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_868_doublet_boundary_scan.py`, `analysis/lane_874_gap_robust.py`, `analysis/lane_869_mechanism_edges.py`, `analysis/lane_867_segment_boundaries.json`
 
-## 13. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
+## 13. Adjudicate the 114 forgotten GPU flags against a null of the maximum, and re-standardise the sweep's z
+
+**What it buys.** A candidate list with no null of the max cannot exclude anything: it is neither a positive nor a negative, and this one has sat unrecorded since it was written. The right test is cheap because the candidates are 114 keys and not a space: score them, then build the distribution of the *maximum* over a matched number of draws - either empirically from a 200 000-seed sample with an upper-tail fit extrapolated to 118 million, or exactly by re-running the same number of null seeds - and ask where 7.5 sits. Whatever the answer, the z scale of every GPU sweep in this tree gets corrected once, which is worth more than the list.
+
+**Cost.** 2.0 h — 114 keys scored is minutes; the tail fit needs a 200 000-seed sample from the same generator, which is the hour
+
+**The probe that decides it** (pending). score the top 10 flags and 10 000 random seeds of the same generator, compare the observed maximum against the maximum of the 10 000, and report the ratio. If the flag is not above the sample's own max, the list dies in 20 minutes.
+
+**How it gets cheaper.**
+- reuse the generator and scorer that wrote gpu_block_py27.json rather than reimplementing py27 MT
+- standardise against the empirical max-null of the same seed count, not against single-draw spread
+- record the corrected z of the best seed, so the family's status stops depending on the old scale
+
+**Evidence it rests on.** `analysis/gpu_block_py27.json`, `analysis/lane_879_orphan_recovery.json`
+
+## 14. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
 
 **What it buys.** The third audit names both and neither is a small addition to an existing lane: the LCG needs the exact three-way combination Java uses and the string hash needs a seed pack assembled from the book's own text, gematria sums, the onion address, the PGP fingerprint and the koan phrases. Recording them as priced work rather than as a half-built sweep is the discipline two audits were spent learning.
 
@@ -289,7 +306,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_861_new_families.py`, `analysis/audit-register.jsonl`
 
-## 14. Clear the generators whose whole seed space is 2^15 or a few million: bash $RANDOM, TeX's LCG, Perl 5.14, and the small string-seeded residues
+## 15. Clear the generators whose whole seed space is 2^15 or a few million: bash $RANDOM, TeX's LCG, Perl 5.14, and the small string-seeded residues
 
 **What it buys.** The audit reports byte-exact engines for bash $RANDOM, Perl 5.14 and the TeX LCG with **zero coverage** in its own tree, and this tree's generator family (`K-STAT-73`, 72 variants across 18 families) did not include them either. bash $RANDOM is 32 768 seeds - a minute of work at the sieve - and the audit's own note says so. That is the cheapest remaining closed-form space in the file: whole, small, and named.
 
@@ -304,7 +321,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_861_new_families.py`, `analysis/lane_876_anend_convention.json`, `analysis/audit-register.jsonl`
 
-## 15. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
+## 16. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
 
 **What it buys.** K-STAT-68 shows the clock, quagmire, alphabet-integer and hash screens (and the keytext screen, already re-read and still empty) measured a decoder that returns -inf on its own true key. Their negatives are therefore not negatives. The repair exists and is certified (lane_859: plant rank 1 of 61), so what is owed is compute: the same families through lane_859.score_batch with plants rebuilt from solved-page runes rather than from letters().
 
@@ -319,7 +336,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_858_alphabet_power.json`, `analysis/lane_859_repaired_read.json`, `analysis/audit-register.jsonl`
 
-## 16. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 17. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -332,7 +349,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 17. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 18. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -345,7 +362,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 18. A GPU pass over the keystream spaces, if a device is ever attached
+## 19. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -362,7 +379,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 19. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 20. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

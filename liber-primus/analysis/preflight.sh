@@ -26,6 +26,7 @@ run() {
 printf 'preflight in %s\n' "$(pwd)"
 run "ledger check (strict)"            python3 analysis/map_ledger.py check
 run "ledger gate probes (9 defects)"   python3 analysis/gate_probes.py
+run "every artifact reaches the ledger"   python3 analysis/check_artifact_claims.py
 run "control gate report"              python3 analysis/control_gate.py
 run "citation lint"                    python3 analysis/lint_citations.py
 run "tier 1 reader (hash match)"       python3 analysis/c20/read_tier1.py

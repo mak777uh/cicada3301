@@ -1,0 +1,917 @@
+{
+ "note": "Artifacts that predate the gate. Each holds coverage rather than a finding; see lane_879 for the aggregate. New artifacts must reach the ledger or be exempted here with a reason.",
+ "exempt": [
+  {
+   "file": "_matched_probe.json",
+   "reason": "pre-gate artifact, family '_matched_probe'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "_mn_digest29.json",
+   "reason": "pre-gate artifact, family '_mn_digest'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "blind_screen_control.json",
+   "reason": "pre-gate artifact, family 'blind_screen_control'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "blind_target_summary.json",
+   "reason": "pre-gate artifact, family 'blind_target_summary'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "blob_growth.json",
+   "reason": "pre-gate artifact, family 'blob_growth'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "clock_cpyth_drift.json",
+   "reason": "pre-gate artifact, family 'clock_cpyth_drift'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "clock_drand48_drift.json",
+   "reason": "pre-gate artifact, family 'clock_drand48_drift'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "clock_java_drift.json",
+   "reason": "pre-gate artifact, family 'clock_java_drift'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "clock_java_growth.json",
+   "reason": "pre-gate artifact, family 'clock_java_growth'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "clock_mt_drift.json",
+   "reason": "pre-gate artifact, family 'clock_mt_drift'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "clock_sha256_drift.json",
+   "reason": "pre-gate artifact, family 'clock_sha256_drift'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "constants_control.json",
+   "reason": "pre-gate artifact, family 'constants_control'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "corpus_disagreements.json",
+   "reason": "pre-gate artifact, family 'corpus_disagreements'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "flags_drift_rejudge.json",
+   "reason": "pre-gate artifact, family 'flags_drift_rejudge'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "gldel2.json",
+   "reason": "pre-gate artifact, family 'gldel'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "gldel2b.json",
+   "reason": "pre-gate artifact, family 'gldel2b'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "gldel3.json",
+   "reason": "pre-gate artifact, family 'gldel'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "glibc_drift_28.json",
+   "reason": "pre-gate artifact, family 'glibc_drift'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "glibc_era.json",
+   "reason": "pre-gate artifact, family 'glibc'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "glyph_census_164.json",
+   "reason": "pre-gate artifact, family 'glyph_census'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "gpu_block_mt_init_genrand.json",
+   "reason": "pre-gate artifact, family 'gpu_block_mt_init_genrand'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "gpu_block_py27.json",
+   "reason": "pre-gate artifact, family 'gpu_block_py'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "gpu_block_py27_smoke.json",
+   "reason": "pre-gate artifact, family 'gpu_block_py27_smoke'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "gpu_v2_py27.json",
+   "reason": "pre-gate artifact, family 'gpu_v2_py'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "gpu_v2_py27_badtail.json",
+   "reason": "pre-gate artifact, family 'gpu_v2_py27_badtail'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "gpu_v2b_py27.json",
+   "reason": "pre-gate artifact, family 'gpu_v2b_py'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_195_t7_ordering_lags.json",
+   "reason": "pre-gate artifact, family 'lane_195_t7_ordering_lags'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_226_hash_digest29.json",
+   "reason": "pre-gate artifact, family 'lane_226_hash_digest'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_226_hash_s+1.json",
+   "reason": "pre-gate artifact, family 'lane_226_hash_s+'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_244_profile.json",
+   "reason": "pre-gate artifact, family 'lane_244_profile'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_250_page45.json",
+   "reason": "pre-gate artifact, family 'lane_250_page'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard0.bigram.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard0.bigram'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard1.bigram.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard1.bigram'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard1.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard2.bigram.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard2.bigram'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard2.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard3.bigram.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard3.bigram'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard3.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard4.bigram.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard4.bigram'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard4.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard5.bigram.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard5.bigram'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard5.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard6.bigram.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard6.bigram'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_340_six_keys_shard6.json",
+   "reason": "pre-gate artifact, family 'lane_340_six_keys_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_376_seven_control.json",
+   "reason": "pre-gate artifact, family 'lane_376_seven_control'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_384_phrase_keys_shuffled.json",
+   "reason": "pre-gate artifact, family 'lane_384_phrase_keys_shuffled'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_392_resync_shuffled.json",
+   "reason": "pre-gate artifact, family 'lane_392_resync_shuffled'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_408_page16_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_408_page16_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_408_page17_shard1.json",
+   "reason": "pre-gate artifact, family 'lane_408_page17_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_408_page18_shard2.json",
+   "reason": "pre-gate artifact, family 'lane_408_page18_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_408_page19_shard3.json",
+   "reason": "pre-gate artifact, family 'lane_408_page19_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_408_page20_shard4.json",
+   "reason": "pre-gate artifact, family 'lane_408_page20_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_408_page21_shard5.json",
+   "reason": "pre-gate artifact, family 'lane_408_page21_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_408_page22_shard6.json",
+   "reason": "pre-gate artifact, family 'lane_408_page22_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_408_page23_shard7.json",
+   "reason": "pre-gate artifact, family 'lane_408_page23_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_408_page999_shard99.json",
+   "reason": "pre-gate artifact, family 'lane_408_page999_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page16_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page16_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page17_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page17_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page17_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page17_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page17_shard1.json",
+   "reason": "pre-gate artifact, family 'lane_417_page17_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page18_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page18_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page18_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page18_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page18_shard2.json",
+   "reason": "pre-gate artifact, family 'lane_417_page18_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page19_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page19_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page19_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page19_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page19_shard3.json",
+   "reason": "pre-gate artifact, family 'lane_417_page19_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page20_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page20_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page20_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page20_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page21_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page21_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page21_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page21_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page22_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page22_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page22_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page22_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page23_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page23_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page23_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page23_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page24_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page24_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page24_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page24_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page25_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page25_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page25_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page25_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page26_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page26_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page26_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page26_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page27_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page27_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page27_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page27_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page28_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page28_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page28_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page28_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page29_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page29_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page29_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page29_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page30_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page30_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page30_shard0_w8.json",
+   "reason": "pre-gate artifact, family 'lane_417_page30_shard0_w'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page31_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page31_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page32_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page32_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page33_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page33_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page34_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page34_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page35_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page35_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page36_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page36_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page37_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page37_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page38_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page38_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page39_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page39_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page40_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page40_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page41_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page41_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page42_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page42_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page43_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page43_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page44_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page44_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page45_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page45_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page46_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page46_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page47_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page47_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page48_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page48_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page49_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page49_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page50_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page50_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page51_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page51_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page52_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page52_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page53_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page53_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page54_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page54_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page55_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page55_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page56_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page56_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page57_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page57_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page58_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page58_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page59_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page59_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page60_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page60_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page61_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page61_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page62_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page62_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page63_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page63_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page64_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page64_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page65_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page65_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page68_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page68_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page69_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page69_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page70_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page70_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page71_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page71_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_417_page72_shard0.json",
+   "reason": "pre-gate artifact, family 'lane_417_page72_shard'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_503_corpus13.json",
+   "reason": "pre-gate artifact, family 'lane_503_corpus'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_503_corpus16.json",
+   "reason": "pre-gate artifact, family 'lane_503_corpus'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_544_null.json",
+   "reason": "pre-gate artifact, family 'lane_544_null'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_582_L16.json",
+   "reason": "pre-gate artifact, family 'lane_582_L'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_582_L17.json",
+   "reason": "pre-gate artifact, family 'lane_582_L'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_582_L18.json",
+   "reason": "pre-gate artifact, family 'lane_582_L'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_582_L19.json",
+   "reason": "pre-gate artifact, family 'lane_582_L'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_582_L20.json",
+   "reason": "pre-gate artifact, family 'lane_582_L'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_592_c20_tier1_r8192.json",
+   "reason": "pre-gate artifact, family 'lane_592_c20_tier'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_595_c20_polish.json",
+   "reason": "pre-gate artifact, family 'lane_595_c20_polish'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_596_c20_polish2.json",
+   "reason": "pre-gate artifact, family 'lane_596_c20_polish'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_597_c20_majority.json",
+   "reason": "pre-gate artifact, family 'lane_597_c20_majority'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_618_tier2_r1024.json",
+   "reason": "pre-gate artifact, family 'lane_618_tier'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_618_tier3_r1024.json",
+   "reason": "pre-gate artifact, family 'lane_618_tier'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_713_keyword_gate_tier2.json",
+   "reason": "pre-gate artifact, family 'lane_713_keyword_gate_tier'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_713_keyword_gate_tier3.json",
+   "reason": "pre-gate artifact, family 'lane_713_keyword_gate_tier'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_714_reank_tier1.json",
+   "reason": "pre-gate artifact, family 'lane_714_reank_tier'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_714_reank_tier2.json",
+   "reason": "pre-gate artifact, family 'lane_714_reank_tier'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_714_reank_tier3.json",
+   "reason": "pre-gate artifact, family 'lane_714_reank_tier'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_733_verify_tier1.json",
+   "reason": "pre-gate artifact, family 'lane_733_verify_tier'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_878_orphan_audit.json",
+   "reason": "pre-gate artifact, family 'lane_878_orphan_audit'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_specs_del.json",
+   "reason": "pre-gate artifact, family 'lane_specs_del'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_specs_next.json",
+   "reason": "pre-gate artifact, family 'lane_specs_next'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_specs_php_full.json",
+   "reason": "pre-gate artifact, family 'lane_specs_php_full'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_specs_py27_s2.json",
+   "reason": "pre-gate artifact, family 'lane_specs_py27_s'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_specs_py27_s2_a.json",
+   "reason": "pre-gate artifact, family 'lane_specs_py27_s2_a'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "lane_specs_py27_s2_b.json",
+   "reason": "pre-gate artifact, family 'lane_specs_py27_s2_b'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "mp3_pad_scan.json",
+   "reason": "pre-gate artifact, family 'mp3_pad_scan'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_0_jpg_id.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_0_jpg_id'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_1_jpg_id.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_1_jpg_id'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_20_jpg_id.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_20_jpg_id'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_560_13.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_560'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_560_13_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_560_13_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_560_13_diff.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_560_13_diff'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_57_jpg_id.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_57_jpg_id'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_761_mp3.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_761_mp'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_761_mp3_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_761_mp3_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_761_mp3_diff.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_761_mp3_diff'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_BOOT__VMLINUZ__id.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_BOOT__VMLINUZ__id'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_DATA_560_17.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_DATA_560'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_DATA_560_17_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_DATA_560_17_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_DATA_560_17_diff.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_DATA_560_17_diff'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_DATA__560_00.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_DATA__560'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_DATA__560_00_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_DATA__560_00_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_DATA__560_00_diff.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_DATA__560_00_diff'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_growing_string_bin_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_growing_string_bin_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_growing_string_bin_id.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_growing_string_bin_id'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_interconnected_mp3.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_interconnected_mp'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_interconnected_mp3_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_interconnected_mp3_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_interconnected_mp3_diff.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_interconnected_mp3_diff'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_mp3stego_mp3.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_mp3stego_mp'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_mp3stego_mp3_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_mp3stego_mp3_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_mp3stego_mp3_diff.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_mp3stego_mp3_diff'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_tmp_folly.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_tmp_folly'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_tmp_folly_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_tmp_folly_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_tmp_folly_diff.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_tmp_folly_diff'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_usr_local_bin_prime_echo.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_usr_local_bin_prime_echo'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_usr_local_bin_prime_echo_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_usr_local_bin_prime_echo_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_usr_local_bin_prime_echo_diff.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_usr_local_bin_prime_echo_diff'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_wisdom_tail_bin_cumsum.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_wisdom_tail_bin_cumsum'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_wisdom_tail_bin_diff.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_wisdom_tail_bin_diff'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pad_offsets_wisdom_tail_bin_id.json",
+   "reason": "pre-gate artifact, family 'pad_offsets_wisdom_tail_bin_id'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "pb_t1ea3dEd_stats.json",
+   "reason": "pre-gate artifact, family 'pb_t1ea3dEd_stats'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_era0.json",
+   "reason": "pre-gate artifact, family 'php_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_era0_early.json",
+   "reason": "pre-gate artifact, family 'php_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_era0_late.json",
+   "reason": "pre-gate artifact, family 'php_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_era1_early.json",
+   "reason": "pre-gate artifact, family 'php_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_era1_late.json",
+   "reason": "pre-gate artifact, family 'php_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_era2.json",
+   "reason": "pre-gate artifact, family 'php_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_era2_early.json",
+   "reason": "pre-gate artifact, family 'php_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_era2_late.json",
+   "reason": "pre-gate artifact, family 'php_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_era5x.json",
+   "reason": "pre-gate artifact, family 'php_era5x'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "php_ref.json",
+   "reason": "pre-gate artifact, family 'php_ref'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "phpphp_era0_early.json",
+   "reason": "pre-gate artifact, family 'phpphp_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "phpphp_era0_late.json",
+   "reason": "pre-gate artifact, family 'phpphp_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "phpphp_era1_early.json",
+   "reason": "pre-gate artifact, family 'phpphp_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "phpphp_era1_late.json",
+   "reason": "pre-gate artifact, family 'phpphp_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "phpphp_era2_early.json",
+   "reason": "pre-gate artifact, family 'phpphp_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "phpphp_era2_late.json",
+   "reason": "pre-gate artifact, family 'phpphp_era'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "premises_control.json",
+   "reason": "pre-gate artifact, family 'premises_control'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "py27_era.json",
+   "reason": "pre-gate artifact, family 'py'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "py27del2.json",
+   "reason": "pre-gate artifact, family 'py27del'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "py27s2_s0.json",
+   "reason": "pre-gate artifact, family 'py27s2_s'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "py27s2_s1.json",
+   "reason": "pre-gate artifact, family 'py27s2_s'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "repair_plant.json",
+   "reason": "pre-gate artifact, family 'repair_plant'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "specs_test_full.json",
+   "reason": "pre-gate artifact, family 'specs_test_full'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "specs_test_screen.json",
+   "reason": "pre-gate artifact, family 'specs_test_screen'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "test_full.json",
+   "reason": "pre-gate artifact, family 'test_full'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "test_screen.json",
+   "reason": "pre-gate artifact, family 'test_screen'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "tex_drift_29.json",
+   "reason": "pre-gate artifact, family 'tex_drift'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "tex_tail22.json",
+   "reason": "pre-gate artifact, family 'tex_tail'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "twolayer_corpus_null.json",
+   "reason": "pre-gate artifact, family 'twolayer_corpus_null'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "twolayer_py27_flags.json",
+   "reason": "pre-gate artifact, family 'twolayer_py27_flags'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "twooffset_corpus_null.json",
+   "reason": "pre-gate artifact, family 'twooffset_corpus_null'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "twooffset_py27_flags.json",
+   "reason": "pre-gate artifact, family 'twooffset_py27_flags'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "twooffset_tex_24.json",
+   "reason": "pre-gate artifact, family 'twooffset_tex'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "value_channel_control.json",
+   "reason": "pre-gate artifact, family 'value_channel_control'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "vsilent_corpus_null.json",
+   "reason": "pre-gate artifact, family 'vsilent_corpus_null'; coverage recorded in lane_879_orphan_recovery.json"
+  },
+  {
+   "file": "vsilent_py27_flags.json",
+   "reason": "pre-gate artifact, family 'vsilent_py27_flags'; coverage recorded in lane_879_orphan_recovery.json"
+  }
+ ]
+}

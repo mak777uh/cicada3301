@@ -4,34 +4,25 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **708** — bounded 151, established 429, open 52, superseded 70, unverified 6
+claims: **710** — bounded 152, established 430, open 52, superseded 70, unverified 6
 
-experiments: **577**
+experiments: **578**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 13 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 4 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
 * K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-312 — docs/PLAN-BY-IMPACT.md (changed)
-* K-INST-312 — docs/SCRIPTS.md (changed)
 * K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — docs/PLAN-BY-IMPACT.md (changed)
 * K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — docs/PLAN-BY-IMPACT.md (changed)
 * K-INST-347 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-396 — analysis/audit-register.jsonl (changed)
-* K-EXT-25 — analysis/audit-register.jsonl (changed)
-* K-EXT-26 — analysis/audit-register.jsonl (changed)
-* K-EXT-27 — analysis/audit-register.jsonl (changed)
-* K-EXT-28 — analysis/audit-register.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -393,6 +384,8 @@ Drifted:
   * The idea was to find a seam in the *mechanism* rather than the rate: split the book at every candidate point and compare the two halves on the index of dispersion of the gaps and on their serial correlation, with the gap order permuted for the null so that each side keeps its own multiset. With 85 gaps the dispersion is dominated by one or two long gaps: the null's 99th percentile of the maximum split difference is 478.3, and a plant built with genuinely bursty repair - s alternating between 0.7365 and 0.8785 every 500 runes, same mean rate, real memory - reads 334.7, under the bar. Only a pl…
 * **K-INST-400** — bounded negative: With 86 doublets the localization of any boundary is bounded: a rate edge that removes the repair is excluded anywhere, one that changes the rate by less than about 2x is invisible, and 2 000 runes is the shortest segment this data can resolve
   * The resolution limit, stated so that later negatives inherit it rather than rediscovering it. Detection (LLR above the null maximum of 8.82) and location error, from the plants of `lane_868`: s to 0.0 at 3 000 - LLR 45.2, error 0; at 6 000 - 55.1, error 25; s to 0.95 (4x fewer doublets) at 3 000 - 14.1, error 75; at 6 000 - 16.0, error 975; s to 0.90 (1.6x) - 2.9 and 1.7, not detected; s to 0.88 (1.35x) - 6.4 and 4.5, not detected. So the amplitude threshold sits between a 1.6x and a 4x change in the doublet rate, and the location of a marginal detection is worth only a few hundred runes. Sin…
+* **K-INST-402** — bounded negative: One orphan is not coverage: a GPU sweep to 118 million seeds left 114 flagged candidates at z 6.0-7.5 with no adjudication, and its z cannot be on a standard-normal scale because a Gaussian max would put 0.1 seeds above 6.0, not 114
+  * `gpu_block_py27.json` scanned 117964800 of its space, recorded a best score of -4.0754 at seed 6433361, and wrote out 114 flags whose z runs from 6.0 to 7.5. None of those seeds appears anywhere in the ledger - checked string by string - so the list was produced and forgotten. Two things follow, and only one of them is a worry. **The z is mis-scaled, and that is the mundane explanation.** For 117964800 draws a standard normal maximum sits at sqrt(2 ln N) = **6.10**, and the expected number of draws above 6.0 is 0.1; observing 114 means the z was standardised against the spread of *single* dra…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -2499,6 +2492,12 @@ Drifted:
 * **K-INST-400** [bounded]: With 86 doublets the localization of any boundary is bounded: a rate edge that removes the repair is excluded anywhere, one that changes the rate by less than about 2x is invisible, and 2 000 runes is the shortest segment this data can resolve
   * The resolution limit, stated so that later negatives inherit it rather than rediscovering it. Detection (LLR above the null maximum of 8.82) and location error, from the plants of `lane_868`: s to 0.0 at 3 000 - LLR 45.2, error 0; at 6 000 - 55.1, error 25; s to 0.95 (4x fewer doublets) at 3 000 - 14.1, error 75; at 6 000 - 16.0, error 975; s to 0.90 (1.6x) - 2.9 and 1.7, not detected; s to 0.88 (1.35x) - 6.4 and 4.5, not detected. So the amplitude threshold sits between a 1.6x and a 4x change in the doublet rate, and the location of a marginal detection is worth only a few hundred runes. Sin…
   * evidence: `analysis/lane_868_doublet_boundary_scan.json`*, `analysis/lane_867_segment_boundaries.json`*
+* **K-INST-401** [established]: The orphan tail of this tree is coverage, not findings: 227 unrecorded artifacts hold about 1.38 billion screened seeds across 171 families and not one hit, and a preflight gate now makes the omission impossible to repeat
+  * The recount the owner asked for, and the answer is reassuring in one direction and not the other. **Coverage:** of 887 JSON artifacts, 660 are referenced by a claim, a map row, an experiment, a plan row or a document; the 227 others group into 171 families, and the largest carry real sweeps - py27s2_s to 7.2e8 seeds, the gldel and py27del families to 1.4e8 each, glibc to 1.3e8, the PHP eras to 6.3e7 - with best scores between -4.86 and -4.56 against nulls of about -4.87. Aggregated, they account for roughly 1.4e+09 screened seeds and **zero hits**, so no forgotten find is hidden in them. **Wh…
+  * evidence: `analysis/lane_878_orphan_audit.json`*, `analysis/lane_879_orphan_recovery.json`*, `analysis/check_artifact_claims.py`*, `analysis/orphan-exempt.json`*
+* **K-INST-402** [bounded]: One orphan is not coverage: a GPU sweep to 118 million seeds left 114 flagged candidates at z 6.0-7.5 with no adjudication, and its z cannot be on a standard-normal scale because a Gaussian max would put 0.1 seeds above 6.0, not 114
+  * `gpu_block_py27.json` scanned 117964800 of its space, recorded a best score of -4.0754 at seed 6433361, and wrote out 114 flags whose z runs from 6.0 to 7.5. None of those seeds appears anywhere in the ledger - checked string by string - so the list was produced and forgotten. Two things follow, and only one of them is a worry. **The z is mis-scaled, and that is the mundane explanation.** For 117964800 draws a standard normal maximum sits at sqrt(2 ln N) = **6.10**, and the expected number of draws above 6.0 is 0.1; observing 114 means the z was standardised against the spread of *single* dra…
+  * evidence: `analysis/gpu_block_py27.json`*, `analysis/lane_879_orphan_recovery.json`*
 * **K-STAT-68** [established]: The flagship drift decoder could not read the book's alphabet: its gate forbade 4.58 % of real plaintext and it returned -inf on its own true keystream
   * The external audit of 2026-12-17 (F1) read the code and was right. `lane_836.score_drift_batch` decodes with `ok = p_of < 26` in Gematria space, which forbids Y (26), IA (27) and EA (28), and scores the survivors through `l834.trigram_model(letters(...))` where `letters()` returns `ord(c) - 97` - the Latin order - so Gematria index 18 (E) is scored as the Latin letter `s` and 24 (A) as `y`. Measured here on 1769 runes of genuine plaintext (the five solved pages): 4.58 % of runes are forbidden values (Y 55, IA 8, EA 18), the flagship's own rule returns -inf at rune 38, and a 400-rune plant enc…
   * evidence: `analysis/lane_858_alphabet_power.py`*, `analysis/lane_858_alphabet_power.json`*, `analysis/lane_859_repaired_read.py`*, `analysis/lane_859_repaired_read.json`*
@@ -5115,6 +5114,10 @@ Drifted:
   * method: the pinned corpus recounted for F several ways; the tail slots counted separately (AN END 85 runes, PARABLE 95); and totient, primes, prime gaps and cumulative totient through both signs, atbash and offsets 0..120 on the unsolved block, scored on the first 400 runes with lane_859's rune-space model, against a 40-draw best-of-grid null and a planted true-key ceiling
   * result: F: 458 of 12956 (0.0353) against a uniform 446.76, z +0.55; the audit's 458 reproduces, our own 493 does not. Tail: AN END 2 doublets of 84 (0.0238), PARABLE 1 of 94 (0.0106), corpus 0.00664, iid 0.03448. Numeric streams: 496 combinations, best -4.7613, null best-of-grid mean -4.823 and maximum -4.7113, p 0.1; plant true key -2.8912, plant ciphertext -5.3432.
   * artifacts: `analysis/lane_876_anend_convention.py`, `analysis/lane_876_anend_convention.json`
+* **EXP-794-ORPHAN-RECOVERY** [pass] Which measured artifacts in this tree never became a claim, a map row or an experiment, and what do they contain?
+  * method: every analysis/*.json tested against the text of the ledger, the elephant map, the plan, the audit register, the documents and the recorders; the orphans grouped into families by filename and their quantitative fields read out; a shape heuristic flagging artifacts whose own keys look like a result; and a preflight gate that fails on any new unreferenced artifact
+  * result: 887 JSON artifacts, 660 referenced, **227 orphans in 171 families**, about 1.4e+09 seeds of screened coverage between them and **80 files whose own shape looks like a result**. Aggregate hits across all orphan families: 0. The one item that is not coverage is a GPU block sweep to 117964800 seeds carrying **114 flagged seeds at z 6.0-7.5**, none of them mentioned anywhere in the ledger.
+  * artifacts: `analysis/lane_878_orphan_audit.py`, `analysis/lane_878_orphan_audit.json`, `analysis/lane_879_orphan_recovery.py`, `analysis/lane_879_orphan_recovery.json`, `analysis/check_artifact_claims.py`, `analysis/orphan-exempt.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

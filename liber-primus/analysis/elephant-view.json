@@ -41,12 +41,12 @@
   "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1285,
-  "claims": 708,
+  "records": 1288,
+  "claims": 710,
   "by_epistemic": {
-   "established": 429,
+   "established": 430,
    "superseded": 70,
-   "bounded": 151,
+   "bounded": 152,
    "unverified": 6,
    "open": 52
   },
@@ -256,11 +256,11 @@
   }
  },
  "rows": {
-  "count": 91,
+  "count": 92,
   "by_argument": {
    "statistic": 29,
    "theorem": 9,
-   "instrument": 22,
+   "instrument": 23,
    "coverage": 8,
    "data": 9,
    "theorem (forced repeats)": 1,
@@ -306,6 +306,6 @@
     "hours_basis": "measured: the core builds in seconds and the loop regenerates docs/LEAN-LOOP.md in under a second"
    }
   ],
-  "items": 22
+  "items": 23
  }
 }

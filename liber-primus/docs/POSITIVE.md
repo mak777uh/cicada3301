@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 708 claims, 577 experiments.
+Records: 710 claims, 578 experiments.
 
 ## 0. Recorded by experiments
 
@@ -5301,6 +5301,24 @@ repair is excluded anywhere, one that changes the rate by less than about 2x is 
 
 - reproduces: `analysis/lane_868_doublet_boundary_scan.json`, `analysis/lane_867_segment_boundaries.json`
 - boundary: The resolution limit, stated so that later negatives inherit it rather than rediscovering it. Detection (LLR above the null maximum of 8.82) and location error, from the plants of `lane_868`: s to 0.0 at 3 000 - LLR 45.2, error 0; at 6 000 - 55.1, error 25; s to 0.95 (4x fewer doublets) at 3 000 - 14.1, error 75; at 6 000 - 16.0, error 975; s to 0.90 (1.6x) - 2.9 and 1.7, not detected; s to 0.88 (1.35x) - 6.4 and 4.5, not detected. So the amplitude threshold sits between a 1.6x and a 4x change in the doublet rate, and the location of a marginal detection is worth only a few hundred runes. Since the doublet is the *only* trace the repair leaves, no amount of further work on this corpus raises that resolution - only a key can.
+
+**K-INST-401** · `established`
+
+The orphan tail of this tree is coverage, not findings: 227 unrecorded artifacts hold about 1.38
+billion screened seeds across 171 families and not one hit, and a preflight gate now makes the
+omission impossible to repeat
+
+- reproduces: `analysis/lane_878_orphan_audit.json`, `analysis/lane_879_orphan_recovery.json`, `analysis/check_artifact_claims.py`, `analysis/orphan-exempt.json`
+- boundary: The recount the owner asked for, and the answer is reassuring in one direction and not the other. **Coverage:** of 887 JSON artifacts, 660 are referenced by a claim, a map row, an experiment, a plan row or a document; the 227 others group into 171 families, and the largest carry real sweeps - py27s2_s to 7.2e8 seeds, the gldel and py27del families to 1.4e8 each, glibc to 1.3e8, the PHP eras to 6.3e7 - with best scores between -4.86 and -4.56 against nulls of about -4.87. Aggregated, they account for roughly 1.4e+09 screened seeds and **zero hits**, so no forgotten find is hidden in them. **What is not reassuring:** they were never recorded, so nobody could have known that. **The gate.** `check_artifact_claims.py` now runs in preflight and fails when an artifact is unreferenced and either (a) written after `orphan-exempt.json`, or (b) shaped like a result - keys such as `verdict`, `hit`, `plaintext`, `decode`, `survivor`, `reading`. The 228 pre-gate files are exempted with a reason each, which is a debt rather than a fix, and `K-INST-402` says what the debt hides.
+
+**K-INST-402** · `bounded`
+
+One orphan is not coverage: a GPU sweep to 118 million seeds left 114 flagged candidates at z
+6.0-7.5 with no adjudication, and its z cannot be on a standard-normal scale because a Gaussian
+max would put 0.1 seeds above 6.0, not 114
+
+- reproduces: `analysis/gpu_block_py27.json`, `analysis/lane_879_orphan_recovery.json`
+- boundary: `gpu_block_py27.json` scanned 117964800 of its space, recorded a best score of -4.0754 at seed 6433361, and wrote out 114 flags whose z runs from 6.0 to 7.5. None of those seeds appears anywhere in the ledger - checked string by string - so the list was produced and forgotten. Two things follow, and only one of them is a worry. **The z is mis-scaled, and that is the mundane explanation.** For 117964800 draws a standard normal maximum sits at sqrt(2 ln N) = **6.10**, and the expected number of draws above 6.0 is 0.1; observing 114 means the z was standardised against the spread of *single* draws (None) whose tail is heavier than Gaussian, which inflates every tail value. So the list is almost certainly a family of best-of-N artifacts, and the same lesson as `K-STAT-70` and audit A5-11. **The worry is procedural:** a candidate list with no null of the max is unfalsifiable in both directions, and this one sat on disk. The proper test is cheap for 114 candidates - score them against an empirical maximum null from a matched number of seeds, or fit the upper tail of a 200 000-seed sample and extrapolate - and it is priced as P27.
 
 **K-STAT-68** · `established`
 
