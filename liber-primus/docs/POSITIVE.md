@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 748 claims, 610 experiments.
+Records: 750 claims, 612 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4372,6 +4372,16 @@ gibbon_decline_fall_v1.txt at offset 59229) against a plant on page 45 whose tru
 - reproduces: `analysis/lane_529_texts.json`, `analysis/lane_529.log`, `analysis/lane_529_texts_fast.py`
 - boundary: Bounded, and the record should be read with the gap in view rather than the verdict: the best corpus cell is 0.83 nats from a genuinely decrypted plant, which is nearer than a comfortable null. Two things keep that from being a finding and both are stated here rather than buried. First, the sweep's artifact carries only the stage-1 row per page, so the decode column comes from the log's top candidate per block and cannot be re-ranked after the fact. Second, and this is the measurement that would settle it, the plant is a single 277-rune block while the sweep's closest cells are the short blocks, where a rigid 12-rune screen is underpowered - the same per-block plant column the queue asks for as row 5. Until that column exists this is a negative at the screen plus a best-cell comparison, not an unconditional exclusion. The second leg, the same library with the interrupter skipped, is in flight at 45 of 54 pages and will be filed separately rather than merged into this number.
 
+**K-INST-416** · `bounded`
+
+No stream of this family decodes LP2 to a number list: the largest delta of 102 keys is +0.0312
+(seed 845145127, sha), which is above the plant's decoy bar of +0.0246 and below what a family
+of that size reaches by chance (+0.0558, i.e. z = +2.24), so the family maximum is a size
+artefact and not a candidate
+
+- reproduces: `analysis/lane_912_sacred_seed_screen.py`, `analysis/lane_912_sacred_seed_screen.json`
+- boundary: **The family.** 34 seeds - 3301, 1033, 509, 503, 761, 12956, the products 3301 x 509, 3301 x 503, 509 x 503 and 3301 x 509 x 503 - expanded to period-40 streams by Mersenne Twister, by Python's Mersenne and by SHA-256, 102 keys. **The tempting maximum.** Seed 845 145 127 is 3301 x 509 x 503, the product the puzzle prints, and its SHA-256 stream gives delta +0.0312, the largest of the family and above the plant's decoy bar of +0.0246. **Why it is not a finding.** The family's own spread is mean -0.1574 with sd 0.0843, so the maximum is z = +2.24, and the expected maximum of 102 draws from that spread is +0.0558 - larger than what was observed. A maximum that is below the expectation of its own size is the definition of a null family max, whatever number it lands on. **What the prose arm says.** Every key reads at about -2.3729 per rune under the prose bigram, and at 0.3865 recovery that arm is not allowed to carry a negative, so nothing is claimed about prose here. **What it leaves.** The screen is now cheap enough to point at families that are *not* built for it - the generator spaces the map prices - and the discipline it needs is the one used here: a family maximum is read against the maximum of a family of its own size, not against the smallest number in the table.
+
 ## 5. Instruments and their limits
 
 **K-INST-32** · `bounded`
@@ -5628,6 +5638,16 @@ column reproduced on demand
 
 - reproduces: `analysis/lane_909_register_objective.py`, `analysis/lane_909_register_objective.json`, `analysis/lane_910_register_viterbi.py`, `analysis/lane_910_register_viterbi.json`
 - boundary: **The blind spot, measured.** A Benford number list enciphered at the corpus's own suppression is read at 94.2 per cent by the register model and at 6.8 per cent by an English unigram model on the same ciphertext: a factor of fourteen, which is what K-OPEN-21 asserted without a number. The true key ranks first among 41 candidates under the register score (+0.3361 against a decoy maximum of +0.2328), so the objective can find a number list, not merely read one it was handed. **The instrument's price.** The same statistic on a greedy decode reads 3.7 per cent and ranks the true key 52nd of 301: the objective is worth nothing without a decoder that carries the repair, which is P1-DECODER stated as a measurement rather than as a worry. **What the real corpus says.** Over 40 keys of the same period-40 family the maximum delta is +0.2083, below the plant's decoy maximum of +0.2328, and the spread of the real decoys (mean +0.1074, sd 0.0557) matches the plant's (mean +0.1192, sd 0.0552) - the corpus behaves exactly like a wrong-key control, which is what a null with power looks like. **What it does not say.** Forty keys is a demonstration of the instrument, not coverage of a space: the family swept is periodic keys of period 40, the plant's symbol mapping is the model's own (stated, not hidden), and a prose plaintext under a feedback construction is still screened only by the weak unigram arm. **What it leaves.** The screen now exists to be pointed at any generator family cheaply, and the honest next use is to point it at the families the map already prices, not to claim it has excluded the numeric register from the book.
+
+**K-INST-415** · `bounded`
+
+The register screen is now symmetric in what the arms know rather than in how well they decode:
+the numeric bigram reads 98.1 per cent of a number-list plant and the prose bigram 38.6 per cent
+of a prose plant, against 6.9 and 6.0 for the mismatched arm, and on 40 keys of the same
+period-40 family the real corpus stays at delta -0.0164 against a plant bar of +0.0246
+
+- reproduces: `analysis/lane_911_register_bigram.py`, `analysis/lane_911_register_bigram.json`
+- boundary: **The instrument.** The bigram costs no state, because with a periodic stream the previous plaintext is a function of the residue and the number of draws burned at the current position: p_{i-1} = (c_{i-1} - k_{i-1+r-b}) mod 29. So the residue stays the only hidden variable, the burn count moves into the emission, and the decoder that carries the repair also carries a bigram. That is why the prose arm improves from 0.162 to 0.387 without touching the search. **Power.** The numeric arm reads a Benford number list at 0.9815 with the true key 1 of 41, +4.17 sd above the decoy mean; the prose arm reads transliterated KJV prose at 0.3865 with its delta -0.85 sd below the decoy mean and rank 32 of 41. The mismatched arms read 0.0686 and 0.0602, so neither model is a general-purpose decoder - each is a register. **The asymmetry that remains.** A 0.387 decoder cannot make the true key the single best of 41 on prose, and that is the honest statement of the instrument's prose power rather than a null. **The corpus.** Over 40 keys the delta maximum is -0.0164, below the plant bar +0.0246, and the best prose-read is -2.3441: the corpus is neither a number list by this screen nor readable prose to it, which is exactly the shape a feedback construction leaves. **What it does not do.** Forty keys is a demonstration, the plant's symbol mapping is the model's own, and the prose arm still needs a trigram before a null drawn on it can be published.
 
 **K-STAT-68** · `established`
 

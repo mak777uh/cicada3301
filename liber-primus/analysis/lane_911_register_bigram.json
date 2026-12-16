@@ -1,0 +1,35 @@
+{
+ "plants": {
+  "numeric": {
+   "recovery_numeric_model": 0.9814757641247298,
+   "recovery_prose_model": 0.0686168570546465,
+   "read_numeric_decode_under_prose": -3.94474335516122,
+   "read_prose_decode_under_numeric": -4.623551451983612,
+   "delta": 0.18234446564689621,
+   "decoy_delta_max": 0.024622285325763826,
+   "decoy_delta_mean": -0.14979686188098648,
+   "decoy_delta_sd": 0.07959986159668238,
+   "rank_of_true_key": 1
+  },
+  "prose": {
+   "recovery_numeric_model": 0.06020376659462797,
+   "recovery_prose_model": 0.3864618709478234,
+   "read_numeric_decode_under_prose": -4.111264355020489,
+   "read_prose_decode_under_numeric": -4.720527986519545,
+   "delta": -0.24753470187651994,
+   "decoy_delta_max": -0.02591626031649019,
+   "decoy_delta_mean": -0.16764102534550568,
+   "decoy_delta_sd": 0.09442719039377967,
+   "rank_of_true_key": 32
+  }
+ },
+ "real_corpus": {
+  "n_keys": 40,
+  "delta_max": -0.01635232938464526,
+  "delta_mean": -0.16425765000020837,
+  "delta_sd": 0.0769545110043703,
+  "read_prose_decode_under_prose_max": -2.3441478600343966
+ },
+ "bar": 0.024622285325763826,
+ "note": "Both arms are bigrams over the same 29-value alphabet, and the previous plaintext is a function of the residue and the burn count, so the bigram costs no extra state. read() scores a decode under a model per rune, which is how a decode from one arm is judged by the other: the cross-read is what a screen can check when it does not know the register in advance."
+}
