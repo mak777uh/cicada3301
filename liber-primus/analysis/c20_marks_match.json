@@ -1,0 +1,80 @@
+{
+ "tier1": {
+  "words": 452,
+  "mean": 4.179,
+  "shelves": {
+   "wells.txt": {
+    "longest_match": 16,
+    "at": 239,
+    "null_window20_mean": 8.2
+   },
+   "kjv": {
+    "longest_match": 10,
+    "at": 183,
+    "null_window20_mean": 8.43
+   },
+   "wells_time_machine": {
+    "longest_match": 16,
+    "at": 239,
+    "null_window20_mean": 8.27
+   },
+   "words_english": {
+    "longest_match": 0,
+    "at": -1,
+    "null_window20_mean": 5.03
+   }
+  }
+ },
+ "tier2": {
+  "words": 602,
+  "mean": 3.151,
+  "shelves": {
+   "wells.txt": {
+    "longest_match": 8,
+    "at": 76,
+    "null_window20_mean": 6.7
+   },
+   "kjv": {
+    "longest_match": 11,
+    "at": 45,
+    "null_window20_mean": 8.73
+   },
+   "wells_time_machine": {
+    "longest_match": 8,
+    "at": 76,
+    "null_window20_mean": 6.67
+   },
+   "words_english": {
+    "longest_match": 8,
+    "at": 6,
+    "null_window20_mean": 5.43
+   }
+  }
+ },
+ "tier3": {
+  "words": 381,
+  "mean": 4.081,
+  "shelves": {
+   "wells.txt": {
+    "longest_match": 8,
+    "at": 35,
+    "null_window20_mean": 6.7
+   },
+   "kjv": {
+    "longest_match": 10,
+    "at": 59,
+    "null_window20_mean": 8.17
+   },
+   "wells_time_machine": {
+    "longest_match": 8,
+    "at": 35,
+    "null_window20_mean": 6.73
+   },
+   "words_english": {
+    "longest_match": 0,
+    "at": -1,
+    "null_window20_mean": 5.3
+   }
+  }
+ }
+}

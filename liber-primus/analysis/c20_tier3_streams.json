@@ -1,0 +1,61 @@
+{
+ "runes": 1555,
+ "families": {
+  "fibonacci mod 29 | sub": -13.923,
+  "fibonacci mod 29 | add": -13.906,
+  "first 29 primes, cycled | sub": -13.8803,
+  "first 29 primes, cycled | add": -13.883,
+  "primes in order, mod 29 | sub": -13.8652,
+  "primes in order, mod 29 | add": -13.8709,
+  "totient ladder from 3301 | sub": -13.8936,
+  "totient ladder from 3301 | add": -13.8712,
+  "totient ladder from 12956 | sub": -13.8936,
+  "totient ladder from 12956 | add": -13.8655,
+  "digits of 3301, cycled | sub": -13.886,
+  "digits of 3301, cycled | add": -13.8779,
+  "quadratic j^2+3j+7 | sub": -13.8657,
+  "quadratic j^2+3j+7 | add": -13.9,
+  "linear 7j+11 | sub": -13.8918,
+  "linear 7j+11 | add": -13.8717,
+  "sacred numbers, cycled | sub": -13.8753,
+  "sacred numbers, cycled | add": -13.9221,
+  "digits of the sacred numbers | sub": -13.8767,
+  "digits of the sacred numbers | add": -13.8816,
+  "MARIGOLD, cycled | sub": -13.8951,
+  "MARIGOLD, cycled | add": -13.8545,
+  "LIBERPRIMUS, cycled | sub": -13.9051,
+  "LIBERPRIMUS, cycled | add": -13.9078,
+  "plant fibonacci mod 29": -11.63,
+  "plant first 29 primes, cycled": -11.63,
+  "plant primes in order, mod 29": -11.63,
+  "plant totient ladder from 3301": -11.63,
+  "plant totient ladder from 12956": -11.63,
+  "plant digits of 3301, cycled": -11.63,
+  "plant quadratic j^2+3j+7": -11.63,
+  "plant linear 7j+11": -11.63,
+  "plant sacred numbers, cycled": -11.63,
+  "plant digits of the sacred numbers": -11.63,
+  "plant MARIGOLD, cycled": -11.63,
+  "plant LIBERPRIMUS, cycled": -11.63
+ },
+ "grid": {
+  "linear_best": {
+   "score": -13.8335,
+   "family": "linear 2j+10 | add"
+  },
+  "quadratic_best": {
+   "score": -13.8181,
+   "family": "quadratic 24j^2+8j+13 | sub"
+  },
+  "null_random": {
+   "max": -13.8337,
+   "mean": -13.8785,
+   "sd": 0.0147
+  }
+ },
+ "power_linear_plant": {
+  "score": -11.63,
+  "family": "linear 14j+19"
+ },
+ "verdict": "no deterministic keystream family beats the null: the best is MARIGOLD, cycled | add at -13.854 against a bar of -13.534, and the same families read English at -11.63 when the plaintext is English"
+}

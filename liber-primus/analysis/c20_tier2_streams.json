@@ -1,0 +1,61 @@
+{
+ "runes": 1897,
+ "families": {
+  "fibonacci mod 29 | sub": -13.8946,
+  "fibonacci mod 29 | add": -13.8981,
+  "first 29 primes, cycled | sub": -13.9122,
+  "first 29 primes, cycled | add": -13.9148,
+  "primes in order, mod 29 | sub": -13.8868,
+  "primes in order, mod 29 | add": -13.8804,
+  "totient ladder from 3301 | sub": -13.8669,
+  "totient ladder from 3301 | add": -13.9088,
+  "totient ladder from 12956 | sub": -13.8661,
+  "totient ladder from 12956 | add": -13.9099,
+  "digits of 3301, cycled | sub": -13.8772,
+  "digits of 3301, cycled | add": -13.8955,
+  "quadratic j^2+3j+7 | sub": -13.8669,
+  "quadratic j^2+3j+7 | add": -13.8858,
+  "linear 7j+11 | sub": -13.8891,
+  "linear 7j+11 | add": -13.8999,
+  "sacred numbers, cycled | sub": -13.8795,
+  "sacred numbers, cycled | add": -13.8538,
+  "digits of the sacred numbers | sub": -13.882,
+  "digits of the sacred numbers | add": -13.8976,
+  "MARIGOLD, cycled | sub": -13.8884,
+  "MARIGOLD, cycled | add": -13.9018,
+  "LIBERPRIMUS, cycled | sub": -13.8728,
+  "LIBERPRIMUS, cycled | add": -13.8854,
+  "plant fibonacci mod 29": -11.531,
+  "plant first 29 primes, cycled": -11.531,
+  "plant primes in order, mod 29": -11.531,
+  "plant totient ladder from 3301": -11.531,
+  "plant totient ladder from 12956": -11.531,
+  "plant digits of 3301, cycled": -11.531,
+  "plant quadratic j^2+3j+7": -11.531,
+  "plant linear 7j+11": -11.531,
+  "plant sacred numbers, cycled": -11.531,
+  "plant digits of the sacred numbers": -11.531,
+  "plant MARIGOLD, cycled": -11.531,
+  "plant LIBERPRIMUS, cycled": -11.531
+ },
+ "grid": {
+  "linear_best": {
+   "score": -13.8091,
+   "family": "linear 14j+19 | sub"
+  },
+  "quadratic_best": {
+   "score": -13.8091,
+   "family": "quadratic 0j^2+14j+19 | sub"
+  },
+  "null_random": {
+   "max": -13.8471,
+   "mean": -13.8807,
+   "sd": 0.0123
+  }
+ },
+ "power_linear_plant": {
+  "score": -11.531,
+  "family": "linear 14j+19"
+ },
+ "verdict": "no deterministic keystream family beats the null: the best is sacred numbers, cycled | add at -13.854 against a bar of -13.547, and the same families read English at -11.53 when the plaintext is English"
+}

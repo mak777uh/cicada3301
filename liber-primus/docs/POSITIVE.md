@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 726 claims, 590 experiments.
+Records: 728 claims, 592 experiments.
 
 ## 0. Recorded by experiments
 
@@ -539,6 +539,16 @@ of six targets, 48/48 and 64/64 five times) and C5b on issue #30 as a measured n
 
 - reproduces: `analysis/c19_second_impl_mak.py`, `analysis/c19_run_seed3301.txt`, `analysis/c5b_dispersion_stat.py`, `analysis/c5b_run_seed3301.txt`
 - boundary: **C19 (#45).** Claimed the four targets the issue still lists as open and reported the agreement on all six, since the checker runs them together. The posted run is at seed 3301 with `sha256[:16] 6704761b3cbf8260`, 48/48 on the complete autokey space of `R11-N1-NUMBER- CHANNEL` and 64/64 on each of the other five, zero disagreements, exit 0 - so finish line (b) is not triggered and this is not a spec-ambiguity report either. The message says plainly what the check does not cover (the adjudicator, the null and the beam above the decrypt) and offers to push a single-file branch against a fresh fork if they want the source in-tree rather than linked. What is left is theirs: post `sha256(seed)` and the sealed run. **C5b (#30).** Offered the doublet-site dispersion statistic as a family that fails, with both block scales, the Wilson intervals, and the diagnostic reading - coarser is monotonically worse, so a fixed-block statistic is the wrong shape and a smoothed-rate scan is the next thing to try. Said explicitly that two statistics are not the pre-registered battery of ten that the bound direction asks for. **What this buys the tree:** the two rows that said 'not yet submitted' now say what they wait for, and a future pass does not have to reconstruct whether anything was ever sent.
+
+**K-EXT-35** · `established`
+
+C20 tier 2 has no periodic additive key of any length from 2 to 64: the best cell of the
+completed sweep is at the sweep's own ceiling (-13.4610 at length 64, rising monotonically from
+-13.72 at length 2) against -11.58 for a construction that does have one, with zero committed
+blocks matched
+
+- reproduces: `analysis/lane_592_c20_tier1.py`, `analysis/lane_601_c20_tier2.json`
+- boundary: The earlier claim said 2 to 20 and left 64 in flight; this is the finished measurement and it supersedes that sentence. Two things make it evidence rather than absence. **The shape**: tier 1's real period reads -11.58 *at its own length* with noise either side, whereas tier 2's profile climbs monotonically to the largest length tried, which is how a maximum over free parameters behaves and not how a key behaves. **The calibration**: the same code, same restarts, same corpus size read tier 1's construction, so the instrument is not blind to the family it is searching. Combined with the other three passes on this tier - deterministic keystream families, ciphertext and plaintext autokey, and the corpus statistics that rule out anything column-based - the periodic branch of C20 tier 2 is now closed from 2 to 64 with a plant on the same instrument.
 
 ## 2. C20, the sealed benchmark
 

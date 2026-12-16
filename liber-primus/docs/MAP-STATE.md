@@ -4,32 +4,28 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **726** — bounded 156, established 441, open 52, superseded 71, unverified 6
+claims: **728** — bounded 156, established 442, open 52, superseded 72, unverified 6
 
-experiments: **590**
+experiments: **592**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 11 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 7 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/probe-log.jsonl (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-396 — analysis/audit-register.jsonl (changed)
 * K-EXT-25 — analysis/audit-register.jsonl (changed)
 * K-EXT-26 — analysis/audit-register.jsonl (changed)
 * K-EXT-27 — analysis/audit-register.jsonl (changed)
 * K-EXT-28 — analysis/audit-register.jsonl (changed)
 * K-INST-403 — analysis/audit-register.jsonl (changed)
+* K-EXT-34 — analysis/lane_601_c20_tier2.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -187,6 +183,8 @@ Drifted:
   * External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, README and help/import paths, read 2026-12-16. Held as bounded because it is another lab's measurement, not ours; the parts we could reproduce are marked in the text with our own numbers, and the parts we could not are cited rather than adopted.
 * **K-EXT-21** — bounded negative: The community's shared ledger keeps a topic for secret alphabets (Quagmire, Gromark, keyed alphabets) and rules out the typical cases: a swap after an independent key changes nothing about repeated neighbours, a repeating key of 1-20 runes under a secret alphabet is ruled out, and so are digit keys under one. What it leaves open is a secret alphabet applied *before* the key, chosen so that a plaintext step becomes rare, together with a matching key - which is the same wall this tree's new lane ends at (K-INST-392).
   * External claim, recorded as data and dated: open-liber-primus/open-liber-primus.github.io, topics/mixed-alphabets.md, read 2026-12-16. Their argument for the after-key case is the same injectivity argument as K-STAT-20; their open case is the one that matters, and their planned searches (812 affine swaps per section, five block swaps under four number streams) overlap this tree's K-STAT-48 and the new K-INST-392 without covering it.
+* **K-EXT-34** — **rejected**: C20's tiers 2 and 3 are pad-like to every instrument this tree has: both are flat at the corpus level (IoC x29 1.033 and 1.0003), no periodic key to 20 (tier 2) or 41 (and climbing), no deterministic keystream family, and no autokey form reads either - each negative powered by a plant that the same screen recovers
+  * **The measurement.** Four passes, both tiers, every screen calibrated against a null and a plant. Structure: tier 2 is 1 897 runes in 602 words with IoC x29 **1.033**, tier 3 1 555 runes in 381 words with **1.000** - both indistinguishable from a pad, which kills every attack that needs a column. Periodic climb: best **-13.561** nats per window over keys 2-20 on tier 2, against **-11.58** for the same instrument on the construction tier 1 handed over. Deterministic keystreams: 12 families, both rules, plus a full linear grid and a full quadratic grid, top out at **-13.854** and **-13.854** ag…
 * **K-GEN-01** — **rejected**: glibc `random()%29`, gen 0
   * **2³² = 100 %** · −13.0298 vs −12.0602 · [promoted unverified -> unverified 2026-12-11] pinned by the provenance audit: 2 of 2 quoted numbers occur in analysis/CONTINUOUS-FORMULATION-RESULTS.md -- located, not recomputed · [promoted unverified -> superseded 2026-12-11] restates K-EX-05, which carries the sweep's own bound
 * **K-GEN-03** — **rejected**: PHP standard MT, three reductions
@@ -2682,6 +2680,12 @@ Drifted:
 * **K-EXT-33** [established]: both tier submissions are sent: C19 on issue #45 with the full checker output at seed 3301 (six of six targets, 48/48 and 64/64 five times) and C5b on issue #30 as a measured negative (dispersion statistic, power 0.550 at 48 blocks and 0.350 at 16)
   * **C19 (#45).** Claimed the four targets the issue still lists as open and reported the agreement on all six, since the checker runs them together. The posted run is at seed 3301 with `sha256[:16] 6704761b3cbf8260`, 48/48 on the complete autokey space of `R11-N1-NUMBER-CHANNEL` and 64/64 on each of the other five, zero disagreements, exit 0 - so finish line (b) is not triggered and this is not a spec-ambiguity report either. The message says plainly what the check does not cover (the adjudicator, the null and the beam above the decrypt) and offers to push a single-file branch against a fresh f…
   * evidence: `analysis/c19_second_impl_mak.py`*, `analysis/c19_run_seed3301.txt`*, `analysis/c5b_dispersion_stat.py`*, `analysis/c5b_run_seed3301.txt`*
+* **K-EXT-34** [superseded]: C20's tiers 2 and 3 are pad-like to every instrument this tree has: both are flat at the corpus level (IoC x29 1.033 and 1.0003), no periodic key to 20 (tier 2) or 41 (and climbing), no deterministic keystream family, and no autokey form reads either - each negative powered by a plant that the same screen recovers
+  * **The measurement.** Four passes, both tiers, every screen calibrated against a null and a plant. Structure: tier 2 is 1 897 runes in 602 words with IoC x29 **1.033**, tier 3 1 555 runes in 381 words with **1.000** - both indistinguishable from a pad, which kills every attack that needs a column. Periodic climb: best **-13.561** nats per window over keys 2-20 on tier 2, against **-11.58** for the same instrument on the construction tier 1 handed over. Deterministic keystreams: 12 families, both rules, plus a full linear grid and a full quadratic grid, top out at **-13.854** and **-13.854** ag…
+  * evidence: `analysis/c20_tier2_diag.py`*, `analysis/c20_tier2_diag.json`*, `analysis/c20_tier3_diag.json`*, `analysis/c20_tier2_streams.py`*, `analysis/c20_tier2_streams.json`*, `analysis/c20_tier3_streams.json`*, `analysis/c20_autokey.py`*, `analysis/c20_autokey_tier2.json`*, `analysis/c20_autokey_tier3.json`*, `analysis/c20_marks_control.py`*, `analysis/c20_marks_match.json`*, `analysis/lane_601_c20_tier2.json`*
+* **K-EXT-35** [established]: C20 tier 2 has no periodic additive key of any length from 2 to 64: the best cell of the completed sweep is at the sweep's own ceiling (-13.4610 at length 64, rising monotonically from -13.72 at length 2) against -11.58 for a construction that does have one, with zero committed blocks matched
+  * The earlier claim said 2 to 20 and left 64 in flight; this is the finished measurement and it supersedes that sentence. Two things make it evidence rather than absence. **The shape**: tier 1's real period reads -11.58 *at its own length* with noise either side, whereas tier 2's profile climbs monotonically to the largest length tried, which is how a maximum over free parameters behaves and not how a key behaves. **The calibration**: the same code, same restarts, same corpus size read tier 1's construction, so the instrument is not blind to the family it is searching. Combined with the other t…
+  * evidence: `analysis/lane_592_c20_tier1.py`*, `analysis/lane_601_c20_tier2.json`*
 
 ### audit flags
 
@@ -5240,6 +5244,14 @@ Drifted:
   * method: a rune dictionary of 378673 English words from the project's lists, transliterated with the alphabet's own digraphs; the corpus's slots taken from the transcription's separators; a chi-square test of slot lengths against KJV English word lengths; and forty plants of KJV enciphered through the repair codebook (s = 0.807) scored under the true key and under random ones
   * result: The instrument separates almost completely: the true key fills 99.0 per cent of slots with dictionary words against 23.7 per cent for a random key (sd 0.0027), d' = 282. The thesis itself fails at reader scale: slot lengths mismatch English at chi-square 977.6 on 14 df (z +182), 3316 slots against 3681 expected (9.9 per cent deficit), one-rune slots at 9.6 per cent against 2.7 per cent, and 76 per cent of those sit at a line break against 30 per cent of slots overall (z +17.5).
   * artifacts: `analysis/lane_890_word_slots.py`, `analysis/lane_890_word_slots.json`
+* **EXP-808-C20-TIER23-OPACITY** [pass] Can this tree read C20's tier 2 or tier 3, the two sealed mock-book tiers whose construction and key source are withheld?
+  * method: four independent passes on both tiers: structure and column statistics; the ledger's drift-aware periodic climb at keys 2-20 (extending to 64); twelve deterministic keystream families plus a full 841-point linear and 24 389-point quadratic grid; and the autokey class (ciphertext autokey at every L to 64 both ways and Beaufort, running sums mod 29 and 256, plaintext-autokey primers at L = 1-3). Every screen was calibrated twice - a null of random streams and a plant of English through the same family
+  * result: Nothing reads either tier. Tier 2 is pad-flat (IoC x29 = 1.033, no column at any length, five repeated 4-grams) and its best climb cell from keys 2 to 20 is -13.561 nats per window where the same instrument read tier 1 at -11.58. The deterministic families top out at -13.854 (tier 2) and -13.854 (tier 3) against English at -11.53 and -11.63, and the autokey families at -13.850 and -13.844. The plants prove the screens can see what they search: the linear grid recovers an English plant's own 14j+19 keystream at -11.531, and the ciphertext-autokey search recovers its L = 7 plant at -11.529.
+  * artifacts: `analysis/c20_tier2_diag.py`, `analysis/c20_tier2_diag.json`, `analysis/c20_tier3_diag.json`, `analysis/c20_tier2_streams.py`, `analysis/c20_tier2_streams.json`, `analysis/c20_tier3_streams.json`, `analysis/c20_autokey.py`, `analysis/c20_autokey_tier2.json`, `analysis/c20_autokey_tier3.json`, `analysis/c20_marks_control.py`, `analysis/c20_marks_match.json`, `analysis/lane_601_c20_tier2.json`
+* **EXP-809-C20-TIER2-CLIMB64** [pass] Does a periodic additive key of any length up to 64 read C20's tier 2, once the drift-aware climb is given that whole range?
+  * method: the ledger's drift-aware climb at every key length from 2 to 64, 96 restarts each, on tier 2's 1 848 core runes with the F runes stripped, every candidate hashed against the benchmark's own commitments
+  * result: Nothing reads it. The best cell is -13.4610 nats per window at length 64 - the longest length tried - against -11.58 for the same instrument on tier 1's constructive disclosure, and the profile rises from -13.724 at length 2 to -13.461 at length 64, which is what a sweep's maximum does when the extra parameters are fitting noise rather than a key. Zero committed blocks match; the whole plaintext does not.
+  * artifacts: `analysis/lane_592_c20_tier1.py`, `analysis/lane_601_c20_tier2.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -1,0 +1,44 @@
+{
+ "tier1_printed": {
+  "tag": "tier1 printed marks",
+  "words": 452,
+  "mean": 4.179,
+  "one_pct": 5.97,
+  "two_pct": 19.03,
+  "three_pct": 23.89,
+  "ge8_pct": 10.4
+ },
+ "tier1_true_read": {
+  "tag": "tier1 recovered plaintext, word by word",
+  "words": 1,
+  "mean": 1859.0,
+  "one_pct": 0.0,
+  "two_pct": 0.0,
+  "three_pct": 0.0,
+  "ge8_pct": 100.0
+ },
+ "tier1_runes_printed": 1889,
+ "tier1_runes_true": 1859,
+ "tier2_printed": {
+  "tag": "tier2 printed marks",
+  "words": 602,
+  "mean": 3.151,
+  "one_pct": 12.13,
+  "two_pct": 29.24,
+  "three_pct": 23.59,
+  "ge8_pct": 1.99
+ },
+ "tier2_runes": 1897,
+ "tier3_printed": {
+  "tag": "tier3 printed marks",
+  "words": 381,
+  "mean": 4.081,
+  "one_pct": 4.2,
+  "two_pct": 22.83,
+  "three_pct": 20.47,
+  "ge8_pct": 8.66
+ },
+ "tier3_runes": 1555,
+ "tier1_word_count_gap": 451,
+ "tier1_rune_gap": 30
+}
