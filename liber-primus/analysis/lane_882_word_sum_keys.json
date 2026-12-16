@@ -1,0 +1,125 @@
+{
+ "n": 12956,
+ "L": 600,
+ "draws": 120,
+ "cipher_words_in_L": 153,
+ "s_filter": 0.807,
+ "not_run": "per-word keys built from the solved pages: the solved text is stored unspaced and in lossy transliteration, so the word boundaries the construction needs do not exist in the repository (see the docstring)",
+ "null": {
+  "mean": -4.769,
+  "sd": 0.06,
+  "max": -4.621
+ },
+ "streams": {
+  "A_ownwords_PR": {
+   "score": -4.859,
+   "vs_null_max": -0.238,
+   "plant": {
+    "true": -2.769,
+    "roll_null_max": -4.299,
+    "margin": 1.531
+   },
+   "flag": false
+  },
+  "A_ownwords_PR30": {
+   "score": -4.796,
+   "vs_null_max": -0.176,
+   "plant": {
+    "true": -2.762,
+    "roll_null_max": -3.141,
+    "margin": 0.379
+   },
+   "flag": false
+  },
+  "B_ownwords_digits_PR": {
+   "score": -4.818,
+   "vs_null_max": -0.197,
+   "plant": {
+    "true": -2.77,
+    "roll_null_max": -3.722,
+    "margin": 0.952
+   },
+   "flag": false
+  },
+  "B_ownwords_digits_PR30": {
+   "score": -4.89,
+   "vs_null_max": -0.27,
+   "plant": {
+    "true": -2.77,
+    "roll_null_max": -3.883,
+    "margin": 1.113
+   },
+   "flag": false
+  },
+  "C_sacred_list_PR": {
+   "score": -4.694,
+   "vs_null_max": -0.073,
+   "plant": {
+    "true": -2.77,
+    "roll_null_max": -3.507,
+    "margin": 0.736
+   },
+   "flag": false
+  },
+  "C_sacred_list_PR30": {
+   "score": -4.837,
+   "vs_null_max": -0.216,
+   "plant": {
+    "true": -2.77,
+    "roll_null_max": -3.245,
+    "margin": 0.475
+   },
+   "flag": false
+  }
+ },
+ "survivors": [],
+ "xor_drift_free": {
+  "null": {
+   "mean": -4.548,
+   "max": -4.331
+  },
+  "streams": {
+   "A_ownwords_PR": {
+    "score": -4.331,
+    "vs_null_max": 0.0,
+    "plant_margin": 1.388,
+    "flag": false
+   },
+   "A_ownwords_PR30": {
+    "score": -4.517,
+    "vs_null_max": -0.186,
+    "plant_margin": 0.766,
+    "flag": false
+   },
+   "B_ownwords_digits_PR": {
+    "score": -4.288,
+    "vs_null_max": 0.043,
+    "plant_margin": 1.115,
+    "flag": false
+   },
+   "B_ownwords_digits_PR30": {
+    "score": -4.308,
+    "vs_null_max": 0.023,
+    "plant_margin": 1.029,
+    "flag": false
+   },
+   "C_sacred_list_PR": {
+    "score": -4.477,
+    "vs_null_max": -0.146,
+    "plant_margin": 0.057,
+    "flag": false
+   },
+   "C_sacred_list_PR30": {
+    "score": -4.46,
+    "vs_null_max": -0.129,
+    "plant_margin": 0.079,
+    "flag": false
+   }
+  }
+ },
+ "xor_drift": {
+  "measured": false,
+  "why": "lane_881's drift DP returns score -inf on the corpus and on its 120-draw random-key null for piecewise-constant streams, so the filtered-XOR model is unpowered for this key shape; repairing that instrument is a prerequisite"
+ },
+ "verdict": "no survivor"
+}

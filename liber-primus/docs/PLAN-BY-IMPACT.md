@@ -15,11 +15,11 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 7 | `P20-LOWER-TAIL-GATE` | 1.5 | 2.00 | no | estimate |
 | 8 | `P26-SOURCE-PDF-OSINT` | 2.0 | 1.50 | no | estimate |
 | 9 | `P21-FRONTDOOR-STALENESS` | 1.5 | 1.33 | no | estimate |
-| 10 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 | maybe | estimate |
-| 11 | `P23-PAYLOAD-BYTES` | 3.0 | 1.00 | maybe | estimate |
-| 12 | `P24-SEGMENT-PREREG` | 2.0 | 1.00 | no | estimate |
-| 13 | `P27-FLAG-LIST-NULL` | 2.0 | 1.00 | no | estimate |
-| 14 | `P29-WORD-SUM-RUNNINGKEY` | 3.0 | 1.00 | maybe | estimate |
+| 10 | `P30-SPACED-SOLVED-TRANSCRIPTION` | 1.5 | 1.33 | no | estimate |
+| 11 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 | maybe | estimate |
+| 12 | `P23-PAYLOAD-BYTES` | 3.0 | 1.00 | maybe | estimate |
+| 13 | `P24-SEGMENT-PREREG` | 2.0 | 1.00 | no | estimate |
+| 14 | `P27-FLAG-LIST-NULL` | 2.0 | 1.00 | no | estimate |
 | 15 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
 | 16 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 | maybe | estimate |
 | 17 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
@@ -51,7 +51,6 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | `P15-OLP` | 0.5 | 2.00 |
 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 |
 | `P23-PAYLOAD-BYTES` | 3.0 | 1.00 |
-| `P29-WORD-SUM-RUNNINGKEY` | 3.0 | 1.00 |
 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 |
 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 |
 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 |
@@ -80,6 +79,7 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P15-OLP` | 0.5 h | Fetch their facts page and diff its claim list against ours. 20 min. |
 | `P20-LOWER-TAIL-GATE` | 1.5 h | regenerate elephant-view.json with a lower_tail_p field on every max-z row and confirm the two arms of K-STAT-70 come out as measured. 20 min. |
 | `P21-FRONTDOOR-STALENESS` | 1.5 h | regenerate PROBLEM.json and show that its open list no longer contains a family the ledger marks eliminated. 20 min. |
+| `P30-SPACED-SOLVED-TRANSCRIPTION` | 1.5 h | transcribe page 1 (199 characters) with spaces and check the concatenation equals the stored string. 15 minutes. |
 | `P24-SEGMENT-PREREG` | 2.0 h | fit K = 2 with the boundary free and report the profile likelihood over positions 500..12 456, against the same profile on 200 null streams. If the corpus curve is inside the null's envelope everywhere, the anomaly is not a boundary and the three causes shrink to transcription. 40 minutes. |
 | `P26-SOURCE-PDF-OSINT` | 2.0 h | search the archived cicada3301.org and the community mirrors for `liber_primus.pdf` (and any `.ps`), record size and SHA-256, and grep the raw bytes for `/Producer`, `/Creator`, `/BaseFont`, `/CreationDate`. 40 minutes. If the producer string is a LaTeX or dvips one, the encoder was likely a script and the sweep families narrow accordingly. |
 | `P27-FLAG-LIST-NULL` | 2.0 h | score the top 10 flags and 10 000 random seeds of the same generator, compare the observed maximum against the maximum of the 10 000, and report the ratio. If the flag is not above the sample's own max, the list dies in 20 minutes. |
@@ -88,7 +88,6 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P22-JAVA-LCG-SELFREF` | 3.0 h | run the LCG family alone (three constants, no string hash) through lane_859's decoder with its own plant. 30 min. |
 | `P23-PAYLOAD-BYTES` | 3.0 h | transcribe the first 32 bytes, publish them with the image crop, and check the reading against the site's own published table if one exists. 40 min. |
 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 h | sweep bash $RANDOM's 32 768 seeds through the alphabet-correct sieve and report the best of them against a same-size null. If the best is inside the null the space is closed for the price of a compile. 25 minutes. |
-| `P29-WORD-SUM-RUNNINGKEY` | 3.0 h | build the word-sum stream from the solved pages' plaintext (834 runes), run it as a running key through the additive decoder with a plant, and report whether the plant clears the null. 40 minutes. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P19-ALPHABET-RE-READ` | 5.0 h | re-read the quagmire family (98 alphabets x 104 keys) with the repaired decoder and its own plant; if the plant certifies and nothing reads, the family is closed honestly. 25 min. |
 | `P28-PI-COMPOSITION-MCMC` | 6.0 h | run the audit's own positive control here: sweep the 812 affine pi over one numeric stream at offset 0 and check that the true pi is recovered. If this tree cannot reproduce that, the instrument is not ready and the 6 hours start with the objective. 30 minutes. |
@@ -238,7 +237,21 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `PROBLEM.json`, `analysis/map_ledger.py`, `analysis/audit-register.jsonl`
 
-## 10. Build the drift-aware beam decoder for autokey inside the repair rule, and run it on the plant that already exists
+## 10. Write the five solved pages out with word boundaries, so 'do not edit their numbers' can be tested on the solved side at all
+
+**What it buys.** `K-INST-405`: the repository stores the solved pages as one unspaced string per page, in a lossy transliteration (C for K, U for V, I dropped before NG). Every construction that needs *solved* word boundaries - the gematria sum of each word as a running key, as a period, as an alphabet index - therefore has no input here, and the segmentation workaround produces junk tokens that would make the key an artefact of the segmentation. The fix is 1 887 letters of well-known English typed once, checked against the unspaced string (concatenation must reproduce it character for character). Same file also unblocks a second cell: the filtered-XOR model for piecewise-constant keys, because a word-length key is exactly that shape and the existing drift DP scores -inf on it.
+
+**Cost.** 1.5 h — type 1 887 letters with spaces and verify by re-concatenation against SOLVED-PAGES.json; no statistics
+
+**The probe that decides it** (pending). transcribe page 1 (199 characters) with spaces and check the concatenation equals the stored string. 15 minutes.
+
+**How it gets cheaper.**
+- verify with a single assertion: the spaced text with spaces removed must equal the stored transliteration, so a typo cannot pass
+- keep the lossy spelling (C for K, U for V) so the rune mapping stays the one the ledger's counts are stated for
+
+**Evidence it rests on.** `analysis/lane_882_word_sum_keys.py`, `analysis/corpus_canonical.py`, `SOLVED-PAGES.json`
+
+## 11. Build the drift-aware beam decoder for autokey inside the repair rule, and run it on the plant that already exists
 
 **What it buys.** The second audit showed the step screens have no power here (K-STAT-64) and specified the instrument that does: under autokey the recovered plaintext *is* the keystream, so a hypothesis about a plaintext prefix generates the key for the next position and a beam over (drift, last letters, score) can carry it. The plant is already built and measured (12 956 runes, 94 doublets, 411 fires), so a decoder that cannot return it is disqualified before it touches the corpus.
 
@@ -253,7 +266,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_856_audit2.json`, `analysis/lane_853_autokey.py`, `analysis/lane_855_tail_groundtruth.py`
 
-## 11. Transcribe the 256-byte block from the page image, then test derivations from it with the repaired decoder
+## 12. Transcribe the 256-byte block from the page image, then test derivations from it with the repaired decoder
 
 **What it buys.** Every claim about the payload's role in this tree rests on its lag fingerprint (`lane_256`) because its bytes were never transcribed; a fourth auditor's 6 656-check experiment on hash expansions of it therefore cannot be checked here. Without the bytes, no derivation from the payload - hash expansion, seed, alphabet, code table - is testable at all.
 
@@ -268,7 +281,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_256_payload_period.py`, `analysis/audit-register.jsonl`
 
-## 12. Ask the segmentation as a declared model with K regions and an amplitude, and score it against plants that put a boundary in
+## 13. Ask the segmentation as a declared model with K regions and an amplitude, and score it against plants that put a boundary in
 
 **What it buys.** The rate channels are closed (`K-STAT-79`) and so are the marginal channels (`K-STAT-80`), but the timing of the repairs is not uniform (`K-STAT-62`, `K-STAT-81`: ac(1) 0.5069 in the first half against 0.1933 in the second). Scanning for an edge cannot use that, because a scan has no model and 86 events give it no resolution down to a few hundred runes. The discriminating question is a likelihood ratio between two declared models - one constant s, and s piecewise constant over K regions at a stated amplitude - with the boundaries estimated, the ratio calibrated on plants that really do have a boundary, and the three candidate causes (episodic s, far structure in the keystream steps, transcription) entered as separate predictions about where the boundaries should fall. It is cheap because the events are 85 numbers.
 
@@ -283,7 +296,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_868_doublet_boundary_scan.py`, `analysis/lane_874_gap_robust.py`, `analysis/lane_869_mechanism_edges.py`, `analysis/lane_867_segment_boundaries.json`
 
-## 13. Adjudicate the 114 forgotten GPU flags against a null of the maximum, and re-standardise the sweep's z
+## 14. Adjudicate the 114 forgotten GPU flags against a null of the maximum, and re-standardise the sweep's z
 
 **What it buys.** A candidate list with no null of the max cannot exclude anything: it is neither a positive nor a negative, and this one has sat unrecorded since it was written. The right test is cheap because the candidates are 114 keys and not a space: score them, then build the distribution of the *maximum* over a matched number of draws - either empirically from a 200 000-seed sample with an upper-tail fit extrapolated to 118 million, or exactly by re-running the same number of null seeds - and ask where 7.5 sits. Whatever the answer, the z scale of every GPU sweep in this tree gets corrected once, which is worth more than the list.
 
@@ -297,21 +310,6 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 - record the corrected z of the best seed, so the family's status stops depending on the old scale
 
 **Evidence it rests on.** `analysis/gpu_block_py27.json`, `analysis/lane_879_orphan_recovery.json`
-
-## 14. Test 'their numbers' as key material: word gematria as a running key, as a period, and as a key index (the one class the monogram test cannot reach)
-
-**What it buys.** `K-STAT-76` kills a natural-language running key on the monogram marginal - a language key convolved with a language plaintext gives chi-square 700-970 against the corpus's 26. A stream of *word sums* is not language: its marginal is nearly uniform, so the test does not reach it, and the solved pages say twice that the words' numbers are sacred. Three concrete objects are untested: the gematria sums of the solved plaintext's words as a running key, the same as a period, and the same as an index into the alphabet ('numbers' as pointers). All are cheap - one lane, four combine rules, a plant and a null - and all are inside the class the strongest exclusion leaves open.
-
-**Cost.** 3.0 h — build three streams from the solved pages (834 runes of plaintext), run them through the existing repAired decoder and the XOR instrument, with plants and a 150-draw null
-
-**The probe that decides it** (pending). build the word-sum stream from the solved pages' plaintext (834 runes), run it as a running key through the additive decoder with a plant, and report whether the plant clears the null. 40 minutes.
-
-**How it gets cheaper.**
-- use both prime tables and both parsings, because the sums differ and the paste is right that this is a real axis
-- reuse lane_881's XOR DP and lane_859's additive DP rather than writing a third
-- score the full 12 956 runes for survivors only, as K-STAT-72 requires
-
-**Evidence it rests on.** `analysis/lane_881_combine_xor.py`, `analysis/lane_859_repaired_read.py`, `analysis/audit-register.jsonl`
 
 ## 15. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
 

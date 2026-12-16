@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**91 claims from 7 audits.** confirmed 56, partly 4, refuted 2, executed 2, accepted 2, open 2. By state: 75 closed, 16 open.
+**94 claims from 7 audits.** confirmed 56, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 77 closed, 17 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -133,8 +133,11 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A8-04 | totient chains collapse to a constant (3301 -> 3300 -> 800 -> ... -> 1), so they cannot repair repeats | **sound, and already covered** | a constant run cannot produce the observed doublet structure; K-COR-35 and the fire budget close it | no action |
 | A8-05 | short periodic keys (DIVINITY at 8, FIRFUMFERENFE at 13, a gematria table at 29) are dead | **confirmed** | K-STAT-53 as corrected by K-STAT-77: periods 1-4 exhausted by enumeration (732 540 keys, 0 survivors) and the lag sweep covers 2..6000 on the concatenated stream | no action |
 | A8-06 | a period of 359 was never covered by the lag statistics | ****wrong**** | K-STAT-77 swept the concatenated stream at lags 2..6000 including 359 against a null of the maximum (3.95 +- 0.29 for the step statistic) | recorded as a stale claim about our coverage, not as a new lane |
-| A8-07 | word gematria of the solved plaintext as a running key for the unsolved pages ('do not edit their numbers') | **open, and not measured here** | K-STAT-76 excludes a natural-language running key by the monogram marginal, but a word-sum stream is *not* natural language: its marginal is nearly uniform, which is exactly the class that test does not reach | priced as P29 |
+| A8-07 | word gematria of the solved plaintext as a running key for the unsolved pages ('do not edit their numbers') | **measured, negative with power** | K-STAT-87: own-word sums -4.859/-4.796, digit stream -4.818/-4.890, sacred list -4.694/-4.837 additive against a ceiling of -4.621; XOR -4.288 best against -4.331; plant margins +0.38 to +1.53 nats | closed for the constructions the corpus supports; the solved-side per-word key needs a spaced transcription, priced as P30 |
 | A8-08 | 'shed your circumference' as a border-strip reading, and the instar/spiral order as a reading order | **open** | lane_857 scanned windows for clear text and relabelled English at 45 and 120 runes with power, but not for a border strip or a spiral traversal | left open in P29's neighbour; no claim either way |
+| A8-09 | the solved plaintext can be used word by word, because its words are known | ****wrong about this repository**** | K-INST-405: the five solved pages are stored as one unspaced string per page in a lossy transliteration (C for K, U for V, I dropped before NG); lexicon segmentation of it yields junk tokens, so the boundaries the construction needs do not exist | a spaced transcription of 1 887 letters is priced as P30 and unblocks the solved-side half of the family |
+| A8-10 | a per-word key is screenable under the filtered XOR model with the existing instrument | ****not screenable yet**** | K-INST-405: lane_881's XOR drift DP returns -inf for piecewise-constant keys on the corpus *and* on 120 random-key nulls, so the filtered-XOR arm is an absence, not a negative; only the drift-free combine is measured (best -4.288 against -4.331) | repairing the drift DP for piecewise keys is a prerequisite for that cell |
+| A8-11 | the decimal digits of word sums are a keystream worth its own arm | **measured, negative with power** | K-STAT-87: -4.818 (PR) and -4.890 (PR30) additive against a ceiling of -4.621, plant margins +0.952 and +1.113 nats | no action; the digits as a *period* are covered by the same stream |
 
 ## What the register is for
 

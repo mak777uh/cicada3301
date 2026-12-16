@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 714 claims, 580 experiments.
+Records: 716 claims, 581 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1371,6 +1371,14 @@ non-additive combine in this tree
 
 - reproduces: `analysis/lane_881_combine_xor.py`, `analysis/lane_881_combine_xor.json`
 - boundary: The paste's live route is 'meaning to number to generator': the gematria sum of a solved page's phrase becomes an integer seed for a uniform generator. Measured here with both prime tables and both parsings (which do change the sums), 35 phrases and the sacred list, four generators, under the additive combine and under XOR. **Additive:** best -4.426 (gem:PR30:dig:EXPERIENCEYOURDEATH/mt) against a null maximum of -4.446 over 150 random keys. **XOR:** best -4.333 (gem:PR30:let:IAMACONSCIOUSNESSINHAB/mtf) against -4.493. Neither is above its null by the plant margin of 1.7 nats, so the family is a powered negative and not a shrug. What it does not cover, and this is the paste's better half: the same numbers used as a *period* or as a running key rather than as a seed, which is a different object and is priced as P29.
+
+**K-STAT-87** · `bounded`
+
+Word gematria used as key material reads nothing: own-word sums, their digits and a sacred-word
+period all land inside their nulls under both prime tables, with plant margins of 0.38-1.53 nats
+
+- reproduces: `analysis/lane_882_word_sum_keys.py`, `analysis/lane_882_word_sum_keys.json`
+- boundary: The class `K-STAT-76` leaves open, because a word-sum stream has a nearly flat marginal and the monogram exclusion is built on language marginals. Four objects were built from the corpus as stored and run through two combines. **Additive** (lane_859's repaired drift decoder, first 600 runes): own-word sums mod 29 -4.859 (PR) and -4.796 (PR30), their digit stream -4.818/-4.890, the 22-word sacred period -4.694/-4.837, against a null ceiling of **-4.621** (120 random keys, mean -4.769, sd 0.060). **XOR, drift-free**: -4.331/-4.517 (own words), -4.288/-4.308 (digits), -4.477/-4.460 (sacred period), against a ceiling of **-4.331**; the best of these levels with the ceiling rather than clearing it. Plants: the same key applied to solved plaintext through the repair codebook scores -2.77 against rolled-key nulls of -3.14 to -4.30, margins **+0.38 to +1.53 nats**, so the negative is powered. Two reservations, both recorded as open cells rather than as silence: the sacred- word period has a plant margin of only 0.057 under XOR, and the filtered-XOR model is not measured at all for piecewise-constant keys (see K-INST-405).
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5341,6 +5349,16 @@ and it still gives a planted key a margin of 1.73 nats
 
 - reproduces: `analysis/lane_881_combine_xor.py`, `analysis/lane_881_combine_xor.json`
 - boundary: The one structural hole the eighth paste names, and it was real: every decoder in this tree assumes c = p + k, so a combine that leaves the ciphertext uniform and the doublet structure intact would have been invisible to all of them. The instrument is a drift DP in which the key advances by 0, 1 or 2 per position and every skipped draw must satisfy `(p XOR k) >= 29 or (p XOR k) == c[i-1]` - the two reasons to redraw are exhaustive, which is what makes the model testable rather than merely posed. Plant: the true key scores **-2.883** against a null maximum of **-4.609**, margin **+1.726 nats**, essentially the additive instrument's +1.667. So the combine is now screened like the others, and what it leaves open is stated: a combine that changes the equality structure itself is still invisible, and XOR was the only natural one that does not.
+
+**K-INST-405** · `established`
+
+Two instrument facts block cells that were priced as if they were open measurements: the solved
+plaintext is stored unspaced and in a lossy transliteration, so no per-word construction on the
+solved side can be built; and lane_881's XOR drift DP scores -inf for piecewise-constant keys,
+on the corpus and on its own null
+
+- reproduces: `analysis/lane_882_word_sum_keys.py`, `analysis/lane_882_word_sum_keys.json`
+- boundary: **The transcription.** `SOLVED-PAGES.json` holds the five solved pages as one unspaced string per page, in a lossy transliteration: C stands for K, U for V, and the I before NG is dropped, so the opening page reads `AWARNNGBELIEUE...`. A construction that needs *solved* word boundaries - the natural reading of 'do not edit the words or their numbers' - therefore has no input in this repository. Segmenting the string against the project's 370k-word list produces junk tokens (`FINDY OUR TRUTH`, `COAN`), which would make the key an artefact of the segmentation instead of a property of the book, so it is not reported as a measurement. A spaced transcription of 1 887 letters is a one-off clean-up, priced as P30. **The XOR instrument.** `lane_881`'s drift DP indexes the key at i+drift and kills a path unless every skipped draw was legal; for a key that is constant across a word it ends the block with no finite state, and - decisively - it does so on random-key nulls too (all 120 draws -inf), so its output for this key shape is not a negative but an absence. What this lane measures instead is a drift-free XOR combine, which is the weak version: a key that needs redraws cannot be aligned rigidly at all.
 
 **K-STAT-68** · `established`
 

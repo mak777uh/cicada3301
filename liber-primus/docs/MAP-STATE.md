@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **714** — bounded 154, established 431, open 52, superseded 71, unverified 6
+claims: **716** — bounded 155, established 432, open 52, superseded 71, unverified 6
 
-experiments: **580**
+experiments: **581**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 10 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 11 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -22,6 +22,7 @@ Drifted:
 * K-INST-312 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-313 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/probe-log.jsonl (changed)
 * K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-396 — analysis/audit-register.jsonl (changed)
 * K-EXT-25 — analysis/audit-register.jsonl (changed)
@@ -472,6 +473,8 @@ Drifted:
   * The correction of `K-STAT-44`, and it corrects in both directions at once. **The audit's null is not the fault.** It said 111 observed against 84.3 +- 8.7 from a keyskip simulation with matched word lengths and p_keep, z +3.07; `K-STAT-44` had said the excess was an artefact of the other lab's null and gave z +1.63 against a global shuffle. Run side by side on the pin with one word definition (3 316 words, 12 956 runes in them), lag 5 reads **72 of 1645 pairs, 4.38 %**, against the shuffle's 56.2 +- 7.6 (z +2.09, p 0.025) and against the keyskip null's 56.5 +- 7.5 (z +2.06, p 0.028). The two …
 * **K-STAT-86** — bounded negative: The gematria-sum seed family reads nothing under either combine: 664 keys from 166 numbers - sacred and summed - land inside their own nulls, and this is the first powered negative on a non-additive combine in this tree
   * The paste's live route is 'meaning to number to generator': the gematria sum of a solved page's phrase becomes an integer seed for a uniform generator. Measured here with both prime tables and both parsings (which do change the sums), 35 phrases and the sacred list, four generators, under the additive combine and under XOR. **Additive:** best -4.426 (gem:PR30:dig:EXPERIENCEYOURDEATH/mt) against a null maximum of -4.446 over 150 random keys. **XOR:** best -4.333 (gem:PR30:let:IAMACONSCIOUSNESSINHAB/mtf) against -4.493. Neither is above its null by the plant margin of 1.7 nats, so the family is…
+* **K-STAT-87** — bounded negative: Word gematria used as key material reads nothing: own-word sums, their digits and a sacred-word period all land inside their nulls under both prime tables, with plant margins of 0.38-1.53 nats
+  * The class `K-STAT-76` leaves open, because a word-sum stream has a nearly flat marginal and the monogram exclusion is built on language marginals. Four objects were built from the corpus as stored and run through two combines. **Additive** (lane_859's repaired drift decoder, first 600 runes): own-word sums mod 29 -4.859 (PR) and -4.796 (PR30), their digit stream -4.818/-4.890, the 22-word sacred period -4.694/-4.837, against a null ceiling of **-4.621** (120 random keys, mean -4.769, sd 0.060). **XOR, drift-free**: -4.331/-4.517 (own words), -4.288/-4.308 (digits), -4.477/-4.460 (sacred perio…
 * **K-STR-01** — bounded negative: Word boundaries are preserved by the cipher
   * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
 * **K-STR-02** — bounded negative: The cipher substitutes **position by position inside words**
@@ -1148,6 +1151,9 @@ Drifted:
 * **K-STAT-86** [bounded]: The gematria-sum seed family reads nothing under either combine: 664 keys from 166 numbers - sacred and summed - land inside their own nulls, and this is the first powered negative on a non-additive combine in this tree
   * The paste's live route is 'meaning to number to generator': the gematria sum of a solved page's phrase becomes an integer seed for a uniform generator. Measured here with both prime tables and both parsings (which do change the sums), 35 phrases and the sacred list, four generators, under the additive combine and under XOR. **Additive:** best -4.426 (gem:PR30:dig:EXPERIENCEYOURDEATH/mt) against a null maximum of -4.446 over 150 random keys. **XOR:** best -4.333 (gem:PR30:let:IAMACONSCIOUSNESSINHAB/mtf) against -4.493. Neither is above its null by the plant margin of 1.7 nats, so the family is…
   * evidence: `analysis/lane_881_combine_xor.py`*, `analysis/lane_881_combine_xor.json`*
+* **K-STAT-87** [bounded]: Word gematria used as key material reads nothing: own-word sums, their digits and a sacred-word period all land inside their nulls under both prime tables, with plant margins of 0.38-1.53 nats
+  * The class `K-STAT-76` leaves open, because a word-sum stream has a nearly flat marginal and the monogram exclusion is built on language marginals. Four objects were built from the corpus as stored and run through two combines. **Additive** (lane_859's repaired drift decoder, first 600 runes): own-word sums mod 29 -4.859 (PR) and -4.796 (PR30), their digit stream -4.818/-4.890, the 22-word sacred period -4.694/-4.837, against a null ceiling of **-4.621** (120 random keys, mean -4.769, sd 0.060). **XOR, drift-free**: -4.331/-4.517 (own words), -4.288/-4.308 (digits), -4.477/-4.460 (sacred perio…
+  * evidence: `analysis/lane_882_word_sum_keys.py`*, `analysis/lane_882_word_sum_keys.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -2518,10 +2524,13 @@ Drifted:
   * evidence: `analysis/gpu_block_py27.json`*, `analysis/lane_879_orphan_recovery.json`*
 * **K-INST-403** [established]: Every additive negative in this tree is conditional on the encoder writing c = p + k and not c = pi(p + k): a permutation of the output alphabet leaves IoC, the doublet deficit, T7 and every lag statistic exactly unchanged
   * The audit's §7.1 draws this from the Lean invariant L1 and it is right, which re-prices rather than refutes the tree's negatives. The argument is short and total: equality of two runes is preserved by any bijection, so the doublet count, its gaps, the IoC and every lag-p pair count are functions of the *equality pattern*, and π moves no equality. Consequently (a) no statistic of this corpus can see π, so the OTP-class verdict holds for π-composed encipherments exactly as for plain ones; (b) every additive decode - totient, MT, V-DELETE, the 200 key texts, all of it - returns noise at π != id …
-  * evidence: `analysis/lane_794_lean_loop.py`, `analysis/audit-register.jsonl`*
+  * evidence: `analysis/lane_794_lean_loop.py`*, `analysis/audit-register.jsonl`*
 * **K-INST-404** [established]: A non-additive combine is instrumentable: under c = p XOR k with rejection the decoder's constraint is a disjunction - a skipped draw either left 0..28 or repeated the previous print - and it still gives a planted key a margin of 1.73 nats
   * The one structural hole the eighth paste names, and it was real: every decoder in this tree assumes c = p + k, so a combine that leaves the ciphertext uniform and the doublet structure intact would have been invisible to all of them. The instrument is a drift DP in which the key advances by 0, 1 or 2 per position and every skipped draw must satisfy `(p XOR k) >= 29 or (p XOR k) == c[i-1]` - the two reasons to redraw are exhaustive, which is what makes the model testable rather than merely posed. Plant: the true key scores **-2.883** against a null maximum of **-4.609**, margin **+1.726 nats**…
   * evidence: `analysis/lane_881_combine_xor.py`*, `analysis/lane_881_combine_xor.json`*
+* **K-INST-405** [established]: Two instrument facts block cells that were priced as if they were open measurements: the solved plaintext is stored unspaced and in a lossy transliteration, so no per-word construction on the solved side can be built; and lane_881's XOR drift DP scores -inf for piecewise-constant keys, on the corpus and on its own null
+  * **The transcription.** `SOLVED-PAGES.json` holds the five solved pages as one unspaced string per page, in a lossy transliteration: C stands for K, U for V, and the I before NG is dropped, so the opening page reads `AWARNNGBELIEUE...`. A construction that needs *solved* word boundaries - the natural reading of 'do not edit the words or their numbers' - therefore has no input in this repository. Segmenting the string against the project's 370k-word list produces junk tokens (`FINDY OUR TRUTH`, `COAN`), which would make the key an artefact of the segmentation instead of a property of the book, …
+  * evidence: `analysis/lane_882_word_sum_keys.py`*, `analysis/lane_882_word_sum_keys.json`*
 * **K-STAT-68** [established]: The flagship drift decoder could not read the book's alphabet: its gate forbade 4.58 % of real plaintext and it returned -inf on its own true keystream
   * The external audit of 2026-12-17 (F1) read the code and was right. `lane_836.score_drift_batch` decodes with `ok = p_of < 26` in Gematria space, which forbids Y (26), IA (27) and EA (28), and scores the survivors through `l834.trigram_model(letters(...))` where `letters()` returns `ord(c) - 97` - the Latin order - so Gematria index 18 (E) is scored as the Latin letter `s` and 24 (A) as `y`. Measured here on 1769 runes of genuine plaintext (the five solved pages): 4.58 % of runes are forbidden values (Y 55, IA 8, EA 18), the flagship's own rule returns -inf at rune 38, and a 400-rune plant enc…
   * evidence: `analysis/lane_858_alphabet_power.py`*, `analysis/lane_858_alphabet_power.json`*, `analysis/lane_859_repaired_read.py`*, `analysis/lane_859_repaired_read.json`*
@@ -5150,6 +5159,10 @@ Drifted:
   * method: a drift DP for the XOR combine in which a skipped draw is legal if its value left 0..28 *or* repeated the previous print, the two reasons being exhaustive; plants under both combines to measure power; and 166 seeds (sacred numbers plus gematria sums of 35 phrases under both prime tables and both parsings) through four generators, 664 keys, screened under each combine against 150 random keys
   * result: Power: a planted additive key scores -2.889 against a null maximum of -4.555 (margin +1.667); a planted XOR key scores -2.883 against -4.609 (margin +1.726). Corpus: additive best -4.426 (gem:PR30:dig:EXPERIENCEYOURDEATH/mt) against null max -4.446, XOR best -4.333 (gem:PR30:let:IAMACONSCIOUSNESSINHAB/mtf) against null max -4.493. Nothing flagged under either combine.
   * artifacts: `analysis/lane_881_combine_xor.py`, `analysis/lane_881_combine_xor.json`
+* **EXP-797-WORD-SUM-KEYS** [pass] Can 'do not edit the words or their numbers' be read as key material - word gematria sums as a running key, as a digit stream, or as a sacred-word period - and does any of them read the unsolved block?
+  * method: four constructions built from the corpus as stored (own-word sums, their decimal digits, the 22-word sacred list, each under both prime tables PR and PR30), scored through lane_859's repaired additive drift decoder over the first 600 runes and through a drift-free XOR combine, with a plant per construction (the same key applied to solved plaintext through the corpus's own repair codebook at s=0.807) and a 120-draw null of random keys
+  * result: Nothing flags. Additive best C_sacred_list_PR at -4.694 against a null ceiling of -4.621; XOR best B_ownwords_digits_PR at -4.288 against -4.331. Plant margins run 0.379 to 1.531 nats, so the additive arm is powered and the XOR arm is powered for the two own-word streams but not for the sacred list (0.057). The filtered-XOR model itself is unmeasured for this key shape: lane_881's drift DP returns -inf on the corpus and on its own random-key null when the key is piecewise constant.
+  * artifacts: `analysis/lane_882_word_sum_keys.py`, `analysis/lane_882_word_sum_keys.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
