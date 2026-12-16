@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 742 claims, 605 experiments.
+Records: 744 claims, 606 experiments.
 
 ## 0. Recorded by experiments
 
@@ -136,16 +136,6 @@ against -7.232 at beam width 64
 
 - reproduces: `analysis/lane_236.json`
 - boundary: Campaign XVIII's negative (best -6.756, zero hits over -5.5) was measured on canon_256.bin. Lane 235 established that the book itself reads three of those bytes differently -- the case pairs 1l, 0l, 3I -- so the test was re-run rather than assumed, with the same instrument and the same 55 pages, both signs and both atbash states. Three symbols of 256 move the best score by 0.012 in the corrected direction and in the same place (page 15, sign -1, atbash on), which is what a key difference of three positions should do. The bound is the reduced beam width on the whole-corpus reading.
-
-**K-EX-27** · `bounded`
-
-The payload is not an RSA modulus and not any of the three 2048-bit onion objects: as a big
-integer it is 2048 bits with the top bit set but its low byte is 0x50, so it is even and cannot
-be a modulus, and it agrees with rsahex_avowy_3301, rsahex_cu343_761 and rsahex_fv7ly_1033 at 3,
-1 and 1 bytes of 256 in either direction
-
-- reproduces: `analysis/lane_238.json`
-- boundary: The width is the reason this needed doing: 2048 bits is exactly the RSA material the operators published, and three 256-byte files in analysis/armada_osint/onions_ibotpeaches are named for it. Both readings are dead by arithmetic rather than by taste -- a modulus must be odd, and this is even in big-endian and would drop to 2047 bits in little-endian. The same search shows where the blob already lived in this repository: analysis/round18/L5-payload/payload_resolved.bin is byte-identical, so the object has been in hand since round 18 under a different name.
 
 **K-EX-28** · `bounded`
 
@@ -531,6 +521,16 @@ holds 86.
 
 ## 13. What this project is against other labs
 
+**K-EX-50** · `established`
+
+the pp49-51 256-byte grid is unrelated to the 2014 2048-bit objects - avowy_3301 at 253 of 256,
+cu343_761 at 255 of 256, fv7ly_1033 at 255 of 256, where unrelated strings differ at 255 in
+expectation - which also makes K-EX-27's '3, 1 and 1 bytes' sentence an error: the 3 is the grid
+against its own alternate reading, and the 1s do not reproduce
+
+- reproduces: `analysis/pp49_51/canon_256.bin`, `analysis/round18/L5-payload/payload_resolved.bin`, `analysis/lane_238.json`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin`
+- boundary: **What was asked.** Issue #63 (fog1108, 2026-12-16) asks whether anyone has connected the 2048-bit sequences of the 2014 puzzle with the 256-byte grid on pages 49-51, and reports the low doublet rate independently. **What we measured, byte for byte.** The grid (`canon_256.bin`, sha256 4c8dc85531d25679) differs from cu343/761 at 255 bytes, from fv7ly/1033 at 255, and from avowy/3301 at 253, forwards and reversed; unrelated 256-byte strings differ at 255 in expectation, so these are unrelated. **The correction this produced.** K-EX-27 said the payload agrees with the same three objects 'at 3, 1 and 1 bytes of 256 in either direction'. The 3 is the grid against the alternate reading of the same page (`payload_resolved.bin`, sha256 3b9b07d9a26e6d55, 3 bytes apart); the 1s do not exist. The artifact behind the claim, `lane_238.json`, reports `rsahex_hits: []` and measured `payload_resolved.bin`, not the grid - the sentence was written past its own evidence. **Why it matters beyond the sentence.** The asked-for connection is the kind of near-match that would be a finding if true; measured, it is a 2048-bit width shared with a puzzle object and nothing else, and two of the three 2014 objects are even in big-endian so they are not moduli either. **What was answered in the thread.** The comparison, the correction, the parity argument, and the doublet numbers the issue also raises (86 doublets in 12 955 positions = 0.664 % against 1/29 = 3.448 %, retention 0.192, which is the fitted p0 of the law every bar in this repository is set against).
+
 **K-EXT-33** · `established`
 
 both tier submissions are sent: C19 on issue #45 with the full checker output at seed 3301 (six
@@ -635,6 +635,14 @@ public corpus is not the page
 
 - reproduces: `analysis/lane_899_anend_multiarchive.py`, `analysis/lane_899_anend_multiarchive.json`, `analysis/lane_898_onion_sha512.py`, `analysis/anend_hunt/FINDINGS.md`
 - boundary: **What was done.** The onion mirror closed in K-EXT-43; this closes the archives themselves. krisyotam/cicada3301 (3 962 files), scream314/cicada3301, rtkd/iddqd and Leo-Y- Zhang/LiberPrimusAnalysis were enumerated through the tree API, and every file under 1 MiB was queued text-first: **1520 objects, 150.0 MB, hashed in every reading under the three 512-bit algorithms the page could have meant** (Leo-Y-Zhang/LiberPrimusAnalysis 18, krisyotam/cicada3301 1367, rtkd/iddqd 36, scream314/cicada3301 99). The readings matter because these archives do not store plain bytes: they store hex dumps of binaries, PDFs, gzip under a text name, and line-wrapped hex. **Result: no match.** **What is not covered, plainly.** 2 752 objects (files over the byte budget, mostly the large images and big documents of the krisyotam archive) were not fetched, and one object failed to download. **What it means.** Between this and K-EXT-43, every public archive the community keeps has been searched in the only way that can succeed if the page was ever captured - exact digests over every reading - and the answer is that it was not, or that it is outside the 150 MB that was scanned. **What it does not do.** It does not say the page never existed. `analysis/anend_hunt/FINDINGS.md` already showed the stronger thing: the page's address is derived from solved content, so the hunt is gated behind solving LP2 pages 0-54, and no archive search can substitute for that.
+
+**K-EXT-45** · `established`
+
+the pp49-51 versus 2014 comparison and the K-EX-27 correction are posted on issue #63, with the
+byte-for-byte table, the parity argument and the doublet numbers the issue raises
+
+- reproduces: `analysis/pp49_51/canon_256.bin`, `analysis/round18/L5-payload/payload_resolved.bin`, `analysis/lane_238.json`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin`
+- boundary: **What was sent.** A comment at https://github.com/Dukotah/cicada3301/issues/63#issuecomment-7786924963 answering both halves of issue #63: the grid against the three 2014 objects at 253-255 bytes of 256 (unrelated), the correction of our own '3, 1 and 1' sentence, the parity argument that kills the modulus reading (low byte 0x50; two of the three 2014 objects even in big-endian), and the doublet numbers - 86 in 12 955 = 0.664 per cent against 1/29 = 3.448, retention 0.192, which is the fitted parameter of the law the repository's bars are set against. Also stated: the deficit shows no per-page clustering that survives a null, and the 'lag-5 echo' does not survive either (455 against 445.7 expected, z +0.42; max |z| over lags 2..64 is 2.89, reached by the law in 85 of 400 draws).
 
 ## 2. C20, the sealed benchmark
 

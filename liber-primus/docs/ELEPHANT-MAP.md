@@ -127,6 +127,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E114 | the maximum over lags 2..64 of the z-score of the rune-equality count x[i] == x[i+k], against 400 draws of the M1 law | worst lag 11 at z -2.89 (2.982 % against 3.451 %); maximum |z| 2.89, p 0.214; lag 5 at z +0.42 | 400 draws of the admitted law at the same length, the same statistics, with the same family maximum taken | statistics | a rune-level echo at any single lag in 2..64 as a fact about the book; the lag-5 echo as anything but a within-word artefact of a circular null (with K-STAT-32) |
 | E115 | the page-56 AN-END digest against every reading of every object in the iBotPeaches onion mirror (27 objects, 29 039 164 bytes, 88 readings) under SHA-512, SHA3-512 and BLAKE2b-512, plus 114 digests over onion address strings | no match anywhere: 264 content digests and 114 address digests | not applicable - this is an exact search of a finite corpus, not a statistic | exhaustion | the public onion archive, under any of the three named algorithms and any of its decoded readings, as the preimage of the AN-END digest; the value as a commitment to any of the 19 v2 addresses the tree mentions |
 | E116 | LP2's slot count, one-rune count and mean word length under four word-break conventions, against Wells, KJV and Emerson | any-separator 3367 slots / 324 one-rune (9.62 %) / mean 3.901; continuation rule 2973 / 100 (3.36 %) / mean 4.418; residual against Wells +152/+105 against -242/-94 | the three prose registers the ledger already uses, at the same rune count | statistics | the slot residual as evidence of a mechanism that adds a one-rune piece per event; any slot statistic stated without naming its word-break rule |
+| E117 | byte-for-byte distance between the pp49-51 256-byte grid and the three 256-byte objects of the 2014 onion pages, forwards and reversed, with parity as 2048-bit integers | rsahex_avowy_3301.bin 253 of 256; rsahex_cu343_761.bin 255 of 256; rsahex_fv7ly_1033.bin 255 of 256; grid against its alternate reading 3 of 256 | not applicable - an exact comparison of 256-byte objects, where unrelated strings differ at 255 in expectation | exhaustion | a relation between the pages 49-51 grid and the 2014 2048-bit objects; K-EX-27's near-match sentence, which its own artifact never supported |
 
 ## The surviving families, and which rows bear on each
 
@@ -257,6 +258,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E114** (statistics): any future echo claim gets the family maximum, not the single lag, or it is not a measurement
 - **E115** (exhaustion): done: the onion mirror (K-EXT-43) and the four public archives (K-EXT-44) are searched exhaustively; the remaining 2 752 objects are large images and documents, and the page's address stays gated behind solving LP2 pages 0-54
 - **E116** (statistics): settled by the independent transcription: mean word length 4.4-4.7 runes is the one word-structure number that stays long against every register; the one-rune share matches the KJV's 2.51 per cent under the correct rule
+- **E117** (exhaustion): any near-match claim gets the byte table and the expectation beside it before it is written down
 
 ## Rows that are about the instruments, not the cipher
 
@@ -266,5 +268,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 115 observations, 141 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 116 observations, 143 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

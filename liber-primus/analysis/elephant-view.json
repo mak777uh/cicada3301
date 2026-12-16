@@ -41,12 +41,12 @@
   "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1347,
-  "claims": 742,
+  "records": 1350,
+  "claims": 744,
   "by_epistemic": {
-   "established": 452,
-   "superseded": 74,
-   "bounded": 158,
+   "established": 454,
+   "superseded": 75,
+   "bounded": 157,
    "unverified": 6,
    "open": 52
   },
@@ -67,6 +67,7 @@
    "K-COR-27",
    "K-EX-03",
    "K-EX-20",
+   "K-EX-27",
    "K-EX-31",
    "K-EX-40",
    "K-EX-43",
@@ -126,7 +127,7 @@
    "K-STR-07",
    "K-STR-08"
   ],
-  "superseded_count": 74
+  "superseded_count": 75
  },
  "voids": {
   "explicit": [
@@ -158,6 +159,7 @@
    "K-COR-27",
    "K-EX-03",
    "K-EX-20",
+   "K-EX-27",
    "K-EX-31",
    "K-EX-40",
    "K-EX-43",
@@ -218,7 +220,7 @@
    "K-STR-08"
   ],
   "claims_resting_on_the_doublet_statistic": {
-   "count": 123,
+   "count": 125,
    "ids": [
     "K-AUD-01",
     "K-AUD-04",
@@ -235,12 +237,14 @@
     "K-EX-17",
     "K-EX-18",
     "K-EX-22",
+    "K-EX-50",
     "K-EXT-08",
     "K-EXT-16",
     "K-EXT-23",
     "K-EXT-29",
     "K-EXT-33",
     "K-EXT-40",
+    "K-EXT-45",
     "K-INST-130",
     "K-INST-132",
     "K-INST-140",
@@ -257,14 +261,12 @@
     "K-INST-219",
     "K-INST-220",
     "K-INST-221",
-    "K-INST-222",
-    "K-INST-227",
-    "K-INST-247"
+    "K-INST-222"
    ]
   }
  },
  "rows": {
-  "count": 115,
+  "count": 116,
   "by_argument": {
    "statistic": 29,
    "theorem": 9,
@@ -276,7 +278,7 @@
    "external": 1,
    "provenance": 2,
    "bookkeeping": 2,
-   "exhaustion": 1
+   "exhaustion": 2
   }
  },
  "plan": {
