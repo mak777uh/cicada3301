@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 710 claims, 578 experiments.
+Records: 712 claims, 579 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1011,20 +1011,6 @@ statistical clean-up would produce.
 - reproduces: `analysis/lane_815_order_of_operations.py`, `analysis/lane_815_order_of_operations.json`, `analysis/lane_814_structure_power.json`
 - boundary: This supersedes K-STAT-42, whose arithmetic was right and whose scope was not: the 35-to-41-sigma exclusion of columnar reads and strides holds for those transforms as the last operation on the printed runes, not for the structural family in general. The reason is the same one that made the lag profile blind in the first place - a permutation of an iid stream is an iid stream - applied to the thinning instead of to the cipher. Consequences: (a) the pre-thinning family moves into the space that only a key or hidden-state hypothesis can test, which is what the repair-aware decoder is for; (b) it explains why the deficit is the only anomaly: it is the trace of the last operation, and everything before it is invisible by construction. Not covered: constructions whose disorder is applied after the thinning and is smaller than the ~12 per cent adjacency budget (K-STAT-42's dose-response still stands for those), and any construction that is unreadable even with its hidden state, which is C17's readability stage rather than a statistical question. related: EXP-735, EXP-736, K-STAT-41.
 
-**K-STAT-44** · `established`
-
-Neither of the two within-word echoes another lab keeps beside the adjacent-repeat deficit is a
-law of this corpus once the null is unconditional. The lag-5 equality excess is 82 of 1975 pairs
-(4.15 per cent) against 68.7 +- 8.2 under a global shuffle re-split by word lengths, z +1.63,
-and the excess decays monotonically from lag 2, which sits at 3.45 per cent = 1/29; the lag-6
-affine relation y = 24 - 2x is 60 of 1228 (4.89 per cent) against 42.7 +- 6.5, z +2.65, but it
-is one of 812 affine relations whose own maximum under the same null is +3.35 +- 0.40 against an
-observed maximum of +3.21, p = 0.60. The adjacent-repeat deficit therefore remains the only
-measured law of the object.
-
-- reproduces: `analysis/lane_254c_null.py`, `analysis/lane_821_lag6_affine_max.py`, `analysis/lane_821.json`
-- boundary: Why established: both statistics are decided by their own nulls rather than by a threshold, and the two nulls are the ones the earlier lanes named and did not run - the global shuffle that keeps the multiset, the word lengths and the absence of replacement (EXP-743, the gap EXP-254-LAGS wrote itself), and the maximum over the family rather than the per-relation expectation (EXP-744), which is the difference between 'an affine law exists' and 'an affine relation was chosen after looking at 812'. What this corrects is our own record as much as theirs: EXP-254-LAGS reproduced the lag-5 excess at z +3.61 against a within-word shuffle and explained the inflation in prose; the number under the right null is +1.63. What it does not do: it does not show their transcription, their page set or their S weighting are wrong, and it does not exclude a within-word structure that is not a lag or an affine relation - only the two they name, at the lags they name, on our transcription of the same 12 956 runes. Their affinely top family (y = 18 + 3x, y = 1 + 21x, y = 19 + 7x) sits at +2.8..+3.2, which is where 812 relations are expected to reach, so nothing there either.
-
 **K-STAT-45** · `established`
 
 The book is its own control group, and the deficit is 3.6 times rather than 5.2 times: eleven
@@ -1367,6 +1353,15 @@ own null: page-pair key reuse reads IoC 1.292 against a null maximum whose mean 
 
 - reproduces: `analysis/lane_877_creative_checks.py`, `analysis/lane_877_creative_checks.json`
 - boundary: Recounted on the pin rather than read. **Acrostics:** word openings 3367 at IoC 29 = 1.0028, line openings 604 at 1.0889 - the audit's 1.003 and 1.090 to three decimals; the page- opening column is not measurable this way because the transcription's `%` marks precede the page rather than follow it, which is a small gap in this lane and not a result. **Skip- reading** every k-th rune for k = 2..64: the maximum is 1.078 at step 64, against a max-null of 1.066 over 200 filtered-iid draws whose 95th percentile is 1.113, p 0.255. **Special positions:** primes 1.003, squares 1.008, Fibonacci 1.064 (the last differs from the audit's 0.916 because the two index sets differ in where they start, which is worth stating rather than averaging). **The 86 doublet positions as a message:** gaps mod 29 1.016, mod 26 1.271, the runes after them 0.976, the positions mod 29 1.055 - noise in all four readings, which matches `K-STAT-62`'s finding that the positions carry no stationary structure while their spacing does. **Page-pair key reuse:** the maximum over 2970 pairs and two signs is 1.292 at pages [30, 55, -1], exactly the audit's figure, and the null's *mean* is already 1.373 with a maximum of 1.582, p 0.9 - so the corpus sits below what shuffled pages produce, which is the strongest form this negative can take.
+
+**K-STAT-85** · `bounded`
+
+The lag-5 echo is real per lag and not a law: it survives a repair-aware null (z +2.06) as well
+as a shuffle (z +2.09), but twelve lags are scanned and a null reaches that maximum in a quarter
+to a third of draws
+
+- reproduces: `analysis/lane_880_lag5_echo.py`, `analysis/lane_880_lag5_echo.json`
+- boundary: The correction of `K-STAT-44`, and it corrects in both directions at once. **The audit's null is not the fault.** It said 111 observed against 84.3 +- 8.7 from a keyskip simulation with matched word lengths and p_keep, z +3.07; `K-STAT-44` had said the excess was an artefact of the other lab's null and gave z +1.63 against a global shuffle. Run side by side on the pin with one word definition (3 316 words, 12 956 runes in them), lag 5 reads **72 of 1645 pairs, 4.38 %**, against the shuffle's 56.2 +- 7.6 (z +2.09, p 0.025) and against the keyskip null's 56.5 +- 7.5 (z +2.06, p 0.028). The two nulls agree, so the excess does not depend on which one is used - the audit was right to insist on the mechanistic null. **What decides it is the multiplicity they flagged and did not measure.** The statistic is the maximum over lags 2..12, and a null draw reaches the observed maximum (z 2.09) in **0.268 of shuffles and 0.338 of keyskip draws**. So the per-lag anomaly is real, the family is not: this is a candidate, not the third law of the corpus, and the honest statement is that a within-word structure of some kind at short lags remains unexplained but undemonstrated. Lag 4 sits just below lag 5 (110 of 2677 pairs, z +1.69 shuffle, +1.79 keyskip), which is what a scan over twelve correlated lags is supposed to produce.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5319,6 +5314,15 @@ max would put 0.1 seeds above 6.0, not 114
 
 - reproduces: `analysis/gpu_block_py27.json`, `analysis/lane_879_orphan_recovery.json`
 - boundary: `gpu_block_py27.json` scanned 117964800 of its space, recorded a best score of -4.0754 at seed 6433361, and wrote out 114 flags whose z runs from 6.0 to 7.5. None of those seeds appears anywhere in the ledger - checked string by string - so the list was produced and forgotten. Two things follow, and only one of them is a worry. **The z is mis-scaled, and that is the mundane explanation.** For 117964800 draws a standard normal maximum sits at sqrt(2 ln N) = **6.10**, and the expected number of draws above 6.0 is 0.1; observing 114 means the z was standardised against the spread of *single* draws (None) whose tail is heavier than Gaussian, which inflates every tail value. So the list is almost certainly a family of best-of-N artifacts, and the same lesson as `K-STAT-70` and audit A5-11. **The worry is procedural:** a candidate list with no null of the max is unfalsifiable in both directions, and this one sat on disk. The proper test is cheap for 114 candidates - score them against an empirical maximum null from a matched number of seeds, or fit the upper tail of a 200 000-seed sample and extrapolate - and it is priced as P27.
+
+**K-INST-403** · `established`
+
+Every additive negative in this tree is conditional on the encoder writing c = p + k and not c =
+pi(p + k): a permutation of the output alphabet leaves IoC, the doublet deficit, T7 and every
+lag statistic exactly unchanged
+
+- reproduces: `analysis/lean_loop.py`, `analysis/audit-register.jsonl`
+- boundary: The audit's §7.1 draws this from the Lean invariant L1 and it is right, which re-prices rather than refutes the tree's negatives. The argument is short and total: equality of two runes is preserved by any bijection, so the doublet count, its gaps, the IoC and every lag-p pair count are functions of the *equality pattern*, and π moves no equality. Consequently (a) no statistic of this corpus can see π, so the OTP-class verdict holds for π-composed encipherments exactly as for plain ones; (b) every additive decode - totient, MT, V-DELETE, the 200 key texts, all of it - returns noise at π != id even with the right key; (c) nothing in either ledger tests π, so 'the additive families are excluded' silently means 'excluded at π = id'. What this does *not* mean: that π is likely. A 29! space is hostile to a hand- built cipher, and the affine subfamily is already dead by the audit's own sweep. What it does mean is that the conditional belongs in every statement of an additive negative, and it is now in this one.
 
 **K-STAT-68** · `established`
 

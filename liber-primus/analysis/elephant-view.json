@@ -41,12 +41,12 @@
   "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1288,
-  "claims": 710,
+  "records": 1291,
+  "claims": 712,
   "by_epistemic": {
    "established": 430,
-   "superseded": 70,
-   "bounded": 152,
+   "superseded": 71,
+   "bounded": 153,
    "unverified": 6,
    "open": 52
   },
@@ -116,13 +116,14 @@
    "K-STAT-38",
    "K-STAT-39",
    "K-STAT-42",
+   "K-STAT-44",
    "K-STAT-46",
    "K-STAT-53",
    "K-STR-05",
    "K-STR-07",
    "K-STR-08"
   ],
-  "superseded_count": 70
+  "superseded_count": 71
  },
  "voids": {
   "explicit": [
@@ -203,6 +204,7 @@
    "K-STAT-38",
    "K-STAT-39",
    "K-STAT-42",
+   "K-STAT-44",
    "K-STAT-46",
    "K-STAT-53",
    "K-STR-05",
@@ -210,7 +212,7 @@
    "K-STR-08"
   ],
   "claims_resting_on_the_doublet_statistic": {
-   "count": 116,
+   "count": 117,
    "ids": [
     "K-AUD-01",
     "K-AUD-04",
@@ -256,7 +258,7 @@
   }
  },
  "rows": {
-  "count": 92,
+  "count": 93,
   "by_argument": {
    "statistic": 29,
    "theorem": 9,
@@ -264,7 +266,7 @@
    "coverage": 8,
    "data": 9,
    "theorem (forced repeats)": 1,
-   "statistics": 12,
+   "statistics": 13,
    "external": 1
   }
  },
@@ -306,6 +308,6 @@
     "hours_basis": "measured: the core builds in seconds and the loop regenerates docs/LEAN-LOOP.md in under a second"
    }
   ],
-  "items": 23
+  "items": 24
  }
 }

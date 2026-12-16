@@ -22,10 +22,11 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 14 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
 | 15 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 | maybe | estimate |
 | 16 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
-| 17 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 18 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 19 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 20 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 17 | `P28-PI-COMPOSITION-MCMC` | 6.0 | 0.50 | maybe | estimate |
+| 18 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 19 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 20 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 21 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -52,6 +53,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 |
 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 |
 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 |
+| `P28-PI-COMPOSITION-MCMC` | 6.0 | 0.50 |
 | `P10-GPU` | 12.0 | 0.17 |
 
 **The tie-break that used to be interpretability has been spent, by measurement.** A clock-space or pad sweep returns a negative that only means something if the decoder can see the construction it swept. That was open when this section first said so - the drift decoders recovered 2 and 4 per cent of a plant (EXP-614) - and it closed on 2026-12-15: a DP carrying (key drift, last emitted symbol) reads 99.9 per cent of a plant once the key is known, against 7.5 per cent for the same decode without that state (EXP-728, K-INST-366). So no item has to precede the sweeps any more, and the obstacle the sweeps address - the key - is exactly what is left. The order above is therefore cost per point of weight, with no interpretability override.
@@ -86,6 +88,7 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 h | sweep bash $RANDOM's 32 768 seeds through the alphabet-correct sieve and report the best of them against a same-size null. If the best is inside the null the space is closed for the price of a compile. 25 minutes. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P19-ALPHABET-RE-READ` | 5.0 h | re-read the quagmire family (98 alphabets x 104 keys) with the repaired decoder and its own plant; if the plant certifies and nothing reads, the family is closed honestly. 25 min. |
+| `P28-PI-COMPOSITION-MCMC` | 6.0 h | run the audit's own positive control here: sweep the 812 affine pi over one numeric stream at offset 0 and check that the true pi is recovered. If this tree cannot reproduce that, the instrument is not ready and the 6 hours start with the objective. 30 minutes. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
 | `P10-GPU` | 12.0 h | Re-price: the screen this row was priced for now runs in 0.78 h on the CPU (EXP-729, K-INST-367), so the device case is the language-model beam and not the key screen. Measure the beam's share of a sweep before renting anything. 15 min. |
 
@@ -336,7 +339,23 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_858_alphabet_power.json`, `analysis/lane_859_repaired_read.json`, `analysis/audit-register.jsonl`
 
-## 17. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 17. Test the full alphabet-permutation composition c = pi(p + k) with a difference-chain objective inside an MCMC over pi
+
+**What it buys.** Every additive negative in this tree - and in the other project - is conditional on the encoder not permuting the output alphabet, and nothing in either ledger has ever tested that conditional (`K-INST-403`). The affine subfamily is already dead externally, so what remains is a 29! space where the objective cannot be 'score the decode' (a wrong pi gives a wrong plaintext, so the score is uninformative until pi is nearly right): it has to be a difference-chain statistic that is informative at 12 of 29 correct symbols, inside a search over pi, with the plaintext re-voted between steps. That is an instrument, and it is the only route to a conditional that governs hundreds of negatives.
+
+**Cost.** 6.0 h — one differencing objective (653 candidates/s by the audit's own measure), an MCMC wrapper over pi, and an EM step that re-votes pi from the decodes; plus plants at 12, 16 and 20 correct symbols to prove the gradient exists
+
+**The probe that decides it** (pending). run the audit's own positive control here: sweep the 812 affine pi over one numeric stream at offset 0 and check that the true pi is recovered. If this tree cannot reproduce that, the instrument is not ready and the 6 hours start with the objective. 30 minutes.
+
+**How it gets cheaper.**
+- start the MCMC from the affine family, which is already excluded, so the first question is whether anything beats it
+- score with the difference-chain DP this tree already has for the chain reading (`K-INST-364`'s verifier), not with a language model
+- re-vote pi from p_hat - sign*K only after the decode is above the funnel's gradient threshold
+- plant first: a known pi at 12, 16 and 20 correct symbols, and the affine truth, which the audit reports recovering (a=17, b=5)
+
+**Evidence it rests on.** `analysis/audit-register.jsonl`, `analysis/lane_880_lag5_echo.json`, `analysis/lane_859_repaired_read.py`
+
+## 18. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -349,7 +368,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 18. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 19. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -362,7 +381,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 19. A GPU pass over the keystream spaces, if a device is ever attached
+## 20. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -379,7 +398,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 20. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 21. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 
