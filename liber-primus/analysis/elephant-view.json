@@ -258,7 +258,7 @@
   }
  },
  "rows": {
-  "count": 96,
+  "count": 97,
   "by_argument": {
    "statistic": 29,
    "theorem": 9,
@@ -267,7 +267,8 @@
    "data": 9,
    "theorem (forced repeats)": 1,
    "statistics": 16,
-   "external": 1
+   "external": 1,
+   "provenance": 1
   }
  },
  "plan": {
@@ -308,6 +309,6 @@
     "hours_basis": "measured: the core builds in seconds and the loop regenerates docs/LEAN-LOOP.md in under a second"
    }
   ],
-  "items": 25
+  "items": 28
  }
 }

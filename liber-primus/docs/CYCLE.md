@@ -41,11 +41,14 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | `P18-AUTOKEY-BEAM` | UNASSIGNED | 1.00 | 3.0 | probe pending |
 | `P23-PAYLOAD-BYTES` | UNASSIGNED | 1.00 | 3.0 | probe pending |
 | `P24-SEGMENT-PREREG` | UNASSIGNED | 1.00 | 2.0 | probe pending |
+| `P32-WORD-SLOTS` | UNASSIGNED | 1.00 | 3.0 | probe pending |
 | `P22-JAVA-LCG-SELFREF` | UNASSIGNED | 0.67 | 3.0 | probe pending |
 | `P25-CHEAP-GENERATOR-RESIDUE` | UNASSIGNED | 0.67 | 3.0 | probe pending |
+| `P33-EXTERNAL-COVERAGE-DIFF` | UNASSIGNED | 0.67 | 3.0 | probe pending |
 | `P19-ALPHABET-RE-READ` | UNASSIGNED | 0.60 | 5.0 | probe pending |
 | `P28-PI-COMPOSITION-MCMC` | UNASSIGNED | 0.50 | 6.0 | probe pending |
 | `P31-FLAG-LISTS` | UNASSIGNED | 0.50 | 4.0 | probe pending |
+| `P34-ARTWORK-LAYOUT-NULL` | UNASSIGNED | 0.40 | 5.0 | priced |
 | `P6-C17` | WEB | 0.33 | 3.0 | probe pending |
 | `P7-ROUNDS` | WEB | 0.25 | 2.0 | probe pending |
 | `P10-GPU` | HARDWARE | 0.17 | 12.0 | probe pending |

@@ -13,19 +13,15 @@ experiments: **582**
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 14 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 10 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-294 — analysis/preflight.sh (changed)
 * K-INST-312 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-313 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-321 — analysis/preflight.sh (changed)
-* K-INST-323 — analysis/preflight.sh (changed)
-* K-INST-342 — analysis/preflight.sh (changed)
 * K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-396 — analysis/audit-register.jsonl (changed)
 * K-EXT-25 — analysis/audit-register.jsonl (changed)

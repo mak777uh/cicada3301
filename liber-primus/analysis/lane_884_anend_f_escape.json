@@ -1,0 +1,106 @@
+{
+ "plaintext_runes": 84,
+ "blocks": [
+  45,
+  40
+ ],
+ "ciphertext_runes": 85,
+ "f_positions": {
+  "ciphertext": [
+   35,
+   47,
+   51,
+   56,
+   74
+  ],
+  "plaintext": [
+   55
+  ]
+ },
+ "models": {
+  "A_cipher_null_legal_skip": {
+   "matched_prints": 37,
+   "of": 85,
+   "stream_from": -1,
+   "choices": {
+    "shift1": 35,
+    "null": 1,
+    "skip6": 1
+   },
+   "free_choices_spent": 2
+  },
+  "B_plaintext_escape_no_skip": {
+   "matched_prints": 36,
+   "of": 85,
+   "stream_from": -1,
+   "choices": {
+    "shift1": 36
+   },
+   "free_choices_spent": 0
+  },
+  "C_both": {
+   "matched_prints": 37,
+   "of": 85,
+   "stream_from": -1,
+   "choices": {
+    "shift1": 35,
+    "null": 1,
+    "skip6": 1
+   },
+   "free_choices_spent": 2
+  },
+  "D_escape_plus_legal_skip": {
+   "matched_prints": 36,
+   "of": 85,
+   "stream_from": -1,
+   "choices": {
+    "shift1": 36
+   },
+   "free_choices_spent": 0
+  },
+  "E_free_skip_no_rules": {
+   "matched_prints": 85,
+   "of": 85,
+   "stream_from": -1,
+   "choices": {
+    "shift1": 35,
+    "null": 3,
+    "skip6": 2,
+    "skip8": 4,
+    "skip12": 2,
+    "skip2": 1,
+    "skip36": 1,
+    "skip38": 2,
+    "skip16": 1,
+    "skip11": 5,
+    "skip46": 1,
+    "skip13": 1,
+    "skip17": 4,
+    "skip4": 1,
+    "skip20": 1,
+    "skip45": 1,
+    "skip14": 1,
+    "skip15": 1,
+    "skip5": 1,
+    "skip22": 1,
+    "skip73": 1,
+    "skip33": 1,
+    "skip10": 2,
+    "skip24": 1,
+    "skip32": 1,
+    "skip27": 1,
+    "skip30": 2,
+    "skip7": 1,
+    "skip49": 1,
+    "skip18": 1,
+    "skip21": 1,
+    "skip9": 1,
+    "skip19": 1,
+    "skip28": 1
+   },
+   "free_choices_spent": 50
+  }
+ },
+ "verdict": "inconclusive on this page: A 37/85, B 36/85",
+ "note_unconstrained": "the same search allowed to jump up to 40 values per position reaches 85 of 85 prints by spending 50 free choices, which is the demonstration that an unconstrained alignment is not evidence"
+}
