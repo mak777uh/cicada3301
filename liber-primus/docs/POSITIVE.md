@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 721 claims, 584 experiments.
+Records: 722 claims, 585 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1397,6 +1397,15 @@ plaintext's own double letters, not the filter
 
 - reproduces: `analysis/lane_886_semantic_battery.py`, `analysis/lane_886_semantic_battery.json`
 - boundary: A census of all 29x29 pairs over the pinned block finds **840 of 841** present and exactly one absent: **ᛒᛒ**. That is a true statement about the corpus and it was not in the ledger, so it is recorded. What it is not: evidence about the filter. Two numbers settle that. The **86** doublets sit on **28** of the 29 diagonal pairs, and if 86 draws were spread over 29 pairs at random the expected number of empty pairs is **1.42** - observing one is the prediction itself. And the filter's law is a *deficit* of doublets, not a choice among them; which pair is missing is a statement about the plaintext's double letters, and English has almost no BB. The paste's framing - 'the filter law predicts exactly this' - inverts the two.
+
+**K-STAT-91** · `established`
+
+No standard filter semantics produces the doublet-gap clustering: over 160 plants the largest
+gap autocorrelation any of the four reaches is +0.27 against the corpus's +0.3795, so T7 is
+either a position-dependent suppression rate or a fluctuation - not a transition model
+
+- reproduces: `analysis/lane_887_filter_semantics_gap.py`, `analysis/lane_887_filter_semantics_gap.json`
+- boundary: A doublet is a refusal, and the four candidate refusals - **single-shot** (redraw once), **recursive** (redraw until it differs), **skip-by-two** (advance the key by two) and **rewrite** (redraw from far ahead in the key) - were each given 40 plants at the suppression rate that reproduces the corpus's doublet rate (0.68-0.77 per cent against the corpus's 0.66), on the same plaintext and with a fresh uniform key per trial. Their gap autocorrelations are **-0.014, -0.021, -0.017 and -0.032** with spreads near **0.10**, which is the spread a permutation null of the corpus's own 85 gaps has (-0.009 +- 0.104). The corpus's **+0.3795** is above every one of the 160 plants, and above each semantics' 40-trial maximum (**+0.271** at the worst). So the paste is right for once and the consequence is large: the clustering cannot be repaired by choosing a different transition rule, and the class it leaves is narrow - a suppression rate that varies along the book, or a fluctuation that survived one multiplicity correction by a hair. The value already in the ledger reproduces here independently: +0.3795 with a permutation z of +3.74.
 
 ## 2. The doublet deficit and what repairs it
 

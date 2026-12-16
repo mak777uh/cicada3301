@@ -4,21 +4,25 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **721** — bounded 156, established 436, open 52, superseded 71, unverified 6
+claims: **722** — bounded 156, established 437, open 52, superseded 71, unverified 6
 
-experiments: **584**
+experiments: **585**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 10 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
+* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-396 — analysis/audit-register.jsonl (changed)
 * K-EXT-25 — analysis/audit-register.jsonl (changed)
 * K-EXT-26 — analysis/audit-register.jsonl (changed)
@@ -1157,6 +1161,9 @@ Drifted:
 * **K-STAT-89** [established]: The corpus's 841st bigram is absent and it is the B doublet - but one absent pair of 29 is what independence predicts (1.42), so the fact carries no information and its cause is the plaintext's own double letters, not the filter
   * A census of all 29x29 pairs over the pinned block finds **840 of 841** present and exactly one absent: **ᛒᛒ**. That is a true statement about the corpus and it was not in the ledger, so it is recorded. What it is not: evidence about the filter. Two numbers settle that. The **86** doublets sit on **28** of the 29 diagonal pairs, and if 86 draws were spread over 29 pairs at random the expected number of empty pairs is **1.42** - observing one is the prediction itself. And the filter's law is a *deficit* of doublets, not a choice among them; which pair is missing is a statement about the plainte…
   * evidence: `analysis/lane_886_semantic_battery.py`*, `analysis/lane_886_semantic_battery.json`*
+* **K-STAT-91** [established]: No standard filter semantics produces the doublet-gap clustering: over 160 plants the largest gap autocorrelation any of the four reaches is +0.27 against the corpus's +0.3795, so T7 is either a position-dependent suppression rate or a fluctuation - not a transition model
+  * A doublet is a refusal, and the four candidate refusals - **single-shot** (redraw once), **recursive** (redraw until it differs), **skip-by-two** (advance the key by two) and **rewrite** (redraw from far ahead in the key) - were each given 40 plants at the suppression rate that reproduces the corpus's doublet rate (0.68-0.77 per cent against the corpus's 0.66), on the same plaintext and with a fresh uniform key per trial. Their gap autocorrelations are **-0.014, -0.021, -0.017 and -0.032** with spreads near **0.10**, which is the spread a permutation null of the corpus's own 85 gaps has (-0.0…
+  * evidence: `analysis/lane_887_filter_semantics_gap.py`*, `analysis/lane_887_filter_semantics_gap.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -5190,6 +5197,10 @@ Drifted:
   * method: the paste's own battery settings (256-rune block, drift 24, five generators, both prime tables, both parsings, 110 distinct seeds = 550 keys) run under four combines, each with a plant built from that combine's own ciphertext and a null of 550 random keys; plus a full 841-pair bigram census and the expected number of empty doublet pairs under independence
   * result: No combine flags. Best candidate against its null maximum: ADD c-k -3.6278 vs -3.6108, BEAUFORT k-c -3.6055 vs -3.6027, VARIANT c+k -3.6345 vs -3.6406, XOR -3.9494 vs -3.9207; plant margins +0.59, +0.63, +0.67 and +0.95 nats, so all four arms are powered. Bigrams: 840 of 841 occur, the absent one is ᛒᛒ, and 86 doublets occupy 28 of the 29 pairs against 1.42 empty pairs expected under independence - so the absent pair is the prediction, not a discovery.
   * artifacts: `analysis/lane_886_semantic_battery.py`, `analysis/lane_886_semantic_battery.json`
+* **EXP-801-FILTER-SEMANTICS-GAP** [pass] Does any standard anti-doublet filter semantics - single-shot, recursive, skip-by-two, rewrite - itself produce the doublet-gap clustering the corpus shows, or is the clustering outside the transition model?
+  * method: four semantics, 40 plants each over the same 12 956-rune block with the same solved plaintext tiled and a fresh uniform key per trial at the suppression rate that reproduces the corpus's doublet rate; the gap autocorrelation of each plant, the corpus value placed in each semantics' distribution, and a 2 000-draw permutation null at the observed gap count to fix the statistic's scale
+  * result: The corpus sits at ac1 +0.3795 over 85 gaps, permutation null -0.009 +- 0.104 (z +3.74). The semantics produce -0.014 +- 0.101 (single), -0.021 +- 0.103 (recursive), -0.017 +- 0.104 (skip-two) and -0.032 +- 0.089 (rewrite); the largest single plant reaches +0.271, and no semantics reaches the corpus value in any of its 40 trials.
+  * artifacts: `analysis/lane_887_filter_semantics_gap.py`, `analysis/lane_887_filter_semantics_gap.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

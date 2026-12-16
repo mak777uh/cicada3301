@@ -24,14 +24,15 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 16 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
 | 17 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 | maybe | estimate |
 | 18 | `P33-EXTERNAL-COVERAGE-DIFF` | 3.0 | 0.67 | no | estimate |
-| 19 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
-| 20 | `P28-PI-COMPOSITION-MCMC` | 6.0 | 0.50 | maybe | estimate |
-| 21 | `P31-FLAG-LISTS` | 4.0 | 0.50 | maybe | estimate |
-| 22 | `P34-ARTWORK-LAYOUT-NULL` | 5.0 | 0.40 | no | estimate |
-| 23 | `P6-C17` | 3.0 | 0.33 | no | estimate |
-| 24 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
-| 25 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
-| 26 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
+| 19 | `P36-T7-MODULATED-S` | 3.0 | 0.67 | no | estimate |
+| 20 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
+| 21 | `P28-PI-COMPOSITION-MCMC` | 6.0 | 0.50 | maybe | estimate |
+| 22 | `P31-FLAG-LISTS` | 4.0 | 0.50 | maybe | estimate |
+| 23 | `P34-ARTWORK-LAYOUT-NULL` | 5.0 | 0.40 | no | estimate |
+| 24 | `P6-C17` | 3.0 | 0.33 | no | estimate |
+| 25 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
+| 26 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
+| 27 | `P5-PUBLISH` | 6.0 | 0.17 | no | estimate |
 
 Weights: **3** — can yield a reading; **2** — removes an exception or lifts every decoder; **1** — external artifact or external check; **0.5** — reader access only
 
@@ -96,6 +97,7 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 h | sweep bash $RANDOM's 32 768 seeds through the alphabet-correct sieve and report the best of them against a same-size null. If the best is inside the null the space is closed for the price of a compile. 25 minutes. |
 | `P32-WORD-SLOTS` | 3.0 h | measure the dictionary rate of the words a *random* key produces against a planted English key on 600 runes; if the two overlap, the metric is dead before any lane is written. 30 minutes. |
 | `P33-EXTERNAL-COVERAGE-DIFF` | 3.0 h | transcribe njloof's 26 multiplicative scalings and check how many are already inside our affine family; if all 26 are, the diff is one page of paperwork and the item shrinks. 40 minutes. |
+| `P36-T7-MODULATED-S` | 3.0 h | fit a two-piece model with the break at the best of 12 000 candidate positions and report the gain in log-likelihood against its bootstrap distribution under a constant rate. 40 minutes, and it decides whether three hours are owed. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
 | `P31-FLAG-LISTS` | 4.0 h | re-score the 89 entries of gl_vdelete_hi.json at n = 240 and 1200 and report whether any z grows; if none does, the parent list of 3 228 is a null of the maximum and the item shrinks to paperwork. |
 | `P19-ALPHABET-RE-READ` | 5.0 h | re-read the quagmire family (98 alphabets x 104 keys) with the repaired decoder and its own plant; if the plant certifies and nothing reads, the family is closed honestly. 25 min. |
@@ -379,7 +381,22 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/reference-audit.json`, `docs/REFERENCE-AUDIT.md`, `analysis/audit-register.jsonl`
 
-## 19. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
+## 19. Is T7 a suppression rate that varies along the book, or a fluctuation? A pre-registered piecewise-constant s(i) against a constant
+
+**What it buys.** `K-STAT-91` removes the transition models from the field: no single-shot, recursive, skip-two or rewrite filter produces the corpus's +0.3795 gap autocorrelation, and 160 plants put the ceiling at +0.27. What survives is one hypothesis with a testable shape - the encoder's suppression rate varying along the book, on a scale of hundreds of runes rather than pages - against the alternative that T7 is a fluctuation that survived one multiplicity correction by a hair. The test is a likelihood ratio between a piecewise-constant s(i) and a constant s, with the number of pieces chosen by BIC so the extra parameters are paid for, on the doublet positions only: 86 events, so it is a small-model problem, not a search. Two outcomes and both are worth having: a piecewise structure with a defensible number of breaks gives the encoder an episodic property that any key schedule must reproduce, and a flat answer demotes the last live structure in the corpus to noise and lets the ledger say so.
+
+**Cost.** 3.0 h — fit a piecewise-constant Bernoulli rate to 86 doublet positions with 12 955 draws, BIC over the number of pieces, and a parametric-bootstrap null; no key work
+
+**The probe that decides it** (pending). fit a two-piece model with the break at the best of 12 000 candidate positions and report the gain in log-likelihood against its bootstrap distribution under a constant rate. 40 minutes, and it decides whether three hours are owed.
+
+**How it gets cheaper.**
+- work on the event indicator, not on the gap list, so the likelihood is exact rather than a gap approximation
+- fix the minimum segment length before seeing the fit, or the breaks can be placed anywhere
+- bootstrap the null from the fitted constant model, because the doublets are 86 events and the asymptotics do not apply
+
+**Evidence it rests on.** `analysis/lane_887_filter_semantics_gap.json`, `analysis/lane_880_lag5_echo.py`, `analysis/reference-audit.json`
+
+## 20. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
 
 **What it buys.** K-STAT-68 shows the clock, quagmire, alphabet-integer and hash screens (and the keytext screen, already re-read and still empty) measured a decoder that returns -inf on its own true key. Their negatives are therefore not negatives. The repair exists and is certified (lane_859: plant rank 1 of 61), so what is owed is compute: the same families through lane_859.score_batch with plants rebuilt from solved-page runes rather than from letters().
 
@@ -394,7 +411,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_858_alphabet_power.json`, `analysis/lane_859_repaired_read.json`, `analysis/audit-register.jsonl`
 
-## 20. Test the full alphabet-permutation composition c = pi(p + k) with a difference-chain objective inside an MCMC over pi
+## 21. Test the full alphabet-permutation composition c = pi(p + k) with a difference-chain objective inside an MCMC over pi
 
 **What it buys.** Every additive negative in this tree - and in the other project - is conditional on the encoder not permuting the output alphabet, and nothing in either ledger has ever tested that conditional (`K-INST-403`). The affine subfamily is already dead externally, so what remains is a 29! space where the objective cannot be 'score the decode' (a wrong pi gives a wrong plaintext, so the score is uninformative until pi is nearly right): it has to be a difference-chain statistic that is informative at 12 of 29 correct symbols, inside a search over pi, with the plaintext re-voted between steps. That is an instrument, and it is the only route to a conditional that governs hundreds of negatives.
 
@@ -410,7 +427,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/audit-register.jsonl`, `analysis/lane_880_lag5_echo.json`, `analysis/lane_859_repaired_read.py`
 
-## 21. Adjudicate the 17 flag lists the new register says are owed, largest first, against the null of the maximum at three lengths
+## 22. Adjudicate the 17 flag lists the new register says are owed, largest first, against the null of the maximum at three lengths
 
 **What it buys.** `A8-13` and `K-INST-406` make the accounting mechanical but not the judgement: 17 lists are registered as owed, and one of them - the V-DELETE residue - holds 3 228 position-sets, with 89 of them above a stricter gate. None has been re-scored under the current instrument at more than one length, which is the exact test that turned the 114 GPU flags into null samples. The work is uniform and cheap per list: score the listed seeds at n = 240/600/1200 against a null measured in the same process, ask whether z grows, and record the answer in the register. Two of the lists are smoke-test residue and will close in a minute; the clock family shares one null and should be done in one pass; the V-DELETE lists are the ones that can actually change a verdict, because a surviving position-set would be a deletion schedule rather than a key.
 
@@ -425,7 +442,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/check_flag_lists.py`, `analysis/flag-lists.json`, `analysis/lane_flags_readjudicate.py`, `analysis/gl_vdelete.json`
 
-## 22. Test whether T7 and lag-5 are typesetting artefacts, using issue #33's three artwork measurements
+## 23. Test whether T7 and lag-5 are typesetting artefacts, using issue #33's three artwork measurements
 
 **What it buys.** `T7` (doublet-gap autocorrelation 0.3795) and the lag-5 echo are the only two structures this project holds that survive their own nulls, and both live in the *text as printed*: their gaps and lags are counted in runes and words, which means a layout that resets, breaks or justifies lines could produce them. Issue #33 supplies three measurements of the artwork layer that the literature does not have - 33 of 36 marks identical on the cicada page, 13 dots in columns 4/5/4 - and issue #518 proposes a DCT and marker audit of the original JPEGs. The question worth asking is narrow and falsifiable: do the doublet gaps and the lag-5 echo align with line and page boundaries more often than a layout-neutral simulation predicts?
 
@@ -440,7 +457,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_880_lag5_echo.py`, `analysis/reference-audit.json`, `docs/REFERENCE-AUDIT.md`
 
-## 23. Independently verify upstream's C17 sealed-seed result (issue #31)
+## 24. Independently verify upstream's C17 sealed-seed result (issue #31)
 
 **What it buys.** Collaboration credit and a check on someone else's positive result, which is the one thing an isolated fork cannot do for itself.
 
@@ -453,7 +470,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/map-ledger.jsonl`
 
-## 24. Write the two SYNTHESIS documents that carry negatives (round19 first)
+## 25. Write the two SYNTHESIS documents that carry negatives (round19 first)
 
 **What it buys.** Reader access to the rounds that other lanes lean on. The index now exists (docs/ROUNDS.md); what is missing is the prose that says what each round closed.
 
@@ -466,7 +483,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `liber-primus/docs/ROUNDS.md`
 
-## 25. A GPU pass over the keystream spaces, if a device is ever attached
+## 26. A GPU pass over the keystream spaces, if a device is ever attached
 
 **What it buys.** The same offsets in an hour that this CPU delivers in a day, and only for the dense screen: the literature puts the ceiling at memory bandwidth and reports 94.4 M keys/s for 3DES and 1.37 Tbps for ARIA on consumer cards, all with hand-written CUDA C, unified S-box tables and on-the-fly key expansion. The beam and the language model do not move; they are not bandwidth-bound. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model. Re-priced 2026-12-15: the key screen it was written for is no longer a reason - on the CPU it is 0.78 h on twelve threads (EXP-729). What remains on the device is the beam and the language model.
 
@@ -483,7 +500,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/round18/L6-offset-marsaglia/scripts/sweep_marsaglia.py`, `analysis/opt-cookbook.json`
 
-## 26. Publish the method and the formal core (Zenodo capsule plus a methods note)
+## 27. Publish the method and the formal core (Zenodo capsule plus a methods note)
 
 **What it buys.** An external, citable artifact independent of whether LP2 ever reads: the plant-and-recover discipline, the sealed C20 benchmark, the Lean exclusions, and the audit register. This is the part other people can actually use.
 

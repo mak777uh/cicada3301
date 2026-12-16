@@ -1,0 +1,52 @@
+{
+ "n": 12956,
+ "s": 0.807,
+ "trials": 40,
+ "semantics": {
+  "single": {
+   "doublets_mean": 99.5,
+   "doublet_rate": 0.00768,
+   "ac1_mean": -0.0141,
+   "ac1_sd": 0.101,
+   "ac1_max": 0.1857,
+   "frac_at_or_above_corpus": 0.0
+  },
+  "recursive": {
+   "doublets_mean": 88.2,
+   "doublet_rate": 0.00681,
+   "ac1_mean": -0.0207,
+   "ac1_sd": 0.1033,
+   "ac1_max": 0.2219,
+   "frac_at_or_above_corpus": 0.0
+  },
+  "skip2": {
+   "doublets_mean": 98.5,
+   "doublet_rate": 0.0076,
+   "ac1_mean": -0.0165,
+   "ac1_sd": 0.1042,
+   "ac1_max": 0.2709,
+   "frac_at_or_above_corpus": 0.0
+  },
+  "rewrite": {
+   "doublets_mean": 99.2,
+   "doublet_rate": 0.00766,
+   "ac1_mean": -0.0319,
+   "ac1_sd": 0.0886,
+   "ac1_max": 0.1577,
+   "frac_at_or_above_corpus": 0.0
+  }
+ },
+ "corpus": {
+  "doublets": 86,
+  "gaps": 85,
+  "ac1": 0.3795,
+  "null": {
+   "mean": -0.009122423126894479,
+   "sd": 0.1038395070749987,
+   "p95": 0.1706161724486703,
+   "max": 0.3450316124611296
+  },
+  "z_vs_permutation": 3.74
+ },
+ "verdict": "the paste's argument holds: no semantics reaches the corpus's +0.380 in 40 trials, the largest it produces is +0.271, so the clustering is not a property of the transition model and the live class narrows to a position-dependent filter strength or a fluctuation"
+}

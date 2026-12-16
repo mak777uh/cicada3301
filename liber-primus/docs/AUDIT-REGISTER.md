@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**118 claims from 9 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 97 closed, 21 open.
+**121 claims from 10 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 100 closed, 21 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -172,6 +172,14 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A10-04 | the filter's continuity across word, line and page boundaries (word-initial 0.784 %) is a new powered negative | ****already in this register as A5-12**** | A5-12 states it with the same figure, against the 3.45 per cent a boundary reset would give | no action |
 | A10-05 | gematria sums as short seeds for a uniform generator are probably not covered yet | ****wrong, by two passes**** | K-STAT-86 (lane_881): 664 keys from 166 numbers, four generators, both prime tables, both parsings, under two combines; the paste's own script would also have overwritten lane_854, which is taken | recorded because a stale coverage claim invites a duplicate sweep; the reference audit's rule about secondary numbers applies to instruments too |
 | A10-06 | an instrument delivered inside a paste can be trusted to be new | ****no - check it against the tree first**** | this one carries a filename this tree already uses, four claims that are existing rows, and one claim three passes stale; its genuinely new part is the pair of combine rules, which is why it was worth running | the rule this makes mechanical: a pasted instrument is read for what it adds, not for what it asserts |
+
+## A11
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A11-01 | the doublet clustering can be explained by choosing the right filter semantics | ****refuted, with power**** | K-STAT-91: 160 plants across the four semantics reach at most +0.27 while the corpus sits at +0.3795; the spreads (about 0.10) match a permutation null of the corpus's own gaps | the filter-semantics discriminator is closed; T7 is now a question about a position-dependent rate or about fluctuation, and that is priced as P36 |
+| A11-02 | the XOR combine with sacred and gematria-sum seeds is the one route the register has never run | ****stale by two passes**** | K-STAT-86 screened 664 such keys under two combines, and lane_886 ran the paste's own battery over all four combines with 550 keys each and powered plants (+0.59, +0.63, +0.67, +0.95) | no action beyond pointing the next reader at lane_886's JSON, which is the run the paste asks for |
+| A11-03 | a pasted instrument's filename is a free choice | ****no**** | this one is the third to propose lane_854, which this tree uses; the previous two were lane_854_semantic_keys.py and lane_854_xor_semantic.py | cosmetic, but it is the cheapest available signal that a pasted artifact was written without the tree in front of it, and it is why A10-06 exists |
 
 ## What the register is for
 
