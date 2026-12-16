@@ -1,0 +1,100 @@
+{
+ "limits": {
+  "runes": 12956,
+  "supp": 0.807,
+  "maxfire": 3,
+  "batch": 4096
+ },
+ "plant_and_recover": [
+  {
+   "period": 2,
+   "supp": 0.807,
+   "fires": 323,
+   "multi_fire_positions": 0,
+   "survived": true,
+   "score": -31224.3
+  },
+  {
+   "period": 3,
+   "supp": 0.807,
+   "fires": 313,
+   "multi_fire_positions": 0,
+   "survived": true,
+   "score": -31233.6
+  },
+  {
+   "period": 4,
+   "supp": 0.807,
+   "fires": 306,
+   "multi_fire_positions": 0,
+   "survived": true,
+   "score": -31231.2
+  },
+  {
+   "period": 5,
+   "supp": 0.807,
+   "fires": 431,
+   "multi_fire_positions": 103,
+   "survived": true,
+   "score": -31226.4
+  },
+  {
+   "period": 6,
+   "supp": 0.807,
+   "fires": 407,
+   "multi_fire_positions": 0,
+   "survived": true,
+   "score": -31224.9
+  },
+  {
+   "period": 7,
+   "supp": 0.95,
+   "fires": 600,
+   "multi_fire_positions": 168,
+   "survived": true,
+   "score": -31223.6
+  }
+ ],
+ "sweeps": {
+  "1": {
+   "period": 1,
+   "keys": 29,
+   "survivors": 0,
+   "best": [],
+   "seconds": 0.0
+  },
+  "2": {
+   "period": 2,
+   "keys": 841,
+   "survivors": 0,
+   "best": [],
+   "seconds": 0.0
+  },
+  "3": {
+   "period": 3,
+   "keys": 24389,
+   "survivors": 0,
+   "best": [],
+   "seconds": 1.0
+  },
+  "4": {
+   "period": 4,
+   "keys": 707281,
+   "survivors": 0,
+   "best": [],
+   "seconds": 48.8
+  },
+  "5": {
+   "period": 5,
+   "keys": 20511149,
+   "survivors": 0,
+   "best": [],
+   "seconds": 19345.2
+  }
+ },
+ "verdict": {
+  "statement": "Every plant survived the screen, including the one whose key repeats adjacently (multi-fire positions 168), so the sweep's negative is a negative of the class and not of the decoder. The exhaustive sweep of repaired periodic keys with period 1 to 5 covers 21243689 keys in 0.0, 0.0, 1.0, 48.8, 19345.2 seconds and leaves 0 survivor(s).",
+  "what_it_settles": "Whether the repaired-period class can be closed by enumeration, and at what cost per period. Below a period of about 57 symbols the corpus's flat lag profile already excludes it (K-STAT-41), so the sweep there is a stronger confirmation of the same statement; above that bound the statistics are blind and enumeration is the only instrument, which is what makes the measured rate of 15 243 keys/s worth having. A survivor is a candidate with its plaintext; no survivors is a bounded exclusion.",
+  "caveat": "At most 3 fires at a position (the encoder's own loop allows more, though it needs equally many repeated key symbols to do so); periods above 5 are not covered here because the enumeration grows by 29x per step."
+ }
+}

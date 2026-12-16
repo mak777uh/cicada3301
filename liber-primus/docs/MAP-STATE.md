@@ -4,27 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **735** — bounded 158, established 446, open 52, superseded 73, unverified 6
+claims: **736** — bounded 158, established 447, open 52, superseded 73, unverified 6
 
-experiments: **599**
+experiments: **600**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-396 — analysis/audit-register.jsonl (changed)
-* K-EXT-25 — analysis/audit-register.jsonl (changed)
-* K-EXT-26 — analysis/audit-register.jsonl (changed)
-* K-EXT-27 — analysis/audit-register.jsonl (changed)
-* K-EXT-28 — analysis/audit-register.jsonl (changed)
-* K-INST-403 — analysis/audit-register.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2712,6 +2704,9 @@ Drifted:
 * **K-EXT-40** [established]: the 27x27 claim's own decoder does not discriminate the corpus from a permutation of it: at depth 3 both produce 5 word-covered readings and the null's best scores better (-12.428 against -14.463), so its readings are a property of the dictionary and the search, not of the ciphertext
   * **The claim's programme, in its own words.** The README says the default is an 'opening search', that a block is kept when it 'can be covered entirely by words', that readings are 'ranked by frequency score', and that `--opening`, `--max-depth`, `--blocks` and `--all-lengths` are switchable. That is a search scored by an English model, not a key recovered from the text - and `lane_893` priced the space at about **1.9 x 10^5** dictionary-word fits per block. **The test.** Its `matrix.txt` is this corpus's first 729 runes (verified rune for rune, and the token vocabulary learned from it agrees …
   * evidence: `analysis/lane_896_c27_null_matrix.py`*, `analysis/lane_896_c27_null_matrix.json`*, `analysis/c27_claim/decoder/README.md`*, `analysis/c27_claim/decoder/matrix.txt`*
+* **K-EXT-41** [established]: the C5b statistic family is a detector for the benchmark, not an instrument for session structure: over thirty-nine misspecification cells, where the Neyman-Pearson ceiling is 0.95 or better everywhere (mean 0.997), the best of six statistics averages 0.570 power with a minimum of 0.108, and the benchmark's alternating prior overstates the family by 0.18 to 0.43 in the same cell
+  * **What was asked.** On #30: *'if your power holds at, say, 4 / 8 / 32 sessions and contrast 1.4 / 2.5, and against non-alternating or random-walk rates, then what you've built is an instrument for session structure. If it collapses off its own prior, what you've built is a detector for this benchmark.'* The grid is the answer, run on the challenge's own generator with its four dependency files hash-checked first (c5b_t7_gate.py `fd248a5e`). **The grid.** Thirty-nine cells: `step` (their own draw) and `equal` sessions at n_blocks (4, 8, 16, 32, 64) and contrast (1.5, 1.8, 2.5), plus `rand` (i.…
+  * evidence: `analysis/c5b_misspec_grid.py`*, `analysis/c5b_misspec_grid.json`*, `analysis/c5b_misspec_grid.txt`*, `analysis/c5b_dispersion_stat.py`*, `analysis/c5b_run_seed3301.txt`*
 
 ### audit flags
 
@@ -5306,6 +5301,10 @@ Drifted:
   * method: the claim's C++ decoder compiled and run twice at the same depth with the same options - once on its matrix.txt, which is this corpus's first 729 runes laid 27 wide (verified rune for rune), and once on a 27x27 null built from a permutation of the same 12 956 runes, written with the same label vocabulary so the decoder cannot tell them apart
   * result: Both matrices produce word-covered readings at the same rate. Depth 1: 5 readings for the real matrix (best -14.463) and 5 for the null (best -12.428). Depth 3: 5 readings for the real matrix (best -14.463, 3 blocks, 15 runes) and 5 for the null (best -12.428, 2 blocks, 6 runes) - the null's best route scores *better*. So neither the count of readings nor the score separates the book from a permutation of itself.
   * artifacts: `analysis/lane_896_c27_null_matrix.py`, `analysis/lane_896_c27_null_matrix.json`, `analysis/c27_claim/decoder/README.md`, `analysis/c27_claim/decoder/matrix.txt`
+* **EXP-817-C5B-MISSPEC-GRID** [pass] Does a doublet-site statistic stay a detector of session structure when the sessions are not the benchmark's sixteen at 1.8x - or is it a detector for the benchmark?
+  * method: the challenge's own generator (four dependency files hash-checked) swept over thirty-nine shapes - alternating and equal-length sessions at 4/8/16/32/64 sessions and 1.5/1.8/2.5x contrast, i.i.d. rates, a random walk on log rate and a monotone ramp - with two hundred shared chance streams, forty mechanism streams per cell, and eight statistics including the Neyman-Pearson ceiling given the true boundaries and rates and a plant control whose null side is drawn from the cell's own prior
+  * result: The ceiling is 0.95 or better in every cell (mean 0.997), so every alternative is detectable. The best of six submitted statistics averages 0.570 power with a minimum of 0.108 over the thirty-three usable cells; nothing comes close to 0.80 across shapes. Dispersion works at four and eight sessions (0.93, 0.95 at 2.5x) and collapses at sixty-four (0.25 against a ceiling of 1.00). The free three-cut scan fails for the same reason in the other direction (0.25 at 64 sessions at 1.8x). The benchmark's alternating prior flatters the family: the same sixteen sessions at 1.8x give 0.55 alternating an…
+  * artifacts: `analysis/c5b_misspec_grid.py`, `analysis/c5b_misspec_grid.json`, `analysis/c5b_misspec_grid.txt`, `analysis/c5b_dispersion_stat.py`, `analysis/c5b_run_seed3301.txt`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

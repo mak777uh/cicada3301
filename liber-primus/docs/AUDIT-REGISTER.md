@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**151 claims from 21 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 116 closed, 31 open.
+**154 claims from 22 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 118 closed, 32 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -265,6 +265,14 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A22-01 | the 27x27 claim's decoder finds English in the Liber Primus | ****no: it finds word-covered readings at the same rate in a permutation of the corpus, and better scores**** | K-EXT-40: depth 3 gives 5 readings for both matrices, null best -12.428 against real -14.463 | the method is a search scored by an English model; its output cannot be evidence about the book |
 | A22-02 | the claim's prediction documents describe rules that were applied before the words were read | ****no: the same package's README and code describe a search over openings and routes, ranked by frequency score**** | K-EXT-40: the decoder's own options are `--opening free/scan/short`, `--max-depth`, `--blocks`, `--all-lengths`, with blocks kept only when fully covered by words and readings ranked by score | the prediction documents are descriptions of a found route, which is why lane_894 could not test them as predictions |
 | A22-03 | the Ledger's OTP-class verdict is contradicted by this claim | ****no: the claim supplies no key and no reproducible reading, and its instrument has no power on a matched null**** | K-EXT-38 (1.9e5 word fits per block), K-EXT-39 (chain untestable as published), K-EXT-40 (no discrimination against a permutation) | the verdict stands; what would overturn it is a rule that fixes window and key before the word, run against a matched null |
+
+## A23
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A23-01 | the block-dispersion family, and any fixed number of change-points, is an instrument for session structure | ****no: it is a detector for the benchmark's own shape, measured over thirty-nine cells**** | K-EXT-41: ceiling >= 0.95 in every cell while the best statistic averages 0.570 (min 0.108); 16 blocks give 0.25 at 64 sessions against a ceiling of 1.00 | state an LP2 negative at its scale, or not at all: a bar set at sixteen blocks cannot see a session structure at thirty-two or more |
+| A23-02 | the challenge's T7 band selects mechanisms of the shape it was built on | ****yes, and measurably: six of thirty-nine shapes cannot be sampled into the band at all**** | K-EXT-41: equal/16/2.5, equal/32/1.5, equal/32/1.8, equal/32/2.5, equal/64/1.8, equal/64/2.5 supplied 2-16 accepted streams out of forty with a 20,000-draw cap per stream | any claim of the form 'the mechanism is undetectable' inherits this: the class it was measured on is the part of the shape space the band admits |
+| A23-03 | the plug-in plant control bounds what a statistic could achieve | ****no: it is a reference, not a bound, and it is biased by the null side's prior**** | K-EXT-41: at step/4/1.5 the control reads 0.05, a block statistic reads 0.47, and the ceiling is 1.00 | draw the null side from the cell's own prior and decide decidability with the ceiling |
 
 ## What the register is for
 
