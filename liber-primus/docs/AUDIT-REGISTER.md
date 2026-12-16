@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**136 claims from 15 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 109 closed, 27 open.
+**138 claims from 16 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 109 closed, 28 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -217,9 +217,16 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | id | claim | verdict | what decides it | disposition |
 |---|---|---|---|---|
 | A16-01 | the sealed mock book's tiers 2 and 3 can be approached with the instruments this tree already has | ****they can be measured, and they do not read: both are pad-like**** | K-EXT-34: IoC x29 1.033 and 1.000; periodic climb best -13.561 against tier 1's -11.58; deterministic families and autokey families at noise, each with a plant the same screen recovers | the next pass has to come from the construction's own makes or from the key's provenance, not from another family sweep |
-| A16-02 | the printed word marks can be used as a key-free fingerprint of the plaintext (search the source text by its word-length sequence) | ****no: the marks do not carry the plaintext's words**** | control on tier 1, whose plaintext is known here: the longest run of consecutive equal word lengths shared with the Wells shelf is 16 words against a null of 8.2, and the run is at offset 239 of the shelf, not at the passage | closes the key-free route for the mock book and warns the same way about LP2's 3 316 slots (K-INST-407) |
+| A16-02 | the printed word marks can be used as a key-free fingerprint of the plaintext (search the source text by its word-length sequence) | ****superseded by A17-01** - the marks DO match the plaintext's word statistics (tier 1 4.18/6.0, tier 3 4.08/4.2 against Wells' 4.03/6.51), so the fingerprint failure was the shelf, not the channel** | control on tier 1, whose plaintext is known here: the longest run of consecutive equal word lengths shared with the Wells shelf is 16 words against a null of 8.2, and the run is at offset 239 of the shelf, not at the passage | closes the key-free route for the mock book and warns the same way about LP2's 3 316 slots (K-INST-407) |
 | A16-03 | tier 2's construction preserves word breaks the way tier 1's does | ****no, and the anomaly is the sharpest pointer this pass produced**** | tier 2: mean word 3.15 runes, 12.1 per cent one-rune; tier 1: 4.18 and 6.0; tier 3: 4.08 and 4.2 - a mark-preserving construction cannot produce the first row, so tier 2's model deletes or reformats | aim the next attempt at a deletion model with word marks, and check whether the mark stream itself is thinned |
 | A16-04 | tier 2 hides a periodic additive key longer than 20 | ****no: the sweep to 64 finds nothing, and its best cell sits at the longest length tried**** | K-EXT-35: best -13.4610 nats per window at length 64, profile rising from -13.724 at length 2, zero committed blocks matched, against -11.58 for the same instrument on tier 1's construction | the periodic branch of tier 2 is closed 2-64; what is left is the construction and the key's provenance |
+
+## A17
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A17-01 | the printed word marks of the sealed mock book are not a reliable channel for the plaintext (A16-02) | ****wrong: they are the plaintext's words in tiers 1 and 3, and tier 2 is the exception**** | K-EXT-36: Wells' prose on this alphabet is 4.03 runes and 6.51 per cent one-rune words; tier 1's marks are 4.18/6.0 and tier 3's 4.08/4.2, both on the prose row; the fingerprint failure was a shelf without the passage | the mark channel is usable again for tiers 1 and 3 (a source text can be recognised by its word lengths), and tier 2's 3.15/12.1 is now the constraint that matters |
+| A17-02 | tier 2's short-word anomaly is a formatting artefact (line breaks, punctuation or a richer alphabet) | ****no: it survives line breaks, punctuation, a bigram sweep and a split model**** | K-EXT-36: one-rune words at line breaks z +1.0; the 464 ordinary -/- words carry the excess at 12.3 per cent; a bigram sweep reaches 3.59 at 11.9 per cent one-rune and cannot reach (3.15, 12.1); the split model misses at 6.4 chi-square per df | tier 2 needs a model that moves marks - deletion, or a second layer that re-words the stream - and no additive family is worth another sweep on it |
 
 ## What the register is for
 

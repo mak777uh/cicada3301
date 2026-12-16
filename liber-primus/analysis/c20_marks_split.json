@@ -1,0 +1,61 @@
+{
+ "base_mean": 4.034,
+ "base_one_pct": 6.51,
+ "tiers": {
+  "2": {
+   "words": 602,
+   "mean": 3.151,
+   "one_pct": 12.13,
+   "hist": [
+    73,
+    176,
+    142,
+    104,
+    53,
+    31,
+    11,
+    8,
+    3,
+    0,
+    1,
+    0
+   ],
+   "best_fit": {
+    "q": 0.075,
+    "chi2": 63.8,
+    "df": 10,
+    "chi2_per_df": 6.38,
+    "mean_expected": 3.771,
+    "one_pct_expected": 12.47
+   }
+  },
+  "3": {
+   "words": 381,
+   "mean": 4.081,
+   "one_pct": 4.2,
+   "hist": [
+    16,
+    87,
+    78,
+    73,
+    38,
+    37,
+    19,
+    17,
+    8,
+    4,
+    2,
+    2
+   ],
+   "best_fit": {
+    "q": 0.0,
+    "chi2": 15.4,
+    "df": 9,
+    "chi2_per_df": 1.72,
+    "mean_expected": 4.034,
+    "one_pct_expected": 6.7
+   }
+  }
+ },
+ "verdict": "the split model does not explain tier 2 (best q = 0.075 at 6.38 per df) even though the same fit leaves tier 3 alone at q = 0.000, so tier 2's plaintext is a different register rather than broken English words"
+}

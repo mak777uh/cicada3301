@@ -1,0 +1,20 @@
+{
+ "printed_words": 452,
+ "f_runes": 79,
+ "corrected_words": 452,
+ "reading_runes": 1859,
+ "sum_corrected": 1810,
+ "offsets": {},
+ "best": {
+  "frac": 0.473,
+  "offset": -56,
+  "pieces": 452
+ },
+ "null_at_offset": {
+  "mean": 0.439,
+  "max": 0.485,
+  "sd": 0.015
+ },
+ "z": 2.28,
+ "verdict": "the marks are NOT the plaintext's words: the best of 161 offsets reaches 47.3 per cent dictionary pieces against 43.9 per cent for the same lengths shuffled at that offset (z +2.3), so A16-02 stands on its own evidence and the offset mismatch is not the explanation"
+}

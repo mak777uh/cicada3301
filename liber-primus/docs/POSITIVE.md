@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 728 claims, 592 experiments.
+Records: 729 claims, 593 experiments.
 
 ## 0. Recorded by experiments
 
@@ -549,6 +549,16 @@ blocks matched
 
 - reproduces: `analysis/lane_592_c20_tier1.py`, `analysis/lane_601_c20_tier2.json`
 - boundary: The earlier claim said 2 to 20 and left 64 in flight; this is the finished measurement and it supersedes that sentence. Two things make it evidence rather than absence. **The shape**: tier 1's real period reads -11.58 *at its own length* with noise either side, whereas tier 2's profile climbs monotonically to the largest length tried, which is how a maximum over free parameters behaves and not how a key behaves. **The calibration**: the same code, same restarts, same corpus size read tier 1's construction, so the instrument is not blind to the family it is searching. Combined with the other three passes on this tier - deterministic keystream families, ciphertext and plaintext autokey, and the corpus statistics that rule out anything column-based - the periodic branch of C20 tier 2 is now closed from 2 to 64 with a plant on the same instrument.
+
+**K-EXT-36** · `established`
+
+the mock book's marks are the plaintext's words in tiers 1 and 3 (4.18/6.0 and 4.08/4.2 rune-
+length and one-rune share against Wells' 4.03/6.51) but not in tier 2, whose 3.15/12.1 survives
+line breaks, punctuation, a richer bigram alphabet and a split model - so tier 2's construction
+reformats marks, not merely masks runes
+
+- reproduces: `analysis/c20_marks_layout.py`, `analysis/c20_marks_layout.json`, `analysis/c20_marks_pairs.py`, `analysis/c20_marks_pairs.json`, `analysis/c20_marks_mapping.py`, `analysis/c20_marks_mapping.json`
+- boundary: **The correction first.** A16-02 said the printed marks are not a reliable channel. The measurement that settles it needs no key: on the same alphabet Wells' prose gives mean word **4.03** runes and **6.51 per cent** one-rune words, the KJV **3.73** and **2.51**; tier 1's marks give **4.18** and **6.0**, tier 3's **4.08** and **4.2**. Two of three tiers sit on the prose row, one within a tenth of a rune. So the marks are the plaintext's words and the failed fingerprint search was about the shelf (three texts, none of them the passage) - A16-02's conclusion is overturned on its own terrain. A second test agrees weakly and is reported with its weakness: cutting tier 1's recovered reading at the marks' lengths over 161 offsets reaches **47.3 per cent** dictionary pieces against **43.9** shuffled (z +2.3), inconclusive because that reading has residual rune errors. **Then the anomaly.** Tier 2 gives **3.15** and **12.1**. Line breaks: **15 per cent** of its one-rune words sit at a break against **11 per cent** of words overall (z **+1.0**) - the LP2 transcription shows +17.5 on the same measurement, so this file does not have that artefact. Punctuation: its ordinary words, the **464** of 602 bounded by two `-` marks, carry the excess at **12.3 per cent** themselves. Alphabet: collapsing the k most frequent Latin bigrams on top of the Gematria's seven reaches mean **3.59** at 14 extra with the one-rune share already 11.9, and 3.15 needs 26 extra which drives the share to **18.9** - the pair (3.15, 12.1) is unreachable by any mapping. Split model: best q **0.075** at chi-square **63.8** on 10 df, while the same fit leaves tier 3 at q = 0. **What it buys.** Tier 2 is not an additive cipher over a marked English text of tier 1's shape, which is why no additive family read it (K-EXT-34), and the next attempt must be a model that moves marks - deletion, or a second layer that re-words the stream.
 
 ## 2. C20, the sealed benchmark
 

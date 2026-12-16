@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **728** — bounded 156, established 442, open 52, superseded 72, unverified 6
+claims: **729** — bounded 156, established 443, open 52, superseded 72, unverified 6
 
-experiments: **592**
+experiments: **593**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 7 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -25,7 +25,6 @@ Drifted:
 * K-EXT-27 — analysis/audit-register.jsonl (changed)
 * K-EXT-28 — analysis/audit-register.jsonl (changed)
 * K-INST-403 — analysis/audit-register.jsonl (changed)
-* K-EXT-34 — analysis/lane_601_c20_tier2.json (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2686,6 +2685,9 @@ Drifted:
 * **K-EXT-35** [established]: C20 tier 2 has no periodic additive key of any length from 2 to 64: the best cell of the completed sweep is at the sweep's own ceiling (-13.4610 at length 64, rising monotonically from -13.72 at length 2) against -11.58 for a construction that does have one, with zero committed blocks matched
   * The earlier claim said 2 to 20 and left 64 in flight; this is the finished measurement and it supersedes that sentence. Two things make it evidence rather than absence. **The shape**: tier 1's real period reads -11.58 *at its own length* with noise either side, whereas tier 2's profile climbs monotonically to the largest length tried, which is how a maximum over free parameters behaves and not how a key behaves. **The calibration**: the same code, same restarts, same corpus size read tier 1's construction, so the instrument is not blind to the family it is searching. Combined with the other t…
   * evidence: `analysis/lane_592_c20_tier1.py`*, `analysis/lane_601_c20_tier2.json`*
+* **K-EXT-36** [established]: the mock book's marks are the plaintext's words in tiers 1 and 3 (4.18/6.0 and 4.08/4.2 rune-length and one-rune share against Wells' 4.03/6.51) but not in tier 2, whose 3.15/12.1 survives line breaks, punctuation, a richer bigram alphabet and a split model - so tier 2's construction reformats marks, not merely masks runes
+  * **The correction first.** A16-02 said the printed marks are not a reliable channel. The measurement that settles it needs no key: on the same alphabet Wells' prose gives mean word **4.03** runes and **6.51 per cent** one-rune words, the KJV **3.73** and **2.51**; tier 1's marks give **4.18** and **6.0**, tier 3's **4.08** and **4.2**. Two of three tiers sit on the prose row, one within a tenth of a rune. So the marks are the plaintext's words and the failed fingerprint search was about the shelf (three texts, none of them the passage) - A16-02's conclusion is overturned on its own terrain. A …
+  * evidence: `analysis/c20_marks_layout.py`*, `analysis/c20_marks_layout.json`*, `analysis/c20_marks_pairs.py`*, `analysis/c20_marks_pairs.json`*, `analysis/c20_marks_mapping.py`*, `analysis/c20_marks_mapping.json`*, `analysis/c20_marks_split.py`*, `analysis/c20_marks_split.json`*, `analysis/c20_marks_faithful.py`*, `analysis/c20_marks_faithful.json`*
 
 ### audit flags
 
@@ -5252,6 +5254,10 @@ Drifted:
   * method: the ledger's drift-aware climb at every key length from 2 to 64, 96 restarts each, on tier 2's 1 848 core runes with the F runes stripped, every candidate hashed against the benchmark's own commitments
   * result: Nothing reads it. The best cell is -13.4610 nats per window at length 64 - the longest length tried - against -11.58 for the same instrument on tier 1's constructive disclosure, and the profile rises from -13.724 at length 2 to -13.461 at length 64, which is what a sweep's maximum does when the extra parameters are fitting noise rather than a key. Zero committed blocks match; the whole plaintext does not.
   * artifacts: `analysis/lane_592_c20_tier1.py`, `analysis/lane_601_c20_tier2.json`
+* **EXP-810-C20-MARKS-REGISTER** [pass] Are the sealed mock book's printed word marks the plaintext's words, and what explains tier 2's short-word anomaly?
+  * method: four measurements on the three tier files plus one control: word statistics against Wells' prose and the KJV transliterated the same way; the share of one-rune words sitting at a line break; word lengths grouped by the separator pair that bounds them; a single-parameter split model fitted by chi-square; and a sweep over richer alphabets that collapse extra Latin bigrams
+  * result: The marks of tiers 1 and 3 match English prose (4.18/6.0 and 4.08/4.2 against Wells' 4.03/6.51), so A16-02 was wrong about the marks: the fingerprint search failed on the shelf, not the channel. Tier 2 stays anomalous at 3.15/12.1 and three explanations fail: line breaks (15 per cent of its one-rune words at a break against 11 per cent of words, z +1.0), punctuation (its ordinary -|- words carry the excess at 12.3 per cent), and a richer alphabet (3.59 at 14 extra bigrams with the one-rune share already at 11.9, 3.15 needing 26 extra with the share driven to 18.9). A split model fits at q = 0…
+  * artifacts: `analysis/c20_marks_layout.py`, `analysis/c20_marks_layout.json`, `analysis/c20_marks_pairs.py`, `analysis/c20_marks_pairs.json`, `analysis/c20_marks_mapping.py`, `analysis/c20_marks_mapping.json`, `analysis/c20_marks_split.py`, `analysis/c20_marks_split.json`, `analysis/c20_marks_faithful.py`, `analysis/c20_marks_faithful.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

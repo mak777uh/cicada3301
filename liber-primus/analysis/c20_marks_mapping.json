@@ -1,0 +1,127 @@
+{
+ "target_tier2": {
+  "mean": 3.15,
+  "one_pct": 12.13
+ },
+ "sweep": [
+  {
+   "k_extra": 0,
+   "collapse": [],
+   "mean": 4.136,
+   "one_pct": 6.48
+  },
+  {
+   "k_extra": 2,
+   "collapse": [
+    "IN"
+   ],
+   "mean": 4.062,
+   "one_pct": 8.5
+  },
+  {
+   "k_extra": 4,
+   "collapse": [
+    "ER"
+   ],
+   "mean": 3.935,
+   "one_pct": 8.74
+  },
+  {
+   "k_extra": 6,
+   "collapse": [
+    "ND"
+   ],
+   "mean": 3.881,
+   "one_pct": 8.75
+  },
+  {
+   "k_extra": 8,
+   "collapse": [
+    "AT"
+   ],
+   "mean": 3.795,
+   "one_pct": 9.48
+  },
+  {
+   "k_extra": 10,
+   "collapse": [
+    "EN"
+   ],
+   "mean": 3.714,
+   "one_pct": 9.89
+  },
+  {
+   "k_extra": 12,
+   "collapse": [
+    "HA"
+   ],
+   "mean": 3.656,
+   "one_pct": 11.15
+  },
+  {
+   "k_extra": 14,
+   "collapse": [
+    "ST"
+   ],
+   "mean": 3.589,
+   "one_pct": 11.93
+  },
+  {
+   "k_extra": 16,
+   "collapse": [
+    "OF"
+   ],
+   "mean": 3.514,
+   "one_pct": 15.48
+  },
+  {
+   "k_extra": 18,
+   "collapse": [
+    "ES"
+   ],
+   "mean": 3.458,
+   "one_pct": 15.93
+  },
+  {
+   "k_extra": 20,
+   "collapse": [
+    "TO"
+   ],
+   "mean": 3.398,
+   "one_pct": 18.88
+  },
+  {
+   "k_extra": 22,
+   "collapse": [
+    "TI"
+   ],
+   "mean": 3.374,
+   "one_pct": 18.88
+  },
+  {
+   "k_extra": 24,
+   "collapse": [
+    "HI"
+   ],
+   "mean": 3.338,
+   "one_pct": 18.88
+  },
+  {
+   "k_extra": 26,
+   "collapse": [
+    "VE"
+   ],
+   "mean": 3.304,
+   "one_pct": 18.89
+  }
+ ],
+ "best": {
+  "k_extra": 14,
+  "collapse": [
+   "ST"
+  ],
+  "mean": 3.589,
+  "one_pct": 11.93
+ },
+ "verdict": "no plausible mapping reproduces tier 2: the closest of the sweep is 14 extra bigrams at mean 3.59 and one-rune 11.93 per cent against 3.15 and 12.13, so the anomaly is not a mapping artefact"
+}
