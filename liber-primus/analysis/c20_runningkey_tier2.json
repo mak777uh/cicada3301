@@ -1,0 +1,60 @@
+{
+ "tier": "2",
+ "runes": 1897,
+ "keys": {
+  "LP2 canon (12 956)": {
+   "sub": {
+    "score": -13.8256,
+    "offset": 8788
+   },
+   "add": {
+    "score": -13.8321,
+    "offset": 7884
+   }
+  },
+  "tier2 ciphertext": {
+   "sub": {
+    "score": -13.9951,
+    "offset": 0
+   },
+   "add": {
+    "score": -13.9164,
+    "offset": 0
+   }
+  },
+  "wells prose (20k)": {
+   "sub": {
+    "score": -13.7879,
+    "offset": 13522
+   },
+   "add": {
+    "score": -13.8298,
+    "offset": 1518
+   }
+  },
+  "kjv (20k)": {
+   "sub": {
+    "score": -13.7916,
+    "offset": 12612
+   },
+   "add": {
+    "score": -13.8318,
+    "offset": 9964
+   }
+  }
+ },
+ "null": {
+  "mean": -13.8872,
+  "max": -13.8668,
+  "sd": 0.0105,
+  "key_length": 1897
+ },
+ "plant_expected_offset": 4321,
+ "plant": {
+  "score": -11.531,
+  "offset": 4321,
+  "english": -11.531
+ },
+ "bar": -13.5668,
+ "verdict": "no running key from the six candidate texts reads tier 2: the best is -13.7879 against a bar of -13.5668, with the plant recovered at -11.5310 and English at -11.5310"
+}

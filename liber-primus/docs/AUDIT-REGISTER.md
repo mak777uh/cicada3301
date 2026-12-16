@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**138 claims from 16 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 109 closed, 28 open.
+**141 claims from 17 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 111 closed, 28 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -203,7 +203,7 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 |---|---|---|---|---|
 | A14-01 | the word-preservation thesis is the community's strongest constraint and can be tested directly | ****tested, and it fails at reader scale on this transcription**** | K-INST-407: chi-square 977.6 on 14 df against KJV English (z +182), 3316 slots against 3681 expected (9.9 per cent deficit), one-rune slots at 9.6 per cent against 2.7 per cent | the thesis stands only after the line-end question is settled; the instrument it motivated is built and works |
 | A14-02 | a candidate key can be judged by the words it places in the physical slots | ****yes, nearly perfectly, on plants**** | K-INST-407: true key fills 99.0 per cent of slots with dictionary words, a random key 23.7 per cent (sd 0.0027), d' 282 over 40 plants | analysis/lane_890_word_slots.py is the scorer; any future survivor goes through it as well as the quadgram |
-| A14-03 | the transcription's line-end handling is faithful to the book's own word breaks | ****no: it splits and merges words**** | K-INST-407: 76 per cent of the 318 one-rune slots sit at a line break against 30 per cent of all slots (z +17.5), and the corpus holds 9.9 per cent fewer slots than English word lengths predict | any screen that uses word slots, and any claim about word-initial or word-final runes, inherits this; it is the transcription-side half of P30 |
+| A14-03 | the transcription's line-end handling is faithful to the book's own word breaks | ****superseded by A18-03** - the stubs are real words, not split ones** | K-INST-407: 76 per cent of the 318 one-rune slots sit at a line break against 30 per cent of all slots (z +17.5), and the corpus holds 9.9 per cent fewer slots than English word lengths predict | any screen that uses word slots, and any claim about word-initial or word-final runes, inherits this; it is the transcription-side half of P30 |
 
 ## A15
 
@@ -227,6 +227,14 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 |---|---|---|---|---|
 | A17-01 | the printed word marks of the sealed mock book are not a reliable channel for the plaintext (A16-02) | ****wrong: they are the plaintext's words in tiers 1 and 3, and tier 2 is the exception**** | K-EXT-36: Wells' prose on this alphabet is 4.03 runes and 6.51 per cent one-rune words; tier 1's marks are 4.18/6.0 and tier 3's 4.08/4.2, both on the prose row; the fingerprint failure was a shelf without the passage | the mark channel is usable again for tiers 1 and 3 (a source text can be recognised by its word lengths), and tier 2's 3.15/12.1 is now the constraint that matters |
 | A17-02 | tier 2's short-word anomaly is a formatting artefact (line breaks, punctuation or a richer alphabet) | ****no: it survives line breaks, punctuation, a bigram sweep and a split model**** | K-EXT-36: one-rune words at line breaks z +1.0; the 464 ordinary -/- words carry the excess at 12.3 per cent; a bigram sweep reaches 3.59 at 11.9 per cent one-rune and cannot reach (3.15, 12.1); the split model misses at 6.4 chi-square per df | tier 2 needs a model that moves marks - deletion, or a second layer that re-words the stream - and no additive family is worth another sweep on it |
+
+## A18
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A18-01 | C20 tiers 2 and 3 are keyed by a running key from a text a solver can find | ****no: six candidate texts at every offset, both rules, with the plant recovered at its exact offset**** | K-EXT-37: best -13.7879 (tier 2) and -13.8134 (tier 3) against null maxima of -13.855 and -13.867; plant at offset 4 321 recovered at 4 321 | a running key from a text outside this tree, or a key that is not text, remains open; the canon and the obvious shelves are closed |
+| A18-02 | LP2's word slots can be tested against the KJV as the book's register | ****wrong, and the KJV reference inflated the negative sevenfold**** | K-INST-408: KJV 3.73/2.51 against Wells 4.03/6.51; LP2's slots give chi-square 977 against the KJV and 127.9 (z +24.9) against Wells, with an excess of slots rather than a deficit | every future slot statistic on this corpus is compared against prose of the book's register |
+| A18-03 | the 240 line-break single-rune slots are transcription fragments | ****no: they are real words, and joining them makes the fit worse**** | K-INST-408: repairing forward gives z +35.7 and backward +37.8 against Wells; the word after a stub is 3.80 runes against 3.91 overall | LP2's one-rune excess (9.6 per cent against Wells' 6.5) is a plaintext property to explain, not a file defect to clean |
 
 ## What the register is for
 

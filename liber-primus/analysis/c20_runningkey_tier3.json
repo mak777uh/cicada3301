@@ -1,0 +1,80 @@
+{
+ "tier": "3",
+ "runes": 1555,
+ "keys": {
+  "LP2 canon (12 956)": {
+   "sub": {
+    "score": -13.822,
+    "offset": 8057
+   },
+   "add": {
+    "score": -13.8148,
+    "offset": 9403
+   }
+  },
+  "tier1 ciphertext": {
+   "sub": {
+    "score": -13.8414,
+    "offset": 101
+   },
+   "add": {
+    "score": -13.8413,
+    "offset": 52
+   }
+  },
+  "tier2 ciphertext": {
+   "sub": {
+    "score": -13.8323,
+    "offset": 280
+   },
+   "add": {
+    "score": -13.8333,
+    "offset": 306
+   }
+  },
+  "tier3 ciphertext": {
+   "sub": {
+    "score": -13.9951,
+    "offset": 0
+   },
+   "add": {
+    "score": -13.8807,
+    "offset": 0
+   }
+  },
+  "wells prose (20k)": {
+   "sub": {
+    "score": -13.8251,
+    "offset": 11783
+   },
+   "add": {
+    "score": -13.8164,
+    "offset": 10793
+   }
+  },
+  "kjv (20k)": {
+   "sub": {
+    "score": -13.8134,
+    "offset": 10898
+   },
+   "add": {
+    "score": -13.8212,
+    "offset": 1492
+   }
+  }
+ },
+ "null": {
+  "mean": -13.8719,
+  "max": -13.8549,
+  "sd": 0.0141,
+  "key_length": 1555
+ },
+ "plant_expected_offset": 4321,
+ "plant": {
+  "score": -11.63,
+  "offset": 4321,
+  "english": -11.63
+ },
+ "bar": -13.5549,
+ "verdict": "no running key from the six candidate texts reads tier 3: the best is -13.8134 against a bar of -13.5549, with the plant recovered at -11.6300 and English at -11.6300"
+}

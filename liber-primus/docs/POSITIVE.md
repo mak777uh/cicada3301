@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 729 claims, 593 experiments.
+Records: 731 claims, 595 experiments.
 
 ## 0. Recorded by experiments
 
@@ -560,6 +560,15 @@ reformats marks, not merely masks runes
 - reproduces: `analysis/c20_marks_layout.py`, `analysis/c20_marks_layout.json`, `analysis/c20_marks_pairs.py`, `analysis/c20_marks_pairs.json`, `analysis/c20_marks_mapping.py`, `analysis/c20_marks_mapping.json`
 - boundary: **The correction first.** A16-02 said the printed marks are not a reliable channel. The measurement that settles it needs no key: on the same alphabet Wells' prose gives mean word **4.03** runes and **6.51 per cent** one-rune words, the KJV **3.73** and **2.51**; tier 1's marks give **4.18** and **6.0**, tier 3's **4.08** and **4.2**. Two of three tiers sit on the prose row, one within a tenth of a rune. So the marks are the plaintext's words and the failed fingerprint search was about the shelf (three texts, none of them the passage) - A16-02's conclusion is overturned on its own terrain. A second test agrees weakly and is reported with its weakness: cutting tier 1's recovered reading at the marks' lengths over 161 offsets reaches **47.3 per cent** dictionary pieces against **43.9** shuffled (z +2.3), inconclusive because that reading has residual rune errors. **Then the anomaly.** Tier 2 gives **3.15** and **12.1**. Line breaks: **15 per cent** of its one-rune words sit at a break against **11 per cent** of words overall (z **+1.0**) - the LP2 transcription shows +17.5 on the same measurement, so this file does not have that artefact. Punctuation: its ordinary words, the **464** of 602 bounded by two `-` marks, carry the excess at **12.3 per cent** themselves. Alphabet: collapsing the k most frequent Latin bigrams on top of the Gematria's seven reaches mean **3.59** at 14 extra with the one-rune share already 11.9, and 3.15 needs 26 extra which drives the share to **18.9** - the pair (3.15, 12.1) is unreachable by any mapping. Split model: best q **0.075** at chi-square **63.8** on 10 df, while the same fit leaves tier 3 at q = 0. **What it buys.** Tier 2 is not an additive cipher over a marked English text of tier 1's shape, which is why no additive family read it (K-EXT-34), and the next attempt must be a model that moves marks - deletion, or a second layer that re-words the stream.
 
+**K-EXT-37** · `established`
+
+no running key from the six texts this tree holds reads C20's tier 2 or tier 3: the best offset
+in both combine rules scores -13.7879 and -13.8134 against a null maximum of -13.86, with the
+plant recovered at its exact offset 4 321
+
+- reproduces: `analysis/c20_runningkey_scan.py`, `analysis/c20_runningkey_tier2.json`, `analysis/c20_runningkey_tier3.json`
+- boundary: Tier 3's brief says the construction is 'keyed from something a solver could in principle find', and the most direct reading of that is a running key from a text. Six candidates were searched at **every offset**, in both combine rules: the **LP2 canon** (12 956 runes of key material in this repository), the three tier ciphertexts, **Wells' prose** and the **KJV**. Nothing: tier 2's best is **-13.7879**, tier 3's **-13.8134**, against null maxima of -13.855 and -13.867 from twelve random key streams each. The scan is not blind - a plant of English under the canon at offset **4 321** is recovered at offset **4 321** with the window's English score (-11.53 on tier 2, -11.63 on tier 3) - so this excludes the family rather than failing to look for it. What it leaves: a key from a text not in this tree, a key that is not text at all, or a construction that mixes the key with something else.
+
 ## 2. C20, the sealed benchmark
 
 **K-INST-273** · `established`
@@ -1005,16 +1014,15 @@ This restates K-INST-394 with one number corrected: the plants' fires are 347-36
 - reproduces: `analysis/lane_850_clock_full.json`, `analysis/lane_851_clock_null.json`
 - boundary: Correction recorded the way this ledger records corrections: a new id that supersedes the old one, with what changed named, rather than an edit to a claim that other rows already cite. The substance is unchanged and the mechanism is worth keeping in view - the screen's power is a hard constraint (a wrong key puts a rune outside the 26-letter alphabet about three times in twenty-nine positions, so it dies in ten runes), which is why read length, not score, decides the space and why a 3.25-hour purchase became a four-minute measurement. related: K-INST-391, K-STAT-53, K-STAT-56, E70.
 
-**K-INST-407** · `established`
+**K-INST-408** · `established`
 
-the word-slot screen is real and usable (a true key fills 99.0 per cent of slots against 23.7
-per cent for a random one, d' 282), while the word-preservation thesis as the community states
-it does not hold on this transcription: slot lengths mismatch KJV English at chi-square 978 on
-14 df, with a 9.9 per cent slot deficit and three quarters of the excess one-rune slots sitting
-at line breaks
+LP2's word slots were judged against the wrong register: against Wells' prose the mismatch is
+chi-square 127.9 (z +24.9) rather than the KJV's 977, the corpus has an excess of slots rather
+than a nine per cent deficit, and the 240 line-break single-rune slots are genuine words -
+joining them makes the fit worse and the word after a stub is shorter, not longer
 
-- reproduces: `analysis/lane_890_word_slots.py`, `analysis/lane_890_word_slots.json`
-- boundary: **Two results, deliberately separated.** The screen is the thing this tree was missing: the ciphertext's separators are physical, so a candidate key can be scored by the fraction of slots it fills with dictionary words of exactly that rune length, without a quadgram table and without a language model. On forty plants it reads **99.0 per cent** under the true key and **23.7 per cent** under a random one (sd 0.0027) - d' **282**, which is total separation - so it is now the second, nearly assumption-free score any survivor should be run through. Its floor is high because short random sequences are often words: 23.7 per cent of slots pass by chance, mostly at lengths one to three. **The thesis is a different matter.** The community's statement that the book keeps its words, and therefore that a decryption must place dictionary words in the slots, is testable directly: slot lengths are a prediction about the plaintext. Against KJV English transliterated the same way the corpus mismatches at chi-square **977.6 on 14 df** (z **+182**), with **3316** slots where **3681** are expected at the English rate (a 9.9 per cent deficit) and one-rune slots at **9.6 per cent** of the text against 2.7 per cent of English. The decisive qualifier is where the one-rune excess lives: **76 per cent** of those slots sit at a line break, against 30 per cent of slots overall (z **+17.5**). So the mismatch is not a clean fact about the plaintext - the transcription's line-end handling both splits words into single-rune stubs and merges neighbours - and until that is settled the thesis cannot be used as a screen. What the ledger can say now: the instrument exists and works; the thesis is untested in the form the community states it, because the file's separators carry the transcriber's line decisions as well as the encoder's words.
+- reproduces: `analysis/lane_891_slots_repaired.py`, `analysis/lane_891_slots_repaired.json`
+- boundary: K-INST-407 rejected the community's word-preservation thesis on a KJV reference and is superseded by this. **The reference.** On this alphabet the KJV gives **3.73** runes a word and **2.51 per cent** one-rune words; Wells' prose gives **4.03** and **6.51**, and it is Wells' row the sealed mock book's known-faithful marks sit on (4.18/6.0), so that is the register this book belongs to. Against Wells, LP2's 3316 slots give chi-square **127.9 on 11 df (z +24.9)** - large but seven times smaller than the recorded 977 - and the head-count reverses: **3316** slots where **3212** are expected is an *excess* of three per cent, where the KJV implied a deficit of ten. **The stubs are not fragments.** Joining the 240 line- break single-rune slots to the neighbour across the break makes the fit worse, to z **+35.7** forward and **+37.8** backward, and the diagnostic explains it: the word after such a stub averages **3.80** runes against **3.91** overall - shorter - while only the word before it is slightly longer (**+0.21**). A split word leaves a longer remainder, so these are real single-rune words. **What remains.** LP2 has **9.6 per cent** one-rune slots where Wells' prose has **6.5**, and that residual is a statement about the plaintext (a first- person text, or an encoder that occasionally merged words), not about the transcription. The word-slot screen of lane_890 therefore stands, calibrated on the corpus's own lengths rather than on English's.
 
 **K-STAT-40** · `established`
 

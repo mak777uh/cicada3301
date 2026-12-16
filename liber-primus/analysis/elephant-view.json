@@ -41,11 +41,11 @@
   "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1322,
-  "claims": 729,
+  "records": 1326,
+  "claims": 731,
   "by_epistemic": {
-   "established": 443,
-   "superseded": 72,
+   "established": 444,
+   "superseded": 73,
    "bounded": 156,
    "unverified": 6,
    "open": 52
@@ -91,6 +91,7 @@
    "K-INST-372",
    "K-INST-373",
    "K-INST-394",
+   "K-INST-407",
    "K-INST-68",
    "K-OPEN-05",
    "K-OPEN-06",
@@ -124,7 +125,7 @@
    "K-STR-07",
    "K-STR-08"
   ],
-  "superseded_count": 72
+  "superseded_count": 73
  },
  "voids": {
   "explicit": [
@@ -180,6 +181,7 @@
    "K-INST-372",
    "K-INST-373",
    "K-INST-394",
+   "K-INST-407",
    "K-INST-68",
    "K-OPEN-05",
    "K-OPEN-06",
@@ -260,7 +262,7 @@
   }
  },
  "rows": {
-  "count": 106,
+  "count": 107,
   "by_argument": {
    "statistic": 29,
    "theorem": 9,
@@ -268,7 +270,7 @@
    "coverage": 8,
    "data": 9,
    "theorem (forced repeats)": 1,
-   "statistics": 22,
+   "statistics": 23,
    "external": 1,
    "provenance": 2,
    "bookkeeping": 2
