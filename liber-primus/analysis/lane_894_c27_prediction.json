@@ -1,0 +1,182 @@
+{
+ "files": 39,
+ "parsed": 5,
+ "skipped": [
+  "04-cold.md",
+  "05-i-may.md",
+  "06-cry.md",
+  "08-idea.md",
+  "09-of.md",
+  "10-the.md",
+  "11-end.md",
+  "12-is.md",
+  "13-death.md",
+  "14-see.md",
+  "15-YOU.md",
+  "17-then.md",
+  "18-the.md",
+  "19-key.md",
+  "20-is.md",
+  "21-to.md",
+  "22-go.md",
+  "23-to.md",
+  "24-the.md",
+  "25-east.md",
+  "26-of.md",
+  "27-the.md",
+  "28-map-life.md",
+  "29-may.md",
+  "30-be.md",
+  "31-the.md",
+  "32-death.md",
+  "33-of.md",
+  "34-you.md",
+  "35-go.md",
+  "36-do.md",
+  "37-as.md",
+  "38-i-ask.md",
+  "39-DIE.md"
+ ],
+ "chain_mod28": {
+  "transitions": 4,
+  "hits": 2,
+  "rate": 0.5,
+  "rows": [
+   {
+    "from": "01-as-i-go-the.md",
+    "to": "02-weather.md",
+    "predicted": [
+     1,
+     0,
+     1
+    ],
+    "actual": [
+     1,
+     0,
+     1
+    ],
+    "hit": true
+   },
+   {
+    "from": "02-weather.md",
+    "to": "03-turns.md",
+    "predicted": [
+     0,
+     0,
+     0
+    ],
+    "actual": [
+     0,
+     0,
+     0
+    ],
+    "hit": true
+   },
+   {
+    "from": "03-turns.md",
+    "to": "07-now-the.md",
+    "predicted": [
+     0,
+     1,
+     0
+    ],
+    "actual": [
+     1,
+     0,
+     1
+    ],
+    "hit": false
+   },
+   {
+    "from": "07-now-the.md",
+    "to": "16-soon.md",
+    "predicted": [
+     1,
+     -1,
+     1
+    ],
+    "actual": [
+     0,
+     0,
+     0
+    ],
+    "hit": false
+   }
+  ]
+ },
+ "chain_clamped": {
+  "transitions": 4,
+  "hits": 2,
+  "rate": 0.5,
+  "rows": [
+   {
+    "from": "01-as-i-go-the.md",
+    "to": "02-weather.md",
+    "predicted": [
+     1,
+     0,
+     1
+    ],
+    "actual": [
+     1,
+     0,
+     1
+    ],
+    "hit": true
+   },
+   {
+    "from": "02-weather.md",
+    "to": "03-turns.md",
+    "predicted": [
+     0,
+     0,
+     0
+    ],
+    "actual": [
+     0,
+     0,
+     0
+    ],
+    "hit": true
+   },
+   {
+    "from": "03-turns.md",
+    "to": "07-now-the.md",
+    "predicted": [
+     0,
+     1,
+     0
+    ],
+    "actual": [
+     1,
+     0,
+     1
+    ],
+    "hit": false
+   },
+   {
+    "from": "07-now-the.md",
+    "to": "16-soon.md",
+    "predicted": [
+     1,
+     -1,
+     1
+    ],
+    "actual": [
+     0,
+     0,
+     0
+    ],
+    "hit": false
+   }
+  ]
+ },
+ "null": {
+  "draws": 3000,
+  "mean": 1.0,
+  "max": 2,
+  "p": 0.333
+ },
+ "best_rule": "S mod 28",
+ "verdict": "the prediction rule does not beat chance on the published route: 2 of 4 exact (S mod 28), null mean 1.0, p 0.3330. On this parse the chain is not doing the work the illustrations do"
+}

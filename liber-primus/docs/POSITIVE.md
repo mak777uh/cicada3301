@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 733 claims, 597 experiments.
+Records: 734 claims, 598 experiments.
 
 ## 0. Recorded by experiments
 
@@ -579,6 +579,15 @@ its prediction chain and nothing else
 
 - reproduces: `analysis/lane_893_c27_claim.py`, `analysis/lane_893_c27_claim.json`
 - boundary: **What is verified.** Their grid is this transcription, not a private one: offset (14-1)*27 + (14-1) = **364** in the canonical stream holds **NG P EO O E** (21, 13, 12, 3, 18), and with the key X-I-X rotated left by p = 2 to X-X-I the subtractions give **7, 28, 2, 18, 4** = **W, EA, TH, E, R** = WEATHER. The totient substitution (22 -> 10) and the Mobius-driven rotation are both applied as the claim describes. So the claim is not a transcription error and not an arithmetic error, and this tree records that plainly. **Why it is not yet a reading.** Every block is produced by choosing a five-rune window (any start cell, either direction, 2484 in a 27x27 grid), a three-rune key (24389), and one of three rotations: **1.817e+08** triples. Of the 20511149 possible five-rune strings, **20356** are English words, a rate of **9.924e-04**, and sampling 200 000 random triples from the real corpus confirms it (**1.060e-03**). The expected number of dictionary-word fits per block is therefore about **192652**. Under that space a block reading as English is a near-certainty, and a sentence assembled block by block is not better, because each block's window and key are chosen after its word is known. **What would settle it.** Their own series of documents is titled around *prediction* - next key signature, axis and reading direction, next key centre parity, next ciphertext row parity. A rule that fixes the window and the key before the word is looked at is testable exactly the way this ledger tests everything: predict on the real corpus, and predict the same way on a null stream with LP2's own statistics. If the predictions hold on the first and collapse on the second, the claim is a breakthrough and this ledger's OTP-class verdict is due for a restatement. Until that test exists, the verdict is: not falsified, not established.
+
+**K-EXT-39** · `bounded`
+
+the 27x27 claim's prediction rule is implemented and, on the 4 consecutive transitions the
+published documents allow to be parsed, predicts 2 exactly against a null of 1.0 (p 0.3330) -
+too few to judge, so the claim still stands as not falsified and not established
+
+- reproduces: `analysis/lane_894_c27_prediction.py`, `analysis/lane_894_c27_prediction.json`, `analysis/c27_claim/01-next-key-signature.md`, `analysis/c27_claim/method.md`
+- boundary: **What was built.** The claim's rule, verbatim: `n(r,c) = 27(r-1)+c`, `m(r,c) = 27(c-1)+28-r`; the next phase is chosen by the band the running sum S sits in - direct `(1 + sum mu(n)) mod 3` for `0 <= S < 7`, reflected `sum mu(730-n) mod 3` for `7 <= S < 14`, reflected with the +1 for `14 <= S < 21`, direct without it for `21 <= S < 28`; the outer value flips according to `mu(m)` of the bottommost cell in the leftmost occupied column; and the pair reads out of the six-row table as the full signature. **What it measures.** A strict table parse of the 39 published blocks recovers **5**; a relaxed scan finds coordinate tables in **31** of 39 and five blocks carry no signature line at all, only a totient signature and a rotation. That leaves **4 consecutive transitions** in order, and on them the rule is exact **2** times where chance is 1 in 6 (null mean **1.0** over 3 000 shuffled draws, p = **0.3330**). **What that means.** Not a pass: two hits out of four is what a coin-like rule produces. Not a refutation either: the state carries forward, so a single mis-parsed cell corrupts every later prediction, and four transitions cannot distinguish the two stories. **The test that would settle it** is a reconstruction of the whole route in one table - five ciphertext cells and three node cells per block, the signature computed from the corpus at the node rather than taken from the prose - after which the chain has 38 transitions and (1/6)^38 decides it. This ledger will not call the claim either way until that table exists, and the illustrations in K-EXT-38 are not a substitute for it.
 
 ## 2. C20, the sealed benchmark
 

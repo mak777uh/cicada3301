@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**146 claims from 19 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 113 closed, 31 open.
+**148 claims from 20 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 113 closed, 33 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -250,6 +250,13 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A20-01 | the 27x27 claim's arithmetic is wrong or its grid is a private transcription | ****no: both check out exactly on this corpus**** | K-EXT-38: canonical offset 364 holds NG P EO O E and the claim's key X-X-I yields W EA TH E R = WEATHER; the totient and the Mobius rotation are as described | credit the arithmetic and audit the choices - the illustration is not the claim |
 | A20-02 | a five-rune block of LP2 that decodes to an English word under a three-rune key is evidence of a reading | ****no: about 192652 dictionary-word fits per block are expected from the choice space**** | K-EXT-38: 2484 windows x 24389 keys x 3 rotations = 1.817e+08 triples; five-rune word rate 9.924e-04, sampled 1.060e-03 | the only testable part is the prediction chain: apply their rule to fix window and key before the word, on the real corpus and on a null |
 | A20-03 | the prediction documents ('next key signature', 'axis and reading direction') are descriptions of choices already made | ****unresolved: not read yet**** | not measured: twelve documents in Start-reading-here/ describe prediction rules, and this pass audited the arithmetic and the freedom space only | next pass reads those twelve and extracts one rule that can be run mechanically on the corpus and on a null |
+
+## A21
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A21-01 | the 27x27 claim can be judged from its published documents as they stand | ****no: the route is prose, and only 5 of 39 blocks parse strictly**** | K-EXT-39: coordinate tables exist in 31 of 39 block documents, five lack a signature line, and four consecutive transitions are testable, on which the rule predicts 2 exactly against a null mean of 1.0 (p = 0.33) | reconstruct the route in one machine-readable table (5 ciphertext cells + 3 node cells per block, signature computed from the corpus) and re-run the chain over all 38 transitions |
+| A21-02 | the prediction rule is decorative - the claimed signatures are simply chosen | ****not shown: the rule reproduces the opening's first two transitions exactly, which is a factor of 36 if it were chance**** | by hand: block 1 cells (13,25)-(13,29) predict phase 2 and a_next 1, which is block 2's stated (+1,0,+1); block 2's cells predict phase 0 and a_next 0, which is block 3's stated (0,0,0) | treat the rule as live until the full chain is run; the 2-of-4 automated result is a parsing limitation, not a verdict |
 
 ## What the register is for
 
