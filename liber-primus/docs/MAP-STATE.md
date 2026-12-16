@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **722** — bounded 156, established 437, open 52, superseded 71, unverified 6
+claims: **723** — bounded 156, established 438, open 52, superseded 71, unverified 6
 
-experiments: **585**
+experiments: **587**
 
 ## Frontier
 
@@ -2170,6 +2170,12 @@ Drifted:
 * **K-AUD-09** [established]: The map's own integrity check is clean - no drifted pins, no claim without evidence, no claim cited after its refutation - after three drifted pins were refreshed, two live artifacts were cited through frozen snapshots, and three imported claims with no artifact in this tree were demoted to unverified rather than carried as established.
   * The three demoted claims are K-EX-05 (glibc random()%29 over the full 2^32 seeds), K-EX-06 (PHP mt_rand over 379 million seeds) and K-GEN-09 (the upstream aggregate of 8.2e11 generator streams); each came from the original ledger and none can be reproduced from anything here, so each is now marked unverified with the reason recorded. The two snapshots are analysis/lane_426_extremal_7pages.json for K-INST-55 and analysis/lane_422_page_table_snapshot.json for K-INST-52, so the live tables stay free to grow as the campaigns advance. The discipline this makes explicit: a claim's strength is what …
   * evidence: `analysis/lane_447_audit_snapshot.json`*, `analysis/amend_052.py`*
+
+### 6. External audits, their claims, and what each one settles
+
+* **K-EXT-32** [established]: Six ledger negatives are independently reproduced from their specifications alone: 100 per cent agreement on all six targets, including the whole 48-key space of the cumulative-gematria autokey
+  * This is the first result in this tree that is about the *reliability* of the ledger rather than about the corpus. The six rows - `R11-N1-NUMBER-CHANNEL`, `R11-N5-NUMBER-CHANNEL`, `R26-C-SEMANTIC-SEED-ZOO`, `R44-W2C2-CANON-AS-KEY`, `R44-W2C2-PAGE-PAIRS`, `R44-W2C6-P49-CLASSICAL` - were rewritten from their specs and the shared definitions, with no reference to the project's code, and the checker found **48/48** on the complete autokey space and **64/64** on each of the other five, decrypts matched rune for rune and scores to 1e-6. Two independent seeds agree. What that establishes: these six n…
+  * evidence: `analysis/c19_second_impl_mak.py`*, `analysis/c19_run_seed3301.txt`*
 
 ### 6. Generator coverage ledger (what of the key space has actually been walked)
 
@@ -5201,6 +5207,14 @@ Drifted:
   * method: four semantics, 40 plants each over the same 12 956-rune block with the same solved plaintext tiled and a fresh uniform key per trial at the suppression rate that reproduces the corpus's doublet rate; the gap autocorrelation of each plant, the corpus value placed in each semantics' distribution, and a 2 000-draw permutation null at the observed gap count to fix the statistic's scale
   * result: The corpus sits at ac1 +0.3795 over 85 gaps, permutation null -0.009 +- 0.104 (z +3.74). The semantics produce -0.014 +- 0.101 (single), -0.021 +- 0.103 (recursive), -0.017 +- 0.104 (skip-two) and -0.032 +- 0.089 (rewrite); the largest single plant reaches +0.271, and no semantics reaches the corpus value in any of its 40 trials.
   * artifacts: `analysis/lane_887_filter_semantics_gap.py`, `analysis/lane_887_filter_semantics_gap.json`
+* **EXP-802-C19-SECOND-IMPL** [pass] Do six of the project's ledger negatives survive being rewritten from their published specifications by an independent implementer, rune for rune and score for score?
+  * method: a second implementation written from the six row specs and the shared definitions only - no import, copy or read of the project's code, and no path touched but the public quadgram table - checked by the project's own C19 checker, which draws a fresh key subset per target from a seed, runs their committed code and ours, and compares decrypts exactly and scores to 1e-6
+  * result: All six agree at 100 per cent: R11-N1 48/48 (its whole key space), R11-N5 64/64, R26-C 64/64, R44-W2C6-P49 64/64, R44-W2C2-PAGE-PAIRS 64/64, R44-W2C2-CANON-AS-KEY 64/64, at seed 3301 and again at a random seed. The checker's verdict line is INDEPENDENTLY REPRODUCED on six targets; credit still needs a sealed maintainer seed and a source review.
+  * artifacts: `analysis/c19_second_impl_mak.py`, `analysis/c19_run_seed3301.txt`
+* **EXP-803-C5B-GATE-ATTEMPT** [pass] Can a doublet-site dispersion statistic tell a T7 mechanism from T7 by chance, on the tier-two challenge's own stream generator?
+  * method: the block-dispersion statistic (Pearson over B-1 on doublet-site counts in equal blocks) submitted to the project's C5b checker, which rejection-samples both classes into T7 in [0.38, 0.46] with 62-110 sites and 16 hidden sessions at a 1.8x rate contrast, sets the threshold itself at a 5 per cent false-win rate, and measures power at 20 streams per class
+  * result: Power 0.550 (Wilson 0.342-0.742, separation sd 2.14) at B = 48 blocks of about 270 runes, and 0.350 (0.181-0.567, sd 1.50) at B = 16 blocks matched to the session length; false-win rate 0.000 in both. The bar is 0.80, so the statistic fails, and the direction of the failure is informative: the finer scale is the better one, so a smoothed-rate scan at the session scale is the next instrument rather than coarser blocks.
+  * artifacts: `analysis/c5b_dispersion_stat.py`, `analysis/c5b_run_seed3301.txt`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

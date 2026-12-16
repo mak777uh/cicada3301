@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**121 claims from 10 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 100 closed, 21 open.
+**124 claims from 11 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 101 closed, 23 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -180,6 +180,14 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A11-01 | the doublet clustering can be explained by choosing the right filter semantics | ****refuted, with power**** | K-STAT-91: 160 plants across the four semantics reach at most +0.27 while the corpus sits at +0.3795; the spreads (about 0.10) match a permutation null of the corpus's own gaps | the filter-semantics discriminator is closed; T7 is now a question about a position-dependent rate or about fluctuation, and that is priced as P36 |
 | A11-02 | the XOR combine with sacred and gematria-sum seeds is the one route the register has never run | ****stale by two passes**** | K-STAT-86 screened 664 such keys under two combines, and lane_886 ran the paste's own battery over all four combines with 550 keys each and powered plants (+0.59, +0.63, +0.67, +0.95) | no action beyond pointing the next reader at lane_886's JSON, which is the run the paste asks for |
 | A11-03 | a pasted instrument's filename is a free choice | ****no**** | this one is the third to propose lane_854, which this tree uses; the previous two were lane_854_semantic_keys.py and lane_854_xor_semantic.py | cosmetic, but it is the cheapest available signal that a pasted artifact was written without the tree in front of it, and it is why A10-06 exists |
+
+## A12
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A12-01 | the ledger's negatives rest on code an independent implementer can reproduce | ****tested on six rows: they do**** | K-EXT-32: six rows rewritten from their specs alone agree 100 per cent (48/48 on the full autokey space, 64/64 on each of the other five) at two seeds, decrypts rune for rune and scores to 1e-6, under the project's own C19 checker | submit for a sealed-seed run; on credit, six rows gain the 'independently reproduced' mark and this tree gains a precedent for verifying its own instruments |
+| A12-02 | a block-dispersion statistic can separate a T7 mechanism from T7 by chance | ****measured, fails the bar**** | power 0.550 (0.342-0.742) at 48 blocks and 0.350 at 16, against a bar of 0.80, at a 0.000 false-win rate; the separation sd of 2.1 says the statistic is not blind, only too weak | the next instrument is a smoothed-rate scan at the session scale, not coarser blocks; the challenge's 'bound' direction needs ten statistics and this is two |
+| A12-03 | the community's tier-two and tier-three tasks are closed as far as the public record goes | ****one of each is now done here**** | C19 (tier 3) passes on six targets locally; C5b (tier 2) is built and measured but not passed; C11 (tier 2) needs the hidden-step beam this tree does not have, and C17/C18 are coverage and null audits of the ledger itself | what remains is submission, which is an external action, and C11, which is a real build |
 
 ## What the register is for
 

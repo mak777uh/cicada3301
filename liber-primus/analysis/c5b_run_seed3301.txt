@@ -1,0 +1,25 @@
+C5b (tier 2) - T7 mechanism-vs-chance gate: the statistic built, its power measured, the bar not reached
+
+Checker: upstream `c5b_t7_gate.py`, seed 3301, 20 streams per class, FPR target <= 0.05, finish line power >= 0.80.
+Both classes are rejection-sampled into T7 in [0.38, 0.46] with 62-110 doublet sites, so neither T7 nor the site count
+can separate them; the mechanism class carries 16 hidden sessions at a rate contrast of 1.8x.
+
+  run 1  block dispersion, B = 48 blocks of ~270 runes (Pearson over B-1)
+         size 0.000   power 0.550  Wilson (0.342, 0.742)  sep sd 2.14  FAIL
+  run 2  block dispersion, B = 16 blocks of ~810 runes (matched to the session length)
+         size 0.000   power 0.350  Wilson (0.181, 0.567)  sep sd 1.50  FAIL
+
+Reading: the site density is not flat across the stream - the class separation sd of 2.1 at B = 48 says the statistic
+does move in the right direction - but at 20 streams per class the Wilson interval does not exclude 0.35, and the
+finest scale tried is the best of the three. Coarser blocks lose it, which says the rate contrast is being averaged
+away rather than measured, and the next step is a smoothed-rate scan at the session scale rather than fixed blocks.
+
+What this establishes and what it does not:
+  * establishes: the doublet-site *dispersion* is a weak detector, measured, on the challenge's own stream generator,
+    at two block scales, with the thresholds set by the checker and not by us;
+  * does not establish: that the mechanism is undetectable. The challenge's bound direction (a pre-registered battery of
+    >= 10 statistics, all shown to fail) is a legitimate result and is not what this run is - it is two statistics, not ten.
+
+Reproduce: extract the challenge tree at the commit this tree pins upstream, then
+  python challenges/c5b_t7_gate.py <statistic>.py --streams 20 --seed 3301
+with the statistic file `analysis/c5b_dispersion_stat.py` from this repository.

@@ -31,6 +31,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | `P0-CORPUS` | UNASSIGNED | 7.50 | 0.4 | priced |
 | `P17-HMAC` | UNASSIGNED | 5.00 | 0.4 | probe pending |
 | `P11-LEAN` | LEAN | 4.00 | 0.5 | priced |
+| `P37-C19-SUBMIT` | UNASSIGNED | 4.00 | 0.5 | priced |
 | `P13-KEYSEARCH` | UNASSIGNED | 3.00 | 1.0 | priced |
 | `P14-CHAIN` | UNASSIGNED | 3.00 | 1.0 | priced |
 | `P15-OLP` | UNASSIGNED | 2.00 | 0.5 | probe pending |
@@ -43,6 +44,7 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 | `P23-PAYLOAD-BYTES` | UNASSIGNED | 1.00 | 3.0 | probe pending |
 | `P24-SEGMENT-PREREG` | UNASSIGNED | 1.00 | 2.0 | probe pending |
 | `P32-WORD-SLOTS` | UNASSIGNED | 1.00 | 3.0 | probe pending |
+| `P38-C5B-SMOOTHED-SCAN` | UNASSIGNED | 1.00 | 2.0 | probe pending |
 | `P22-JAVA-LCG-SELFREF` | UNASSIGNED | 0.67 | 3.0 | probe pending |
 | `P25-CHEAP-GENERATOR-RESIDUE` | UNASSIGNED | 0.67 | 3.0 | probe pending |
 | `P33-EXTERNAL-COVERAGE-DIFF` | UNASSIGNED | 0.67 | 3.0 | probe pending |
@@ -61,5 +63,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 437 established, 156 bounded, 52 open, 71 superseded.
+Ledger at this reading: 438 established, 156 bounded, 52 open, 71 superseded.
 

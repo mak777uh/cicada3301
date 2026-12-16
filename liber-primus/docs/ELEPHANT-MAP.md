@@ -112,6 +112,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E99 | exact-content page mapping between the pinned corpus and the rtkd master, plus the arithmetic of every published rune total against the page lengths both lineages hold | 12 956 (55 unsolved) + 85 (AN END) = 13 041 and 13 039 with AN END at 83; + 95 (PARABLE) = 13 136; 2 797 (fifteen LP1 pages) + 13 136 = 15 933. Both reconstructions exact | not a probability statement: the mapping is by exact page content, so a wrong correspondence cannot pass | bookkeeping | the reading of 12 956 / 13 039 / 15 933 as three different corpora; the hypothesis that an unsolved page is held outside the pin - the 232 uncounted runes are page 53 |
 | E100 | the seed family (110 seeds x five generators = 550 keys) under four combine rules, each with its own plant and a 550-key null; plus a full 841-pair bigram census and the expected count of empty doublet pairs under independence | ADD -3.6278 vs null -3.6108, BEAUFORT -3.6055 vs -3.6027, VARIANT -3.6345 vs -3.6406, XOR -3.9494 vs -3.9207; plant margins +0.59, +0.63, +0.67, +0.95 nats. Bigrams 840 of 841, the absent pair is the B doublet, 86 doublets on 28 of 29 pairs against 1.42 empty expected | 550 random keys of the same length under each combine, and a plant built from that combine's own ciphertext so the margin is the one a real read must clear | statistics | the seed route under Beaufort (k-c) and variant (c+k), which had never been run; any information content in the corpus's single absent bigram |
 | E101 | doublet-gap lag-1 autocorrelation under four anti-doublet filter semantics, 40 plants each on the 12 956-rune block at the corpus's own doublet rate, with a 2 000-draw permutation null at the observed gap count | corpus ac1 +0.3795 over 85 gaps (permutation z +3.74); semantics -0.014, -0.021, -0.017, -0.032 with spreads about 0.10; the largest single plant +0.271; no semantics reaches the corpus value in any trial | permutation of the corpus's own gaps for the scale of the statistic, and 40 independent plants per semantics for the distribution the semantics itself produces | statistics | every transition-model explanation of T7: single-shot, recursive, skip-by-two and rewrite; the hope that the doublet clustering can be repaired by choosing a different repair rule |
+| E102 | the project's own C19 checker run against a second implementation of six ledger negatives written from their specifications alone, and the C5b gate run against a block-dispersion statistic at two scales | C19: 48/48 on the autokey's whole key space and 64/64 on each of the other five targets, at two seeds, scores to 1e-6. C5b: power 0.550 at 48 blocks and 0.350 at 16 against a bar of 0.80, false-win 0.000 | the C19 checker draws its own key subsets per seed and compares against the project's committed code, so agreement cannot be produced by a shared assumption; C5b sets its own threshold at a 5 per cent false-win rate on rejection-sampled classes matched on T7 and site count | bookkeeping | the worry that these six negatives are artefacts of one codebase; the reading of block dispersion as a usable T7 mechanism detector |
 
 ## The surviving families, and which rows bear on each
 
@@ -227,6 +228,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E99** (bookkeeping): P35 is an hour and it closes the last piece of the convention question: two runes on one page
 - **E100** (statistics): nothing on this axis: four combines are now powered negatives, and the paste's own next steps land on rows already closed
 - **E101** (statistics): P36 is now the only live structure test in the corpus: 86 events, a piecewise-constant rate, and BIC to pay for the breaks
+- **E102** (bookkeeping): P37 is half an hour and converts finished work into credit; P38 is the honest continuation of a failed instrument
 
 ## Rows that are about the instruments, not the cipher
 
@@ -236,5 +238,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 100 observations, 124 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 101 observations, 125 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

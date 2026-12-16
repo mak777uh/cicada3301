@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 722 claims, 585 experiments.
+Records: 723 claims, 587 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4330,6 +4330,17 @@ demoted to unverified rather than carried as established.
 
 - reproduces: `analysis/lane_447_audit_snapshot.json`, `analysis/amend_052.py`
 - boundary: The three demoted claims are K-EX-05 (glibc random()%29 over the full 2^32 seeds), K-EX-06 (PHP mt_rand over 379 million seeds) and K-GEN-09 (the upstream aggregate of 8.2e11 generator streams); each came from the original ledger and none can be reproduced from anything here, so each is now marked unverified with the reason recorded. The two snapshots are analysis/lane_426_extremal_7pages.json for K-INST-55 and analysis/lane_422_page_table_snapshot.json for K-INST-52, so the live tables stay free to grow as the campaigns advance. The discipline this makes explicit: a claim's strength is what this tree can check, and an imported figure is cited as imported. This claim cites analysis/lane_447_audit_snapshot.json, not the ledger it lives in, because a pin on the ledger is stale as soon as it is written.
+
+## 6. External audits, their claims, and what each one settles
+
+**K-EXT-32** · `established`
+
+Six ledger negatives are independently reproduced from their specifications alone: 100 per cent
+agreement on all six targets, including the whole 48-key space of the cumulative-gematria
+autokey
+
+- reproduces: `analysis/c19_second_impl_mak.py`, `analysis/c19_run_seed3301.txt`
+- boundary: This is the first result in this tree that is about the *reliability* of the ledger rather than about the corpus. The six rows - `R11-N1-NUMBER-CHANNEL`, `R11-N5-NUMBER-CHANNEL`, `R26-C-SEMANTIC-SEED-ZOO`, `R44-W2C2-CANON-AS-KEY`, `R44-W2C2-PAGE-PAIRS`, `R44-W2C6-P49-CLASSICAL` - were rewritten from their specs and the shared definitions, with no reference to the project's code, and the checker found **48/48** on the complete autokey space and **64/64** on each of the other five, decrypts matched rune for rune and scores to 1e-6. Two independent seeds agree. What that establishes: these six negatives rest on implementations that a second reading of the same prose reproduces, so they are not artefacts of one codebase - the failure mode that an outside audit found twice upstream (a dead escalation path, a substituted plaintext). What it does not establish: anything about the other rows, the sweep coverage, or the corpus; and it does not earn credit until the maintainer re-runs it at a sealed seed.
 
 ## 6. Generator coverage ledger (what of the key space has actually been walked)
 
