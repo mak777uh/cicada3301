@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 724 claims, 589 experiments.
+Records: 725 claims, 590 experiments.
 
 ## 0. Recorded by experiments
 
@@ -973,6 +973,17 @@ This restates K-INST-394 with one number corrected: the plants' fires are 347-36
 
 - reproduces: `analysis/lane_850_clock_full.json`, `analysis/lane_851_clock_null.json`
 - boundary: Correction recorded the way this ledger records corrections: a new id that supersedes the old one, with what changed named, rather than an edit to a claim that other rows already cite. The substance is unchanged and the mechanism is worth keeping in view - the screen's power is a hard constraint (a wrong key puts a rune outside the 26-letter alphabet about three times in twenty-nine positions, so it dies in ten runes), which is why read length, not score, decides the space and why a 3.25-hour purchase became a four-minute measurement. related: K-INST-391, K-STAT-53, K-STAT-56, E70.
+
+**K-INST-407** · `established`
+
+the word-slot screen is real and usable (a true key fills 99.0 per cent of slots against 23.7
+per cent for a random one, d' 282), while the word-preservation thesis as the community states
+it does not hold on this transcription: slot lengths mismatch KJV English at chi-square 978 on
+14 df, with a 9.9 per cent slot deficit and three quarters of the excess one-rune slots sitting
+at line breaks
+
+- reproduces: `analysis/lane_890_word_slots.py`, `analysis/lane_890_word_slots.json`
+- boundary: **Two results, deliberately separated.** The screen is the thing this tree was missing: the ciphertext's separators are physical, so a candidate key can be scored by the fraction of slots it fills with dictionary words of exactly that rune length, without a quadgram table and without a language model. On forty plants it reads **99.0 per cent** under the true key and **23.7 per cent** under a random one (sd 0.0027) - d' **282**, which is total separation - so it is now the second, nearly assumption-free score any survivor should be run through. Its floor is high because short random sequences are often words: 23.7 per cent of slots pass by chance, mostly at lengths one to three. **The thesis is a different matter.** The community's statement that the book keeps its words, and therefore that a decryption must place dictionary words in the slots, is testable directly: slot lengths are a prediction about the plaintext. Against KJV English transliterated the same way the corpus mismatches at chi-square **977.6 on 14 df** (z **+182**), with **3316** slots where **3681** are expected at the English rate (a 9.9 per cent deficit) and one-rune slots at **9.6 per cent** of the text against 2.7 per cent of English. The decisive qualifier is where the one-rune excess lives: **76 per cent** of those slots sit at a line break, against 30 per cent of slots overall (z **+17.5**). So the mismatch is not a clean fact about the plaintext - the transcription's line-end handling both splits words into single-rune stubs and merges neighbours - and until that is settled the thesis cannot be used as a screen. What the ledger can say now: the instrument exists and works; the thesis is untested in the form the community states it, because the file's separators carry the transcriber's line decisions as well as the encoder's words.
 
 **K-STAT-40** · `established`
 

@@ -1,0 +1,67 @@
+{
+ "dictionary_words": 378673,
+ "dictionary_lengths": 18,
+ "corpus_slots": 3316,
+ "corpus_mean_slot": 3.907,
+ "english_words": 665016,
+ "english_mean_word": 3.52,
+ "length_test": {
+  "chi2": 977.6,
+  "df": 14,
+  "z": 182.11,
+  "corpus_hist": [
+   318,
+   621,
+   789,
+   556,
+   352,
+   245,
+   175,
+   128,
+   53,
+   40,
+   24,
+   12,
+   1,
+   2,
+   0
+  ],
+  "english_hist": [
+   17950,
+   196088,
+   201245,
+   108435,
+   58477,
+   31696,
+   23008,
+   14547,
+   7267,
+   3140,
+   2097,
+   784,
+   161,
+   116,
+   1
+  ],
+  "corpus_mean": 3.907,
+  "english_mean": 3.52,
+  "slots_expected_at_english_rate": 3681.0,
+  "slot_deficit": 0.0992
+ },
+ "line_boundary": {
+  "one_rune_slots": 318,
+  "of_which_at_a_line_break": 240,
+  "share_at_break": 0.755,
+  "share_overall": 0.304,
+  "z": 17.47
+ },
+ "instrument": {
+  "true_rate_mean": 0.99,
+  "true_rate_sd": 0.0,
+  "null_rate_mean": 0.2371,
+  "null_rate_sd": 0.00267,
+  "d_prime": 281.54,
+  "plants": 40
+ },
+ "verdict": "two results. The instrument is alive: a true key fills 99.0 per cent of slots with dictionary words against 23.7 per cent for a random one (d' = 282 over 40 plants), so any future candidate has a second, near-language-free score. The community thesis - that the book preserves its words, so a real decryption must drop English words into the slots - does not hold on this transcription at reader scale: slot lengths mismatch KJV English at chi-square 978 on 14 df (z +182), with 3316 slots where 3681 are expected (9.9 per cent deficit) and one-rune slots at 9.6 per cent of the text against 2.7 per cent of English, three quarters of them sitting at a line break. Either the plaintext's words are not those of KJV English, or the transcription's line-end handling merges and splits words; the second reading is testable and is the one to settle before the thesis can be used as a screen."
+}

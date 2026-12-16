@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**127 claims from 12 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 103 closed, 24 open.
+**130 claims from 13 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 105 closed, 25 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -196,6 +196,14 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A13-01 | T7 is a suppression rate that varies along the book, and a piecewise-rate fit can test it | ****refuted as a description, and the test is blind**** | K-STAT-92: the piecewise test has power 0.085 against a sixteen-session modulation at 1.8x, BIC picks one piece for the corpus and picks two in 0 of 200 plants, and the planted modulation's own gap ac1 is 0.009 +- 0.097 - flat | P36 retired by measurement; the corpus's clustering cannot be a session-rate effect as stated |
 | A13-02 | the clustering is a burst, so a burst detector is the instrument to build | ****no burst family tried reproduces it**** | K-STAT-92: bursts of 3, 5, 6, 8 and 12 sites in 50-400 runes and two or three bursts, 300 draws each, reach 0.3795 in at most 0.3 per cent of draws; uniform never does (max 0.269 over 300) | what remains is a shape outside the family set or a fluctuation at p ~ 0.001 uncorrected; both are stated rather than chosen |
 | A13-03 | the T7 mechanism challenge (#19) can be closed from inside the corpus | ****not yet, and the two cheapest families are now excluded**** | C5 asks for a generator that reproduces the anomaly; this tree has now excluded session modulation and burst shapes as descriptions, which is the negative half of an answer and is what C5b's 'bound' direction is built from | the honest submission on #19 is a bound, not a mechanism, and it would need ten statistics; five exist |
+
+## A14
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A14-01 | the word-preservation thesis is the community's strongest constraint and can be tested directly | ****tested, and it fails at reader scale on this transcription**** | K-INST-407: chi-square 977.6 on 14 df against KJV English (z +182), 3316 slots against 3681 expected (9.9 per cent deficit), one-rune slots at 9.6 per cent against 2.7 per cent | the thesis stands only after the line-end question is settled; the instrument it motivated is built and works |
+| A14-02 | a candidate key can be judged by the words it places in the physical slots | ****yes, nearly perfectly, on plants**** | K-INST-407: true key fills 99.0 per cent of slots with dictionary words, a random key 23.7 per cent (sd 0.0027), d' 282 over 40 plants | analysis/lane_890_word_slots.py is the scorer; any future survivor goes through it as well as the quadgram |
+| A14-03 | the transcription's line-end handling is faithful to the book's own word breaks | ****no: it splits and merges words**** | K-INST-407: 76 per cent of the 318 one-rune slots sit at a line break against 30 per cent of all slots (z +17.5), and the corpus holds 9.9 per cent fewer slots than English word lengths predict | any screen that uses word slots, and any claim about word-initial or word-final runes, inherits this; it is the transcription-side half of P30 |
 
 ## What the register is for
 
