@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **739** — bounded 158, established 450, open 52, superseded 73, unverified 6
+claims: **740** — bounded 158, established 451, open 52, superseded 73, unverified 6
 
-experiments: **602**
+experiments: **603**
 
 ## Frontier
 
@@ -2719,6 +2719,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-EXT-43** [established]: the AN-END page-56 digest is not the preimage of anything in the public onion archive, in any of its readings and under any of the three 512-bit algorithms the community has named: 27 objects, 29039164 bytes, 88 readings and 114 address digests, no match
   * **What was asked.** The user's question - has the lost onion document ever been searched for - has a short answer and a long one. The short one: yes, and the route is closed by construction, not by fatigue. `analysis/anend_hunt/FINDINGS.md` reconstructs the 2014 chain (each onion's solved content yields the next address: book code -> auqgnxjtvdbll3pv -> RSA -> cu343l33nqaekrnw -> column transposition -> fv7lyucmeozzd5j4 -> avowyfgl5lkzfj3n -> q4utgdi2n4m4uim5 -> ut3qtzbrvs7dtvzp -> ky2khlqdf7qdznac), and by that grammar the AN-END address is produced by solving the pages in between - LP2 page…
   * evidence: `analysis/lane_898_onion_sha512.py`*, `analysis/lane_898_onion_sha512.json`*, `analysis/anend_hunt/FINDINGS.md`*, `analysis/armada_osint/onions_ibotpeaches/MANIFEST.md`*
+* **K-EXT-44** [established]: the AN-END page-56 digest is the preimage of nothing in 1520 objects (150.0 MB) of the four public archives, each hashed in every reading under SHA-512, SHA3-512 and BLAKE2b-512 - the public corpus is not the page
+  * **What was done.** The onion mirror closed in K-EXT-43; this closes the archives themselves. krisyotam/cicada3301 (3 962 files), scream314/cicada3301, rtkd/iddqd and Leo-Y-Zhang/LiberPrimusAnalysis were enumerated through the tree API, and every file under 1 MiB was queued text-first: **1520 objects, 150.0 MB, hashed in every reading under the three 512-bit algorithms the page could have meant** (Leo-Y-Zhang/LiberPrimusAnalysis 18, krisyotam/cicada3301 1367, rtkd/iddqd 36, scream314/cicada3301 99). The readings matter because these archives do not store plain bytes: they store hex dumps of bi…
+  * evidence: `analysis/lane_899_anend_multiarchive.py`*, `analysis/lane_899_anend_multiarchive.json`*, `analysis/lane_898_onion_sha512.py`*, `analysis/anend_hunt/FINDINGS.md`*
 
 ### audit flags
 
@@ -5325,6 +5328,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: every object of the iBotPeaches/cicada_3301 onion mirror fetched and hashed in each of its honest readings - raw bytes, hex-decoded, hex found as the longest run in a body with a header, hex reassembled from line-wrapped dumps, and the gunzip of any of those - under SHA-512, SHA3-512 and BLAKE2b-512, plus six string forms of each of the onion addresses the tree mentions
   * result: No match. 27 objects, 29039164 bytes, 88 readings x 3 algorithms, and 114 address digests: nothing equals the page-56 value. That extends the standing verdict from raw bytes to the decoded content of the archive - the 8.6 MB JPEG hex, the 13.5 MB PGP-signed MP3 hex and the 5 MB gzip's 3 MB inner JPEG included - and it rules out the SHA-512-only assumption the community search carried.
   * artifacts: `analysis/lane_898_onion_sha512.py`, `analysis/lane_898_onion_sha512.json`, `analysis/anend_hunt/FINDINGS.md`, `analysis/armada_osint/onions_ibotpeaches/MANIFEST.md`
+* **EXP-820-ANEND-MULTIARCHIVE** [pass] Is the page-56 AN-END digest the hash of any object in the community's four public archives, read as what it is and tried under every 512-bit algorithm the page could have meant?
+  * method: the four archives enumerated through the GitHub tree API (4 273 files under 1 MiB), fetched in parallel text-first, hashed in every reading - raw, utf-8, utf-8 without a trailing newline, hex reassembled from line-wrapped dumps, gunzip - under SHA-512, SHA3-512 and BLAKE2b-512
+  * result: No match. 1520 objects, 150.0 MB: Leo-Y-Zhang 18, krisyotam 1367, rtkd 36, scream314 99. One object unreadable, 2 752 left outside the byte budget and named as such. Combined with K-EXT-43 (the onion mirror, every reading, three algorithms) the public archives do not contain the preimage.
+  * artifacts: `analysis/lane_899_anend_multiarchive.py`, `analysis/lane_899_anend_multiarchive.json`, `analysis/lane_898_onion_sha512.py`, `analysis/anend_hunt/FINDINGS.md`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

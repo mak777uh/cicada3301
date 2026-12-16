@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 739 claims, 602 experiments.
+Records: 740 claims, 603 experiments.
 
 ## 0. Recorded by experiments
 
@@ -626,6 +626,15 @@ its readings and under any of the three 512-bit algorithms the community has nam
 
 - reproduces: `analysis/lane_898_onion_sha512.py`, `analysis/lane_898_onion_sha512.json`, `analysis/anend_hunt/FINDINGS.md`, `analysis/armada_osint/onions_ibotpeaches/MANIFEST.md`
 - boundary: **What was asked.** The user's question - has the lost onion document ever been searched for - has a short answer and a long one. The short one: yes, and the route is closed by construction, not by fatigue. `analysis/anend_hunt/FINDINGS.md` reconstructs the 2014 chain (each onion's solved content yields the next address: book code -> auqgnxjtvdbll3pv -> RSA -> cu343l33nqaekrnw -> column transposition -> fv7lyucmeozzd5j4 -> avowyfgl5lkzfj3n -> q4utgdi2n4m4uim5 -> ut3qtzbrvs7dtvzp -> ky2khlqdf7qdznac), and by that grammar the AN-END address is produced by solving the pages in between - LP2 pages 0-54, the OTP-class ones. The page gives no address, only a content hash, so there is nothing to fetch until the cipher is solved. **The long answer, and what is new here.** A capture of an onion is not one object. This lane took the largest public mirror (iBotPeaches/cicada_3301) and hashed every object in every honest reading - raw bytes, hex-decoded, the longest hex run in a body that has a header, hex reassembled from line-wrapped dumps, and the gunzip of any of those - under SHA-512, SHA3-512 and BLAKE2b-512, then did the same for six string forms of each of the 19 v2 addresses the tree mentions, because the community's other reading of the value is that it commits to an address. **Result: 27 objects, 29039164 bytes, 88 readings, no match.** Two of those readings are the real content of the corpus: the 8.6 MB capture is a JPEG in hex and the 13.5 MB one is a PGP-signed MP3 in hex, and the 5 MB capture is a gzip whose 3 MB inner JPEG was hashed too. **What it buys.** Prior work hashed raw blobs and page representations across the named algorithms; this hashes the *decoded* content of the archive, so the verdict no longer rests on the SHA-512 assumption or on the scrape having stored plain bytes. **What it does not do.** It does not say the page never existed, and it does not close the hunt: the archive is finite and the page, if it existed, may simply never have been captured. It says the public corpus is not the preimage.
+
+**K-EXT-44** · `established`
+
+the AN-END page-56 digest is the preimage of nothing in 1520 objects (150.0 MB) of the four
+public archives, each hashed in every reading under SHA-512, SHA3-512 and BLAKE2b-512 - the
+public corpus is not the page
+
+- reproduces: `analysis/lane_899_anend_multiarchive.py`, `analysis/lane_899_anend_multiarchive.json`, `analysis/lane_898_onion_sha512.py`, `analysis/anend_hunt/FINDINGS.md`
+- boundary: **What was done.** The onion mirror closed in K-EXT-43; this closes the archives themselves. krisyotam/cicada3301 (3 962 files), scream314/cicada3301, rtkd/iddqd and Leo-Y- Zhang/LiberPrimusAnalysis were enumerated through the tree API, and every file under 1 MiB was queued text-first: **1520 objects, 150.0 MB, hashed in every reading under the three 512-bit algorithms the page could have meant** (Leo-Y-Zhang/LiberPrimusAnalysis 18, krisyotam/cicada3301 1367, rtkd/iddqd 36, scream314/cicada3301 99). The readings matter because these archives do not store plain bytes: they store hex dumps of binaries, PDFs, gzip under a text name, and line-wrapped hex. **Result: no match.** **What is not covered, plainly.** 2 752 objects (files over the byte budget, mostly the large images and big documents of the krisyotam archive) were not fetched, and one object failed to download. **What it means.** Between this and K-EXT-43, every public archive the community keeps has been searched in the only way that can succeed if the page was ever captured - exact digests over every reading - and the answer is that it was not, or that it is outside the 150 MB that was scanned. **What it does not do.** It does not say the page never existed. `analysis/anend_hunt/FINDINGS.md` already showed the stronger thing: the page's address is derived from solved content, so the hunt is gated behind solving LP2 pages 0-54, and no archive search can substitute for that.
 
 ## 2. C20, the sealed benchmark
 

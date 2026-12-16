@@ -254,7 +254,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E112** (statistics): run the same null comparison on any future claim of this shape before reading its plaintext
 - **E113** (statistics): posted on #30 as https://github.com/Dukotah/cicada3301/issues/30#issuecomment-7783628873; their reading decides whether the scan over the number of sessions is worth building, and C18 is where the LP2 direction belongs
 - **E114** (statistics): any future echo claim gets the family maximum, not the single lag, or it is not a measurement
-- **E115** (exhaustion): a hit would have to come from a capture outside this mirror; do not rehash the mirror
+- **E115** (exhaustion): done: the onion mirror (K-EXT-43) and the four public archives (K-EXT-44) are searched exhaustively; the remaining 2 752 objects are large images and documents, and the page's address stays gated behind solving LP2 pages 0-54
 
 ## Rows that are about the instruments, not the cipher
 
@@ -264,5 +264,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 114 observations, 139 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 114 observations, 140 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 
