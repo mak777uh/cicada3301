@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **745** — bounded 157, established 455, open 52, superseded 75, unverified 6
+claims: **746** — bounded 157, established 456, open 52, superseded 75, unverified 6
 
-experiments: **607**
+experiments: **608**
 
 ## Frontier
 
@@ -1753,6 +1753,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 
 ### 3. Statistical structure of LP2 as measured
 
+* **K-EXT-46** [established]: The two v2 addresses read off page 56 are the two halves of one base32 string, and every extraction of the same length gives an equally well-formed address, so the reading has zero bits of evidence and cannot be confirmed or refuted by arithmetic: what the page asks for is a page body whose hash matches, not an address that looks valid
+  * **The arithmetic.** The hash's five printed lines are 26, 25, 25, 27 and 25 hex characters; taking the first eight of each gives forty hex characters, and base32 of twenty bytes is thirty-two characters drawn from a-z and 2-7 - which is exactly the v2 alphabet. The result is gy3hoy2zizvuzvdbrxxemt626fcwretk, whose halves are `gy3hoy2zizvuzvdb.onion` and `rxxemt626fcwretk.onion`, so the second address is not a second finding. **The power of the test.** All 13 take-k rules over the printed lines (k = 4 to 16) and 64 of 65 uniform splits yield a syntactically valid identifier, and so do 1000 of …
+  * evidence: `analysis/lane_906_page56_addresses.py`*, `analysis/lane_906_page56_addresses.json`*
 * **K-INST-410** [established]: the slot residual's sign is a property of the transcription convention, not of the book: 3367 slots and 324 one-rune words under the any-separator rule against 2973 and 100 when a bare line break continues the word, which is +152/+105 against Wells on one side and -242/-94 on the other
   * **What was claimed and what is left of it.** K-INST-409 read the residual as a mechanism that adds one one-rune piece per event. The measurement is right; the inference is not, because the residual is not a property of the book but of one rule for reading line breaks. **The four readings.** Any non-rune character splits (what `corpus_canonical` does): 3367 slots, 324 one-rune, 9.62 per cent, mean 3.901. A bare line break with no word mark continues the word (the wiki's stated rule): 2973 slots, 100 one-rune, 3.36 per cent, mean 4.418. Without each page's final slot: 2917 and 92. Against Wells…
   * evidence: `analysis/lane_901_slot_conventions.py`*, `analysis/lane_901_slot_conventions.json`*, `analysis/corpus_canonical.py`*
@@ -5365,6 +5368,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: reference registers transliterated through the gematria digraph table and recounted in runes, their word-length distributions compared with LP2's under relikd's boundary rule, then a single-parameter merge (join each word to the next with probability p) and split (cut a word into a one-rune piece and the rest with probability q) sweep fitted to LP2's profile by chi-square distance
   * result: The distributions differ in shape, not by a shift: LP2 puts 14.68 per cent of its words at two runes against 23.34 (Wells), 26.54 (Douay-Rheims) and 26.89 (Emerson), and 5.79 per cent at eight runes against 2.90 to 3.78. Merging Douay-Rheims at 0.25 reproduces LP2's profile at a distance of 0.0336, closer than two real registers of the same language sit to each other (Wells against Douay-Rheims 0.1403, Wells against Emerson 0.0470).
   * artifacts: `analysis/lane_903_reference_rune_lengths.py`, `analysis/lane_903_reference_rune_lengths.json`, `analysis/lane_904_word_length_histogram.py`, `analysis/lane_904_word_length_histogram.json`, `analysis/lane_905_merge_or_split.py`, `analysis/lane_905_merge_or_split.json`
+* **EXP-825-PAGE56-ADDRESSES** [pass] Does the page-56 hash carry two Tor v2 addresses, and does the published extraction rule test anything?
+  * method: every take-k rule over the hash's five printed line breaks and over five uniform splits, base32 encoded and tested for syntactic validity as a v2 identifier, against a control of 1 000 random forty-hex strings; and a probe of the only published corpora of onion page bodies
+  * result: No test exists and there is nothing to test. All 13 take-k rules over the printed lines and 64 of 65 uniform splits produce a syntactically valid v2 identifier, as do 1000 of 1000 random forty-hex strings, because base32 of twenty bytes is thirty-two characters of the v2 alphabet and a v2 identifier has no check digits. The two published addresses are the first and second halves of one string: gy3hoy2zizvuzvdbrxxemt626fcwretk. The corpora that could hold a page body are gone: {'rtkd/idclip': 404, 'cicada-solvers/idclip': 404, 'stikhun/idclip': 404, 'https://opendata.rapid7.com/sonar.tor/': 40…
+  * artifacts: `analysis/lane_906_page56_addresses.py`, `analysis/lane_906_page56_addresses.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 745 claims, 607 experiments.
+Records: 746 claims, 608 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3488,6 +3488,16 @@ on 226 and on 459 runes.
 - boundary: This is the bound any long-key negative has to be read against, and it is why lane 486's thirteen and sixteen-rune rows cannot be called negatives: the instrument that produced them was underpowered at the setting used. It also fixes what a decided run looks like - a thousand restarts for thirteen - and what is out of reach without a different instrument altogether.
 
 ## 3. Statistical structure of LP2 as measured
+
+**K-EXT-46** · `established`
+
+The two v2 addresses read off page 56 are the two halves of one base32 string, and every
+extraction of the same length gives an equally well-formed address, so the reading has zero bits
+of evidence and cannot be confirmed or refuted by arithmetic: what the page asks for is a page
+body whose hash matches, not an address that looks valid
+
+- reproduces: `analysis/lane_906_page56_addresses.py`, `analysis/lane_906_page56_addresses.json`
+- boundary: **The arithmetic.** The hash's five printed lines are 26, 25, 25, 27 and 25 hex characters; taking the first eight of each gives forty hex characters, and base32 of twenty bytes is thirty-two characters drawn from a-z and 2-7 - which is exactly the v2 alphabet. The result is gy3hoy2zizvuzvdbrxxemt626fcwretk, whose halves are `gy3hoy2zizvuzvdb.onion` and `rxxemt626fcwretk.onion`, so the second address is not a second finding. **The power of the test.** All 13 take-k rules over the printed lines (k = 4 to 16) and 64 of 65 uniform splits yield a syntactically valid identifier, and so do 1000 of 1000 random forty-hex strings. A v2 identifier is eighty bits of a SHA-1 of the service's public key with no check digits, unlike v3, so no arithmetic distinguishes a real address from a random one: the circulating coincidence probability of about 1e-22 measures the alphabet, not the book. **What this changes.** The route is closed as an *address* question and stays open only as a *body* question - a page whose SHA-512, SHA3-512, BLAKE2b-512 or address digest equals the page-56 value - which is what K-EXT-43 and K-EXT-44 already scanned without a match. **The corpora.** The only published crawl of onion page bodies from the era is `idclip`, which greps the Project Sonar Tor HTTP scans of 2014-06-10, 2014-12-23 and 2016: its matched-page files are git-lfs pointers and the objects return 404 on rtkd/idclip, cicada-solvers/idclip and stikhun/idclip, while Rapid7's own sonar.tor endpoint is retired. Nothing found, and nothing left to fetch from that direction.
 
 **K-INST-410** · `established`
 

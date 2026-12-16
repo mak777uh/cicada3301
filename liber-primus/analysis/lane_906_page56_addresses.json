@@ -1,0 +1,43 @@
+{
+ "digest": "36367763ab73783c7af284446c59466b4cd653239a311cb7116d4618dee09a8425893dc7500b464fdaf1672d7bef5e891c6e2274568926a49fb4f45132c2a8b4",
+ "printed_lines": [
+  "36367763ab73783c7af284446c",
+  "59466b4cd653239a311cb7116",
+  "d4618dee09a8425893dc7500b",
+  "464fdaf1672d7bef5e891c6e227",
+  "4568926a49fb4f45132c2a8b4"
+ ],
+ "printed_rule_count": 13,
+ "printed_valid_v2": 13,
+ "uniform_rule_count": 65,
+ "uniform_valid_v2": 64,
+ "headline_rule": {
+  "take": 8,
+  "hex": "3636776359466b4cd4618dee464fdaf14568926a",
+  "base32": "gy3hoy2zizvuzvdbrxxemt626fcwretk",
+  "prefix16": "gy3hoy2zizvuzvdb",
+  "valid_v2": true
+ },
+ "two_published_ids": [
+  "gy3hoy2zizvuzvdb",
+  "rxxemt626fcwretk"
+ ],
+ "both_halves_of_one_string": true,
+ "control_random_40hex_valid": 1000,
+ "control_n": 1000,
+ "v2_identifier_bits": 80,
+ "v2_check_digits": 0,
+ "digest_rehash": {
+  "sha512": "97fa04efee9358e5d11b4186c1914057b1353562f67b7c6553fa78f22a36fc214cd253549bd8a775139cf9d600574cc829660b574c7991ab46aaafb07a8b9791",
+  "sha3_512": "94189506c859fb7e6d9a6964e4cdfd40eaa2be0e1d0d4ffc44d81767060d5acce910d5e10d5132c4fddd21e6bf459139365ecd912946f336fc9d4346b4e0d9e6",
+  "blake2b": "cbdb0b1e87060ab33497a6bba21f868ccd8ed64ebd7ed013ec9192851a526b4614545429531ec8b44287fd52be6b55be250ddcdc01061d87364a95e2c23ba385"
+ },
+ "veil_bits": 0,
+ "note": "The first sixteen characters of the base32 of any twenty bytes are a syntactically perfect v2 address, and a v2 identifier carries no check digits, so the extraction cannot be validated - and the two published addresses are the two halves of one string, not two findings.",
+ "probes": {
+  "rtkd/idclip": 404,
+  "cicada-solvers/idclip": 404,
+  "stikhun/idclip": 404,
+  "https://opendata.rapid7.com/sonar.tor/": 404
+ }
+}

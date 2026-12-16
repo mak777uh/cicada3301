@@ -129,6 +129,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E116 | LP2's slot count, one-rune count and mean word length under four word-break conventions, against Wells, KJV and Emerson | any-separator 3367 slots / 324 one-rune (9.62 %) / mean 3.901; continuation rule 2973 / 100 (3.36 %) / mean 4.418; residual against Wells +152/+105 against -242/-94 | the three prose registers the ledger already uses, at the same rune count | statistics | the slot residual as evidence of a mechanism that adds a one-rune piece per event; any slot statistic stated without naming its word-break rule |
 | E117 | byte-for-byte distance between the pp49-51 256-byte grid and the three 256-byte objects of the 2014 onion pages, forwards and reversed, with parity as 2048-bit integers | rsahex_avowy_3301.bin 253 of 256; rsahex_cu343_761.bin 255 of 256; rsahex_fv7ly_1033.bin 255 of 256; grid against its alternate reading 3 of 256 | not applicable - an exact comparison of 256-byte objects, where unrelated strings differ at 255 in expectation | exhaustion | a relation between the pages 49-51 grid and the 2014 2048-bit objects; K-EX-27's near-match sentence, which its own artifact never supported |
 | E118 | word-length distribution of LP2 under relikd's boundary rule against three prose registers transliterated through the gematria digraph table, then a one-parameter merge/split fit | LP2 at two runes 14.68 per cent against 26.54 to 26.89 in registers; at eight runes 5.79 against 2.90 to 3.78; merge of Douay-Rheims at 25 per cent fits at 0.0336 against 0.1403 between two real registers | the registers themselves, pairwise - which is what the field's own spread of segmentation and style looks like | statistics | LP2's word-length profile as evidence of an unusual vocabulary; any use of LP2's word structure as a fact about the plaintext until the segmentation is repaired against the page images |
+| E119 | syntactic validity of the base32 identifiers extracted from the page-56 hash, against a control of random forty-hex strings, and reachability of the published corpora of onion page bodies | 13 of 13 printed-line rules and 64 of 65 uniform splits valid; 1000 of 1000 random forty-hex strings valid; two published addresses are halves of gy3hoy2zizvuzvdbrxxemt626fcwretk; lfs objects 404 and sonar.tor 404 | uniformly random twenty-byte strings, base32 encoded - every one of them is a well-formed v2 identifier | statistics | the page-56 hash as carrying one or two v2 addresses; any future claim that a decoded address is evidence about the lost page; the idclip corpora and Rapid7 sonar.tor as sources of onion page bodies |
 
 ## The surviving families, and which rows bear on each
 
@@ -261,6 +262,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E116** (statistics): settled by the independent transcription: mean word length 4.4-4.7 runes is the one word-structure number that stays long against every register; the one-rune share matches the KJV's 2.51 per cent under the correct rule
 - **E117** (exhaustion): any near-match claim gets the byte table and the expectation beside it before it is written down
 - **E118** (statistics): repair the segmentation against the page images rather than fitting it to a register
+- **E119** (statistics): stop decoding addresses; if the route is revisited, bring a body corpus, not an address
 
 ## Rows that are about the instruments, not the cipher
 
@@ -270,5 +272,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 117 observations, 144 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 118 observations, 145 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 
