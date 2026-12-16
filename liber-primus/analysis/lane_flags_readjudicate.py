@@ -20,6 +20,7 @@ Usage: py -3 lane_flags_readjudicate.py [--top 20]
 """
 from __future__ import annotations
 
+import io
 import json
 import os
 import random
@@ -135,8 +136,10 @@ def main():
     print("bar at 2**32 = %.2f; HIT requires z to GROW with length\n" % BAR_2_32)
 
     rows = {}
+    nulls = {}
     for n in (240, 600, 1200):
         mu, sd, seq = null_at(n, L2)
+        nulls[str(n)] = {"mean": mu, "sd": sd, "keys": 64}
         sc = score_seeds(seq, seeds, L2)
         z = (sc - mu) / sd
         print("  n = %4d: null %+.4f +- %.4f over %d keys; best candidate z %+.2f (seed %d)"
@@ -160,6 +163,19 @@ def main():
           % (hits if hits else "none"))
     if not hits:
         print("  => all %d flags are null samples under the corrected instrument too." % len(rows))
+    out = {
+        "bar_at_2_32": BAR_2_32,
+        "candidates": len(seeds),
+        "null": nulls,
+        "rows": {str(s): rows[s] for s in rows},
+        "growth_240_to_1200": {str(s): rows[s].get(1200, 0.0) - rows[s].get(240, 0.0) for s in rows},
+        "hits": hits,
+        "verdict": ("no candidate clears the bar and grows with length: all %d flags are null samples" % len(rows))
+                   if not hits else "candidates: %s" % hits,
+    }
+    with io.open(os.path.join(HERE, "lane_flags_readjudicate.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+    print("  written: analysis/lane_flags_readjudicate.json")
     return 0
 
 

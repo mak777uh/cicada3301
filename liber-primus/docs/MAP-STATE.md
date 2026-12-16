@@ -4,25 +4,28 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **716** — bounded 155, established 432, open 52, superseded 71, unverified 6
+claims: **718** — bounded 155, established 434, open 52, superseded 71, unverified 6
 
-experiments: **581**
+experiments: **582**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 11 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 14 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
+* K-INST-294 — analysis/preflight.sh (changed)
 * K-INST-312 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-313 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/probe-log.jsonl (changed)
+* K-INST-321 — analysis/preflight.sh (changed)
+* K-INST-323 — analysis/preflight.sh (changed)
+* K-INST-342 — analysis/preflight.sh (changed)
 * K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-396 — analysis/audit-register.jsonl (changed)
 * K-EXT-25 — analysis/audit-register.jsonl (changed)
@@ -1154,6 +1157,9 @@ Drifted:
 * **K-STAT-87** [bounded]: Word gematria used as key material reads nothing: own-word sums, their digits and a sacred-word period all land inside their nulls under both prime tables, with plant margins of 0.38-1.53 nats
   * The class `K-STAT-76` leaves open, because a word-sum stream has a nearly flat marginal and the monogram exclusion is built on language marginals. Four objects were built from the corpus as stored and run through two combines. **Additive** (lane_859's repaired drift decoder, first 600 runes): own-word sums mod 29 -4.859 (PR) and -4.796 (PR30), their digit stream -4.818/-4.890, the 22-word sacred period -4.694/-4.837, against a null ceiling of **-4.621** (120 random keys, mean -4.769, sd 0.060). **XOR, drift-free**: -4.331/-4.517 (own words), -4.288/-4.308 (digits), -4.477/-4.460 (sacred perio…
   * evidence: `analysis/lane_882_word_sum_keys.py`*, `analysis/lane_882_word_sum_keys.json`*
+* **K-STAT-88** [established]: The 114 forgotten GPU flags are null samples: re-scored under the corrected instrument their z decays with length (best +5.62 at n = 240 to +0.44 at n = 1200) and none is near the 7.75 bar - the old +7.50 standardised a fixed-length maximum against a different instrument's null
+  * The sweep stopped at 117 964 800 of 2**32 seeds with 114 flags above z 6.0 and a best seed 6 433 361 at -4.0754, z +7.50, against the null of the day (-4.6564 +- 0.0774) and the scorer of the day, which could not represent both refusal variants. Since then the scorer changed, the null moved to -4.1488 +- 0.0820, and an exponential-tail measurement fixed the bar at **7.75** for 2**32. Re-scored now at three lengths with the null measured in the same process: at n = 240 the best of the 115 seeds sits at **z +5.62**, at n = 600 at **+0.33**, at n = 1200 at **+0.44** - a decay of 5.2 sigmas, whic…
+  * evidence: `analysis/lane_flags_readjudicate.py`*, `analysis/lane_flags_readjudicate.json`*, `analysis/gpu_block_py27.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -2531,6 +2537,9 @@ Drifted:
 * **K-INST-405** [established]: Two instrument facts block cells that were priced as if they were open measurements: the solved plaintext is stored unspaced and in a lossy transliteration, so no per-word construction on the solved side can be built; and lane_881's XOR drift DP scores -inf for piecewise-constant keys, on the corpus and on its own null
   * **The transcription.** `SOLVED-PAGES.json` holds the five solved pages as one unspaced string per page, in a lossy transliteration: C stands for K, U for V, and the I before NG is dropped, so the opening page reads `AWARNNGBELIEUE...`. A construction that needs *solved* word boundaries - the natural reading of 'do not edit the words or their numbers' - therefore has no input in this repository. Segmenting the string against the project's 370k-word list produces junk tokens (`FINDY OUR TRUTH`, `COAN`), which would make the key an artefact of the segmentation instead of a property of the book, …
   * evidence: `analysis/lane_882_word_sum_keys.py`*, `analysis/lane_882_word_sum_keys.json`*
+* **K-INST-406** [established]: A list of exceedances at one length is not evidence: the 114-flag residue is the concrete case where a fixed-length maximum survived a change of instrument, and the only test that settled it was re-scoring at three lengths and asking whether z grows
+  * The number of candidates was itself misleading: 114 seeds above z 6.0 sounds like a population, but they were counted against a null whose scale no longer applies, so their count carried no information about the corpus. What carried information was the shape of each seed's score as the block lengthens. The measurement: best seed 906419 goes z +5.62 -> +0.33 -> +0.44 for n = 240/600/1200, and the largest growth in the list is +1.47. The rule this makes mechanical, for any future sweep: a flag list is a to-do item, not a result, and it must be re-scored under the current instrument at more than…
+  * evidence: `analysis/lane_flags_readjudicate.py`*, `analysis/lane_flags_readjudicate.json`*, `analysis/gpu_block_py27.json`*
 * **K-STAT-68** [established]: The flagship drift decoder could not read the book's alphabet: its gate forbade 4.58 % of real plaintext and it returned -inf on its own true keystream
   * The external audit of 2026-12-17 (F1) read the code and was right. `lane_836.score_drift_batch` decodes with `ok = p_of < 26` in Gematria space, which forbids Y (26), IA (27) and EA (28), and scores the survivors through `l834.trigram_model(letters(...))` where `letters()` returns `ord(c) - 97` - the Latin order - so Gematria index 18 (E) is scored as the Latin letter `s` and 24 (A) as `y`. Measured here on 1769 runes of genuine plaintext (the five solved pages): 4.58 % of runes are forbidden values (Y 55, IA 8, EA 18), the flagship's own rule returns -inf at rune 38, and a 400-rune plant enc…
   * evidence: `analysis/lane_858_alphabet_power.py`*, `analysis/lane_858_alphabet_power.json`*, `analysis/lane_859_repaired_read.py`*, `analysis/lane_859_repaired_read.json`*
@@ -5163,6 +5172,10 @@ Drifted:
   * method: four constructions built from the corpus as stored (own-word sums, their decimal digits, the 22-word sacred list, each under both prime tables PR and PR30), scored through lane_859's repaired additive drift decoder over the first 600 runes and through a drift-free XOR combine, with a plant per construction (the same key applied to solved plaintext through the corpus's own repair codebook at s=0.807) and a 120-draw null of random keys
   * result: Nothing flags. Additive best C_sacred_list_PR at -4.694 against a null ceiling of -4.621; XOR best B_ownwords_digits_PR at -4.288 against -4.331. Plant margins run 0.379 to 1.531 nats, so the additive arm is powered and the XOR arm is powered for the two own-word streams but not for the sacred list (0.057). The filtered-XOR model itself is unmeasured for this key shape: lane_881's drift DP returns -inf on the corpus and on its own random-key null when the key is piecewise constant.
   * artifacts: `analysis/lane_882_word_sum_keys.py`, `analysis/lane_882_word_sum_keys.json`
+* **EXP-798-FLAG-READJUDICATION** [pass] Are the 114 flags the stopped CPython-2.7 MT sweep left behind real candidates, or null samples that outlived the instrument that produced them?
+  * method: the 115 seeds (114 flags plus the run's best) re-scored under the corrected scorer at n = 240, 600 and 1200, with the null re-measured at every length in the same process (64 random keys each) and the adjudication rule that a candidate must grow with length; the 7.75 bar at 2**32 is carried as the fixed reference
+  * result: Nulls -4.0206/0.0726, -4.4048/0.0532, -4.6146/0.0369 at n = 240/600/1200. Best candidate seed 906419: z +5.62 at 240, +0.33 at 600, +0.44 at 1200 - it decays by -5.29 sigmas. Largest growth over the whole list is +1.47 (seed 103011276), nowhere near the +1.0 that would accompany the bar. No candidate clears 7.75: the list is null samples under the corrected instrument as well.
+  * artifacts: `analysis/lane_flags_readjudicate.py`, `analysis/lane_flags_readjudicate.json`, `analysis/gpu_block_py27.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

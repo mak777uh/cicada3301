@@ -19,11 +19,11 @@ Generated from `analysis/plan-by-impact.jsonl` by `analysis/build_plan.py`. Do n
 | 11 | `P18-AUTOKEY-BEAM` | 3.0 | 1.00 | maybe | estimate |
 | 12 | `P23-PAYLOAD-BYTES` | 3.0 | 1.00 | maybe | estimate |
 | 13 | `P24-SEGMENT-PREREG` | 2.0 | 1.00 | no | estimate |
-| 14 | `P27-FLAG-LIST-NULL` | 2.0 | 1.00 | no | estimate |
-| 15 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
-| 16 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 | maybe | estimate |
-| 17 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
-| 18 | `P28-PI-COMPOSITION-MCMC` | 6.0 | 0.50 | maybe | estimate |
+| 14 | `P22-JAVA-LCG-SELFREF` | 3.0 | 0.67 | maybe | estimate |
+| 15 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 | maybe | estimate |
+| 16 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 | maybe | estimate |
+| 17 | `P28-PI-COMPOSITION-MCMC` | 6.0 | 0.50 | maybe | estimate |
+| 18 | `P31-FLAG-LISTS` | 4.0 | 0.50 | maybe | estimate |
 | 19 | `P6-C17` | 3.0 | 0.33 | no | estimate |
 | 20 | `P7-ROUNDS` | 2.0 | 0.25 | no | estimate |
 | 21 | `P10-GPU` | 12.0 | 0.17 | maybe | estimate |
@@ -55,6 +55,7 @@ Cost-efficiency and strategy disagree, and the disagreement is the useful part: 
 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 | 0.67 |
 | `P19-ALPHABET-RE-READ` | 5.0 | 0.60 |
 | `P28-PI-COMPOSITION-MCMC` | 6.0 | 0.50 |
+| `P31-FLAG-LISTS` | 4.0 | 0.50 |
 | `P10-GPU` | 12.0 | 0.17 |
 
 **The tie-break that used to be interpretability has been spent, by measurement.** A clock-space or pad sweep returns a negative that only means something if the decoder can see the construction it swept. That was open when this section first said so - the drift decoders recovered 2 and 4 per cent of a plant (EXP-614) - and it closed on 2026-12-15: a DP carrying (key drift, last emitted symbol) reads 99.9 per cent of a plant once the key is known, against 7.5 per cent for the same decode without that state (EXP-728, K-INST-366). So no item has to precede the sweeps any more, and the obstacle the sweeps address - the key - is exactly what is left. The order above is therefore cost per point of weight, with no interpretability override.
@@ -82,13 +83,13 @@ So it is a field now, and `analysis/build_plan.py` refuses a row without one. Th
 | `P30-SPACED-SOLVED-TRANSCRIPTION` | 1.5 h | transcribe page 1 (199 characters) with spaces and check the concatenation equals the stored string. 15 minutes. |
 | `P24-SEGMENT-PREREG` | 2.0 h | fit K = 2 with the boundary free and report the profile likelihood over positions 500..12 456, against the same profile on 200 null streams. If the corpus curve is inside the null's envelope everywhere, the anomaly is not a boundary and the three causes shrink to transcription. 40 minutes. |
 | `P26-SOURCE-PDF-OSINT` | 2.0 h | search the archived cicada3301.org and the community mirrors for `liber_primus.pdf` (and any `.ps`), record size and SHA-256, and grep the raw bytes for `/Producer`, `/Creator`, `/BaseFont`, `/CreationDate`. 40 minutes. If the producer string is a LaTeX or dvips one, the encoder was likely a script and the sweep families narrow accordingly. |
-| `P27-FLAG-LIST-NULL` | 2.0 h | score the top 10 flags and 10 000 random seeds of the same generator, compare the observed maximum against the maximum of the 10 000, and report the ratio. If the flag is not above the sample's own max, the list dies in 20 minutes. |
 | `P7-ROUNDS` | 2.0 h | Generate the skeleton from the round artifacts and read one. If the skeleton already says what the round closed, the remaining work is editing, not authoring, and the hours fall. 15 min. |
 | `P18-AUTOKEY-BEAM` | 3.0 h | Decode the audit's plant with beam 10^3 and 10^4 and report recovery; if 10^4 does not recover it, the lane is not worth its hours. 20 min. |
 | `P22-JAVA-LCG-SELFREF` | 3.0 h | run the LCG family alone (three constants, no string hash) through lane_859's decoder with its own plant. 30 min. |
 | `P23-PAYLOAD-BYTES` | 3.0 h | transcribe the first 32 bytes, publish them with the image crop, and check the reading against the site's own published table if one exists. 40 min. |
 | `P25-CHEAP-GENERATOR-RESIDUE` | 3.0 h | sweep bash $RANDOM's 32 768 seeds through the alphabet-correct sieve and report the best of them against a same-size null. If the best is inside the null the space is closed for the price of a compile. 25 minutes. |
 | `P6-C17` | 3.0 h | Re-run their stated check against our oracle on one published seed. If our oracle and their claim disagree, the collaboration item is a dispute to settle, not a verification to rubber-stamp. 15 min. |
+| `P31-FLAG-LISTS` | 4.0 h | re-score the 89 entries of gl_vdelete_hi.json at n = 240 and 1200 and report whether any z grows; if none does, the parent list of 3 228 is a null of the maximum and the item shrinks to paperwork. |
 | `P19-ALPHABET-RE-READ` | 5.0 h | re-read the quagmire family (98 alphabets x 104 keys) with the repaired decoder and its own plant; if the plant certifies and nothing reads, the family is closed honestly. 25 min. |
 | `P28-PI-COMPOSITION-MCMC` | 6.0 h | run the audit's own positive control here: sweep the 812 affine pi over one numeric stream at offset 0 and check that the true pi is recovered. If this tree cannot reproduce that, the instrument is not ready and the 6 hours start with the objective. 30 minutes. |
 | `P5-PUBLISH` | 6.0 h | Assemble the capsule from the generated docs only and see whether it stands without new writing. If it needs a week of prose it is not a six-hour item, and it goes behind the reads. 15 min. |
@@ -296,22 +297,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_868_doublet_boundary_scan.py`, `analysis/lane_874_gap_robust.py`, `analysis/lane_869_mechanism_edges.py`, `analysis/lane_867_segment_boundaries.json`
 
-## 14. Adjudicate the 114 forgotten GPU flags against a null of the maximum, and re-standardise the sweep's z
-
-**What it buys.** A candidate list with no null of the max cannot exclude anything: it is neither a positive nor a negative, and this one has sat unrecorded since it was written. The right test is cheap because the candidates are 114 keys and not a space: score them, then build the distribution of the *maximum* over a matched number of draws - either empirically from a 200 000-seed sample with an upper-tail fit extrapolated to 118 million, or exactly by re-running the same number of null seeds - and ask where 7.5 sits. Whatever the answer, the z scale of every GPU sweep in this tree gets corrected once, which is worth more than the list.
-
-**Cost.** 2.0 h — 114 keys scored is minutes; the tail fit needs a 200 000-seed sample from the same generator, which is the hour
-
-**The probe that decides it** (pending). score the top 10 flags and 10 000 random seeds of the same generator, compare the observed maximum against the maximum of the 10 000, and report the ratio. If the flag is not above the sample's own max, the list dies in 20 minutes.
-
-**How it gets cheaper.**
-- reuse the generator and scorer that wrote gpu_block_py27.json rather than reimplementing py27 MT
-- standardise against the empirical max-null of the same seed count, not against single-draw spread
-- record the corrected z of the best seed, so the family's status stops depending on the old scale
-
-**Evidence it rests on.** `analysis/gpu_block_py27.json`, `analysis/lane_879_orphan_recovery.json`
-
-## 15. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
+## 14. The two families lane_861 refused: Java's 48-bit LCG with String.hashCode, and the self-referential seed pack
 
 **What it buys.** The third audit names both and neither is a small addition to an existing lane: the LCG needs the exact three-way combination Java uses and the string hash needs a seed pack assembled from the book's own text, gematria sums, the onion address, the PGP fingerprint and the koan phrases. Recording them as priced work rather than as a half-built sweep is the discipline two audits were spent learning.
 
@@ -325,7 +311,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_861_new_families.py`, `analysis/audit-register.jsonl`
 
-## 16. Clear the generators whose whole seed space is 2^15 or a few million: bash $RANDOM, TeX's LCG, Perl 5.14, and the small string-seeded residues
+## 15. Clear the generators whose whole seed space is 2^15 or a few million: bash $RANDOM, TeX's LCG, Perl 5.14, and the small string-seeded residues
 
 **What it buys.** The audit reports byte-exact engines for bash $RANDOM, Perl 5.14 and the TeX LCG with **zero coverage** in its own tree, and this tree's generator family (`K-STAT-73`, 72 variants across 18 families) did not include them either. bash $RANDOM is 32 768 seeds - a minute of work at the sieve - and the audit's own note says so. That is the cheapest remaining closed-form space in the file: whole, small, and named.
 
@@ -340,7 +326,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_861_new_families.py`, `analysis/lane_876_anend_convention.json`, `analysis/audit-register.jsonl`
 
-## 17. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
+## 16. Re-read the five whole-book families whose negatives came from a decoder that could not see the alphabet
 
 **What it buys.** K-STAT-68 shows the clock, quagmire, alphabet-integer and hash screens (and the keytext screen, already re-read and still empty) measured a decoder that returns -inf on its own true key. Their negatives are therefore not negatives. The repair exists and is certified (lane_859: plant rank 1 of 61), so what is owed is compute: the same families through lane_859.score_batch with plants rebuilt from solved-page runes rather than from letters().
 
@@ -355,7 +341,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Evidence it rests on.** `analysis/lane_858_alphabet_power.json`, `analysis/lane_859_repaired_read.json`, `analysis/audit-register.jsonl`
 
-## 18. Test the full alphabet-permutation composition c = pi(p + k) with a difference-chain objective inside an MCMC over pi
+## 17. Test the full alphabet-permutation composition c = pi(p + k) with a difference-chain objective inside an MCMC over pi
 
 **What it buys.** Every additive negative in this tree - and in the other project - is conditional on the encoder not permuting the output alphabet, and nothing in either ledger has ever tested that conditional (`K-INST-403`). The affine subfamily is already dead externally, so what remains is a 29! space where the objective cannot be 'score the decode' (a wrong pi gives a wrong plaintext, so the score is uninformative until pi is nearly right): it has to be a difference-chain statistic that is informative at 12 of 29 correct symbols, inside a search over pi, with the plaintext re-voted between steps. That is an instrument, and it is the only route to a conditional that governs hundreds of negatives.
 
@@ -370,6 +356,21 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 - plant first: a known pi at 12, 16 and 20 correct symbols, and the affine truth, which the audit reports recovering (a=17, b=5)
 
 **Evidence it rests on.** `analysis/audit-register.jsonl`, `analysis/lane_880_lag5_echo.json`, `analysis/lane_859_repaired_read.py`
+
+## 18. Adjudicate the 17 flag lists the new register says are owed, largest first, against the null of the maximum at three lengths
+
+**What it buys.** `A8-13` and `K-INST-406` make the accounting mechanical but not the judgement: 17 lists are registered as owed, and one of them - the V-DELETE residue - holds 3 228 position-sets, with 89 of them above a stricter gate. None has been re-scored under the current instrument at more than one length, which is the exact test that turned the 114 GPU flags into null samples. The work is uniform and cheap per list: score the listed seeds at n = 240/600/1200 against a null measured in the same process, ask whether z grows, and record the answer in the register. Two of the lists are smoke-test residue and will close in a minute; the clock family shares one null and should be done in one pass; the V-DELETE lists are the ones that can actually change a verdict, because a surviving position-set would be a deletion schedule rather than a key.
+
+**Cost.** 4.0 h — one re-scoring pass over 17 lists with the instrument already built for P27; the V-DELETE pair needs its own null of the maximum, which is the only part that is not a copy of the same three-length screen
+
+**The probe that decides it** (pending). re-score the 89 entries of gl_vdelete_hi.json at n = 240 and 1200 and report whether any z grows; if none does, the parent list of 3 228 is a null of the maximum and the item shrinks to paperwork.
+
+**How it gets cheaper.**
+- reuse lane_flags_readjudicate.py wholesale: the only per-list change is the loader of seeds and the length triple
+- score the six clock lists in one pass, since they share a null and differ only in the generator
+- close the two smoke-test lists by inspection and record why, rather than spending a screen on them
+
+**Evidence it rests on.** `analysis/check_flag_lists.py`, `analysis/flag-lists.json`, `analysis/lane_flags_readjudicate.py`, `analysis/gl_vdelete.json`
 
 ## 19. Independently verify upstream's C17 sealed-seed result (issue #31)
 

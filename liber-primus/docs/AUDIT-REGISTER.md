@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**94 claims from 7 audits.** confirmed 56, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 77 closed, 17 open.
+**96 claims from 7 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 79 closed, 17 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -138,6 +138,8 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A8-09 | the solved plaintext can be used word by word, because its words are known | ****wrong about this repository**** | K-INST-405: the five solved pages are stored as one unspaced string per page in a lossy transliteration (C for K, U for V, I dropped before NG); lexicon segmentation of it yields junk tokens, so the boundaries the construction needs do not exist | a spaced transcription of 1 887 letters is priced as P30 and unblocks the solved-side half of the family |
 | A8-10 | a per-word key is screenable under the filtered XOR model with the existing instrument | ****not screenable yet**** | K-INST-405: lane_881's XOR drift DP returns -inf for piecewise-constant keys on the corpus *and* on 120 random-key nulls, so the filtered-XOR arm is an absence, not a negative; only the drift-free combine is measured (best -4.288 against -4.331) | repairing the drift DP for piecewise keys is a prerequisite for that cell |
 | A8-11 | the decimal digits of word sums are a keystream worth its own arm | **measured, negative with power** | K-STAT-87: -4.818 (PR) and -4.890 (PR30) additive against a ceiling of -4.621, plant margins +0.952 and +1.113 nats | no action; the digits as a *period* are covered by the same stream |
+| A8-12 | the 114 flags the stopped py27 run left at z > 6.0 are candidates that outlived their instrument and should be adjudicated | ****adjudicated: all null samples**** | K-STAT-88: re-scored under the corrected scorer at n = 240/600/1200 the best seed goes z +5.62 -> +0.33 -> +0.44, the largest growth in the list is +1.47, and nothing approaches the 7.75 bar | closed; the list is a to-do item that is now done, and K-INST-406 makes re-scoring a flag list before believing it mechanical |
+| A8-13 | a JSON artifact whose shape is a candidate list can outlive the instrument that produced it and be read by nobody; one such list sat in this tree for months | **confirmed, and now gated** | analysis/check_flag_lists.py fails preflight for a flag list missing from analysis/flag-lists.json, or one claiming adjudication against a claim the ledger does not hold. State at entry: 18 lists, 1 adjudicated (analysis/gpu_block_py27.json, K-STAT-88), 17 owed; the largest owed list is analysis/gl_vdelete.json with 3228 entries | owed lists are priced as P31; the register is the only place a list's status lives, so it cannot drift from the artifacts |
 
 ## What the register is for
 

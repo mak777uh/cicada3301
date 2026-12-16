@@ -1,0 +1,93 @@
+{
+ "analysis/gl_vdelete.json": {
+  "status": "owed",
+  "n_flags": 3228,
+  "why": "the V-DELETE sweep's residue over glibc seeds: 3 228 position-sets above the gate. Not adjudicated - no re-score at more than one length is recorded, and at this count the honest question is the null of the maximum rather than per-flag inspection. Priced as P31."
+ },
+ "analysis/gl_vdelete_hi.json": {
+  "status": "owed",
+  "n_flags": 89,
+  "why": "the high end of the same V-DELETE sweep: 89 positions above the stricter gate. Owed the same adjudication as the parent list, and it should be read together with it rather than separately."
+ },
+ "analysis/tex_vdelete_era.json": {
+  "status": "owed",
+  "n_flags": 87,
+  "why": "V-DELETE over the TeX ERA generator. Not re-scored at more than one length, so under K-INST-406 it is a to-do item, not a result."
+ },
+ "analysis/twooffset_tex_24.json": {
+  "status": "owed",
+  "n_flags": 84,
+  "why": "flags of the two-offset DP against the TeX generator, position sets at n = 24. The length is short enough that the null of the maximum, not the flag count, decides."
+ },
+ "analysis/round18/L7-redteam/out_a2.json": {
+  "status": "owed",
+  "n_flags": 44,
+  "why": "a red-team round's own candidate list. Never carried into the ledger; the round's summary records the round, not this list."
+ },
+ "analysis/round19/T2/out_a01.json": {
+  "status": "owed",
+  "n_flags": 35,
+  "why": "round 19 T2 candidate list. Owed a re-score at more than one length before anything is said about it."
+ },
+ "analysis/round19/T2/out_indel_score.json": {
+  "status": "owed",
+  "n_flags": 26,
+  "why": "round 19 T2 indel scoring candidates. As above: a list, no adjudication."
+ },
+ "analysis/tex_tail22.json": {
+  "status": "owed",
+  "n_flags": 24,
+  "why": "TeX generator flags at the tail block, n = 22. Short-block maximum; needs the null of the maximum rather than per-flag reading."
+ },
+ "analysis/clock_glibc_drift.json": {
+  "status": "owed",
+  "n_flags": 6,
+  "why": "clock-based seed candidates under glibc sematics. Six entries, so per-flag re-scoring at three lengths is cheap and is what K-INST-406 requires."
+ },
+ "analysis/clock_cpyth_drift.json": {
+  "status": "owed",
+  "n_flags": 6,
+  "why": "the CPython clock variant of the same family. Same adjudication owed, and it should share one null with the glibc list."
+ },
+ "analysis/clock_java_drift.json": {
+  "status": "owed",
+  "n_flags": 5,
+  "why": "the Java clock variant. Owed the shared null with the other clock lists."
+ },
+ "analysis/clock_mt_drift.json": {
+  "status": "owed",
+  "n_flags": 3,
+  "why": "the MT clock variant. Owed the shared null."
+ },
+ "analysis/clock_drand48_drift.json": {
+  "status": "owed",
+  "n_flags": 3,
+  "why": "the drand48 clock variant. Owed the shared null."
+ },
+ "analysis/clock_sha256_drift.json": {
+  "status": "owed",
+  "n_flags": 2,
+  "why": "the SHA-256 clock variant. Owed the shared null."
+ },
+ "analysis/gpu_v2b_py27.json": {
+  "status": "owed",
+  "n_flags": 2,
+  "why": "the corrected-scorer run's own flags, two of them. The adjudication in K-STAT-88 covers the seeds from both runs, but this file's own two entries were never scored at three lengths."
+ },
+ "analysis/gpu_block_py27_smoke.json": {
+  "status": "owed",
+  "n_flags": 2,
+  "why": "a smoke test of the py27 block scan. Its flags are the smoke run's first seeds and carry no information beyond the rig working; recorded as owed rather than silently dropped."
+ },
+ "analysis/gpu_block_mt_init_genrand.json": {
+  "status": "owed",
+  "n_flags": 1,
+  "why": "one flag from the mt init_by_array block scan, superseded in scope by the py27 run but never re-scored itself."
+ },
+ "analysis/gpu_block_py27.json": {
+  "status": "adjudicated",
+  "n_flags": 114,
+  "claim": "K-STAT-88",
+  "why": "the 114 forgotten flags of the stopped py27 sweep. Adjudicated on 2026-12-17: re-scored under the corrected scorer at n = 240/600/1200 the best goes z +5.62 -> +0.33 -> +0.44 and nothing clears the 7.75 bar, so the list is null samples."
+ }
+}

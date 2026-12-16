@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 716 claims, 581 experiments.
+Records: 718 claims, 582 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1379,6 +1379,15 @@ period all land inside their nulls under both prime tables, with plant margins o
 
 - reproduces: `analysis/lane_882_word_sum_keys.py`, `analysis/lane_882_word_sum_keys.json`
 - boundary: The class `K-STAT-76` leaves open, because a word-sum stream has a nearly flat marginal and the monogram exclusion is built on language marginals. Four objects were built from the corpus as stored and run through two combines. **Additive** (lane_859's repaired drift decoder, first 600 runes): own-word sums mod 29 -4.859 (PR) and -4.796 (PR30), their digit stream -4.818/-4.890, the 22-word sacred period -4.694/-4.837, against a null ceiling of **-4.621** (120 random keys, mean -4.769, sd 0.060). **XOR, drift-free**: -4.331/-4.517 (own words), -4.288/-4.308 (digits), -4.477/-4.460 (sacred period), against a ceiling of **-4.331**; the best of these levels with the ceiling rather than clearing it. Plants: the same key applied to solved plaintext through the repair codebook scores -2.77 against rolled-key nulls of -3.14 to -4.30, margins **+0.38 to +1.53 nats**, so the negative is powered. Two reservations, both recorded as open cells rather than as silence: the sacred- word period has a plant margin of only 0.057 under XOR, and the filtered-XOR model is not measured at all for piecewise-constant keys (see K-INST-405).
+
+**K-STAT-88** · `established`
+
+The 114 forgotten GPU flags are null samples: re-scored under the corrected instrument their z
+decays with length (best +5.62 at n = 240 to +0.44 at n = 1200) and none is near the 7.75 bar -
+the old +7.50 standardised a fixed-length maximum against a different instrument's null
+
+- reproduces: `analysis/lane_flags_readjudicate.py`, `analysis/lane_flags_readjudicate.json`, `analysis/gpu_block_py27.json`
+- boundary: The sweep stopped at 117 964 800 of 2**32 seeds with 114 flags above z 6.0 and a best seed 6 433 361 at -4.0754, z +7.50, against the null of the day (-4.6564 +- 0.0774) and the scorer of the day, which could not represent both refusal variants. Since then the scorer changed, the null moved to -4.1488 +- 0.0820, and an exponential-tail measurement fixed the bar at **7.75** for 2**32. Re-scored now at three lengths with the null measured in the same process: at n = 240 the best of the 115 seeds sits at **z +5.62**, at n = 600 at **+0.33**, at n = 1200 at **+0.44** - a decay of 5.2 sigmas, which is the signature of a fluctuation and the opposite of the signature of a key. Across the whole list the largest gain from n = 240 to n = 1200 is **+1.47**, nowhere near enough to lift anything to the bar, and nothing clears 7.75. So the 114 flags are closed as null samples, and the two numbers that made them look alive - z +7.50 and '114 of them' - are the same artefact seen twice: a maximum of a fixed-length statistic, standardised against a null computed for a different instrument.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5359,6 +5368,15 @@ on the corpus and on its own null
 
 - reproduces: `analysis/lane_882_word_sum_keys.py`, `analysis/lane_882_word_sum_keys.json`
 - boundary: **The transcription.** `SOLVED-PAGES.json` holds the five solved pages as one unspaced string per page, in a lossy transliteration: C stands for K, U for V, and the I before NG is dropped, so the opening page reads `AWARNNGBELIEUE...`. A construction that needs *solved* word boundaries - the natural reading of 'do not edit the words or their numbers' - therefore has no input in this repository. Segmenting the string against the project's 370k-word list produces junk tokens (`FINDY OUR TRUTH`, `COAN`), which would make the key an artefact of the segmentation instead of a property of the book, so it is not reported as a measurement. A spaced transcription of 1 887 letters is a one-off clean-up, priced as P30. **The XOR instrument.** `lane_881`'s drift DP indexes the key at i+drift and kills a path unless every skipped draw was legal; for a key that is constant across a word it ends the block with no finite state, and - decisively - it does so on random-key nulls too (all 120 draws -inf), so its output for this key shape is not a negative but an absence. What this lane measures instead is a drift-free XOR combine, which is the weak version: a key that needs redraws cannot be aligned rigidly at all.
+
+**K-INST-406** · `established`
+
+A list of exceedances at one length is not evidence: the 114-flag residue is the concrete case
+where a fixed-length maximum survived a change of instrument, and the only test that settled it
+was re-scoring at three lengths and asking whether z grows
+
+- reproduces: `analysis/lane_flags_readjudicate.py`, `analysis/lane_flags_readjudicate.json`, `analysis/gpu_block_py27.json`
+- boundary: The number of candidates was itself misleading: 114 seeds above z 6.0 sounds like a population, but they were counted against a null whose scale no longer applies, so their count carried no information about the corpus. What carried information was the shape of each seed's score as the block lengthens. The measurement: best seed 906419 goes z +5.62 -> +0.33 -> +0.44 for n = 240/600/1200, and the largest growth in the list is +1.47. The rule this makes mechanical, for any future sweep: a flag list is a to-do item, not a result, and it must be re-scored under the current instrument at more than one length before anything is said about it.
 
 **K-STAT-68** · `established`
 
