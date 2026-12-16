@@ -1,0 +1,85 @@
+{
+ "real_matches_corpus": true,
+ "depth": 3,
+ "real": {
+  "readings": 5,
+  "best_score": -14.463019,
+  "top": [
+   {
+    "rank": 1,
+    "score": -14.463019,
+    "blocks": 3,
+    "runes": 15
+   },
+   {
+    "rank": 2,
+    "score": -17.108066,
+    "blocks": 3,
+    "runes": 15
+   },
+   {
+    "rank": 3,
+    "score": -18.410393,
+    "blocks": 3,
+    "runes": 15
+   },
+   {
+    "rank": 4,
+    "score": -21.055439,
+    "blocks": 3,
+    "runes": 15
+   },
+   {
+    "rank": 5,
+    "score": -22.402105,
+    "blocks": 3,
+    "runes": 17
+   }
+  ],
+  "tail": [
+   "Admissible openings with words: 36. Last layer explored: 3.",
+   "Terminal states by length (blocks → states): 1 → 30, 2 → 2, 3 → 5"
+  ]
+ },
+ "null": {
+  "readings": 5,
+  "best_score": -12.427823,
+  "top": [
+   {
+    "rank": 1,
+    "score": -12.427823,
+    "blocks": 2,
+    "runes": 6
+   },
+   {
+    "rank": 2,
+    "score": -13.83456,
+    "blocks": 2,
+    "runes": 6
+   },
+   {
+    "rank": 3,
+    "score": -19.222177,
+    "blocks": 2,
+    "runes": 8
+   },
+   {
+    "rank": 4,
+    "score": -19.721502,
+    "blocks": 2,
+    "runes": 8
+   },
+   {
+    "rank": 5,
+    "score": -20.507812,
+    "blocks": 2,
+    "runes": 8
+   }
+  ],
+  "tail": [
+   "Admissible openings with words: 47. Last layer explored: 2.",
+   "Terminal states by length (blocks → states): 1 → 39, 2 → 5"
+  ]
+ },
+ "verdict": "the instrument has no power at this depth: the shuffled matrix produces 5 readings with best score -12.427823 against the real matrix's 5 at -14.463019 - a search that reads words out of permuted runes is measuring its own dictionary, not the book"
+}

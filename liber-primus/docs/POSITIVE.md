@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 734 claims, 598 experiments.
+Records: 735 claims, 599 experiments.
 
 ## 0. Recorded by experiments
 
@@ -588,6 +588,15 @@ too few to judge, so the claim still stands as not falsified and not established
 
 - reproduces: `analysis/lane_894_c27_prediction.py`, `analysis/lane_894_c27_prediction.json`, `analysis/c27_claim/01-next-key-signature.md`, `analysis/c27_claim/method.md`
 - boundary: **What was built.** The claim's rule, verbatim: `n(r,c) = 27(r-1)+c`, `m(r,c) = 27(c-1)+28-r`; the next phase is chosen by the band the running sum S sits in - direct `(1 + sum mu(n)) mod 3` for `0 <= S < 7`, reflected `sum mu(730-n) mod 3` for `7 <= S < 14`, reflected with the +1 for `14 <= S < 21`, direct without it for `21 <= S < 28`; the outer value flips according to `mu(m)` of the bottommost cell in the leftmost occupied column; and the pair reads out of the six-row table as the full signature. **What it measures.** A strict table parse of the 39 published blocks recovers **5**; a relaxed scan finds coordinate tables in **31** of 39 and five blocks carry no signature line at all, only a totient signature and a rotation. That leaves **4 consecutive transitions** in order, and on them the rule is exact **2** times where chance is 1 in 6 (null mean **1.0** over 3 000 shuffled draws, p = **0.3330**). **What that means.** Not a pass: two hits out of four is what a coin-like rule produces. Not a refutation either: the state carries forward, so a single mis-parsed cell corrupts every later prediction, and four transitions cannot distinguish the two stories. **The test that would settle it** is a reconstruction of the whole route in one table - five ciphertext cells and three node cells per block, the signature computed from the corpus at the node rather than taken from the prose - after which the chain has 38 transitions and (1/6)^38 decides it. This ledger will not call the claim either way until that table exists, and the illustrations in K-EXT-38 are not a substitute for it.
+
+**K-EXT-40** · `established`
+
+the 27x27 claim's own decoder does not discriminate the corpus from a permutation of it: at
+depth 3 both produce 5 word-covered readings and the null's best scores better (-12.428 against
+-14.463), so its readings are a property of the dictionary and the search, not of the ciphertext
+
+- reproduces: `analysis/lane_896_c27_null_matrix.py`, `analysis/lane_896_c27_null_matrix.json`, `analysis/c27_claim/decoder/README.md`, `analysis/c27_claim/decoder/matrix.txt`
+- boundary: **The claim's programme, in its own words.** The README says the default is an 'opening search', that a block is kept when it 'can be covered entirely by words', that readings are 'ranked by frequency score', and that `--opening`, `--max-depth`, `--blocks` and `--all- lengths` are switchable. That is a search scored by an English model, not a key recovered from the text - and `lane_893` priced the space at about **1.9 x 10^5** dictionary-word fits per block. **The test.** Its `matrix.txt` is this corpus's first 729 runes (verified rune for rune, and the token vocabulary learned from it agrees with the corpus at every cell), so a null can be built that the decoder cannot distinguish: the same 12 956 runes permuted, first 729 taken, written with the same labels. **The result.** Depth 1: **5** readings for real (best -14.463) and **5** for the null (best -12.428). Depth 3: **5** readings for real (best -14.463, 3 blocks and 15 runes) and **5** for the null (best -12.428, 2 blocks and 6 runes) - the null's best route scores *better* than the corpus's. **What follows.** The number of word-covered readings and their scores are properties of the search, the dictionary and the depth; they carry no information about whether the ciphertext is the Liber Primus or a shuffle of it. The claim's 39 illustrations are therefore what K-EXT-38 already said they were - a fit - and this is the measurement that closes the question rather than an argument about it. **What it does not do.** It does not say the book has no structure: the ledger's own statistics on this corpus are not null-like in other respects (86 doublets, T7, the lag-5 echo). It says the 27x27 route method cannot be evidence either way.
 
 ## 2. C20, the sealed benchmark
 

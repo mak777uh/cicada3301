@@ -1,0 +1,824 @@
+{
+ "files": 39,
+ "usable": 6,
+ "log": [
+  {
+   "file": "01-as-i-go-the.md",
+   "cells": [
+    [
+     13,
+     11
+    ],
+    [
+     13,
+     12
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   "how": "start+direction",
+   "node": [
+    [
+     13,
+     11,
+     "AE"
+    ],
+    [
+     13,
+     12,
+     "J"
+    ],
+    [
+     13,
+     13,
+     "EA"
+    ]
+   ],
+   "sig_corpus": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "02-weather.md",
+   "cells": [
+    [
+     14,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     14,
+     18
+    ]
+   ],
+   "how": "table",
+   "node": [
+    [
+     14,
+     4,
+     "X"
+    ],
+    [
+     14,
+     5,
+     "OE"
+    ],
+    [
+     14,
+     6,
+     "X"
+    ]
+   ],
+   "sig_corpus": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "file": "03-turns.md",
+   "cells": [
+    [
+     14,
+     19
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     11,
+     19
+    ],
+    [
+     10,
+     19
+    ]
+   ],
+   "how": "table",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "04-cold.md",
+   "cells": [
+    [
+     14,
+     19
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   "how": "start+direction",
+   "node": [
+    [
+     25,
+     19,
+     "H"
+    ],
+    [
+     26,
+     19,
+     "TH"
+    ],
+    [
+     27,
+     19,
+     "H"
+    ]
+   ],
+   "sig_corpus": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "file": "05-i-may.md",
+   "cells": [
+    [
+     26,
+     19
+    ],
+    [
+     26,
+     18
+    ],
+    [
+     26,
+     17
+    ],
+    [
+     26,
+     16
+    ],
+    [
+     26,
+     15
+    ]
+   ],
+   "how": "start+direction",
+   "node": [
+    [
+     13,
+     8,
+     "NG"
+    ],
+    [
+     15,
+     8,
+     "B"
+    ],
+    [
+     17,
+     8,
+     "NG"
+    ]
+   ],
+   "sig_corpus": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "file": "06-cry.md",
+   "cells": [
+    [
+     25,
+     16
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     23,
+     16
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     21,
+     16
+    ]
+   ],
+   "how": "start+direction",
+   "node": [
+    [
+     24,
+     16,
+     "E"
+    ],
+    [
+     25,
+     16,
+     "X"
+    ],
+    [
+     26,
+     16,
+     "E"
+    ]
+   ],
+   "sig_corpus": [
+    1,
+    -1,
+    1
+   ]
+  },
+  {
+   "file": "07-now-the.md",
+   "cells": [
+    [
+     17,
+     16
+    ],
+    [
+     17,
+     17
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     17,
+     20
+    ]
+   ],
+   "how": "start+direction",
+   "node": [
+    [
+     18,
+     16,
+     "OE"
+    ],
+    [
+     19,
+     16,
+     "J"
+    ],
+    [
+     20,
+     16,
+     "OE"
+    ]
+   ],
+   "sig_corpus": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "file": "08-idea.md",
+   "cells": [
+    [
+     14,
+     19
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   "how": "start+direction",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "09-of.md",
+   "cells": [
+    [
+     18,
+     16
+    ],
+    [
+     17,
+     16
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     14,
+     16
+    ]
+   ],
+   "how": "start+direction",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "10-the.md",
+   "cells": [
+    [
+     19,
+     16
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     19,
+     19
+    ],
+    [
+     19,
+     20
+    ]
+   ],
+   "how": "start+direction",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "11-end.md",
+   "cells": [
+    [
+     19,
+     15
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     21,
+     15
+    ],
+    [
+     22,
+     15
+    ],
+    [
+     23,
+     15
+    ]
+   ],
+   "how": "start+direction",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "12-is.md",
+   "cells": [
+    [
+     21,
+     17
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     21,
+     19
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     21,
+     21
+    ]
+   ],
+   "how": "start+direction",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "13-death.md",
+   "cells": [
+    [
+     21,
+     10
+    ],
+    [
+     21,
+     11
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     21,
+     13
+    ],
+    [
+     21,
+     14
+    ]
+   ],
+   "how": "start+direction",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "14-see.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "15-YOU.md",
+   "cells": [
+    [
+     27,
+     16
+    ],
+    [
+     27,
+     17
+    ],
+    [
+     27,
+     18
+    ],
+    [
+     27,
+     19
+    ],
+    [
+     27,
+     20
+    ]
+   ],
+   "how": "start+direction",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "16-soon.md",
+   "cells": [
+    [
+     25,
+     16
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     25,
+     18
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     20
+    ]
+   ],
+   "how": "start+direction",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "17-then.md",
+   "cells": [
+    [
+     25,
+     19
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     25,
+     21
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     25,
+     23
+    ]
+   ],
+   "how": "start+direction",
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "18-the.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "19-key.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "20-is.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "21-to.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "22-go.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "23-to.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "24-the.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "25-east.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "26-of.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "27-the.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "28-map-life.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "29-may.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "30-be.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "31-the.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "32-death.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "33-of.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "34-you.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "35-go.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "36-do.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "37-as.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "38-i-ask.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  },
+  {
+   "file": "39-DIE.md",
+   "cells": null,
+   "how": null,
+   "node": null,
+   "sig_corpus": null
+  }
+ ],
+ "chain": {
+  "transitions": 5,
+  "hits": 1,
+  "rate": 0.2,
+  "rows": [
+   {
+    "from": "01-as-i-go-the.md",
+    "to": "02-weather.md",
+    "predicted": [
+     1,
+     0,
+     1
+    ],
+    "actual": [
+     1,
+     0,
+     1
+    ],
+    "hit": true
+   },
+   {
+    "from": "02-weather.md",
+    "to": "04-cold.md",
+    "predicted": [
+     0,
+     0,
+     0
+    ],
+    "actual": [
+     0,
+     1,
+     0
+    ],
+    "hit": false
+   },
+   {
+    "from": "04-cold.md",
+    "to": "05-i-may.md",
+    "predicted": [
+     0,
+     1,
+     0
+    ],
+    "actual": [
+     0,
+     0,
+     0
+    ],
+    "hit": false
+   },
+   {
+    "from": "05-i-may.md",
+    "to": "06-cry.md",
+    "predicted": [
+     0,
+     -1,
+     0
+    ],
+    "actual": [
+     1,
+     -1,
+     1
+    ],
+    "hit": false
+   },
+   {
+    "from": "06-cry.md",
+    "to": "07-now-the.md",
+    "predicted": [
+     0,
+     1,
+     0
+    ],
+    "actual": [
+     1,
+     0,
+     1
+    ],
+    "hit": false
+   }
+  ]
+ },
+ "null": {
+  "draws": 3000,
+  "mean": 0.99,
+  "max": 3,
+  "p": 0.662
+ },
+ "verdict": "with signatures computed from the corpus and 5 parseable transitions, the rule is exact 1 times (null mean 0.99, p 0.6620)"
+}

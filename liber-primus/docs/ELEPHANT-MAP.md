@@ -122,6 +122,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E109 | chi-square of LP2's 3 316 slot lengths against four English references on the same alphabet, plus the decomposition of the residual into slot count and one-rune count against the best reference's rates | references: KJV z +175.4, Wells z +24.9, Emerson z +127.9; residual against Wells is +104 slots and +102 one-rune words | four English texts transliterated through the same alphabet, at the corpus's own length, and the corpus's own one-rune share as the alternative | statistics | Emerson's prose as the reference that explains the one-rune excess; a longer-vocabulary plaintext as the explanation of the excess slots |
 | E110 | an outside claim recomputed on the canonical stream at its own coordinates, plus an exact count of its per-block choice space and an empirical measure of the five-rune English-word rate | worked block exact (offset 364, NG P EO O E, key X-X-I, WEATHER); 1.817e+08 triples per block; five-rune word rate 9.924e-04 (sampled 1.060e-03); about 192652 expected dictionary-word fits per block | 200 000 random (window, key) pairs drawn from the real corpus, and the count of five-rune English words in the project's dictionaries against the 29^5 string space | statistics | the reading of a single decoded block as evidence of a decryption; the reading of the claim as an arithmetic or transcription error |
 | E111 | the claim's own next-key-signature rule, implemented verbatim and scored on the published route against shuffled signatures | parsed 5 of 39 blocks strictly (coordinate tables in 31 of 39); 4 consecutive transitions testable; 2 exact predictions against a null mean of 1.0 (3 000 draws, p = 0.3330); by hand the first two transitions of the opening are both exact | 3 000 draws with the sequence of claimed signatures permuted, the rule run unchanged - so the null keeps the rule, the cells and the state machine and randomises only what the rule is scored against | statistics | a verdict on the 27x27 claim in either direction: the published route is prose and does not parse as a whole |
+| E112 | the 27x27 claim's own C++ decoder, run at fixed depth on its matrix (this corpus's first 729 runes) and on a permutation of the same corpus written in the same label vocabulary, comparing the count of word-covered readings and their frequency scores | depth 1: 5 readings both, best -1.463 real vs -4.559 null. depth 3: 5 readings both, best -14.463 real (3 blocks, 15 runes) vs -12.428 null (2 blocks, 6 runes) | a permutation of the same 12 956 runes, first 729 cells, same labels - identical unigram statistics and no structure, indistinguishable to the decoder | statistics | the 27x27 route method as evidence about the ciphertext, in either direction; the reading of the claim's 39 illustrations as a decryption |
 
 ## The surviving families, and which rows bear on each
 
@@ -247,6 +248,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E109** (statistics): unblock P30: type the five solved pages with spaces and check whether the corpus's conventions split words there
 - **E110** (statistics): read the twelve prediction documents, extract one mechanically runnable rule, and run it on the corpus and on a matched null
 - **E111** (statistics): build analysis/c27_claim/route.json: 39 blocks x (5 ciphertext cells, 3 node cells), signature computed from the corpus, then re-run lane_894
+- **E112** (statistics): run the same null comparison on any future claim of this shape before reading its plaintext
 
 ## Rows that are about the instruments, not the cipher
 
@@ -256,5 +258,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 110 observations, 134 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 111 observations, 135 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

@@ -1,0 +1,18 @@
+English word counts from FrequencyWords by Hermit Dave and contributors
+https://github.com/hermitdave/FrequencyWords
+https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/en/en_50k.txt
+Corpus: OPUS OpenSubtitles 2018
+https://opus.nlpl.eu/OpenSubtitles/corpus/version/OpenSubtitles
+
+The source frequency data is available under Creative Commons Attribution-
+ShareAlike 4.0 International. The adapted table english.tsv.gz is shared
+under the same license.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: joined the top 50,000 source tokens to an independently expanded
+US English dictionary, retained lowercase ASCII alphabetic dictionary forms,
+discarded single letters except a and i, and assigned zero to unlisted forms.
+The SCOWL dictionary attribution and permission notices are in SCOWL-LICENSE.txt.
+
+Five additional forms attested in solved Liber Primus (LP1) were added
+with raw count 0: totient, primality, dont, widsom, beleive.

@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+
+project_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+decoder="$project_dir/.decode_cpp_bin"
+source="$project_dir/decode.cpp"
+
+needs_build=false
+if [ ! -x "$decoder" ] || [ "$source" -nt "$decoder" ] || [ "$0" -nt "$decoder" ]; then
+    needs_build=true
+fi
+for header in "$project_dir"/cpp/*.hpp; do
+    if [ "$header" -nt "$decoder" ]; then needs_build=true; fi
+done
+
+if [ "$needs_build" = true ]; then
+    temp=$(mktemp "$project_dir/.decode_cpp_bin.XXXXXX")
+    trap 'rm -f "$temp"' EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    compiler=${CXX:-c++}
+    case "$(uname -sm)" in
+        'Darwin arm64')
+            arch_flag=-mcpu=native
+            if ! "$compiler" "$arch_flag" -x c++ -fsyntax-only /dev/null >/dev/null 2>&1; then
+                arch_flag=-mcpu=apple-m1
+            fi
+            ;;
+        *) arch_flag=-march=native ;;
+    esac
+    case "$("$compiler" --version)" in
+        *clang*) lto_flag=-flto ;;
+        *) lto_flag=-flto=auto ;;
+    esac
+    "$compiler" -std=c++20 -O3 "$arch_flag" "$lto_flag" -DNDEBUG -pthread "$source" -lz -o "$temp"
+    chmod 755 "$temp"
+    mv -f "$temp" "$decoder"
+fi
+
+exec "$decoder" "$@"

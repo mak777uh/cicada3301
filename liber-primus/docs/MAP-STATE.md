@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **734** — bounded 158, established 445, open 52, superseded 73, unverified 6
+claims: **735** — bounded 158, established 446, open 52, superseded 73, unverified 6
 
-experiments: **598**
+experiments: **599**
 
 ## Frontier
 
@@ -2709,6 +2709,9 @@ Drifted:
 * **K-EXT-39** [bounded]: the 27x27 claim's prediction rule is implemented and, on the 4 consecutive transitions the published documents allow to be parsed, predicts 2 exactly against a null of 1.0 (p 0.3330) - too few to judge, so the claim still stands as not falsified and not established
   * **What was built.** The claim's rule, verbatim: `n(r,c) = 27(r-1)+c`, `m(r,c) = 27(c-1)+28-r`; the next phase is chosen by the band the running sum S sits in - direct `(1 + sum mu(n)) mod 3` for `0 <= S < 7`, reflected `sum mu(730-n) mod 3` for `7 <= S < 14`, reflected with the +1 for `14 <= S < 21`, direct without it for `21 <= S < 28`; the outer value flips according to `mu(m)` of the bottommost cell in the leftmost occupied column; and the pair reads out of the six-row table as the full signature. **What it measures.** A strict table parse of the 39 published blocks recovers **5**; a relax…
   * evidence: `analysis/lane_894_c27_prediction.py`*, `analysis/lane_894_c27_prediction.json`*, `analysis/c27_claim/01-next-key-signature.md`*, `analysis/c27_claim/method.md`*
+* **K-EXT-40** [established]: the 27x27 claim's own decoder does not discriminate the corpus from a permutation of it: at depth 3 both produce 5 word-covered readings and the null's best scores better (-12.428 against -14.463), so its readings are a property of the dictionary and the search, not of the ciphertext
+  * **The claim's programme, in its own words.** The README says the default is an 'opening search', that a block is kept when it 'can be covered entirely by words', that readings are 'ranked by frequency score', and that `--opening`, `--max-depth`, `--blocks` and `--all-lengths` are switchable. That is a search scored by an English model, not a key recovered from the text - and `lane_893` priced the space at about **1.9 x 10^5** dictionary-word fits per block. **The test.** Its `matrix.txt` is this corpus's first 729 runes (verified rune for rune, and the token vocabulary learned from it agrees …
+  * evidence: `analysis/lane_896_c27_null_matrix.py`*, `analysis/lane_896_c27_null_matrix.json`*, `analysis/c27_claim/decoder/README.md`*, `analysis/c27_claim/decoder/matrix.txt`*
 
 ### audit flags
 
@@ -5299,6 +5302,10 @@ Drifted:
   * method: the rule implemented as documented - four S-bands over direct and 180-degree-reflected Mobius sums of the current block's absolute cell positions, the outer value flipped by mu of the 90-degree-turned bottom-left cell, and the (phase, outer) pair mapped through the published six-row table - then run over the published 39 blocks, with the hits scored against the same rule on shuffled signatures
   * result: The rule is implementable; the route is not machine-readable. A strict parse recovers 5 of 39 blocks (coordinate tables exist in 31 of 39, five lack even the signature line), leaving 4 consecutive transitions. On those the rule predicts **2 exactly** against a null mean of 1.0 (3 000 shuffled draws, p = 0.3330), which is neither a pass nor a refutation: too few transitions for either.
   * artifacts: `analysis/lane_894_c27_prediction.py`, `analysis/lane_894_c27_prediction.json`, `analysis/c27_claim/01-next-key-signature.md`, `analysis/c27_claim/method.md`
+* **EXP-816-C27-DECODER-NULL** [pass] Does the 27x27 claim's own decoder read the Liber Primus, or does it read its dictionary? Run it on the real matrix and on a permutation of the same runes.
+  * method: the claim's C++ decoder compiled and run twice at the same depth with the same options - once on its matrix.txt, which is this corpus's first 729 runes laid 27 wide (verified rune for rune), and once on a 27x27 null built from a permutation of the same 12 956 runes, written with the same label vocabulary so the decoder cannot tell them apart
+  * result: Both matrices produce word-covered readings at the same rate. Depth 1: 5 readings for the real matrix (best -14.463) and 5 for the null (best -12.428). Depth 3: 5 readings for the real matrix (best -14.463, 3 blocks, 15 runes) and 5 for the null (best -12.428, 2 blocks, 6 runes) - the null's best route scores *better*. So neither the count of readings nor the score separates the book from a permutation of itself.
+  * artifacts: `analysis/lane_896_c27_null_matrix.py`, `analysis/lane_896_c27_null_matrix.json`, `analysis/c27_claim/decoder/README.md`, `analysis/c27_claim/decoder/matrix.txt`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
