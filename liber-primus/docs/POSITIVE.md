@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 725 claims, 590 experiments.
+Records: 726 claims, 590 experiments.
 
 ## 0. Recorded by experiments
 
@@ -528,6 +528,17 @@ holds 86.
 
 - reproduces: `analysis/lane_838_corpus_reconcile.py`, `analysis/lane_838b_corpus_settled.json`, `analysis/lane_838b_transcription_split.py`
 - boundary: Why this had to be settled before anything else could be audited. Three page counts and four denominators live in the tree - 12 956 with 86 doublets, 13 556 with 104, 13 040 with 88, and the loader's 13 875 with 113 - and no claim says which text it was measured on. The reconciliation shows the difference is not transcription and not truncation alone: it is a page numbering, so the fix is a page list rather than a new file. The audit's own error is on the record too: the first pass compared the two texts at position 0, found 3.44 per cent agreement against a chance level of 3.45, and concluded they were different books; page lengths refuted it in one line. related: K-COR-01, K-COR-78, K-EXT-16, K-STAT-21. · [promoted established -> open 2026-12-15] measured through the contaminated corpus loader: the stream those screens hashed began with 834 runes of solved plaintext, and a correct keystream dies inside it (K-COR-87, K-INST-388). The number stands for the stream it measured; it is not a statement about the book until the family is re-run on 12 956 clean runes. · [promoted open -> established 2026-12-15] exempt from the loader-taint list: analyses the loader itself: this claim is the finding about the contaminated corpus, so inheriting it is not a defect
+
+## 13. What this project is against other labs
+
+**K-EXT-33** · `established`
+
+both tier submissions are sent: C19 on issue #45 with the full checker output at seed 3301 (six
+of six targets, 48/48 and 64/64 five times) and C5b on issue #30 as a measured negative
+(dispersion statistic, power 0.550 at 48 blocks and 0.350 at 16)
+
+- reproduces: `analysis/c19_second_impl_mak.py`, `analysis/c19_run_seed3301.txt`, `analysis/c5b_dispersion_stat.py`, `analysis/c5b_run_seed3301.txt`
+- boundary: **C19 (#45).** Claimed the four targets the issue still lists as open and reported the agreement on all six, since the checker runs them together. The posted run is at seed 3301 with `sha256[:16] 6704761b3cbf8260`, 48/48 on the complete autokey space of `R11-N1-NUMBER- CHANNEL` and 64/64 on each of the other five, zero disagreements, exit 0 - so finish line (b) is not triggered and this is not a spec-ambiguity report either. The message says plainly what the check does not cover (the adjudicator, the null and the beam above the decrypt) and offers to push a single-file branch against a fresh fork if they want the source in-tree rather than linked. What is left is theirs: post `sha256(seed)` and the sealed run. **C5b (#30).** Offered the doublet-site dispersion statistic as a family that fails, with both block scales, the Wilson intervals, and the diagnostic reading - coarser is monotonically worse, so a fixed-block statistic is the wrong shape and a smoothed-rate scan is the next thing to try. Said explicitly that two statistics are not the pre-registered battery of ten that the bound direction asks for. **What this buys the tree:** the two rows that said 'not yet submitted' now say what they wait for, and a future pass does not have to reconstruct whether anything was ever sent.
 
 ## 2. C20, the sealed benchmark
 

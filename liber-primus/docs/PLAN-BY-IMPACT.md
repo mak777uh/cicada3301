@@ -163,7 +163,7 @@ Record the outcome with `python3 analysis/probe.py --id <row> --outcome needed|r
 
 **Cost.** 0.5 h — the file exists and passes locally; the work is a submission note and the maintainer's re-run at a sealed seed
 
-**The probe that decides it** (not_applicable). blocked on the maintainer: there is nothing left to measure here, because the submission is itself the probe - if their sealed-seed run disagrees anywhere, the disagreement is a finding about their code, which is the challenge's other finish line.
+**The probe that decides it** (done). blocked on the maintainer: there is nothing left to measure here, because the submission is itself the probe - if their sealed-seed run disagrees anywhere, the disagreement is a finding about their code, which is the challenge's other finish line.
 
 **How it gets cheaper.**
 - the submission is one file plus the local transcript; do not re-implement anything

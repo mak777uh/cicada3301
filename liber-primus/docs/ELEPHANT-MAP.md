@@ -115,6 +115,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E102 | the project's own C19 checker run against a second implementation of six ledger negatives written from their specifications alone, and the C5b gate run against a block-dispersion statistic at two scales | C19: 48/48 on the autokey's whole key space and 64/64 on each of the other five targets, at two seeds, scores to 1e-6. C5b: power 0.550 at 48 blocks and 0.350 at 16 against a bar of 0.80, false-win 0.000 | the C19 checker draws its own key subsets per seed and compares against the project's committed code, so agreement cannot be produced by a shared assumption; C5b sets its own threshold at a 5 per cent false-win rate on rejection-sampled classes matched on T7 and site count | bookkeeping | the worry that these six negatives are artefacts of one codebase; the reading of block dispersion as a usable T7 mechanism detector |
 | E103 | a piecewise-constant Bernoulli rate fitted to the 86 doublet positions with BIC over the number of pieces, against 1 000 constant-rate streams and 200 sixteen-session plants; and eight families of site arrangements holding count and rate fixed | corpus two-piece gain 2.392 nats at break 4579, p = 0.514 against the constant-rate null, BIC 1 piece; plant power 0.085, plant ac1 0.009 +- 0.097. Shape families: uniform max 0.269, best family 0.393 with 0.3 per cent at or above the corpus's 0.3795 | 1 000 constant-rate draws for the piecewise test and 300 draws per family for the shape calibration, all holding the 86-event count | statistics | T7 as a session/state-reset modulation of the filter rate; T7 as a single burst of up to twelve sites in 400 runes, or as two or three such bursts |
 | E104 | the fraction of the corpus's 3 316 word slots filled by a dictionary word of exactly that rune length, under a candidate key; and a chi-square comparison of the slot lengths themselves against KJV English slot lengths | instrument on 40 plants: 99.0 per cent of slots filled under the true key against 23.7 per cent under a random key (sd 0.0027), d' 282. Length test: chi-square 977.6 on 14 df (z +182), 3316 slots against 3681 expected at the English rate, one-rune slots 9.6 per cent against 2.7, with 76 per cent of them at a line break against 30 per cent of slots overall (z +17.5) | random keys in the same plant for the instrument, and KJV English transliterated through the same 29-rune alphabet for the length test | statistics | the reading of the word-preservation thesis as a constraint that can be applied to this transcription as it stands; the reading of the corpus's slot boundaries as the encoder's word breaks alone |
+| E105 | provenance: what was posted to which thread, with which seed and which numbers | C19 on #45: six of six targets, 48/48 and 64/64 five times, seed 3301 (sha256[:16] 6704761b3cbf8260), exit 0. C5b on #30: dispersion power 0.550 at 48 blocks and 0.350 at 16, false-win 0.000, bar 0.80 | not applicable: no new measurement in this row | provenance | the reading of C19 as unsent work; the reading of C5b's dispersion statistic as an open candidate |
 
 ## The surviving families, and which rows bear on each
 
@@ -233,6 +234,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E102** (bookkeeping): P37 is half an hour and converts finished work into credit; P38 is the honest continuation of a failed instrument
 - **E103** (statistics): any future T7 claim has to come with a plant that shows the instrument can see the shape it proposes; two have now failed that test
 - **E104** (statistics): settle the line-end convention, then re-run the length test; and put any future survivor through lane_890's scorer
+- **E105** (provenance): poll #45 for a sealed seed; if one appears, run `c19_second_impl.py` with it and post the output
 
 ## Rows that are about the instruments, not the cipher
 
@@ -242,5 +244,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 103 observations, 127 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 104 observations, 128 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **725** — bounded 156, established 440, open 52, superseded 71, unverified 6
+claims: **726** — bounded 156, established 441, open 52, superseded 71, unverified 6
 
 experiments: **590**
 
@@ -2676,6 +2676,12 @@ Drifted:
   * [promoted unverified -> open 2026-12-11] a question, not a claim: the register's K-COR-17 says length is not evidence of a non-English register, and K-STAT-10's word-validity test is no longer reproducible (flagged)
 * **K-UNK-04** [open]: Whether T7 (K-OPEN-05) reflects the generator or the book's typography
   * [promoted unverified -> open 2026-12-11] a question, not a claim, and it is live again: T7 was restored by K-STAT-22 after K-STAT-18 retired it on a misread null
+
+### 13. What this project is against other labs
+
+* **K-EXT-33** [established]: both tier submissions are sent: C19 on issue #45 with the full checker output at seed 3301 (six of six targets, 48/48 and 64/64 five times) and C5b on issue #30 as a measured negative (dispersion statistic, power 0.550 at 48 blocks and 0.350 at 16)
+  * **C19 (#45).** Claimed the four targets the issue still lists as open and reported the agreement on all six, since the checker runs them together. The posted run is at seed 3301 with `sha256[:16] 6704761b3cbf8260`, 48/48 on the complete autokey space of `R11-N1-NUMBER-CHANNEL` and 64/64 on each of the other five, zero disagreements, exit 0 - so finish line (b) is not triggered and this is not a spec-ambiguity report either. The message says plainly what the check does not cover (the adjudicator, the null and the beam above the decrypt) and offers to push a single-file branch against a fresh f…
+  * evidence: `analysis/c19_second_impl_mak.py`*, `analysis/c19_run_seed3301.txt`*, `analysis/c5b_dispersion_stat.py`*, `analysis/c5b_run_seed3301.txt`*
 
 ### audit flags
 
