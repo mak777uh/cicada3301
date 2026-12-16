@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 731 claims, 595 experiments.
+Records: 732 claims, 596 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1023,6 +1023,17 @@ joining them makes the fit worse and the word after a stub is shorter, not longe
 
 - reproduces: `analysis/lane_891_slots_repaired.py`, `analysis/lane_891_slots_repaired.json`
 - boundary: K-INST-407 rejected the community's word-preservation thesis on a KJV reference and is superseded by this. **The reference.** On this alphabet the KJV gives **3.73** runes a word and **2.51 per cent** one-rune words; Wells' prose gives **4.03** and **6.51**, and it is Wells' row the sealed mock book's known-faithful marks sit on (4.18/6.0), so that is the register this book belongs to. Against Wells, LP2's 3316 slots give chi-square **127.9 on 11 df (z +24.9)** - large but seven times smaller than the recorded 977 - and the head-count reverses: **3316** slots where **3212** are expected is an *excess* of three per cent, where the KJV implied a deficit of ten. **The stubs are not fragments.** Joining the 240 line- break single-rune slots to the neighbour across the break makes the fit worse, to z **+35.7** forward and **+37.8** backward, and the diagnostic explains it: the word after such a stub averages **3.80** runes against **3.91** overall - shorter - while only the word before it is slightly longer (**+0.21**). A split word leaves a longer remainder, so these are real single-rune words. **What remains.** LP2 has **9.6 per cent** one-rune slots where Wells' prose has **6.5**, and that residual is a statement about the plaintext (a first- person text, or an encoder that occasionally merged words), not about the transcription. The word-slot screen of lane_890 therefore stands, calibrated on the corpus's own lengths rather than on English's.
+
+**K-INST-409** · `established`
+
+LP2's slot residual is one extra one-rune word per extra slot - 101 extra slots and 102 extra
+one-rune words against prose rates - which is the signature of a mechanism that adds a one-rune
+piece per event (an apostrophe or hyphen split, or a mark inside a word), not of a longer-
+vocabulary plaintext; and Emerson's prose is a worse reference than Wells' (z +127.9 against
++24.9)
+
+- reproduces: `analysis/lane_892_register.py`, `analysis/lane_892_register.json`, `data/sources/emerson-essays-first-series.txt`
+- boundary: **The reference, once more.** The ledger says the book is written in Emerson's register, so *Essays, First Series* was fetched from Project Gutenberg (stored with its provenance in `data/sources/`) and transliterated through the same alphabet. It is a **worse** fit than Wells: **4.05** runes a word and **3.07 per cent** one-rune words, chi-square **611.0 (z +127.9)** against Wells' **4.03**, **6.51** and **127.9 (z +24.9)**. So the residual of K-INST-408 is not another wrong reference, and 'Emerson' describes the book's rhetoric, not its word-length distribution. **The shape of the residual is the useful part.** At Wells' rates, 12 956 runes should hold **3212** slots and the corpus holds **3316**; at Wells' one- rune share, those slots should hold **216** one-rune words and the corpus holds **318**. The excess is **+104** slots and **+102** one-rune words - one for one. A plaintext with more short vocabulary would raise the one-rune share without raising the slot count so exactly; a mechanism that adds one one-rune piece per event raises both by the same amount, which is what is measured. **What that points at.** The transcription's own conventions (apostrophes rendered as a rune pair, hyphens and possessives split into pieces) and a mark placed inside a word both produce exactly this signature, and both are testable against a spaced transcription of the solved pages - which is P30, already priced and still blocked on `K-INST-405`.
 
 **K-STAT-40** · `established`
 

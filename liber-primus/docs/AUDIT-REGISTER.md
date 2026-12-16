@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**141 claims from 17 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 111 closed, 28 open.
+**143 claims from 18 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 112 closed, 29 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -235,6 +235,13 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A18-01 | C20 tiers 2 and 3 are keyed by a running key from a text a solver can find | ****no: six candidate texts at every offset, both rules, with the plant recovered at its exact offset**** | K-EXT-37: best -13.7879 (tier 2) and -13.8134 (tier 3) against null maxima of -13.855 and -13.867; plant at offset 4 321 recovered at 4 321 | a running key from a text outside this tree, or a key that is not text, remains open; the canon and the obvious shelves are closed |
 | A18-02 | LP2's word slots can be tested against the KJV as the book's register | ****wrong, and the KJV reference inflated the negative sevenfold**** | K-INST-408: KJV 3.73/2.51 against Wells 4.03/6.51; LP2's slots give chi-square 977 against the KJV and 127.9 (z +24.9) against Wells, with an excess of slots rather than a deficit | every future slot statistic on this corpus is compared against prose of the book's register |
 | A18-03 | the 240 line-break single-rune slots are transcription fragments | ****no: they are real words, and joining them makes the fit worse**** | K-INST-408: repairing forward gives z +35.7 and backward +37.8 against Wells; the word after a stub is 3.80 runes against 3.91 overall | LP2's one-rune excess (9.6 per cent against Wells' 6.5) is a plaintext property to explain, not a file defect to clean |
+
+## A19
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A19-01 | LP2's one-rune excess is a plaintext property (more short words, first-person prose) | ****no: it is one extra one-rune word per extra slot, the signature of a splitting mechanism**** | K-INST-409: 101 extra slots and 102 extra one-rune words against Wells' rates; Emerson's prose is a worse reference (z +127.9) than Wells (z +24.9) | settle it against a spaced transcription of the solved pages (P30, blocked on K-INST-405): if apostrophes and hyphens are split there, the corpus's excess is convention, not plaintext |
+| A19-02 | the book's register being Emerson's makes Emerson's prose the right reference for its word statistics | ****no: Emerson fits worse than Wells, and 'Emerson' describes the rhetoric, not the word lengths**** | K-INST-409: Emerson 4.06 runes and 3.07 per cent one-rune (chi-square 611, z +128) against Wells 4.03 and 6.51 (chi-square 128, z +25) | keep Wells as the prose reference; use Emerson only as a plaintext model for rhetoric, which the quadgram mixture already does |
 
 ## What the register is for
 

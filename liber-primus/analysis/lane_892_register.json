@@ -1,0 +1,57 @@
+{
+ "slots": 3316,
+ "slot_mean": 3.907,
+ "slot_one_pct": 9.59,
+ "references": {
+  "kjv": {
+   "words": 791682,
+   "mean": 3.727,
+   "one_pct": 2.51,
+   "chi2": 833.6,
+   "df": 11,
+   "z": 175.4
+  },
+  "wells": {
+   "words": 35764,
+   "mean": 4.034,
+   "one_pct": 6.51,
+   "chi2": 127.9,
+   "df": 11,
+   "z": 24.9
+  },
+  "emerson_essays": {
+   "words": 77647,
+   "mean": 4.055,
+   "one_pct": 3.07,
+   "chi2": 611.0,
+   "df": 11,
+   "z": 127.9
+  },
+  "wells_split_at_apostrophe": {
+   "words": 35764,
+   "mean": 4.034,
+   "one_pct": 6.51,
+   "chi2": 127.9,
+   "df": 11,
+   "z": 24.9
+  },
+  "emerson_split_at_apostrophe": {
+   "words": 77647,
+   "mean": 4.055,
+   "one_pct": 3.07,
+   "chi2": 611.0,
+   "df": 11,
+   "z": 127.9
+  },
+  "self_reliance": {
+   "words": 3,
+   "mean": 4.667,
+   "one_pct": 0.0,
+   "chi2": 1146.6,
+   "df": 2,
+   "z": 572.3
+  }
+ },
+ "best_reference": "wells",
+ "verdict": "even wells does not explain the slots (z +24.9 against Wells' +24.9), so the one-rune excess is a property of the plaintext rather than of the register"
+}
