@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 723 claims, 587 experiments.
+Records: 724 claims, 589 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1406,6 +1406,16 @@ either a position-dependent suppression rate or a fluctuation - not a transition
 
 - reproduces: `analysis/lane_887_filter_semantics_gap.py`, `analysis/lane_887_filter_semantics_gap.json`
 - boundary: A doublet is a refusal, and the four candidate refusals - **single-shot** (redraw once), **recursive** (redraw until it differs), **skip-by-two** (advance the key by two) and **rewrite** (redraw from far ahead in the key) - were each given 40 plants at the suppression rate that reproduces the corpus's doublet rate (0.68-0.77 per cent against the corpus's 0.66), on the same plaintext and with a fresh uniform key per trial. Their gap autocorrelations are **-0.014, -0.021, -0.017 and -0.032** with spreads near **0.10**, which is the spread a permutation null of the corpus's own 85 gaps has (-0.009 +- 0.104). The corpus's **+0.3795** is above every one of the 160 plants, and above each semantics' 40-trial maximum (**+0.271** at the worst). So the paste is right for once and the consequence is large: the clustering cannot be repaired by choosing a different transition rule, and the class it leaves is narrow - a suppression rate that varies along the book, or a fluctuation that survived one multiplicity correction by a hair. The value already in the ledger reproduces here independently: +0.3795 with a permutation z of +3.74.
+
+**K-STAT-92** · `established`
+
+T7 is not a session modulation and not a burst of any size tried: at 86 sites a sixteen-session
+rate change leaves the gap autocorrelation flat (0.009 +- 0.097) and the piecewise test cannot
+see it at all, while no arrangement of one to three bursts reproduces 0.3795 more than 0.3 per
+cent of the time
+
+- reproduces: `analysis/lane_888_t7_modulation.py`, `analysis/lane_888_t7_modulation.json`, `analysis/lane_889_t7_shape.py`, `analysis/lane_889_t7_shape.json`
+- boundary: Two measurements, one conclusion. **First, the modulation branch is not merely unsupported but unobservable as stated**: the piecewise-rate test the ledger priced has power **8.5 per cent** against a sixteen-session modulation at 1.8x contrast, and BIC chooses two pieces in **0 of 200** planted streams, because 86 events cannot pay for two extra parameters (`2B-1` charged, penalty about 5.7 nats against a two-piece gain whose null mean is already 2.7). Worse for the hypothesis: the planted modulation's gap autocorrelation is **0.009 +- 0.097**, i.e. flat, so a session mechanism does not produce T7 even when it is present. **Second, the shape question is answered negatively for every family tried**: uniform, bursts of 3, 5, 6, 8 and 12 sites in 50-400 runes, and two or three bursts, 300 draws each, and the best of them reaches the corpus's 0.3795 in **0.3 per cent** of draws (the uniform stream never does; its maximum is 0.269). The corpus sits about 3.8 sigma out in every family. What is left is a shape outside this family set, or a fluctuation at p about 0.001 uncorrected - and this pair of lanes is the reason the ledger can say which of those two it is *not*.
 
 ## 2. The doublet deficit and what repairs it
 

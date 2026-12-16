@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**124 claims from 11 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 101 closed, 23 open.
+**127 claims from 12 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 103 closed, 24 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -188,6 +188,14 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A12-01 | the ledger's negatives rest on code an independent implementer can reproduce | ****tested on six rows: they do**** | K-EXT-32: six rows rewritten from their specs alone agree 100 per cent (48/48 on the full autokey space, 64/64 on each of the other five) at two seeds, decrypts rune for rune and scores to 1e-6, under the project's own C19 checker | submit for a sealed-seed run; on credit, six rows gain the 'independently reproduced' mark and this tree gains a precedent for verifying its own instruments |
 | A12-02 | a block-dispersion statistic can separate a T7 mechanism from T7 by chance | ****measured, fails the bar**** | power 0.550 (0.342-0.742) at 48 blocks and 0.350 at 16, against a bar of 0.80, at a 0.000 false-win rate; the separation sd of 2.1 says the statistic is not blind, only too weak | the next instrument is a smoothed-rate scan at the session scale, not coarser blocks; the challenge's 'bound' direction needs ten statistics and this is two |
 | A12-03 | the community's tier-two and tier-three tasks are closed as far as the public record goes | ****one of each is now done here**** | C19 (tier 3) passes on six targets locally; C5b (tier 2) is built and measured but not passed; C11 (tier 2) needs the hidden-step beam this tree does not have, and C17/C18 are coverage and null audits of the ledger itself | what remains is submission, which is an external action, and C11, which is a real build |
+
+## A13
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A13-01 | T7 is a suppression rate that varies along the book, and a piecewise-rate fit can test it | ****refuted as a description, and the test is blind**** | K-STAT-92: the piecewise test has power 0.085 against a sixteen-session modulation at 1.8x, BIC picks one piece for the corpus and picks two in 0 of 200 plants, and the planted modulation's own gap ac1 is 0.009 +- 0.097 - flat | P36 retired by measurement; the corpus's clustering cannot be a session-rate effect as stated |
+| A13-02 | the clustering is a burst, so a burst detector is the instrument to build | ****no burst family tried reproduces it**** | K-STAT-92: bursts of 3, 5, 6, 8 and 12 sites in 50-400 runes and two or three bursts, 300 draws each, reach 0.3795 in at most 0.3 per cent of draws; uniform never does (max 0.269 over 300) | what remains is a shape outside the family set or a fluctuation at p ~ 0.001 uncorrected; both are stated rather than chosen |
+| A13-03 | the T7 mechanism challenge (#19) can be closed from inside the corpus | ****not yet, and the two cheapest families are now excluded**** | C5 asks for a generator that reproduces the anomaly; this tree has now excluded session modulation and burst shapes as descriptions, which is the negative half of an answer and is what C5b's 'bound' direction is built from | the honest submission on #19 is a bound, not a mechanism, and it would need ten statistics; five exist |
 
 ## What the register is for
 

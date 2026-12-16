@@ -1,0 +1,71 @@
+{
+ "n": 12955,
+ "events": 86,
+ "rate": 0.006638,
+ "boot": 1000,
+ "grid": 100,
+ "two_piece": {
+  "break": 4579,
+  "gain": 2.392319414981216,
+  "ll0": -516.9958581411397
+ },
+ "bic": {
+  "1": {
+   "loglik": -Infinity,
+   "params": 1,
+   "bic": Infinity
+  },
+  "2": {
+   "loglik": -Infinity,
+   "params": 3,
+   "bic": Infinity
+  },
+  "3": {
+   "loglik": -Infinity,
+   "params": 5,
+   "bic": Infinity
+  },
+  "4": {
+   "loglik": -Infinity,
+   "params": 7,
+   "bic": Infinity
+  },
+  "5": {
+   "loglik": -Infinity,
+   "params": 9,
+   "bic": Infinity
+  },
+  "6": {
+   "loglik": -Infinity,
+   "params": 11,
+   "bic": Infinity
+  }
+ },
+ "bic_best_pieces": 1,
+ "bic_breaks": [],
+ "null_two_piece": {
+  "mean": 2.712,
+  "sd": 1.328,
+  "p95": 5.053,
+  "max": 10.908
+ },
+ "null_two_piece_p": 0.514,
+ "null_bic_pieces": {
+  "1": 1000,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0
+ },
+ "plant": {
+  "runs": 200,
+  "sessions": 16,
+  "contrast": 1.8,
+  "power_two_piece_at_null_p95": 0.085,
+  "power_bic_ge2": 0.0,
+  "plant_ac1_mean": 0.009,
+  "plant_gain_mean": 2.895
+ },
+ "verdict": "inconclusive, and the control says why: a modulation of 16 sessions at 1.8x contrast is detected by this test only 8 per cent of the time (BIC >= 2 pieces 0 per cent), so the corpus's p = 0.5140 and BIC's 1 piece are the silence of a blind instrument, not evidence against modulation. The gap autocorrelation remains the only statistic that sees T7, at 0.380"
+}

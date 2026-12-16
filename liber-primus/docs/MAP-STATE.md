@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **723** — bounded 156, established 438, open 52, superseded 71, unverified 6
+claims: **724** — bounded 156, established 439, open 52, superseded 71, unverified 6
 
-experiments: **587**
+experiments: **589**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 10 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 11 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -22,6 +22,7 @@ Drifted:
 * K-INST-312 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-313 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-315 — analysis/plan-by-impact.jsonl (changed)
+* K-INST-315 — analysis/probe-log.jsonl (changed)
 * K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-396 — analysis/audit-register.jsonl (changed)
 * K-EXT-25 — analysis/audit-register.jsonl (changed)
@@ -1164,6 +1165,9 @@ Drifted:
 * **K-STAT-91** [established]: No standard filter semantics produces the doublet-gap clustering: over 160 plants the largest gap autocorrelation any of the four reaches is +0.27 against the corpus's +0.3795, so T7 is either a position-dependent suppression rate or a fluctuation - not a transition model
   * A doublet is a refusal, and the four candidate refusals - **single-shot** (redraw once), **recursive** (redraw until it differs), **skip-by-two** (advance the key by two) and **rewrite** (redraw from far ahead in the key) - were each given 40 plants at the suppression rate that reproduces the corpus's doublet rate (0.68-0.77 per cent against the corpus's 0.66), on the same plaintext and with a fresh uniform key per trial. Their gap autocorrelations are **-0.014, -0.021, -0.017 and -0.032** with spreads near **0.10**, which is the spread a permutation null of the corpus's own 85 gaps has (-0.0…
   * evidence: `analysis/lane_887_filter_semantics_gap.py`*, `analysis/lane_887_filter_semantics_gap.json`*
+* **K-STAT-92** [established]: T7 is not a session modulation and not a burst of any size tried: at 86 sites a sixteen-session rate change leaves the gap autocorrelation flat (0.009 +- 0.097) and the piecewise test cannot see it at all, while no arrangement of one to three bursts reproduces 0.3795 more than 0.3 per cent of the time
+  * Two measurements, one conclusion. **First, the modulation branch is not merely unsupported but unobservable as stated**: the piecewise-rate test the ledger priced has power **8.5 per cent** against a sixteen-session modulation at 1.8x contrast, and BIC chooses two pieces in **0 of 200** planted streams, because 86 events cannot pay for two extra parameters (`2B-1` charged, penalty about 5.7 nats against a two-piece gain whose null mean is already 2.7). Worse for the hypothesis: the planted modulation's gap autocorrelation is **0.009 +- 0.097**, i.e. flat, so a session mechanism does not produ…
+  * evidence: `analysis/lane_888_t7_modulation.py`*, `analysis/lane_888_t7_modulation.json`*, `analysis/lane_889_t7_shape.py`*, `analysis/lane_889_t7_shape.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -5215,6 +5219,14 @@ Drifted:
   * method: the block-dispersion statistic (Pearson over B-1 on doublet-site counts in equal blocks) submitted to the project's C5b checker, which rejection-samples both classes into T7 in [0.38, 0.46] with 62-110 sites and 16 hidden sessions at a 1.8x rate contrast, sets the threshold itself at a 5 per cent false-win rate, and measures power at 20 streams per class
   * result: Power 0.550 (Wilson 0.342-0.742, separation sd 2.14) at B = 48 blocks of about 270 runes, and 0.350 (0.181-0.567, sd 1.50) at B = 16 blocks matched to the session length; false-win rate 0.000 in both. The bar is 0.80, so the statistic fails, and the direction of the failure is informative: the finer scale is the better one, so a smoothed-rate scan at the session scale is the next instrument rather than coarser blocks.
   * artifacts: `analysis/c5b_dispersion_stat.py`, `analysis/c5b_run_seed3301.txt`
+* **EXP-804-T7-MODULATION** [pass] Is T7 a suppression rate that changes along the book? And can the piecewise-rate test answer that at 86 events?
+  * method: a two-piece scan over every interior break plus exact dynamic-programming segmentation on a 100-rune grid with BIC over the number of pieces, both against 1 000 constant-rate streams of the same count; and a plant of 200 streams with sixteen sessions at 1.8x contrast, to measure the test's own power
+  * result: The corpus's best two-piece break (at 4579) gains 2.392 nats, which 51.4 per cent of constant-rate streams reach or beat (p = 0.5140), and BIC prefers one piece. The control kills the reading: the same test detects a sixteen-session 1.8x modulation only 8.5 per cent of the time, BIC never (0 of 200), and the planted modulation's own gap autocorrelation is 0.009 +- 0.097. So the test is blind and the modulation does not produce the statistic anyway.
+  * artifacts: `analysis/lane_888_t7_modulation.py`, `analysis/lane_888_t7_modulation.json`
+* **EXP-805-T7-SHAPE** [pass] Which local arrangement of 86 doublet sites produces a gap autocorrelation of 0.3795, with the count and the overall rate held fixed?
+  * method: eight families - uniform, one burst of 3, 5, 6, 8 or 12 sites in windows of 50 to 400 runes, and two or three bursts - each drawn 300 times with exactly 86 sites in 12 955 draws, and the fraction of draws reaching the corpus's 0.3795
+  * result: Nothing reaches it more than 0.3 per cent of the time. The uniform stream's maximum over 300 draws is 0.269, the best family (burst12_400) reaches 0.393 with 0.3 per cent of draws at or above the corpus, and the corpus is about 3.8 sigma out in every family.
+  * artifacts: `analysis/lane_889_t7_shape.py`, `analysis/lane_889_t7_shape.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

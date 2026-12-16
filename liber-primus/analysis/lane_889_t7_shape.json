@@ -1,0 +1,66 @@
+{
+ "n": 12955,
+ "sites": 86,
+ "corpus_ac1": 0.3795,
+ "draws": 300,
+ "families": {
+  "uniform": {
+   "ac1_mean": -0.0137,
+   "ac1_sd": 0.1033,
+   "ac1_p95": 0.165,
+   "ac1_max": 0.2691,
+   "frac_at_or_above_corpus": 0.0
+  },
+  "burst3_50": {
+   "ac1_mean": -0.0077,
+   "ac1_sd": 0.1033,
+   "ac1_p95": 0.167,
+   "ac1_max": 0.3628,
+   "frac_at_or_above_corpus": 0.0
+  },
+  "burst5_50": {
+   "ac1_mean": 0.0246,
+   "ac1_sd": 0.0967,
+   "ac1_p95": 0.1948,
+   "ac1_max": 0.3736,
+   "frac_at_or_above_corpus": 0.0
+  },
+  "burst6_100": {
+   "ac1_mean": 0.0318,
+   "ac1_sd": 0.1004,
+   "ac1_p95": 0.2048,
+   "ac1_max": 0.3392,
+   "frac_at_or_above_corpus": 0.0
+  },
+  "burst8_200": {
+   "ac1_mean": 0.0409,
+   "ac1_sd": 0.105,
+   "ac1_p95": 0.2385,
+   "ac1_max": 0.327,
+   "frac_at_or_above_corpus": 0.0
+  },
+  "burst12_400": {
+   "ac1_mean": 0.0896,
+   "ac1_sd": 0.1,
+   "ac1_p95": 0.2736,
+   "ac1_max": 0.3925,
+   "frac_at_or_above_corpus": 0.003
+  },
+  "bursts2x5_200": {
+   "ac1_mean": 0.0516,
+   "ac1_sd": 0.1021,
+   "ac1_p95": 0.2318,
+   "ac1_max": 0.3717,
+   "frac_at_or_above_corpus": 0.0
+  },
+  "bursts3x5_200": {
+   "ac1_mean": 0.0709,
+   "ac1_sd": 0.1055,
+   "ac1_p95": 0.2449,
+   "ac1_max": 0.3724,
+   "frac_at_or_above_corpus": 0.0
+  }
+ },
+ "reproducing_families": [],
+ "verdict": "no arrangement tried here reproduces 0.380 more than a quarter of the time; the uniform stream reaches it in 0.0 per cent, so the corpus sits in the tail of every family and T7 is a fluctuation rather than a describable shape of the sites"
+}
