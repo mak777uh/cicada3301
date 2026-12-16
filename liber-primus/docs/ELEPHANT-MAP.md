@@ -131,6 +131,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E118 | word-length distribution of LP2 under relikd's boundary rule against three prose registers transliterated through the gematria digraph table, then a one-parameter merge/split fit | LP2 at two runes 14.68 per cent against 26.54 to 26.89 in registers; at eight runes 5.79 against 2.90 to 3.78; merge of Douay-Rheims at 25 per cent fits at 0.0336 against 0.1403 between two real registers | the registers themselves, pairwise - which is what the field's own spread of segmentation and style looks like | statistics | LP2's word-length profile as evidence of an unusual vocabulary; any use of LP2's word structure as a fact about the plaintext until the segmentation is repaired against the page images |
 | E119 | syntactic validity of the base32 identifiers extracted from the page-56 hash, against a control of random forty-hex strings, and reachability of the published corpora of onion page bodies | 13 of 13 printed-line rules and 64 of 65 uniform splits valid; 1000 of 1000 random forty-hex strings valid; two published addresses are halves of gy3hoy2zizvuzvdbrxxemt626fcwretk; lfs objects 404 and sonar.tor 404 | uniformly random twenty-byte strings, base32 encoded - every one of them is a well-formed v2 identifier | statistics | the page-56 hash as carrying one or two v2 addresses; any future claim that a decoded address is evidence about the lost page; the idclip corpora and Rapid7 sonar.tor as sources of onion page bodies |
 | E120 | LP2's word-length profile swept over the line-break-as-boundary rate, compared with three prose registers; and the position of a line-final merge in the same statistic | two-rune share 15.05 to 18.73 per cent against registers 23.34 to 26.89; one-rune share 3.20 to 9.59 against 2.26 to 6.51; distance to Wells 0.0046 to 0.0102 against 0.0028 to 0.0085 between registers; a line-end merge plant moves the edge statistic to +2.69 sigma at a quarter of the boundaries, observed -3.97 | the three prose registers, pairwise, which is the field's own spread of style and segmentation | statistics | any word-shape conclusion that rests on the one-rune or long-word tail of LP2's profile; a merge concentrated at line ends as the source of the two-rune deficit |
+| E121 | recovery of a numeric plant and of a prose plant by a register model and by an English model, and the numeric-versus-prose delta on the real corpus over the same key family | numeric plant read at 0.942 (register) against 0.068 (English unigram), true key rank 1 of 41; greedy decoder 0.037, rank 52 of 301; real corpus delta max +0.2083 against plant bar +0.2328 | random period-40 streams through the same decoder and the same two models, each key its own control | statistics | an English-only screen as an adequate instrument for a numeric plaintext; the period-40 family as a number list |
 
 ## The surviving families, and which rows bear on each
 
@@ -265,6 +266,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E118** (statistics): repair the segmentation against the page images rather than fitting it to a register
 - **E119** (statistics): stop decoding addresses; if the route is revisited, bring a body corpus, not an address
 - **E120** (statistics): stop fitting the profile; read the page images if the convention has to be fixed
+- **E121** (statistics): point the register screen at the generator families the map already prices, before buying any of them
 
 ## Rows that are about the instruments, not the cipher
 
@@ -274,5 +276,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 119 observations, 146 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 120 observations, 147 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

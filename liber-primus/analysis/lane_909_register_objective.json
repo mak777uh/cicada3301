@@ -1,0 +1,61 @@
+{
+ "plants": {
+  "numeric": {
+   "recovery_true_key": 0.03720284038283421,
+   "llr_true_key": -5.761256499352947,
+   "llr_null_max": -5.600935093716176,
+   "llr_null_mean": -5.802346770264657,
+   "llr_null_sd": 0.04677763284231631,
+   "rank": 52,
+   "ciphertext_doublet_rate": 0.007719027402547279
+  },
+  "prose": {
+   "recovery_true_key": 0.03619944427292374,
+   "llr_true_key": -5.845487631306315,
+   "llr_null_max": -5.738396322633713,
+   "llr_null_mean": -5.863217781183043,
+   "llr_null_sd": 0.029490658591754714,
+   "rank": 71,
+   "ciphertext_doublet_rate": 0.0061752219220378235
+  }
+ },
+ "real_corpus": {
+  "n_keys": 300,
+  "llr_max": -5.7994558822168685,
+  "llr_mean": -5.8873155206815335,
+  "llr_sd": 0.02615463169590139
+ },
+ "bar": -5.600935093716176,
+ "corpus_doublet_rate": 0.00663836356619066,
+ "models": {
+  "numeric": [
+   0.3172149177623356,
+   0.11971954206868969,
+   0.09582312653102035,
+   0.08095035744638304,
+   0.06812728090786382,
+   0.06772734089886517,
+   0.060928360745888116,
+   0.05935359696045593,
+   0.05840373943908414,
+   0.03600709893515973,
+   0.03573214017897315,
+   1.2498125281207818e-05
+  ],
+  "prose": [
+   0.1318927160925861,
+   0.10287206918962155,
+   0.07757586362045693,
+   0.07132680097985303,
+   0.06807728840673899,
+   0.05787881817727341,
+   0.05660400939859021,
+   0.05625406189071639,
+   0.05192971054341849,
+   0.050629905514172874,
+   0.04228115782632605,
+   0.23267759836024596
+  ]
+ },
+ "note": "Both models are fitted with an unknown symbol mapping by rank alignment, so the statistic measures how the decode's mass is distributed and not which rune stands for which digit. The bar is the larger of the plant null maximum and the real-corpus maximum over the same key family."
+}

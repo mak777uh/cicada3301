@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 747 claims, 609 experiments.
+Records: 748 claims, 610 experiments.
 
 ## 0. Recorded by experiments
 
@@ -5616,6 +5616,18 @@ was re-scoring at three lengths and asking whether z grows
 
 - reproduces: `analysis/lane_flags_readjudicate.py`, `analysis/lane_flags_readjudicate.json`, `analysis/gpu_block_py27.json`
 - boundary: The number of candidates was itself misleading: 114 seeds above z 6.0 sounds like a population, but they were counted against a null whose scale no longer applies, so their count carried no information about the corpus. What carried information was the shape of each seed's score as the block lengthens. The measurement: best seed 906419 goes z +5.62 -> +0.33 -> +0.44 for n = 240/600/1200, and the largest growth in the list is +1.47. The rule this makes mechanical, for any future sweep: a flag list is a to-do item, not a result, and it must be re-scored under the current instrument at more than one length before anything is said about it.
+
+**K-INST-414** · `bounded`
+
+A register-aware objective now exists with measured power - a numeric plant is read at 0.942
+where an English unigram screen reads 0.068 on the same ciphertext, with the true key first of
+41 - and on 40 keys of the same period-40 family the real corpus stays at delta +0.2083 against
+a plant bar of +0.2328, so nothing in that family is a number list; the same objective with a
+greedy decoder ranks the true key 52 of 301, which is the closure map's unreadable-instrument
+column reproduced on demand
+
+- reproduces: `analysis/lane_909_register_objective.py`, `analysis/lane_909_register_objective.json`, `analysis/lane_910_register_viterbi.py`, `analysis/lane_910_register_viterbi.json`
+- boundary: **The blind spot, measured.** A Benford number list enciphered at the corpus's own suppression is read at 94.2 per cent by the register model and at 6.8 per cent by an English unigram model on the same ciphertext: a factor of fourteen, which is what K-OPEN-21 asserted without a number. The true key ranks first among 41 candidates under the register score (+0.3361 against a decoy maximum of +0.2328), so the objective can find a number list, not merely read one it was handed. **The instrument's price.** The same statistic on a greedy decode reads 3.7 per cent and ranks the true key 52nd of 301: the objective is worth nothing without a decoder that carries the repair, which is P1-DECODER stated as a measurement rather than as a worry. **What the real corpus says.** Over 40 keys of the same period-40 family the maximum delta is +0.2083, below the plant's decoy maximum of +0.2328, and the spread of the real decoys (mean +0.1074, sd 0.0557) matches the plant's (mean +0.1192, sd 0.0552) - the corpus behaves exactly like a wrong-key control, which is what a null with power looks like. **What it does not say.** Forty keys is a demonstration of the instrument, not coverage of a space: the family swept is periodic keys of period 40, the plant's symbol mapping is the model's own (stated, not hidden), and a prose plaintext under a feedback construction is still screened only by the weak unigram arm. **What it leaves.** The screen now exists to be pointed at any generator family cheaply, and the honest next use is to point it at the families the map already prices, not to claim it has excluded the numeric register from the book.
 
 **K-STAT-68** · `established`
 
