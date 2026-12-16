@@ -41,10 +41,10 @@
   "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1345,
-  "claims": 741,
+  "records": 1347,
+  "claims": 742,
   "by_epistemic": {
-   "established": 451,
+   "established": 452,
    "superseded": 74,
    "bounded": 158,
    "unverified": 6,

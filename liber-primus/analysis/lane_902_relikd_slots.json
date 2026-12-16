@@ -1,0 +1,42 @@
+{
+ "relikd": {
+  "rule_continues": {
+   "slots": 2799,
+   "one_rune": 72,
+   "runes": 13136,
+   "mean_len": 4.693104680242944,
+   "one_rune_share": 0.02572347266881029
+  },
+  "bare_break_splits": {
+   "slots": 3371,
+   "one_rune": 328,
+   "runes": 13136,
+   "mean_len": 3.8967665381192527,
+   "one_rune_share": 0.09730050430139424
+  },
+  "runes": 13136,
+  "word_marks": 2769
+ },
+ "krisyotam": {
+  "A_any_separator": {
+   "slots": 3367,
+   "one_rune": 324,
+   "runes": 13136,
+   "mean_len": 3.9013959013959014,
+   "one_rune_share": 0.09622809622809622
+  },
+  "B_continuation": {
+   "slots": 2973,
+   "one_rune": 100,
+   "runes": 13136,
+   "mean_len": 4.418432559704002,
+   "one_rune_share": 0.03363605785401951
+  }
+ },
+ "agreement": {
+  "mean_len_diff_A": 0.7917087788470423,
+  "mean_len_diff_B": 0.2746721205389413,
+  "one_rune_diff_A": -0.07050462355928594,
+  "one_rune_diff_B": -0.007912585185209223
+ }
+}

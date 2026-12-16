@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 741 claims, 604 experiments.
+Records: 742 claims, 605 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3489,6 +3489,16 @@ break continues the word, which is +152/+105 against Wells on one side and -242/
 
 - reproduces: `analysis/lane_901_slot_conventions.py`, `analysis/lane_901_slot_conventions.json`, `analysis/corpus_canonical.py`
 - boundary: **What was claimed and what is left of it.** K-INST-409 read the residual as a mechanism that adds one one-rune piece per event. The measurement is right; the inference is not, because the residual is not a property of the book but of one rule for reading line breaks. **The four readings.** Any non-rune character splits (what `corpus_canonical` does): 3367 slots, 324 one-rune, 9.62 per cent, mean 3.901. A bare line break with no word mark continues the word (the wiki's stated rule): 2973 slots, 100 one-rune, 3.36 per cent, mean 4.418. Without each page's final slot: 2917 and 92. Against Wells the first is +152 slots and +105 one-rune words, the second -242 and -94. **Why the second reading is the honest one.** It is the convention the transcription itself documents, and under it LP2 has *fewer* slots than prose, not more. **Why the ledger's number was not a mistake.** Convention D reproduces it exactly (3311 slots, 9.54 per cent), which identifies the rule it used - and K-INST-408's own test (joining the stubs fits prose worse) is the reason that rule was chosen: mean word length lands at 3.90 against Wells' 4.03, where the continuation rule lands at 4.42. So the rule was selected by fit, which is legitimate for describing the corpus and illegitimate as evidence about the plaintext's mechanism. **What survives.** LP2's slot statistics are within a few per cent of prose under either reading, and the direction of the small residual is not determined by the corpus. **What is needed to settle it.** Anything that fixes the word-break convention independently of the fit - a spaced transcription of the solved pages, or a page image where a line-final word is unambiguous.
+
+**K-INST-411** · `established`
+
+LP2's one-rune surplus was an artefact of splitting words at bare line breaks: an independent
+transcription with explicit word marks gives 2799 slots, 72 one-rune (2.57 %) and mean word
+length 4.693, against 9.62 % and 3.901 when the canonical text is split at every non-rune
+character
+
+- reproduces: `analysis/lane_902_relikd_slots.py`, `analysis/lane_902_relikd_slots.json`, `analysis/lane_901_slot_conventions.py`, `data/sources/relikd_p0-2.txt`
+- boundary: **The witness.** relikd's transcription of these pages writes `•` for a word boundary and breaks lines inside words with no mark. Its own counts: **2769 word marks, 2799 slots, 72 one-rune (2.57 %), mean word length 4.693**. The canonical text carries **2764** `-` marks - the two transcribers agree to 0.2 per cent on how many words the book has - and the same rule gives 2973 slots, 3.36 per cent one-rune, mean 4.418. Splitting at every separator instead gives 3367, 9.62 per cent, 3.901. **So the rule is settled by agreement, not by fit**, which is what K-INST-410 said was needed and could not supply. **What changes in the comparison.** LP2's one-rune share is 2.6-3.4 per cent, and the register matters: Wells' modern prose puts 6.51 per cent of its words at one rune, Emerson 3.07, the KJV 2.51. LP2 sits at the archaic end - where the book's style has always been placed - so there is no surplus of one-rune words at all, and K-INST-409's 'one extra one-rune piece per event' is the splitting rule and nothing else. **What survives as anomalous.** Mean word length: 4.4 to 4.7 runes against 3.73 to 4.06 in all three registers, which is the one word-structure number that really is long - and it is long under either transcription, not under one reading. **What it does not do.** It does not say why the book's words are longer; an OTP- class stream preserves word breaks from its plaintext, so this is a fact about the hidden text's shape, not about the cipher.
 
 **K-STAT-93** · `established`
 

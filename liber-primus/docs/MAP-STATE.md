@@ -4,27 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **741** — bounded 158, established 451, open 52, superseded 74, unverified 6
+claims: **742** — bounded 158, established 452, open 52, superseded 74, unverified 6
 
-experiments: **604**
+experiments: **605**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-396 — analysis/audit-register.jsonl (changed)
-* K-EXT-25 — analysis/audit-register.jsonl (changed)
-* K-EXT-26 — analysis/audit-register.jsonl (changed)
-* K-EXT-27 — analysis/audit-register.jsonl (changed)
-* K-EXT-28 — analysis/audit-register.jsonl (changed)
-* K-INST-403 — analysis/audit-register.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1764,6 +1756,9 @@ Drifted:
 * **K-INST-410** [established]: the slot residual's sign is a property of the transcription convention, not of the book: 3367 slots and 324 one-rune words under the any-separator rule against 2973 and 100 when a bare line break continues the word, which is +152/+105 against Wells on one side and -242/-94 on the other
   * **What was claimed and what is left of it.** K-INST-409 read the residual as a mechanism that adds one one-rune piece per event. The measurement is right; the inference is not, because the residual is not a property of the book but of one rule for reading line breaks. **The four readings.** Any non-rune character splits (what `corpus_canonical` does): 3367 slots, 324 one-rune, 9.62 per cent, mean 3.901. A bare line break with no word mark continues the word (the wiki's stated rule): 2973 slots, 100 one-rune, 3.36 per cent, mean 4.418. Without each page's final slot: 2917 and 92. Against Wells…
   * evidence: `analysis/lane_901_slot_conventions.py`*, `analysis/lane_901_slot_conventions.json`*, `analysis/corpus_canonical.py`*
+* **K-INST-411** [established]: LP2's one-rune surplus was an artefact of splitting words at bare line breaks: an independent transcription with explicit word marks gives 2799 slots, 72 one-rune (2.57 %) and mean word length 4.693, against 9.62 % and 3.901 when the canonical text is split at every non-rune character
+  * **The witness.** relikd's transcription of these pages writes `•` for a word boundary and breaks lines inside words with no mark. Its own counts: **2769 word marks, 2799 slots, 72 one-rune (2.57 %), mean word length 4.693**. The canonical text carries **2764** `-` marks - the two transcribers agree to 0.2 per cent on how many words the book has - and the same rule gives 2973 slots, 3.36 per cent one-rune, mean 4.418. Splitting at every separator instead gives 3367, 9.62 per cent, 3.901. **So the rule is settled by agreement, not by fit**, which is what K-INST-410 said was needed and could not…
+  * evidence: `analysis/lane_902_relikd_slots.py`*, `analysis/lane_902_relikd_slots.json`*, `analysis/lane_901_slot_conventions.py`*, `data/sources/relikd_p0-2.txt`*
 * **K-STAT-93** [established]: LP2's rune-equality profile is flat from lag 2 to lag 64: the largest departure over the family is lag 11 at z -2.89, and the admitted law produces a maximum that large in 85 of 400 draws (p 0.214), so no lag carries an echo - lag 5 sits at z +0.42 and the lag-5 story is closed from the absolute side too
   * **What was measured.** Equality counts x[i] == x[i+k], k = 2..64, on the pinned corpus (12 956 runes), against 400 draws of the admitted M1 law, with the family treated as a family: the statistic of interest is the *maximum* of sixty-three z-scores, not any one of them. **The numbers.** Worst lag 11: 386 equalities, 2.982 per cent against 3.451 per cent expected, z -2.89. Maximum |z| 2.89, reached by the law itself in 85 of 400 draws, p 0.214. Lag 5: 455 against 445.7, z +0.42. Lags 2-10 and 12-64 all sit inside +-2.0. **Why it matters.** The lag-5 echo is cited in the wild as one of the book…
   * evidence: `analysis/lane_897_eq_profile.py`*, `analysis/lane_897_eq_profile.json`*, `analysis/c18_lag5/s01_lag5_eq.py`*
@@ -5349,6 +5344,10 @@ Drifted:
   * method: the canonical transcription parsed under four conventions - any non-rune character splits, a bare line break continues the word, and each of those with every page's final slot dropped - with the slot count, one-rune count, mean word length and the residual against Wells, KJV and Emerson recomputed in each
   * result: The convention alone moves the slot count from 3367 to 2973 and the one-rune count from 324 to 100. Against Wells the residual is +152 slots and +105 one-rune words under the any-separator rule, and -242 and -94 under the transcription's own continuation rule - the sign flips. Convention D reproduces the ledger's published numbers (3311 slots, 9.54 per cent one-rune), which is how the rule K-INST-409 was measured under was identified.
   * artifacts: `analysis/lane_901_slot_conventions.py`, `analysis/lane_901_slot_conventions.json`, `analysis/corpus_canonical.py`
+* **EXP-822-RELIKD-SLOT-RULE** [pass] Does an independent transcription, one that marks word boundaries explicitly, agree with the continuation rule on the canonical text - or with the any-separator rule the ledger used?
+  * method: relikd's transcription of the same pages parsed under its own alphabet (• word, ⁜/⁘ sentence, a bare line break continuing the word) and compared with the canonical text parsed both ways, on slot count, one-rune share, mean word length and the number of word marks
+  * result: Relikd: 2769 word marks, 2799 slots, 72 one-rune (2.57 %), mean 4.693. The canonical text has 2764 word marks - 0.2 per cent apart - and gives 3367 slots / 9.62 % / mean 3.901 under any-separator splitting against 2973 / 3.36 % / 4.418 when a bare line break continues the word. The independent witness agrees with the continuation rule, so the 9.6 per cent one-rune share was the splitting.
+  * artifacts: `analysis/lane_902_relikd_slots.py`, `analysis/lane_902_relikd_slots.json`, `analysis/lane_901_slot_conventions.py`, `data/sources/relikd_p0-2.txt`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
