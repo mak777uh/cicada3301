@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 737 claims, 600 experiments.
+Records: 738 claims, 601 experiments.
 
 ## 0. Recorded by experiments
 
@@ -3471,6 +3471,18 @@ on 226 and on 459 runes.
 
 - reproduces: `analysis/lane_486b_power.json`, `analysis/lane_486b_power.py`
 - boundary: This is the bound any long-key negative has to be read against, and it is why lane 486's thirteen and sixteen-rune rows cannot be called negatives: the instrument that produced them was underpowered at the setting used. It also fixes what a decided run looks like - a thousand restarts for thirteen - and what is out of reach without a different instrument altogether.
+
+## 3. Statistical structure of LP2 as measured
+
+**K-STAT-93** · `established`
+
+LP2's rune-equality profile is flat from lag 2 to lag 64: the largest departure over the family
+is lag 11 at z -2.89, and the admitted law produces a maximum that large in 85 of 400 draws (p
+0.214), so no lag carries an echo - lag 5 sits at z +0.42 and the lag-5 story is closed from the
+absolute side too
+
+- reproduces: `analysis/lane_897_eq_profile.py`, `analysis/lane_897_eq_profile.json`, `analysis/c18_lag5/s01_lag5_eq.py`
+- boundary: **What was measured.** Equality counts x[i] == x[i+k], k = 2..64, on the pinned corpus (12 956 runes), against 400 draws of the admitted M1 law, with the family treated as a family: the statistic of interest is the *maximum* of sixty-three z-scores, not any one of them. **The numbers.** Worst lag 11: 386 equalities, 2.982 per cent against 3.451 per cent expected, z -2.89. Maximum |z| 2.89, reached by the law itself in 85 of 400 draws, p 0.214. Lag 5: 455 against 445.7, z +0.42. Lags 2-10 and 12-64 all sit inside +-2.0. **Why it matters.** The lag-5 echo is cited in the wild as one of the book's laws (RiskAverseTech/cicada-ioc, and our own earlier lanes measured +3.61 against a within-word shuffle). K-STAT-32 already showed that the within-word null is circular and that against 1/29 every lag agrees within noise; this measures the absolute profile, which is what any claim about an echo has to mean, and it is flat. The one departure that looks interesting, lag 11, is the arithmetic of a family of sixty-three. **What it does not do.** It does not say the corpus has no structure: the doublet count (86, matched by construction), T7 (the lag-1 gap autocorrelation, +0.380) and the within-word lag-2 decay of K-STAT-32 are all still there. It says the rune-equality profile, which is where the echo claims live, is the law's.
 
 ## 3. Statistics of the enciphered block
 

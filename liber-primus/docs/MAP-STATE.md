@@ -4,27 +4,19 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **737** — bounded 158, established 448, open 52, superseded 73, unverified 6
+claims: **738** — bounded 158, established 449, open 52, superseded 73, unverified 6
 
-experiments: **600**
+experiments: **601**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
-
-Drifted:
-* K-INST-396 — analysis/audit-register.jsonl (changed)
-* K-EXT-25 — analysis/audit-register.jsonl (changed)
-* K-EXT-26 — analysis/audit-register.jsonl (changed)
-* K-EXT-27 — analysis/audit-register.jsonl (changed)
-* K-EXT-28 — analysis/audit-register.jsonl (changed)
-* K-INST-403 — analysis/audit-register.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1756,6 +1748,12 @@ Drifted:
 * **K-INST-272** [bounded]: Tiers 2 and 3 of the C20 benchmark are not readable with a periodic additive key of period 8, 16, 32 or 64 found by language-score descent: the best fits sit three to four nats per quadgram below verified English and no block matches. Whatever keys those tiers use, they are not reachable by the instrument that recovered tier 1's.
   * The calibration is the point of the entry. A climb's score is only meaningful against the score of text known to be right, which is -10.879 here; without that number, -14.5 looks like a near miss when it is noise. Bounded rather than established because the search space is enormous - a non-periodic stream, a period beyond 64, or a construction with any decoy structure at all are outside what was tried, and tier 1 itself needed decoy decisions plus phase repairs to read, none of which this climb models.
   * evidence: `analysis/lane_686_tier_climb.json`*, `analysis/lane_687_tier_longkey.json`*, `analysis/lane_681_tiers_share_key.json`*
+
+### 3. Statistical structure of LP2 as measured
+
+* **K-STAT-93** [established]: LP2's rune-equality profile is flat from lag 2 to lag 64: the largest departure over the family is lag 11 at z -2.89, and the admitted law produces a maximum that large in 85 of 400 draws (p 0.214), so no lag carries an echo - lag 5 sits at z +0.42 and the lag-5 story is closed from the absolute side too
+  * **What was measured.** Equality counts x[i] == x[i+k], k = 2..64, on the pinned corpus (12 956 runes), against 400 draws of the admitted M1 law, with the family treated as a family: the statistic of interest is the *maximum* of sixty-three z-scores, not any one of them. **The numbers.** Worst lag 11: 386 equalities, 2.982 per cent against 3.451 per cent expected, z -2.89. Maximum |z| 2.89, reached by the law itself in 85 of 400 draws, p 0.214. Lag 5: 455 against 445.7, z +0.42. Lags 2-10 and 12-64 all sit inside +-2.0. **Why it matters.** The lag-5 echo is cited in the wild as one of the book…
+  * evidence: `analysis/lane_897_eq_profile.py`*, `analysis/lane_897_eq_profile.json`*, `analysis/c18_lag5/s01_lag5_eq.py`*
 
 ### 3. Statistics of the enciphered block
 
@@ -5316,6 +5314,10 @@ Drifted:
   * method: the challenge's own generator (four dependency files hash-checked) swept over thirty-nine shapes - alternating and equal-length sessions at 4/8/16/32/64 sessions and 1.5/1.8/2.5x contrast, i.i.d. rates, a random walk on log rate and a monotone ramp - with two hundred shared chance streams, forty mechanism streams per cell, and eight statistics including the Neyman-Pearson ceiling given the true boundaries and rates and a plant control whose null side is drawn from the cell's own prior
   * result: The ceiling is 0.95 or better in every cell (mean 0.997), so every alternative is detectable. The best of six submitted statistics averages 0.570 power with a minimum of 0.108 over the thirty-three usable cells; nothing comes close to 0.80 across shapes. Dispersion works at four and eight sessions (0.93, 0.95 at 2.5x) and collapses at sixty-four (0.25 against a ceiling of 1.00). The free three-cut scan fails for the same reason in the other direction (0.25 at 64 sessions at 1.8x). The benchmark's alternating prior flatters the family: the same sixteen sessions at 1.8x give 0.55 alternating an…
   * artifacts: `analysis/c5b_misspec_grid.py`, `analysis/c5b_misspec_grid.json`, `analysis/c5b_misspec_grid.txt`, `analysis/c5b_dispersion_stat.py`, `analysis/c5b_run_seed3301.txt`
+* **EXP-818-EQ-PROFILE-MULTIPLICITY** [pass] Is there any lag in 2..64 at which LP2's rune-equality count departs from the admitted law's 1/29, once the sixty-three lags are treated as a family rather than as sixty-three chances?
+  * method: observed equality counts x[i] == x[i+k] for k = 2..64 on the pinned corpus, against 400 draws of the M1 law (independent increments, zero at 86/12955, else uniform on the 28 non-zero values), with a z per lag and the maximum |z| compared to the distribution of the same maximum under the law
+  * result: The profile is flat. The worst lag is 11 at z -2.89 (2.982 % observed against 3.451 % expected), and the admitted law reaches |z| >= 2.89 in 85 of 400 draws, p 0.214. Lag 5 - the one every echo claim is about - sits at z +0.42 (455 against 445.7). No lag in the family carries an excess the law does not produce.
+  * artifacts: `analysis/lane_897_eq_profile.py`, `analysis/lane_897_eq_profile.json`, `analysis/c18_lag5/s01_lag5_eq.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
