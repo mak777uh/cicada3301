@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**155 claims from 22 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 118 closed, 33 open.
+**155 claims from 22 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 119 closed, 32 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -240,7 +240,7 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 
 | id | claim | verdict | what decides it | disposition |
 |---|---|---|---|---|
-| A19-01 | LP2's one-rune excess is a plaintext property (more short words, first-person prose) | ****no: it is one extra one-rune word per extra slot, the signature of a splitting mechanism**** | K-INST-409: 101 extra slots and 102 extra one-rune words against Wells' rates; Emerson's prose is a worse reference (z +127.9) than Wells (z +24.9) | settle it against a spaced transcription of the solved pages (P30, blocked on K-INST-405): if apostrophes and hyphens are split there, the corpus's excess is convention, not plaintext |
+| A19-01 | LP2's one-rune excess is a plaintext property (more short words, first-person prose) | ****closed: the +101 is a convention, not a mechanism** - the continuation rule the transcription documents reverses it to -242 slots and -94 one-rune words** | K-INST-410: 3 367/324 under any-separator against 2 973/100 under the continuation rule; convention D reproduces the published 3 316/9.59 % | state slot statistics with the word-break rule named; settle the rule with a spaced transcription of the solved pages rather than with a fit |
 | A19-02 | the book's register being Emerson's makes Emerson's prose the right reference for its word statistics | ****no: Emerson fits worse than Wells, and 'Emerson' describes the rhetoric, not the word lengths**** | K-INST-409: Emerson 4.06 runes and 3.07 per cent one-rune (chi-square 611, z +128) against Wells 4.03 and 6.51 (chi-square 128, z +25) | keep Wells as the prose reference; use Emerson only as a plaintext model for rhetoric, which the quadgram mixture already does |
 
 ## A20

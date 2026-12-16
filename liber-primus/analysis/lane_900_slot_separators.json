@@ -1,0 +1,129 @@
+{
+ "separators": {
+  "'-'": 2764,
+  "'.'": 183,
+  "'/'": 604,
+  "'\\n'": 689,
+  "'%'": 56,
+  "'&'": 18,
+  "'$'": 9,
+  "'7'": 1,
+  "'1'": 1,
+  "'2'": 1,
+  "'3'": 1,
+  "'4'": 1,
+  "'5'": 1,
+  "'\u00a7'": 1
+ },
+ "slots": 3367,
+ "one_rune": 324,
+ "by_chain": {
+  "-": {
+   "slots": 2621,
+   "one_rune": 193,
+   "runes": 10458
+  },
+  ".": {
+   "slots": 141,
+   "one_rune": 7,
+   "runes": 584
+  },
+  "-/\n": {
+   "slots": 97,
+   "one_rune": 4,
+   "runes": 428
+  },
+  "/\n": {
+   "slots": 394,
+   "one_rune": 108,
+   "runes": 1176
+  },
+  "/\n%\n": {
+   "slots": 32,
+   "one_rune": 7,
+   "runes": 126
+  },
+  "/\n-": {
+   "slots": 27,
+   "one_rune": 1,
+   "runes": 120
+  },
+  "./\n&\n$\n%\n": {
+   "slots": 8,
+   "one_rune": 0,
+   "runes": 35
+  },
+  "./\n&\n": {
+   "slots": 6,
+   "one_rune": 0,
+   "runes": 21
+  },
+  "./\n": {
+   "slots": 15,
+   "one_rune": 2,
+   "runes": 70
+  },
+  "-7-": {
+   "slots": 1,
+   "one_rune": 0,
+   "runes": 3
+  },
+  "/\n.": {
+   "slots": 3,
+   "one_rune": 1,
+   "runes": 11
+  },
+  "-/\n%\n": {
+   "slots": 10,
+   "one_rune": 1,
+   "runes": 49
+  },
+  "/\n%\n-": {
+   "slots": 2,
+   "one_rune": 0,
+   "runes": 10
+  },
+  "./\n&\n%\n": {
+   "slots": 3,
+   "one_rune": 0,
+   "runes": 14
+  },
+  "./\n&\n$\n": {
+   "slots": 1,
+   "one_rune": 0,
+   "runes": 5
+  },
+  "./\n1-": {
+   "slots": 1,
+   "one_rune": 0,
+   "runes": 7
+  },
+  "./\n%\n2-": {
+   "slots": 1,
+   "one_rune": 0,
+   "runes": 5
+  },
+  "./\n3-": {
+   "slots": 1,
+   "one_rune": 0,
+   "runes": 2
+  },
+  "./\n4-": {
+   "slots": 1,
+   "one_rune": 0,
+   "runes": 3
+  },
+  "./\n5-": {
+   "slots": 1,
+   "one_rune": 0,
+   "runes": 3
+  }
+ },
+ "after_split_mark": 144,
+ "after_split_mark_one_rune": 8,
+ "only_marks_chain": 141,
+ "after_bare_period": 141,
+ "after_bare_period_one_rune": 7,
+ "after_line_no_word_mark": 462,
+ "after_line_no_word_mark_one_rune": 118
+}

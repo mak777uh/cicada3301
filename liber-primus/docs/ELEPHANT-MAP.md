@@ -126,6 +126,7 @@ An iid uniform 29-ary stream whose adjacent equalities are suppressed by a facto
 | E113 | power of eight doublet-site statistics over thirty-nine misspecification cells of the C5b generator, each against two hundred shared chance streams, with the Neyman-Pearson ceiling given the true boundaries and rates as the decidability bar | ceiling >= 0.95 in all 39 cells (mean 0.997). best statistic disp16: mean power 0.570, min 0.108 over 33 usable cells. disp16 0.93 at step/4/2.5 and 0.25 at step/64/1.8 where the ceiling is 1.00. same cell alternating 0.55 vs i.i.d. rates 0.38. six shapes unsamplable into the T7 band (2-16 of 40 streams). LP2: disp16 1.336 (p 0.72), zmax 0.921 (p 0.87) | two hundred constant-rate streams from the challenge's own law, rejection-sampled into the same T7 band and 62-110 doublet sites, shared across cells | statistics | the block-dispersion family, and fixed-cut change-point scans, as instruments for session structure at an unknown scale; the plug-in plant control as an upper bound on what a statistic could achieve; the T7 band as a shape-neutral way to build a mechanism class |
 | E114 | the maximum over lags 2..64 of the z-score of the rune-equality count x[i] == x[i+k], against 400 draws of the M1 law | worst lag 11 at z -2.89 (2.982 % against 3.451 %); maximum |z| 2.89, p 0.214; lag 5 at z +0.42 | 400 draws of the admitted law at the same length, the same statistics, with the same family maximum taken | statistics | a rune-level echo at any single lag in 2..64 as a fact about the book; the lag-5 echo as anything but a within-word artefact of a circular null (with K-STAT-32) |
 | E115 | the page-56 AN-END digest against every reading of every object in the iBotPeaches onion mirror (27 objects, 29 039 164 bytes, 88 readings) under SHA-512, SHA3-512 and BLAKE2b-512, plus 114 digests over onion address strings | no match anywhere: 264 content digests and 114 address digests | not applicable - this is an exact search of a finite corpus, not a statistic | exhaustion | the public onion archive, under any of the three named algorithms and any of its decoded readings, as the preimage of the AN-END digest; the value as a commitment to any of the 19 v2 addresses the tree mentions |
+| E116 | LP2's slot count, one-rune count and mean word length under four word-break conventions, against Wells, KJV and Emerson | any-separator 3367 slots / 324 one-rune (9.62 %) / mean 3.901; continuation rule 2973 / 100 (3.36 %) / mean 4.418; residual against Wells +152/+105 against -242/-94 | the three prose registers the ledger already uses, at the same rune count | statistics | the slot residual as evidence of a mechanism that adds a one-rune piece per event; any slot statistic stated without naming its word-break rule |
 
 ## The surviving families, and which rows bear on each
 
@@ -248,13 +249,14 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E106** (statistics): finish the climb to 64 on tier 2; attack the deletion model on the mark stream itself; and treat the key's provenance as the real question; and note that K-EXT-34's "2 to 20" sentence about the periodic climb is superseded by K-EXT-35, which finished the sweep to 64
 - **E107** (statistics): build the mark-moving model for tier 2: mark positions as a function of the plaintext's, with deletion as the only parameter
 - **E108** (statistics): explain LP2's one-rune excess; and for the mock book move from key families to the construction itself
-- **E109** (statistics): unblock P30: type the five solved pages with spaces and check whether the corpus's conventions split words there
+- **E109** (statistics): superseded by K-INST-410: the slot residual is a word-break convention, not a mechanism; state any slot statistic with its rule named and settle the rule from a spaced solved-page transcription
 - **E110** (statistics): read the twelve prediction documents, extract one mechanically runnable rule, and run it on the corpus and on a matched null
 - **E111** (statistics): build analysis/c27_claim/route.json: 39 blocks x (5 ciphertext cells, 3 node cells), signature computed from the corpus, then re-run lane_894
 - **E112** (statistics): run the same null comparison on any future claim of this shape before reading its plaintext
 - **E113** (statistics): posted on #30 as https://github.com/Dukotah/cicada3301/issues/30#issuecomment-7783628873; their reading decides whether the scan over the number of sessions is worth building, and C18 is where the LP2 direction belongs
 - **E114** (statistics): any future echo claim gets the family maximum, not the single lag, or it is not a measurement
 - **E115** (exhaustion): done: the onion mirror (K-EXT-43) and the four public archives (K-EXT-44) are searched exhaustively; the remaining 2 752 objects are large images and documents, and the page's address stays gated behind solving LP2 pages 0-54
+- **E116** (statistics): settle the word-break rule from a spaced solved-page transcription, not from a fit to prose
 
 ## Rows that are about the instruments, not the cipher
 
@@ -264,5 +266,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 114 observations, 140 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 115 observations, 140 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

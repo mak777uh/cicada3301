@@ -4,19 +4,27 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **740** — bounded 158, established 451, open 52, superseded 73, unverified 6
+claims: **741** — bounded 158, established 451, open 52, superseded 74, unverified 6
 
-experiments: **603**
+experiments: **604**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-396 — analysis/audit-register.jsonl (changed)
+* K-EXT-25 — analysis/audit-register.jsonl (changed)
+* K-EXT-26 — analysis/audit-register.jsonl (changed)
+* K-EXT-27 — analysis/audit-register.jsonl (changed)
+* K-EXT-28 — analysis/audit-register.jsonl (changed)
+* K-INST-403 — analysis/audit-register.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -388,6 +396,8 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * `gpu_block_py27.json` scanned 117964800 of its space, recorded a best score of -4.0754 at seed 6433361, and wrote out 114 flags whose z runs from 6.0 to 7.5. None of those seeds appears anywhere in the ledger - checked string by string - so the list was produced and forgotten. Two things follow, and only one of them is a worry. **The z is mis-scaled, and that is the mundane explanation.** For 117964800 draws a standard normal maximum sits at sqrt(2 ln N) = **6.10**, and the expected number of draws above 6.0 is 0.1; observing 114 means the z was standardised against the spread of *single* dra…
 * **K-INST-407** — **rejected**: the word-slot screen is real and usable (a true key fills 99.0 per cent of slots against 23.7 per cent for a random one, d' 282), while the word-preservation thesis as the community states it does not hold on this transcription: slot lengths mismatch KJV English at chi-square 978 on 14 df, with a 9.9 per cent slot deficit and three quarters of the excess one-rune slots sitting at line breaks
   * **Two results, deliberately separated.** The screen is the thing this tree was missing: the ciphertext's separators are physical, so a candidate key can be scored by the fraction of slots it fills with dictionary words of exactly that rune length, without a quadgram table and without a language model. On forty plants it reads **99.0 per cent** under the true key and **23.7 per cent** under a random one (sd 0.0027) - d' **282**, which is total separation - so it is now the second, nearly assumption-free score any survivor should be run through. Its floor is high because short random sequences …
+* **K-INST-409** — **rejected**: LP2's slot residual is one extra one-rune word per extra slot - 101 extra slots and 102 extra one-rune words against prose rates - which is the signature of a mechanism that adds a one-rune piece per event (an apostrophe or hyphen split, or a mark inside a word), not of a longer-vocabulary plaintext; and Emerson's prose is a worse reference than Wells' (z +127.9 against +24.9)
+  * **The reference, once more.** The ledger says the book is written in Emerson's register, so *Essays, First Series* was fetched from Project Gutenberg (stored with its provenance in `data/sources/`) and transliterated through the same alphabet. It is a **worse** fit than Wells: **4.05** runes a word and **3.07 per cent** one-rune words, chi-square **611.0 (z +127.9)** against Wells' **4.03**, **6.51** and **127.9 (z +24.9)**. So the residual of K-INST-408 is not another wrong reference, and 'Emerson' describes the book's rhetoric, not its word-length distribution. **The shape of the residual i…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -1004,7 +1014,7 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-408** [established]: LP2's word slots were judged against the wrong register: against Wells' prose the mismatch is chi-square 127.9 (z +24.9) rather than the KJV's 977, the corpus has an excess of slots rather than a nine per cent deficit, and the 240 line-break single-rune slots are genuine words - joining them makes the fit worse and the word after a stub is shorter, not longer
   * K-INST-407 rejected the community's word-preservation thesis on a KJV reference and is superseded by this. **The reference.** On this alphabet the KJV gives **3.73** runes a word and **2.51 per cent** one-rune words; Wells' prose gives **4.03** and **6.51**, and it is Wells' row the sealed mock book's known-faithful marks sit on (4.18/6.0), so that is the register this book belongs to. Against Wells, LP2's 3316 slots give chi-square **127.9 on 11 df (z +24.9)** - large but seven times smaller than the recorded 977 - and the head-count reverses: **3316** slots where **3212** are expected is an…
   * evidence: `analysis/lane_891_slots_repaired.py`*, `analysis/lane_891_slots_repaired.json`*
-* **K-INST-409** [established]: LP2's slot residual is one extra one-rune word per extra slot - 101 extra slots and 102 extra one-rune words against prose rates - which is the signature of a mechanism that adds a one-rune piece per event (an apostrophe or hyphen split, or a mark inside a word), not of a longer-vocabulary plaintext; and Emerson's prose is a worse reference than Wells' (z +127.9 against +24.9)
+* **K-INST-409** [superseded]: LP2's slot residual is one extra one-rune word per extra slot - 101 extra slots and 102 extra one-rune words against prose rates - which is the signature of a mechanism that adds a one-rune piece per event (an apostrophe or hyphen split, or a mark inside a word), not of a longer-vocabulary plaintext; and Emerson's prose is a worse reference than Wells' (z +127.9 against +24.9)
   * **The reference, once more.** The ledger says the book is written in Emerson's register, so *Essays, First Series* was fetched from Project Gutenberg (stored with its provenance in `data/sources/`) and transliterated through the same alphabet. It is a **worse** fit than Wells: **4.05** runes a word and **3.07 per cent** one-rune words, chi-square **611.0 (z +127.9)** against Wells' **4.03**, **6.51** and **127.9 (z +24.9)**. So the residual of K-INST-408 is not another wrong reference, and 'Emerson' describes the book's rhetoric, not its word-length distribution. **The shape of the residual i…
   * evidence: `analysis/lane_892_register.py`*, `analysis/lane_892_register.json`*, `data/sources/emerson-essays-first-series.txt`*
 * **K-STAT-34** [superseded]: The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41 (z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a structure.
@@ -1751,6 +1761,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 
 ### 3. Statistical structure of LP2 as measured
 
+* **K-INST-410** [established]: the slot residual's sign is a property of the transcription convention, not of the book: 3367 slots and 324 one-rune words under the any-separator rule against 2973 and 100 when a bare line break continues the word, which is +152/+105 against Wells on one side and -242/-94 on the other
+  * **What was claimed and what is left of it.** K-INST-409 read the residual as a mechanism that adds one one-rune piece per event. The measurement is right; the inference is not, because the residual is not a property of the book but of one rule for reading line breaks. **The four readings.** Any non-rune character splits (what `corpus_canonical` does): 3367 slots, 324 one-rune, 9.62 per cent, mean 3.901. A bare line break with no word mark continues the word (the wiki's stated rule): 2973 slots, 100 one-rune, 3.36 per cent, mean 4.418. Without each page's final slot: 2917 and 92. Against Wells…
+  * evidence: `analysis/lane_901_slot_conventions.py`*, `analysis/lane_901_slot_conventions.json`*, `analysis/corpus_canonical.py`*
 * **K-STAT-93** [established]: LP2's rune-equality profile is flat from lag 2 to lag 64: the largest departure over the family is lag 11 at z -2.89, and the admitted law produces a maximum that large in 85 of 400 draws (p 0.214), so no lag carries an echo - lag 5 sits at z +0.42 and the lag-5 story is closed from the absolute side too
   * **What was measured.** Equality counts x[i] == x[i+k], k = 2..64, on the pinned corpus (12 956 runes), against 400 draws of the admitted M1 law, with the family treated as a family: the statistic of interest is the *maximum* of sixty-three z-scores, not any one of them. **The numbers.** Worst lag 11: 386 equalities, 2.982 per cent against 3.451 per cent expected, z -2.89. Maximum |z| 2.89, reached by the law itself in 85 of 400 draws, p 0.214. Lag 5: 455 against 445.7, z +0.42. Lags 2-10 and 12-64 all sit inside +-2.0. **Why it matters.** The lag-5 echo is cited in the wild as one of the book…
   * evidence: `analysis/lane_897_eq_profile.py`*, `analysis/lane_897_eq_profile.json`*, `analysis/c18_lag5/s01_lag5_eq.py`*
@@ -5332,6 +5345,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: the four archives enumerated through the GitHub tree API (4 273 files under 1 MiB), fetched in parallel text-first, hashed in every reading - raw, utf-8, utf-8 without a trailing newline, hex reassembled from line-wrapped dumps, gunzip - under SHA-512, SHA3-512 and BLAKE2b-512
   * result: No match. 1520 objects, 150.0 MB: Leo-Y-Zhang 18, krisyotam 1367, rtkd 36, scream314 99. One object unreadable, 2 752 left outside the byte budget and named as such. Combined with K-EXT-43 (the onion mirror, every reading, three algorithms) the public archives do not contain the preimage.
   * artifacts: `analysis/lane_899_anend_multiarchive.py`, `analysis/lane_899_anend_multiarchive.json`, `analysis/lane_898_onion_sha512.py`, `analysis/anend_hunt/FINDINGS.md`
+* **EXP-821-SLOT-CONVENTION-AUDIT** [pass] Is LP2's surplus of slots and one-rune words a property of the book, or of the rule by which the transcription splits words?
+  * method: the canonical transcription parsed under four conventions - any non-rune character splits, a bare line break continues the word, and each of those with every page's final slot dropped - with the slot count, one-rune count, mean word length and the residual against Wells, KJV and Emerson recomputed in each
+  * result: The convention alone moves the slot count from 3367 to 2973 and the one-rune count from 324 to 100. Against Wells the residual is +152 slots and +105 one-rune words under the any-separator rule, and -242 and -94 under the transcription's own continuation rule - the sign flips. Convention D reproduces the ledger's published numbers (3311 slots, 9.54 per cent one-rune), which is how the rule K-INST-409 was measured under was identified.
+  * artifacts: `analysis/lane_901_slot_conventions.py`, `analysis/lane_901_slot_conventions.json`, `analysis/corpus_canonical.py`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 740 claims, 603 experiments.
+Records: 741 claims, 604 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1090,17 +1090,6 @@ joining them makes the fit worse and the word after a stub is shorter, not longe
 
 - reproduces: `analysis/lane_891_slots_repaired.py`, `analysis/lane_891_slots_repaired.json`
 - boundary: K-INST-407 rejected the community's word-preservation thesis on a KJV reference and is superseded by this. **The reference.** On this alphabet the KJV gives **3.73** runes a word and **2.51 per cent** one-rune words; Wells' prose gives **4.03** and **6.51**, and it is Wells' row the sealed mock book's known-faithful marks sit on (4.18/6.0), so that is the register this book belongs to. Against Wells, LP2's 3316 slots give chi-square **127.9 on 11 df (z +24.9)** - large but seven times smaller than the recorded 977 - and the head-count reverses: **3316** slots where **3212** are expected is an *excess* of three per cent, where the KJV implied a deficit of ten. **The stubs are not fragments.** Joining the 240 line- break single-rune slots to the neighbour across the break makes the fit worse, to z **+35.7** forward and **+37.8** backward, and the diagnostic explains it: the word after such a stub averages **3.80** runes against **3.91** overall - shorter - while only the word before it is slightly longer (**+0.21**). A split word leaves a longer remainder, so these are real single-rune words. **What remains.** LP2 has **9.6 per cent** one-rune slots where Wells' prose has **6.5**, and that residual is a statement about the plaintext (a first- person text, or an encoder that occasionally merged words), not about the transcription. The word-slot screen of lane_890 therefore stands, calibrated on the corpus's own lengths rather than on English's.
-
-**K-INST-409** · `established`
-
-LP2's slot residual is one extra one-rune word per extra slot - 101 extra slots and 102 extra
-one-rune words against prose rates - which is the signature of a mechanism that adds a one-rune
-piece per event (an apostrophe or hyphen split, or a mark inside a word), not of a longer-
-vocabulary plaintext; and Emerson's prose is a worse reference than Wells' (z +127.9 against
-+24.9)
-
-- reproduces: `analysis/lane_892_register.py`, `analysis/lane_892_register.json`, `data/sources/emerson-essays-first-series.txt`
-- boundary: **The reference, once more.** The ledger says the book is written in Emerson's register, so *Essays, First Series* was fetched from Project Gutenberg (stored with its provenance in `data/sources/`) and transliterated through the same alphabet. It is a **worse** fit than Wells: **4.05** runes a word and **3.07 per cent** one-rune words, chi-square **611.0 (z +127.9)** against Wells' **4.03**, **6.51** and **127.9 (z +24.9)**. So the residual of K-INST-408 is not another wrong reference, and 'Emerson' describes the book's rhetoric, not its word-length distribution. **The shape of the residual is the useful part.** At Wells' rates, 12 956 runes should hold **3212** slots and the corpus holds **3316**; at Wells' one- rune share, those slots should hold **216** one-rune words and the corpus holds **318**. The excess is **+104** slots and **+102** one-rune words - one for one. A plaintext with more short vocabulary would raise the one-rune share without raising the slot count so exactly; a mechanism that adds one one-rune piece per event raises both by the same amount, which is what is measured. **What that points at.** The transcription's own conventions (apostrophes rendered as a rune pair, hyphens and possessives split into pieces) and a mark placed inside a word both produce exactly this signature, and both are testable against a spaced transcription of the solved pages - which is P30, already priced and still blocked on `K-INST-405`.
 
 **K-STAT-40** · `established`
 
@@ -3491,6 +3480,15 @@ on 226 and on 459 runes.
 - boundary: This is the bound any long-key negative has to be read against, and it is why lane 486's thirteen and sixteen-rune rows cannot be called negatives: the instrument that produced them was underpowered at the setting used. It also fixes what a decided run looks like - a thousand restarts for thirteen - and what is out of reach without a different instrument altogether.
 
 ## 3. Statistical structure of LP2 as measured
+
+**K-INST-410** · `established`
+
+the slot residual's sign is a property of the transcription convention, not of the book: 3367
+slots and 324 one-rune words under the any-separator rule against 2973 and 100 when a bare line
+break continues the word, which is +152/+105 against Wells on one side and -242/-94 on the other
+
+- reproduces: `analysis/lane_901_slot_conventions.py`, `analysis/lane_901_slot_conventions.json`, `analysis/corpus_canonical.py`
+- boundary: **What was claimed and what is left of it.** K-INST-409 read the residual as a mechanism that adds one one-rune piece per event. The measurement is right; the inference is not, because the residual is not a property of the book but of one rule for reading line breaks. **The four readings.** Any non-rune character splits (what `corpus_canonical` does): 3367 slots, 324 one-rune, 9.62 per cent, mean 3.901. A bare line break with no word mark continues the word (the wiki's stated rule): 2973 slots, 100 one-rune, 3.36 per cent, mean 4.418. Without each page's final slot: 2917 and 92. Against Wells the first is +152 slots and +105 one-rune words, the second -242 and -94. **Why the second reading is the honest one.** It is the convention the transcription itself documents, and under it LP2 has *fewer* slots than prose, not more. **Why the ledger's number was not a mistake.** Convention D reproduces it exactly (3311 slots, 9.54 per cent), which identifies the rule it used - and K-INST-408's own test (joining the stubs fits prose worse) is the reason that rule was chosen: mean word length lands at 3.90 against Wells' 4.03, where the continuation rule lands at 4.42. So the rule was selected by fit, which is legitimate for describing the corpus and illegitimate as evidence about the plaintext's mechanism. **What survives.** LP2's slot statistics are within a few per cent of prose under either reading, and the direction of the small residual is not determined by the corpus. **What is needed to settle it.** Anything that fixes the word-break convention independently of the fit - a spaced transcription of the solved pages, or a page image where a line-final word is unambiguous.
 
 **K-STAT-93** · `established`
 

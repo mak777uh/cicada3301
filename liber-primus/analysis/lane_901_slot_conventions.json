@@ -1,0 +1,117 @@
+{
+ "conventions": {
+  "A any mark splits": {
+   "slots": 3367,
+   "one_rune": 324,
+   "runes": 13136,
+   "mean_len": 3.9013959013959014,
+   "one_rune_share": 0.09622809622809622
+  },
+  "B bare line break continues": {
+   "slots": 2973,
+   "one_rune": 100,
+   "runes": 13136,
+   "mean_len": 4.418432559704002,
+   "one_rune_share": 0.03363605785401951
+  },
+  "C B without page-final slot": {
+   "slots": 2917,
+   "one_rune": 92,
+   "runes": 12897,
+   "mean_len": 4.421323277339733,
+   "one_rune_share": 0.03153925265683922
+  },
+  "D A without page-final slot": {
+   "slots": 3311,
+   "one_rune": 316,
+   "runes": 12897,
+   "mean_len": 3.8951978254303836,
+   "one_rune_share": 0.09543944427665357
+  }
+ },
+ "residuals": {
+  "A any mark splits": {
+   "Wells (best reference)": {
+    "slots_minus_pred": 152.11166253101737,
+    "one_rune_minus_pred": 104.80829999999997,
+    "pred_slots": 3214.8883374689826
+   },
+   "KJV": {
+    "slots_minus_pred": -106.45844504021443,
+    "one_rune_minus_pred": 239.48829999999998,
+    "pred_slots": 3473.4584450402144
+   },
+   "Emerson Essays I": {
+    "slots_minus_pred": 175.8669950738913,
+    "one_rune_minus_pred": 220.6331,
+    "pred_slots": 3191.1330049261087
+   }
+  },
+  "B bare line break continues": {
+   "Wells (best reference)": {
+    "slots_minus_pred": -241.88833746898263,
+    "one_rune_minus_pred": -93.54230000000001,
+    "pred_slots": 3214.8883374689826
+   },
+   "KJV": {
+    "slots_minus_pred": -500.45844504021443,
+    "one_rune_minus_pred": 25.377700000000004,
+    "pred_slots": 3473.4584450402144
+   },
+   "Emerson Essays I": {
+    "slots_minus_pred": -218.1330049261087,
+    "one_rune_minus_pred": 8.728899999999996,
+    "pred_slots": 3191.1330049261087
+   }
+  },
+  "C B without page-final slot": {
+   "Wells (best reference)": {
+    "slots_minus_pred": -297.8883374689826,
+    "one_rune_minus_pred": -97.89670000000001,
+    "pred_slots": 3214.8883374689826
+   },
+   "KJV": {
+    "slots_minus_pred": -556.4584450402144,
+    "one_rune_minus_pred": 18.783299999999997,
+    "pred_slots": 3473.4584450402144
+   },
+   "Emerson Essays I": {
+    "slots_minus_pred": -274.1330049261087,
+    "one_rune_minus_pred": 2.4480999999999966,
+    "pred_slots": 3191.1330049261087
+   }
+  },
+  "D A without page-final slot": {
+   "Wells (best reference)": {
+    "slots_minus_pred": 96.11166253101737,
+    "one_rune_minus_pred": 100.45389999999998,
+    "pred_slots": 3214.8883374689826
+   },
+   "KJV": {
+    "slots_minus_pred": -162.45844504021443,
+    "one_rune_minus_pred": 232.8939,
+    "pred_slots": 3473.4584450402144
+   },
+   "Emerson Essays I": {
+    "slots_minus_pred": 119.8669950738913,
+    "one_rune_minus_pred": 214.3523,
+    "pred_slots": 3191.1330049261087
+   }
+  }
+ },
+ "runes": 12956,
+ "references": {
+  "Wells (best reference)": {
+   "mean_len": 4.03,
+   "one_rune_share": 0.0651
+  },
+  "KJV": {
+   "mean_len": 3.73,
+   "one_rune_share": 0.0251
+  },
+  "Emerson Essays I": {
+   "mean_len": 4.06,
+   "one_rune_share": 0.0307
+  }
+ }
+}
