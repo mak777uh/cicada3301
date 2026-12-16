@@ -1,0 +1,26 @@
+{
+ "prefix": 3000,
+ "burn": 2,
+ "decoys": 12,
+ "plants": {
+  "numeric": {
+   "recovery_trigram": 0.07233333333333333,
+   "score": -2.643083164983524,
+   "decoy_mean": -2.6518123120025243,
+   "decoy_sd": 0.023469724463471526,
+   "decoy_max": -2.615405961172329,
+   "rank_of_true_key": 5,
+   "z": 0.3719322326338518
+  },
+  "prose": {
+   "recovery_trigram": 0.96,
+   "score": -2.014458811920405,
+   "decoy_mean": -2.67590483861018,
+   "decoy_sd": 0.01751305672532945,
+   "decoy_max": -2.6492870256730807,
+   "rank_of_true_key": 1,
+   "z": 37.768736609704106
+  }
+ },
+ "note": "The trigram is interpolated with its own bigram so that a 60 000-rune reference does not fall into zeros. Measured on a 3 000-rune prefix; recovery is quoted for that prefix, not for the corpus. The state is (residue, previous burn count), which is what a second order of plaintext history costs."
+}

@@ -1,0 +1,137 @@
+{
+ "prefix": 2000,
+ "n_keys": 24,
+ "score_max": -2.6130381612834435,
+ "score_mean": -2.6612648810328268,
+ "score_sd": 0.02676014664230563,
+ "expected_family_max": -2.5935617100277937,
+ "best": {
+  "seed": 2013,
+  "kind": "py",
+  "score": -2.6130381612834435
+ },
+ "beats_family": false,
+ "scores": [
+  {
+   "seed": 3409933,
+   "kind": "sha",
+   "score": -2.661103075910492
+  },
+  {
+   "seed": 137,
+   "kind": "sha",
+   "score": -2.6653444106808797
+  },
+  {
+   "seed": 1627393,
+   "kind": "py",
+   "score": -2.690171616627872
+  },
+  {
+   "seed": 12956,
+   "kind": "sha",
+   "score": -2.6434427231520834
+  },
+  {
+   "seed": 503,
+   "kind": "mt",
+   "score": -2.620721175661424
+  },
+  {
+   "seed": 13,
+   "kind": "mt",
+   "score": -2.6533655900408863
+  },
+  {
+   "seed": 220,
+   "kind": "mt",
+   "score": -2.699370446281376
+  },
+  {
+   "seed": 284,
+   "kind": "sha",
+   "score": -2.658953867622696
+  },
+  {
+   "seed": 1660403,
+   "kind": "py",
+   "score": -2.6312916099420143
+  },
+  {
+   "seed": 13,
+   "kind": "py",
+   "score": -2.6740969564402506
+  },
+  {
+   "seed": 2014,
+   "kind": "sha",
+   "score": -2.714163142433982
+  },
+  {
+   "seed": 41,
+   "kind": "py",
+   "score": -2.6345155469206243
+  },
+  {
+   "seed": 834,
+   "kind": "mt",
+   "score": -2.6169242183716115
+  },
+  {
+   "seed": 2012,
+   "kind": "mt",
+   "score": -2.6648559805505143
+  },
+  {
+   "seed": 3409933,
+   "kind": "py",
+   "score": -2.6892079911771303
+  },
+  {
+   "seed": 2013,
+   "kind": "mt",
+   "score": -2.6500358593442246
+  },
+  {
+   "seed": 156,
+   "kind": "sha",
+   "score": -2.690122132467736
+  },
+  {
+   "seed": 3301,
+   "kind": "py",
+   "score": -2.6817921707533046
+  },
+  {
+   "seed": 93,
+   "kind": "mt",
+   "score": -2.6651211710236127
+  },
+  {
+   "seed": 3409933,
+   "kind": "mt",
+   "score": -2.68950997217598
+  },
+  {
+   "seed": 31,
+   "kind": "mt",
+   "score": -2.6771702814208713
+  },
+  {
+   "seed": 845145127,
+   "kind": "py",
+   "score": -2.6493046484387004
+  },
+  {
+   "seed": 2013,
+   "kind": "py",
+   "score": -2.6130381612834435
+  },
+  {
+   "seed": 503,
+   "kind": "py",
+   "score": -2.636734396066133
+  }
+ ],
+ "note": "Prose trigram, interpolated with its own bigram, carried by the (residue, previous burn) DP. The bar is the expected maximum of a family of this size from the family's own spread (mu + 2.53 sd), fixed before the scores were read."
+}

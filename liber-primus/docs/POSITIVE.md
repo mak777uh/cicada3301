@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 750 claims, 612 experiments.
+Records: 751 claims, 613 experiments.
 
 ## 0. Recorded by experiments
 
@@ -5648,6 +5648,17 @@ period-40 family the real corpus stays at delta -0.0164 against a plant bar of +
 
 - reproduces: `analysis/lane_911_register_bigram.py`, `analysis/lane_911_register_bigram.json`
 - boundary: **The instrument.** The bigram costs no state, because with a periodic stream the previous plaintext is a function of the residue and the number of draws burned at the current position: p_{i-1} = (c_{i-1} - k_{i-1+r-b}) mod 29. So the residue stays the only hidden variable, the burn count moves into the emission, and the decoder that carries the repair also carries a bigram. That is why the prose arm improves from 0.162 to 0.387 without touching the search. **Power.** The numeric arm reads a Benford number list at 0.9815 with the true key 1 of 41, +4.17 sd above the decoy mean; the prose arm reads transliterated KJV prose at 0.3865 with its delta -0.85 sd below the decoy mean and rank 32 of 41. The mismatched arms read 0.0686 and 0.0602, so neither model is a general-purpose decoder - each is a register. **The asymmetry that remains.** A 0.387 decoder cannot make the true key the single best of 41 on prose, and that is the honest statement of the instrument's prose power rather than a null. **The corpus.** Over 40 keys the delta maximum is -0.0164, below the plant bar +0.0246, and the best prose-read is -2.3441: the corpus is neither a number list by this screen nor readable prose to it, which is exactly the shape a feedback construction leaves. **What it does not do.** Forty keys is a demonstration, the plant's symbol mapping is the model's own, and the prose arm still needs a trigram before a null drawn on it can be published.
+
+**K-INST-417** · `bounded`
+
+The prose arm is publishable at last: the trigram reads its own plant at 0.960 with the true key
+first of 1 (z = +37.77) against 0.387 for the bigram, and under it LP2's first 2000 runes give a
+family maximum of -2.6130 against a family-size bar of -2.5936, with the plant's true key at
+-2.0145 - so no key of the sacred-integer family turns the book into prose, at an instrument
+that can now carry that negative
+
+- reproduces: `analysis/lane_913_prose_trigram.py`, `analysis/lane_913_prose_trigram.json`, `analysis/lane_914_prose_arm_on_corpus.py`, `analysis/lane_914_prose_arm_on_corpus.json`
+- boundary: **What the extra order buys.** A trigram needs the last two plaintext symbols, and with a periodic stream both are functions of the residue and the last two burn counts, so the state becomes (r, b_prev) - 40 x 3 - and the emission is Q3[p_{i-2}, p_{i-1}, p_i]. Recovery of a prose plant goes 0.162 (unigram) -> 0.387 (bigram) -> 0.960 (trigram), and only at the last of those does the true key become the single best of its family, which is the condition K-INST-415 said had to be met before a prose negative could be published. **The control.** The numeric plant under the same model is read at 0.072, so the arm reads the register it is for and not registers in general. **What the corpus says.** Over 24 keys drawn from the sacred-integer family the maximum is -2.6130, below the -2.5936 that a family of that size produces from its own spread, and the plant's true key is -2.0145 - a gap of 0.60 nats per rune, which is the distance between prose and a wrong-key decode and not a near miss. **What it does not say.** The measurement is on a 2000-rune prefix of one family of 24 keys, so the negative is scoped to that prefix and that family; the corpus as a whole, and the families the map prices in hours, are not covered by it. **What it enables.** Any future negative can now be stated in both registers, which is what the closure map's U column was asking for.
 
 **K-STAT-68** · `established`
 
