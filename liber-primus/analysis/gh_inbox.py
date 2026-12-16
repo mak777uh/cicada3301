@@ -20,7 +20,9 @@ import subprocess
 import sys
 import time
 
-REPOS = ["Dukotah/cicada3301", "mak777uh/cicada3301"]
+REPOS = ["Dukotah/cicada3301",                 # where the challenges and our submissions live
+         "mak777uh/cicada3301-lanes",          # our own repository (the old name redirects here)
+         "2retooz270703/Liber-Primus-27x27-Map-3-Rune-Nodes-Totient-Decryption"]  # claim we audited as K-EXT-38/39/40
 STATE = os.path.expanduser("~/.cache/gh_inbox_state.json")
 ME = "mak777uh"
 # inside WSL the Linux gh exists but is unauthenticated; the Windows binary reads the same credential store
