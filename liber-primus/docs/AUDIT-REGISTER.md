@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**154 claims from 22 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 118 closed, 32 open.
+**155 claims from 22 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 118 closed, 33 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -273,6 +273,7 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A23-01 | the block-dispersion family, and any fixed number of change-points, is an instrument for session structure | ****no: it is a detector for the benchmark's own shape, measured over thirty-nine cells**** | K-EXT-41: ceiling >= 0.95 in every cell while the best statistic averages 0.570 (min 0.108); 16 blocks give 0.25 at 64 sessions against a ceiling of 1.00 | state an LP2 negative at its scale, or not at all: a bar set at sixteen blocks cannot see a session structure at thirty-two or more |
 | A23-02 | the challenge's T7 band selects mechanisms of the shape it was built on | ****yes, and measurably: six of thirty-nine shapes cannot be sampled into the band at all**** | K-EXT-41: equal/16/2.5, equal/32/1.5, equal/32/1.8, equal/32/2.5, equal/64/1.8, equal/64/2.5 supplied 2-16 accepted streams out of forty with a 20,000-draw cap per stream | any claim of the form 'the mechanism is undetectable' inherits this: the class it was measured on is the part of the shape space the band admits |
 | A23-03 | the plug-in plant control bounds what a statistic could achieve | ****no: it is a reference, not a bound, and it is biased by the null side's prior**** | K-EXT-41: at step/4/1.5 the control reads 0.05, a block statistic reads 0.47, and the ceiling is 1.00 | draw the null side from the cell's own prior and decide decidability with the ceiling |
+| A23-04 | the next instrument is the scan over the number of sessions, with a null calibrated on the search itself | ****open: the grid is posted and their reading decides what to build**** | K-EXT-42: posted at https://github.com/Dukotah/cicada3301/issues/30#issuecomment-7783628873; K-EXT-41: the ceiling is 0.95-1.00 everywhere, so a statistic that scans the number of sessions has something to find | wait for their reading of the grid before spending on the scan; C18's gate is the place to run the LP2 direction, not a bare negative |
 
 ## What the register is for
 

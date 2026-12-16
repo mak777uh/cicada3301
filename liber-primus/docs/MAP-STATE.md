@@ -4,7 +4,7 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **736** — bounded 158, established 447, open 52, superseded 73, unverified 6
+claims: **737** — bounded 158, established 448, open 52, superseded 73, unverified 6
 
 experiments: **600**
 
@@ -13,10 +13,18 @@ experiments: **600**
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-INST-396 — analysis/audit-register.jsonl (changed)
+* K-EXT-25 — analysis/audit-register.jsonl (changed)
+* K-EXT-26 — analysis/audit-register.jsonl (changed)
+* K-EXT-27 — analysis/audit-register.jsonl (changed)
+* K-EXT-28 — analysis/audit-register.jsonl (changed)
+* K-INST-403 — analysis/audit-register.jsonl (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -2707,6 +2715,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-EXT-41** [established]: the C5b statistic family is a detector for the benchmark, not an instrument for session structure: over thirty-nine misspecification cells, where the Neyman-Pearson ceiling is 0.95 or better everywhere (mean 0.997), the best of six statistics averages 0.570 power with a minimum of 0.108, and the benchmark's alternating prior overstates the family by 0.18 to 0.43 in the same cell
   * **What was asked.** On #30: *'if your power holds at, say, 4 / 8 / 32 sessions and contrast 1.4 / 2.5, and against non-alternating or random-walk rates, then what you've built is an instrument for session structure. If it collapses off its own prior, what you've built is a detector for this benchmark.'* The grid is the answer, run on the challenge's own generator with its four dependency files hash-checked first (c5b_t7_gate.py `fd248a5e`). **The grid.** Thirty-nine cells: `step` (their own draw) and `equal` sessions at n_blocks (4, 8, 16, 32, 64) and contrast (1.5, 1.8, 2.5), plus `rand` (i.…
   * evidence: `analysis/c5b_misspec_grid.py`*, `analysis/c5b_misspec_grid.json`*, `analysis/c5b_misspec_grid.txt`*, `analysis/c5b_dispersion_stat.py`*, `analysis/c5b_run_seed3301.txt`*
+* **K-EXT-42** [established]: the C5b misspecification grid is posted on issue #30 with its full table, its ceiling, and the negative verdict on our own statistic (best mean power 0.570, minimum 0.108, against a ceiling of 0.997)
+  * **What was sent.** The grid the maintainer asked for on #30, as a comment at https://github.com/Dukotah/cicada3301/issues/30#issuecomment-7783628873: 39 cells, eight statistics, the Neyman-Pearson ceiling as the decidability bar, and the three structural findings the numbers carry - scale has to match the session count (0.93 at four sessions, 0.25 at sixty-four where the ceiling is 1.00), the free scan fails symmetrically (0.25 at 64/1.8, 0.72 at 64/2.5), and the benchmark's alternating prior is the optimistic end of the family (0.55 alternating against 0.38 with i.i.d. rates in the same cell…
+  * evidence: `analysis/c5b_misspec_grid.py`*, `analysis/c5b_misspec_grid.json`*, `analysis/c5b_misspec_grid.txt`*
 
 ### audit flags
 

@@ -250,7 +250,7 @@ A row that *bears on* a family is evidence a later reader has to answer when att
 - **E110** (statistics): read the twelve prediction documents, extract one mechanically runnable rule, and run it on the corpus and on a matched null
 - **E111** (statistics): build analysis/c27_claim/route.json: 39 blocks x (5 ciphertext cells, 3 node cells), signature computed from the corpus, then re-run lane_894
 - **E112** (statistics): run the same null comparison on any future claim of this shape before reading its plaintext
-- **E113** (statistics): build the scan over the number of sessions with a null calibrated on the search itself, and state every LP2 negative with the scale it was measured at
+- **E113** (statistics): posted on #30 as https://github.com/Dukotah/cicada3301/issues/30#issuecomment-7783628873; their reading decides whether the scan over the number of sessions is worth building, and C18 is where the LP2 direction belongs
 
 ## Rows that are about the instruments, not the cipher
 
@@ -260,5 +260,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 112 observations, 136 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 112 observations, 137 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 
