@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 719 claims, 583 experiments.
+Records: 721 claims, 584 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1388,6 +1388,15 @@ the old +7.50 standardised a fixed-length maximum against a different instrument
 
 - reproduces: `analysis/lane_flags_readjudicate.py`, `analysis/lane_flags_readjudicate.json`, `analysis/gpu_block_py27.json`
 - boundary: The sweep stopped at 117 964 800 of 2**32 seeds with 114 flags above z 6.0 and a best seed 6 433 361 at -4.0754, z +7.50, against the null of the day (-4.6564 +- 0.0774) and the scorer of the day, which could not represent both refusal variants. Since then the scorer changed, the null moved to -4.1488 +- 0.0820, and an exponential-tail measurement fixed the bar at **7.75** for 2**32. Re-scored now at three lengths with the null measured in the same process: at n = 240 the best of the 115 seeds sits at **z +5.62**, at n = 600 at **+0.33**, at n = 1200 at **+0.44** - a decay of 5.2 sigmas, which is the signature of a fluctuation and the opposite of the signature of a key. Across the whole list the largest gain from n = 240 to n = 1200 is **+1.47**, nowhere near enough to lift anything to the bar, and nothing clears 7.75. So the 114 flags are closed as null samples, and the two numbers that made them look alive - z +7.50 and '114 of them' - are the same artefact seen twice: a maximum of a fixed-length statistic, standardised against a null computed for a different instrument.
+
+**K-STAT-89** · `established`
+
+The corpus's 841st bigram is absent and it is the B doublet - but one absent pair of 29 is what
+independence predicts (1.42), so the fact carries no information and its cause is the
+plaintext's own double letters, not the filter
+
+- reproduces: `analysis/lane_886_semantic_battery.py`, `analysis/lane_886_semantic_battery.json`
+- boundary: A census of all 29x29 pairs over the pinned block finds **840 of 841** present and exactly one absent: **ᛒᛒ**. That is a true statement about the corpus and it was not in the ledger, so it is recorded. What it is not: evidence about the filter. Two numbers settle that. The **86** doublets sit on **28** of the 29 diagonal pairs, and if 86 draws were spread over 29 pairs at random the expected number of empty pairs is **1.42** - observing one is the prediction itself. And the filter's law is a *deficit* of doublets, not a choice among them; which pair is missing is a statement about the plaintext's double letters, and English has almost no BB. The paste's framing - 'the filter law predicts exactly this' - inverts the two.
 
 ## 2. The doublet deficit and what repairs it
 
@@ -5396,6 +5405,14 @@ plaintext and it returned -inf on its own true keystream
 
 - reproduces: `analysis/lane_858_alphabet_power.py`, `analysis/lane_858_alphabet_power.json`, `analysis/lane_859_repaired_read.py`, `analysis/lane_859_repaired_read.json`
 - boundary: The external audit of 2026-12-17 (F1) read the code and was right. `lane_836.score_drift_batch` decodes with `ok = p_of < 26` in Gematria space, which forbids Y (26), IA (27) and EA (28), and scores the survivors through `l834.trigram_model(letters(...))` where `letters()` returns `ord(c) - 97` - the Latin order - so Gematria index 18 (E) is scored as the Latin letter `s` and 24 (A) as `y`. Measured here on 1769 runes of genuine plaintext (the five solved pages): 4.58 % of runes are forbidden values (Y 55, IA 8, EA 18), the flagship's own rule returns -inf at rune 38, and a 400-rune plant enciphered under a known keystream is rejected by its own key at rune 54. Its plant was built as `letters(...)[:LENGTH]`, an alphabet the book does not have, which is why the gate never fired in the lane's own test. A model trained in Gematria space through the same rune mapping separates the same plaintext from uniform noise by 1.863 nats per rune (z 45.4), and with the gate opened the true key ranks 1 of 201 (-2.8893 against a best wrong key at -4.2335). Six lanes read through that decoder (841 keytexts, 847 quagmires, 848 alphabet integers, 850 clock, 851 clock null, 852 hash keys), so their negatives are measurements of a decoder with no power against the real target, not negatives. One of them has been re-read with the repaired instrument and still reads nothing: the keytext family's best form is -4.6696 per rune against its own shuffled control at -4.6781, with the same plant certifying at rank 1 of 61.
+
+**K-STAT-90** · `bounded`
+
+The seed family is negative under all four combines, including the two this ledger had never
+run: Beaufort k-c and variant c+k, with powered plants of +0.63 and +0.67 nats
+
+- reproduces: `analysis/lane_886_semantic_battery.py`, `analysis/lane_886_semantic_battery.json`
+- boundary: `K-STAT-86` screened `c - k` and `c XOR k`. The paste's instrument adds the two rearrangements - **Beaufort** (`p = k - c`) and **variant** (`p = c + k`) - and they are now measured over the same 550 keys (110 seeds, five generators), each with a plant built from that combine's own ciphertext and a null of 550 random keys. Corpus against null maximum: ADD -3.6278 vs -3.6108, BEAUFORT -3.6055 vs -3.6027, VARIANT -3.6345 vs -3.6406, XOR -3.9494 vs -3.9207. Plant margins **+0.59, +0.63, +0.67, +0.95**. So two more cells of the combine- by-keystream table are filled with powered negatives rather than left as 'not tried', and the whole seed route now stands on four rules instead of two.
 
 ## 9. Audit flags — where a claim in circulation does not survive our measurements
 

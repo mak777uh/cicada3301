@@ -1,0 +1,116 @@
+{
+ "n": 12956,
+ "L": 256,
+ "drift": 24,
+ "combines": {
+  "ADD c-k": {
+   "best": -3.6278,
+   "candidate": "mtf(41)",
+   "null_max": -3.6108,
+   "null_mean": -3.8193,
+   "vs_null": -0.017,
+   "plant": -3.0208,
+   "plant_margin": 0.59,
+   "flag": false
+  },
+  "BEAUFORT k-c": {
+   "best": -3.6055,
+   "candidate": "sha(1380)",
+   "null_max": -3.6027,
+   "null_mean": -3.8208,
+   "vs_null": -0.0028,
+   "plant": -2.9752,
+   "plant_margin": 0.6275,
+   "flag": false
+  },
+  "VARIANT c+k": {
+   "best": -3.6345,
+   "candidate": "mtf(320)",
+   "null_max": -3.6406,
+   "null_mean": -3.8244,
+   "vs_null": 0.0062,
+   "plant": -2.9752,
+   "plant_margin": 0.6655,
+   "flag": false
+  },
+  "XOR": {
+   "best": -3.9494,
+   "candidate": "sha(221)",
+   "null_max": -3.9207,
+   "null_mean": -4.2261,
+   "vs_null": -0.0288,
+   "plant": -2.9752,
+   "plant_margin": 0.9455,
+   "flag": false
+  }
+ },
+ "bigrams": {
+  "observed_pairs": 840,
+  "possible_pairs": 841,
+  "missing": [
+   [
+    17,
+    17
+   ]
+  ],
+  "doublets_total": 86,
+  "doublet_pairs_observed": 28,
+  "doublet_pairs_empty_expected_under_independence": 1.42,
+  "doublets_by_pair": {
+   "ᚫ": 7,
+   "ᚹ": 6,
+   "ᛉ": 6,
+   "ᚷ": 5,
+   "ᚠ": 4,
+   "ᚦ": 4
+  },
+  "missing_names": [
+   "ᛒᛒ"
+  ],
+  "missing_doublets": [
+   [
+    17,
+    17
+   ]
+  ],
+  "rarest": [
+   [
+    [
+     5,
+     5
+    ],
+    1
+   ],
+   [
+    [
+     24,
+     24
+    ],
+    1
+   ],
+   [
+    [
+     13,
+     13
+    ],
+    1
+   ],
+   [
+    [
+     21,
+     21
+    ],
+    2
+   ],
+   [
+    [
+     26,
+     26
+    ],
+    2
+   ]
+  ]
+ },
+ "seeds": 110,
+ "verdict": "no combine flags: 550 keys over four combines, the two new ones (Beaufort and variant) included"
+}

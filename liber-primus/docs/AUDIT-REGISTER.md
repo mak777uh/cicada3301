@@ -3,7 +3,7 @@
 Every atomic claim made by an external audit against this tree, with the verdict and the measurement that decides it.
 Generated from `analysis/audit-register.jsonl` by `analysis/audit_register.py`; do not hand-edit this page.
 
-**112 claims from 8 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 91 closed, 21 open.
+**118 claims from 9 audits.** confirmed 57, partly 4, refuted 2, executed 2, accepted 2, open 1. By state: 97 closed, 21 open.
 
 Two rows are worth reading first, because they are the ones where the register contradicts the auditor rather than
 agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce - observed 8.316 against a null of
@@ -161,6 +161,17 @@ agreeing with them: **A3-14** (the contingency hyper-flatness does not reproduce
 | A9-14 | the F convention question was untouched by the community | ****wrong - there is prior art, including a beam**** | upstream issue #21 (C11) names ledger row R48-M1-C11-ALT-CONSTRUCTION-BASELINE and ships c11_beam_hidden_f_rev2.py with F interrupters and a soft filter; dbourdeau #1753 gives a page-55 boundary at p = 129 where only m = 9, 12 and 21 pass with an ordinary F and none with a literal F | lane_884 must be re-run from that prior art instead of from scratch; recorded as the reason the open question is worth reopening rather than re-deriving |
 | A9-15 | mariostabile1/cicada3301 is an independent laboratory whose agreement supports our verdict | ****no - it is a verbatim mirror**** | identical title, identical OTP-class verdict, identical 12 956 over pages 0-54: it is a copy of this project's upstream, not a second measurement of the same object | phantom corroboration is how a field convinces itself; the reference audit now marks mirrors as mirrors |
 | A9-16 | the paste's list of open questions is a list of things nobody knows | ****partly**** | one of its white spots is filled here (the transcription diff, lane_278/lane_838b), one is closed upstream (the 2014 steganography toolchain, FlareZ123 #463), one is not a white spot but a numbering artefact (page 55), and the homogeneity test it says was never run exists as our per-page dispersion measurement, chi-square 58.9 on 54 df, z 0.47, which is underpowered rather than absent | P32, P33 and P35 are the three items that survive the sheet's own list as work |
+
+## A10
+
+| id | claim | verdict | what decides it | disposition |
+|---|---|---|---|---|
+| A10-01 | the missing bigram of the 841 is a new fact about the filter | ****a new fact, and not about the filter**** | K-STAT-89: 840 of 841 pairs occur and the absent one is ᛒᛒ, but 86 doublets on 28 of 29 pairs give 1.42 empty pairs expected under independence; the filter predicts a deficit, not which pair | recorded as a corpus fact with its information content stated as nil; no lane follows from it |
+| A10-02 | the combine rules Beaufort (k-c) and variant (c+k) have never been run over the seed family | ****true, and now measured**** | K-STAT-90: 550 keys each, plants +0.63 and +0.67 nats, corpus level with its null in both arms | the combine-by-keystream table gains two powered cells; whatever is left of the seed route now stands on four rules |
+| A10-03 | the coverage hole at periods 277..4000 is newly found and newly closed | ****already in this register as A5-10, and closed**** | A5-10 records the same hole: page-local scans reach only 276, and the zone 277..4000 was untested; K-STAT-77 then swept the concatenated stream at lags 2..6000 | no action; the paste is two passes behind on this row |
+| A10-04 | the filter's continuity across word, line and page boundaries (word-initial 0.784 %) is a new powered negative | ****already in this register as A5-12**** | A5-12 states it with the same figure, against the 3.45 per cent a boundary reset would give | no action |
+| A10-05 | gematria sums as short seeds for a uniform generator are probably not covered yet | ****wrong, by two passes**** | K-STAT-86 (lane_881): 664 keys from 166 numbers, four generators, both prime tables, both parsings, under two combines; the paste's own script would also have overwritten lane_854, which is taken | recorded because a stale coverage claim invites a duplicate sweep; the reference audit's rule about secondary numbers applies to instruments too |
+| A10-06 | an instrument delivered inside a paste can be trusted to be new | ****no - check it against the tree first**** | this one carries a filename this tree already uses, four claims that are existing rows, and one claim three passes stale; its genuinely new part is the pair of combine rules, which is why it was worth running | the rule this makes mechanical: a pasted instrument is read for what it adds, not for what it asserts |
 
 ## What the register is for
 

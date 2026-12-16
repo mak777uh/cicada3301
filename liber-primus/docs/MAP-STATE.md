@@ -4,25 +4,21 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **719** — bounded 155, established 435, open 52, superseded 71, unverified 6
+claims: **721** — bounded 156, established 436, open 52, superseded 71, unverified 6
 
-experiments: **583**
+experiments: **584**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 10 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-312 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-313 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-315 — analysis/plan-by-impact.jsonl (changed)
-* K-INST-347 — analysis/plan-by-impact.jsonl (changed)
 * K-INST-396 — analysis/audit-register.jsonl (changed)
 * K-EXT-25 — analysis/audit-register.jsonl (changed)
 * K-EXT-26 — analysis/audit-register.jsonl (changed)
@@ -474,6 +470,8 @@ Drifted:
   * The paste's live route is 'meaning to number to generator': the gematria sum of a solved page's phrase becomes an integer seed for a uniform generator. Measured here with both prime tables and both parsings (which do change the sums), 35 phrases and the sacred list, four generators, under the additive combine and under XOR. **Additive:** best -4.426 (gem:PR30:dig:EXPERIENCEYOURDEATH/mt) against a null maximum of -4.446 over 150 random keys. **XOR:** best -4.333 (gem:PR30:let:IAMACONSCIOUSNESSINHAB/mtf) against -4.493. Neither is above its null by the plant margin of 1.7 nats, so the family is…
 * **K-STAT-87** — bounded negative: Word gematria used as key material reads nothing: own-word sums, their digits and a sacred-word period all land inside their nulls under both prime tables, with plant margins of 0.38-1.53 nats
   * The class `K-STAT-76` leaves open, because a word-sum stream has a nearly flat marginal and the monogram exclusion is built on language marginals. Four objects were built from the corpus as stored and run through two combines. **Additive** (lane_859's repaired drift decoder, first 600 runes): own-word sums mod 29 -4.859 (PR) and -4.796 (PR30), their digit stream -4.818/-4.890, the 22-word sacred period -4.694/-4.837, against a null ceiling of **-4.621** (120 random keys, mean -4.769, sd 0.060). **XOR, drift-free**: -4.331/-4.517 (own words), -4.288/-4.308 (digits), -4.477/-4.460 (sacred perio…
+* **K-STAT-90** — bounded negative: The seed family is negative under all four combines, including the two this ledger had never run: Beaufort k-c and variant c+k, with powered plants of +0.63 and +0.67 nats
+  * `K-STAT-86` screened `c - k` and `c XOR k`. The paste's instrument adds the two rearrangements - **Beaufort** (`p = k - c`) and **variant** (`p = c + k`) - and they are now measured over the same 550 keys (110 seeds, five generators), each with a plant built from that combine's own ciphertext and a null of 550 random keys. Corpus against null maximum: ADD -3.6278 vs -3.6108, BEAUFORT -3.6055 vs -3.6027, VARIANT -3.6345 vs -3.6406, XOR -3.9494 vs -3.9207. Plant margins **+0.59, +0.63, +0.67, +0.95**. So two more cells of the combine-by-keystream table are filled with powered negatives rather t…
 * **K-STR-01** — bounded negative: Word boundaries are preserved by the cipher
   * `-` separators are word boundaries; the first rune of a word carries no structure; no word-level transposition of runes · lanes 192 / 194a · [promoted unverified -> bounded 2026-12-11] the separators behave like word boundaries, and that is all we can say: the first rune of a word is unprivileged (ratio 1.007 against the interior, recomputed) and whole-word repeats sit under a length-and-monogram-matched null at every minimum length (K-STAT-26). Neither null can confirm that the *cipher* preserved a boundary, because the plaintext word lengths are not recoverable: the tokens run 0.63 runes lo…
 * **K-STR-02** — bounded negative: The cipher substitutes **position by position inside words**
@@ -1156,6 +1154,9 @@ Drifted:
 * **K-STAT-88** [established]: The 114 forgotten GPU flags are null samples: re-scored under the corrected instrument their z decays with length (best +5.62 at n = 240 to +0.44 at n = 1200) and none is near the 7.75 bar - the old +7.50 standardised a fixed-length maximum against a different instrument's null
   * The sweep stopped at 117 964 800 of 2**32 seeds with 114 flags above z 6.0 and a best seed 6 433 361 at -4.0754, z +7.50, against the null of the day (-4.6564 +- 0.0774) and the scorer of the day, which could not represent both refusal variants. Since then the scorer changed, the null moved to -4.1488 +- 0.0820, and an exponential-tail measurement fixed the bar at **7.75** for 2**32. Re-scored now at three lengths with the null measured in the same process: at n = 240 the best of the 115 seeds sits at **z +5.62**, at n = 600 at **+0.33**, at n = 1200 at **+0.44** - a decay of 5.2 sigmas, whic…
   * evidence: `analysis/lane_flags_readjudicate.py`*, `analysis/lane_flags_readjudicate.json`*, `analysis/gpu_block_py27.json`*
+* **K-STAT-89** [established]: The corpus's 841st bigram is absent and it is the B doublet - but one absent pair of 29 is what independence predicts (1.42), so the fact carries no information and its cause is the plaintext's own double letters, not the filter
+  * A census of all 29x29 pairs over the pinned block finds **840 of 841** present and exactly one absent: **ᛒᛒ**. That is a true statement about the corpus and it was not in the ledger, so it is recorded. What it is not: evidence about the filter. Two numbers settle that. The **86** doublets sit on **28** of the 29 diagonal pairs, and if 86 draws were spread over 29 pairs at random the expected number of empty pairs is **1.42** - observing one is the prediction itself. And the filter's law is a *deficit* of doublets, not a choice among them; which pair is missing is a statement about the plainte…
+  * evidence: `analysis/lane_886_semantic_battery.py`*, `analysis/lane_886_semantic_battery.json`*
 
 ### 2. The doublet deficit and what repairs it
 
@@ -2545,6 +2546,9 @@ Drifted:
 * **K-STAT-68** [established]: The flagship drift decoder could not read the book's alphabet: its gate forbade 4.58 % of real plaintext and it returned -inf on its own true keystream
   * The external audit of 2026-12-17 (F1) read the code and was right. `lane_836.score_drift_batch` decodes with `ok = p_of < 26` in Gematria space, which forbids Y (26), IA (27) and EA (28), and scores the survivors through `l834.trigram_model(letters(...))` where `letters()` returns `ord(c) - 97` - the Latin order - so Gematria index 18 (E) is scored as the Latin letter `s` and 24 (A) as `y`. Measured here on 1769 runes of genuine plaintext (the five solved pages): 4.58 % of runes are forbidden values (Y 55, IA 8, EA 18), the flagship's own rule returns -inf at rune 38, and a 400-rune plant enc…
   * evidence: `analysis/lane_858_alphabet_power.py`*, `analysis/lane_858_alphabet_power.json`*, `analysis/lane_859_repaired_read.py`*, `analysis/lane_859_repaired_read.json`*
+* **K-STAT-90** [bounded]: The seed family is negative under all four combines, including the two this ledger had never run: Beaufort k-c and variant c+k, with powered plants of +0.63 and +0.67 nats
+  * `K-STAT-86` screened `c - k` and `c XOR k`. The paste's instrument adds the two rearrangements - **Beaufort** (`p = k - c`) and **variant** (`p = c + k`) - and they are now measured over the same 550 keys (110 seeds, five generators), each with a plant built from that combine's own ciphertext and a null of 550 random keys. Corpus against null maximum: ADD -3.6278 vs -3.6108, BEAUFORT -3.6055 vs -3.6027, VARIANT -3.6345 vs -3.6406, XOR -3.9494 vs -3.9207. Plant margins **+0.59, +0.63, +0.67, +0.95**. So two more cells of the combine-by-keystream table are filled with powered negatives rather t…
+  * evidence: `analysis/lane_886_semantic_battery.py`*, `analysis/lane_886_semantic_battery.json`*
 
 ### 9. Audit flags — where a claim in circulation does not survive our measurements
 
@@ -5182,6 +5186,10 @@ Drifted:
   * method: exact-content mapping of the pin's 55 pages onto the rtkd master's 73, then the arithmetic of each published total against the page lengths the two lineages actually hold, plus a check of the file that looked like an uncounted page
   * result: One text, counted three ways. 12956 unsolved + 85 (AN END) = 13041, and 13 039 is that with AN END at 83; + 95 (PARABLE) = 13136, the krisyotam lineage's whole total; 2797 (fifteen LP1 pages) + 13136 = 15933, the master. The map is exact: our pages correspond to master pages 15..70 with master page 65 empty. relikd_p54-55.txt's 308 runes are our pages 53 and 54, so the 'uncounted 232' is our page 53 and the numbering there runs one higher than the pin's.
   * artifacts: `analysis/lane_885_conventions.py`, `analysis/lane_885_conventions.json`, `analysis/reference-audit.json`
+* **EXP-800-SEMANTIC-BATTERY-PASTE** [pass] Do the two combine rules the paste adds - Beaufort k-c and variant c+k - read anything when the sacred and gematria-sum seeds drive the key, and is the corpus's one absent bigram a fact about the filter?
+  * method: the paste's own battery settings (256-rune block, drift 24, five generators, both prime tables, both parsings, 110 distinct seeds = 550 keys) run under four combines, each with a plant built from that combine's own ciphertext and a null of 550 random keys; plus a full 841-pair bigram census and the expected number of empty doublet pairs under independence
+  * result: No combine flags. Best candidate against its null maximum: ADD c-k -3.6278 vs -3.6108, BEAUFORT k-c -3.6055 vs -3.6027, VARIANT c+k -3.6345 vs -3.6406, XOR -3.9494 vs -3.9207; plant margins +0.59, +0.63, +0.67 and +0.95 nats, so all four arms are powered. Bigrams: 840 of 841 occur, the absent one is ᛒᛒ, and 86 doublets occupy 28 of the 29 pairs against 1.42 empty pairs expected under independence - so the absent pair is the prediction, not a discovery.
+  * artifacts: `analysis/lane_886_semantic_battery.py`, `analysis/lane_886_semantic_battery.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

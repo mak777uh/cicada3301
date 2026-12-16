@@ -41,12 +41,12 @@
   "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1302,
-  "claims": 719,
+  "records": 1305,
+  "claims": 721,
   "by_epistemic": {
-   "established": 435,
+   "established": 436,
    "superseded": 71,
-   "bounded": 155,
+   "bounded": 156,
    "unverified": 6,
    "open": 52
   },
@@ -212,7 +212,7 @@
    "K-STR-08"
   ],
   "claims_resting_on_the_doublet_statistic": {
-   "count": 118,
+   "count": 119,
    "ids": [
     "K-AUD-01",
     "K-AUD-04",
@@ -258,7 +258,7 @@
   }
  },
  "rows": {
-  "count": 98,
+  "count": 99,
   "by_argument": {
    "statistic": 29,
    "theorem": 9,
@@ -266,7 +266,7 @@
    "coverage": 8,
    "data": 9,
    "theorem (forced repeats)": 1,
-   "statistics": 16,
+   "statistics": 17,
    "external": 1,
    "provenance": 1,
    "bookkeeping": 1
