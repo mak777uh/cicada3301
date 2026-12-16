@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **718** — bounded 155, established 434, open 52, superseded 71, unverified 6
+claims: **719** — bounded 155, established 435, open 52, superseded 71, unverified 6
 
-experiments: **582**
+experiments: **583**
 
 ## Frontier
 
@@ -2110,6 +2110,12 @@ Drifted:
 * **K-OPEN-23** [superseded]: What makes 66 runes of page 65 stand 0.49 units above every one of its five shuffles under the mixed-recurrence search, when the same page's raw ciphertext sits exactly at its shuffle level and no filter produces a word?
   * The edge is five standard deviations of the null's own spread, so it is not noise in the usual sense; it is also a tenth of the margin a planted chain gives, so it is not a decode. Candidates: a short repeated sequence inside a hint page, an artefact of maximising over 48 778 filters being sharper on 66 runes than on 240, or the shadow of the page's own two-digit code structure (K-OPEN-07). Page 67 shows a smaller version of the same effect on the raw scale. A decisive test would score these pages with an instrument that does not maximise over filters at all. · [promoted open -> superseded 20…
   * evidence: `analysis/lane_457_mixed_feedback.json`*
+
+### 5. The corpus, its transcription and the line between what was seen and what was inferred
+
+* **K-COR-92** [established]: The three rune counts are one text counted three ways and reconcile to the rune: 12 956 unsolved, 13 041 with AN END at 85 (13 039 with it at 83), 13 136 with AN END and PARABLE, 15 933 with the fifteen LP1 pages added
+  * The ledger has carried '12 956 / 13 039 / 15 933' as an open convention problem. It is not a disagreement about the text. Mapping the pin's pages onto the rtkd master by exact content gives a one-to-one correspondence over master pages 15..70, with master page 65 empty, and then the totals add up: **12956** unsolved; **13041** with AN END (**85** runes here, **83** in the convention that gives 13 039, so that difference is one page's length and nothing else); **13136** with AN END and PARABLE (**95**); and **15933** = **2797** of fifteen LP1 pages plus the 13136. Both reconstructions are exac…
+  * evidence: `analysis/lane_885_conventions.py`*, `analysis/lane_885_conventions.json`*, `analysis/reference-audit.json`*
 
 ### 5. What is still alive
 
@@ -5172,6 +5178,10 @@ Drifted:
   * method: the 115 seeds (114 flags plus the run's best) re-scored under the corrected scorer at n = 240, 600 and 1200, with the null re-measured at every length in the same process (64 random keys each) and the adjudication rule that a candidate must grow with length; the 7.75 bar at 2**32 is carried as the fixed reference
   * result: Nulls -4.0206/0.0726, -4.4048/0.0532, -4.6146/0.0369 at n = 240/600/1200. Best candidate seed 906419: z +5.62 at 240, +0.33 at 600, +0.44 at 1200 - it decays by -5.29 sigmas. Largest growth over the whole list is +1.47 (seed 103011276), nowhere near the +1.0 that would accompany the bar. No candidate clears 7.75: the list is null samples under the corrected instrument as well.
   * artifacts: `analysis/lane_flags_readjudicate.py`, `analysis/lane_flags_readjudicate.json`, `analysis/gpu_block_py27.json`
+* **EXP-799-CONVENTIONS-RECONCILED** [pass] Do the three rune counts in circulation - 12 956, 13 039 and 15 933 - describe different texts, or the same text counted three ways?
+  * method: exact-content mapping of the pin's 55 pages onto the rtkd master's 73, then the arithmetic of each published total against the page lengths the two lineages actually hold, plus a check of the file that looked like an uncounted page
+  * result: One text, counted three ways. 12956 unsolved + 85 (AN END) = 13041, and 13 039 is that with AN END at 83; + 95 (PARABLE) = 13136, the krisyotam lineage's whole total; 2797 (fifteen LP1 pages) + 13136 = 15933, the master. The map is exact: our pages correspond to master pages 15..70 with master page 65 empty. relikd_p54-55.txt's 308 runes are our pages 53 and 54, so the 'uncounted 232' is our page 53 and the numbering there runs one higher than the pin's.
+  * artifacts: `analysis/lane_885_conventions.py`, `analysis/lane_885_conventions.json`, `analysis/reference-audit.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

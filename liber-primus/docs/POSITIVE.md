@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 718 claims, 582 experiments.
+Records: 719 claims, 583 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4278,6 +4278,17 @@ pre-break runes carry that key.
 
 - reproduces: `analysis/lane_413_orderstats.json`, `analysis/lane_414_spans.json`
 - boundary: Clean: best of three disjoint spans as two-window sums 22.7, first two windows 7.3, mean over all windows 32.5, median 33.9, maximum over windows 16.2, second-best 26.6. Straddles: break at 90 gives 17.9 for the span screen against 13.1 fixed; break at 40 gives 7.9 against 9.2; break at 25 gives 4.1 against 5.2. So the span screen is the right default - it costs two times the fixed prefix and pays back on both clean and straddled pages - while a block whose first page contributes under fifty runes has to be caught through its neighbour, where the same page's text is longer. The running campaign screens spans 0-50 and 50-100 for this reason.
+
+## 5. The corpus, its transcription and the line between what was seen and what was inferred
+
+**K-COR-92** · `established`
+
+The three rune counts are one text counted three ways and reconcile to the rune: 12 956
+unsolved, 13 041 with AN END at 85 (13 039 with it at 83), 13 136 with AN END and PARABLE, 15
+933 with the fifteen LP1 pages added
+
+- reproduces: `analysis/lane_885_conventions.py`, `analysis/lane_885_conventions.json`, `analysis/reference-audit.json`
+- boundary: The ledger has carried '12 956 / 13 039 / 15 933' as an open convention problem. It is not a disagreement about the text. Mapping the pin's pages onto the rtkd master by exact content gives a one-to-one correspondence over master pages 15..70, with master page 65 empty, and then the totals add up: **12956** unsolved; **13041** with AN END (**85** runes here, **83** in the convention that gives 13 039, so that difference is one page's length and nothing else); **13136** with AN END and PARABLE (**95**); and **15933** = **2797** of fifteen LP1 pages plus the 13136. Both reconstructions are exact, not approximate. What this settles: the pin counts the unsolved pages and only those, so every statistic in the ledger is a statement about 55 of the book's 57 rune-bearing pages after the cover; nothing in the corpus was silently missing. What it does not settle: why AN END prints 85 runes in one transcription and 83 in another - two runes, priced as P35, and the same ambiguity that makes the F convention undecidable in lane_884.
 
 ## 5. What is still alive
 

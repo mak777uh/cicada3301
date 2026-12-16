@@ -70,3 +70,36 @@ Nothing here changed a verdict, and none of it was supposed to: it is a reading 
 T7 number is a replication of upstream `#19`, two laboratory counts in the paste were inflated by factors of two to five, and one white spot was already
 filled by our own lanes. Two items are now priced (`P32` word slots, `P33` coverage diff), one is blocked on input, and one convention question is
 recorded as open instead of quietly assumed.
+
+## Second pass, same day: the sheet's convention problem closes
+
+The sheet lists `12 956 / 13 039 / 15 933` as an unresolved disagreement, and this tree has carried it the same way for months. `lane_885` closes it by
+mapping the pin's pages onto the rtkd master by **exact content** - a correspondence a wrong mapping cannot pass - and then adding up:
+
+| count | decomposition |
+|---|---|
+| **12 956** | the 55 unsolved pages this project pins |
+| **13 041** | 12 956 + the AN END page at **85** runes |
+| **13 039** | the same with AN END at **83** - the whole difference is one page's length |
+| **13 136** | 12 956 + 85 (AN END) + 95 (PARABLE), the krisyotam lineage's total |
+| **15 933** | **2 797** (fifteen LP1 pages) + 13 136, the rtkd master, with one empty page |
+
+Both reconstructions are exact. The map is one-to-one over master pages 15..70, master page 65 is empty, and no unsolved page of that lineage is absent
+from the pin. So the three numbers were never three corpora, and nothing was silently missing from what every statistic here is computed on.
+
+**A hypothesis I formed and killed in the same pass.** `relikd_p54-55.txt` holds 308 runes; its last 76 are this project's page 54, so the 232 runes in
+front of them looked like a full unsolved page nobody counts - which would have been a serious finding. They are our page **53**. relikd's numbering runs
+one higher than the pin's in the tail, and a reader who trusts a file name will rebuild that mistake; the record now says so, and `lane_885` maps by
+content for exactly this reason.
+
+**Prior art on the F question, found in the same sweep.** Two sources deal with the ordinary-versus-literal F distinction that `lane_884` could not
+settle: upstream issue **#21 (C11)** names ledger row `R48-M1-C11-ALT-CONSTRUCTION-BASELINE` and ships `c11_beam_hidden_f_rev2.py` with F interrupters
+and a soft filter, and **dbourdeau/cyphersolver #1753** records a page-55 boundary at `p = 129` where only `m = 9, 12, 21` pass with an ordinary F and
+none pass with a literal F. So the open question must be reopened *from that prior art*, not re-derived from scratch.
+
+**One mirror, not one laboratory.** `mariostabile1/cicada3301` reproduces this project's upstream verbatim - same title, same OTP-class verdict, same
+12 956 over pages 0-54. It is a copy, not a second measurement, and the sheet's framing of it as a fork to watch is how phantom corroboration enters a
+field.
+
+Still worth buying, after the second pass: **P32** (word slots), **P33** (coverage diff), and now **P35** - whether AN END prints 83 or 85 runes, which
+is an hour and the last piece of the convention question.

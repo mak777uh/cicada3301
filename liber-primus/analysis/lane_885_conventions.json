@@ -1,0 +1,172 @@
+{
+ "pinned": {
+  "pages": 55,
+  "runes": 12956
+ },
+ "rtkd": {
+  "pages": 73,
+  "runes": 15933
+ },
+ "checks": {
+  "page_map": {
+   "pin_page_to_master_index": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    70
+   ],
+   "pin_pages_without_a_match": [],
+   "master_pages_not_in_the_pin": [
+    [
+     0,
+     184
+    ],
+    [
+     1,
+     251
+    ],
+    [
+     2,
+     264
+    ],
+    [
+     3,
+     157
+    ],
+    [
+     4,
+     209
+    ],
+    [
+     5,
+     210
+    ],
+    [
+     6,
+     218
+    ],
+    [
+     7,
+     141
+    ],
+    [
+     8,
+     187
+    ],
+    [
+     9,
+     207
+    ],
+    [
+     10,
+     192
+    ],
+    [
+     11,
+     169
+    ],
+    [
+     12,
+     226
+    ],
+    [
+     13,
+     93
+    ],
+    [
+     14,
+     89
+    ],
+    [
+     65,
+     0
+    ],
+    [
+     71,
+     85
+    ],
+    [
+     72,
+     95
+    ]
+   ],
+   "contiguous_from_15": false
+  },
+  "arithmetic": {
+   "unsolved": 12956,
+   "unsolved_plus_an_end": 13041,
+   "unsolved_plus_an_end_at_83": 13039,
+   "krisyotam_lineage_total": 13136,
+   "rtkd_master_total": 15933,
+   "lp1_prefix": 2797,
+   "reconstruction_13_136": true,
+   "reconstruction_15_933": true,
+   "delta_13_039": 83,
+   "an_end_len": 85,
+   "parable_len": 95
+  },
+  "relikd_p54_55": {
+   "runes": 308,
+   "first_232_is_pin_page": 53,
+   "last_76_is_pin_page": 54,
+   "conclusion": "both halves are pages the pin already holds; the file name is one page ahead of the pin's numbering"
+  },
+  "missing_page_55": {
+   "in_the_pin": false,
+   "in_the_master": false,
+   "why": "the master's unsolved pages 15..70 map one-to-one onto the pin's 55 pages, with the master's page 65 empty; so no unsolved page of the rtkd lineage is absent from the pin, and a claim that 'page 55' is missing refers to a numbering - ours ends at 54 and relikd's runs one higher - not to a page this data does not hold"
+  }
+ },
+ "verdict": "the three counts are the same text counted three ways: 12 956 unsolved, 13 039 with AN END at 83, 13 041 with AN END at 85, 13 136 with AN END and PARABLE, 15 933 with the fifteen LP1 pages as well"
+}
