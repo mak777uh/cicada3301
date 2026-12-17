@@ -31,7 +31,7 @@ $$\rho(s) = \frac{1}{29}\cdot\frac{1-s}{1-s/29}$$
 keeps it with probability $1-s$, so repeats survive at $(1/29)(1-s)$ per plaintext position, while positions survive at $1-s/29$ per plaintext
 position - a position is lost only when it repeats and the filter fires. Printing is a thinning, so the rate per *printed* pair is the ratio:
 
-$$ho(s) = rac{(1/29)(1-s)}{1-s/29}$$
+$$\rho(s) = \frac{(1/29)(1-s)}{1-s/29}$$
 
 Equivalently, the encoder's plaintext was longer than its output by $1/(1-s/29)$ = 1.028 at the fitted strength: about 13 320 plaintext runes
 for the 12 956 printed. The check below is that a simulation of that mechanism reproduces both the rate and the length ratio.
@@ -50,7 +50,7 @@ for the 12 956 printed. The check below is that a simulation of that mechanism r
 With $\rho$ measured on the corpus, $s = \dfrac{1-29\rho}{1-\rho}$.
 
 **Recomputed:** 86 adjacent repeats in 12,955 pairs, $\rho$ = 0.00664, $s$ = **0.81288** [0.76878, 0.84858] (Wilson interval on $\rho$, propagated).
-The ledger records the interval as [0.77315, 0.85251] from a block bootstrap; the Wilson interval above agrees to the third decimal.
+The ledger records the interval as [0.77315, 0.85251] from a block bootstrap; the two intervals agree to two decimals, not three: 0.76878 against 0.77315 and 0.84858 against 0.85251 differ in the third.
 Carried in the ledger as `K-INST-419`. An iid stream would print 446.7 repeats where the corpus prints 86.
 
 ### 1.3 What the object is, in one sentence
@@ -160,6 +160,8 @@ With the plaintext's redundancy measured out of sample at 0.596 nats per rune, a
 
 **Recomputed.** The ensemble size is $29^{12956}$, i.e. $10^{18945}$ texts. For a *seed* search the quantity that matters is the expected number of wrong candidates surviving the whole corpus, $2^{b}e^{-nR}$: $10^{-3344}$ for a 32-bit seed, $10^{-3315}$ for a 128-bit key. The ledger's $10^{-3344}$ (`K-INST-427`) is this number with $b = 32$.
 Read carefully: the bound says a *candidate* key is falsifiable almost immediately, and says nothing about finding it.
+
+**And now measured, not assumed** (`analysis/lane_941_solved_page_calibration.py`): the redundancy of the solved-page text is 0.6076 nats per rune under an order-1 model and 0.4468 under an order-2 model, on 565 held-out runes. A 32-bit key is therefore pinned by 37.2 to 49.6 runes rather than by exactly 37.2 - the model matters at this sample size, and the conclusion does not: 12 955 positions is still 261 to 343 times what a 32-bit key needs.
 
 ---
 

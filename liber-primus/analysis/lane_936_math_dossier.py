@@ -278,7 +278,7 @@ def write_md(res, lean, led):
     A("keeps it with probability $1-s$, so repeats survive at $(1/29)(1-s)$ per plaintext position, while positions survive at $1-s/29$ per plaintext")
     A("position - a position is lost only when it repeats and the filter fires. Printing is a thinning, so the rate per *printed* pair is the ratio:")
     A("")
-    A("$$\rho(s) = \frac{(1/29)(1-s)}{1-s/29}$$")
+    A("$$\\rho(s) = \\frac{(1/29)(1-s)}{1-s/29}$$")
     A("")
     A("Equivalently, the encoder's plaintext was longer than its output by $1/(1-s/29)$ = 1.028 at the fitted strength: about 13 320 plaintext runes")
     A("for the 12 956 printed. The check below is that a simulation of that mechanism reproduces both the rate and the length ratio.")
@@ -297,7 +297,7 @@ def write_md(res, lean, led):
     A("")
     A("**Recomputed:** %d adjacent repeats in %s pairs, $\\rho$ = %.5f, $s$ = **%.5f** [%.5f, %.5f] (Wilson interval on $\\rho$, propagated)." %
       (inv["repeats"], "{:,}".format(inv["pairs"]), inv["rho"], inv["s"], inv["s_lo"], inv["s_hi"]))
-    A("The ledger records the interval as [0.77315, 0.85251] from a block bootstrap; the Wilson interval above agrees to the third decimal.")
+    A("The ledger records the interval as [0.77315, 0.85251] from a block bootstrap; the two intervals agree to two decimals, not three: 0.76878 against 0.77315 and 0.84858 against 0.85251 differ in the third.")
     A("Carried in the ledger as %s. An iid stream would print %.1f repeats where the corpus prints %d." %
       (claim("K-INST-419"), inv["expected_repeats_at_uniform"], inv["repeats"]))
     A("")
@@ -432,6 +432,14 @@ def write_md(res, lean, led):
       " $10^{-3344}$ (%s) is this number with $b = 32$."
       % (uni["ensemble_log10"], uni["wrong_candidates_log10_32bit"], uni["wrong_candidates_log10_128bit"], claim("K-INST-427")))
     A("Read carefully: the bound says a *candidate* key is falsifiable almost immediately, and says nothing about finding it.")
+    if os.path.exists(os.path.join(HERE, "lane_941_solved_page_calibration.json")):
+        c = json.load(io.open(os.path.join(HERE, "lane_941_solved_page_calibration.json"), encoding="utf-8"))["redundancy"]
+        A("")
+        A("**And now measured, not assumed** (`analysis/lane_941_solved_page_calibration.py`): the redundancy of the solved-page text is %.4f nats per rune"
+          " under an order-1 model and %.4f under an order-2 model, on %d held-out runes. A 32-bit key is therefore pinned by %.1f to %.1f runes rather"
+          " than by exactly 37.2 - the model matters at this sample size, and the conclusion does not: 12 955 positions is still 261 to 343 times what"
+          " a 32-bit key needs."
+          % (c["R1_nats"], c["R2_nats"], c["test_runes_order2"], c["runes_to_pin_32_bits_ledger"], c["runes_to_pin_32_bits_measured"]))
     A("")
     A("---")
     A("")

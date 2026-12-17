@@ -306,5 +306,5 @@ Kept in the same file because a dead instrument is knowledge, and because the ne
 
 None. Every experiment recorded since the map began has been read back into it.
 
-Rows: 135 observations, 182 claims cited, 23 instruments, 28 experiments exempt with a written reason.
+Rows: 135 observations, 185 claims cited, 23 instruments, 28 experiments exempt with a written reason.
 

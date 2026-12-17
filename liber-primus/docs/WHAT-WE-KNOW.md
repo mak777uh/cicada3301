@@ -30,6 +30,7 @@ produces it, and every number either comes from a file in this repository or is 
 | 1.6 | The doublets are authorial, not an artefact of imaging: the original page files are Ghostscript renders of a digital document, not scans - **and no published image is independent of that render**, so no archive's "alternate scans" can check a glyph. | 58 pages, all 2400x3600 at 400 dpi = 6x9 in, one custom quantiser, one Artifex sRGB profile, no EXIF, no comment; in one archive's 75-file complete set 66 carry that table, 4 are IJG quality-100 re-saves (all-ones tables) and 5 a tool default; the second onion of the signed message is a byte-identical mirror | `K-EXT-50`, `K-EXT-51`, `K-EXT-52`, [`lane_935`](../analysis/lane_935_onion7_image_forensics.py), [`lane_937`](../analysis/lane_937_external_lineage.py), [row E136](ELEPHANT-MAP.md) |
 | 1.7 | The corpus itself is confirmed from outside: our 12 956 runes appear **verbatim and contiguous** inside a 15 933-rune transcription published by another archive. | offset 2 797, 12 917 of 12 917 distinct 40-grams shared, one matching block of 12 956 and none above 40; caveat: both may descend from one upstream master | `K-COR-93`, [`lane_937`](../analysis/lane_937_external_lineage.py) |
 | 1.8 | Page numbering is not shared between archives: same-named pages from two archives are different pages, so images may never be paired by filename. | pixel correlation 0.034 and 0.063, ink IoU 0.010 and 0.081 | `K-COR-94`, [`lane_938`](../analysis/lane_938_image_survey.py) |
+| 1.9 | The filter's strength does not vary by page: one *s* is a defensible single parameter for the whole corpus. | 86 doublets over 55 pages, χ² 58.5 on 54 df against a length-proportional multinomial null (Monte Carlo p = 0.321); max 5 on one page, 13 pages with none | `K-INST-441`, [`lane_941`](../analysis/lane_941_solved_page_calibration.py) |
 
 ## 2. What is proved, not measured
 
@@ -63,7 +64,8 @@ count, and one far above it has to explain where the extra destruction went. Tha
    measured maximum of 0.0398 over lags 2..300, about 17σ. Three filter models all fit the corpus's 0.664 % at *s* ∈ [0.79, 0.82], so the
    strength does not depend on the model. `K-INST-440` (supersedes the phrasing of `K-INST-424`), `EXP-860-FILTER-MODELS`,
    [MATH §3.3](MATH.md#33-a-periodic-key-cannot-survive-the-filter-but-the-argument-depends-on-where-the-filter-sits).
-4. **Unicity: the barrier is search time, not information.** With out-of-sample redundancy 0.596 nats/rune, a 32-bit key is pinned by 37.2 runes
+4. **Unicity: the barrier is search time, not information.** With the redundancy now *measured* on the solved pages - 0.6076 nats/rune at order 1,
+   0.4468 at order 2 (`K-STAT-89`) - a 32-bit key is pinned by 37.8 to 49.6 runes
    (348x the text available), and the expected number of wrong candidates at full length is $2^{32}e^{-nR} = 10^{-3344}$.
    `K-INST-427`, [MATH §3.4](MATH.md#34-the-unicity-bound-information-is-not-the-barrier-search-time-is).
 
@@ -81,6 +83,7 @@ thread usually disputes:
 | the key being the corpus through reversal / cyclic shift / previous page / page-reset chain / transposition | certified scorer | 13 000+ maps, best -3.948 against an English plant at -2.965, `K-INST-438` |
 | the key being the corpus's word structure (14 families: previous word, word head, word length, word ordinal, three head conventions, both signs) | certified scorer | best -3.964, every plant at -2.965, `K-INST-439` |
 | the key being the ciphertext at a lag (fixed or fire-shifted), chaining, autokey | certified plant recovery | `K-INST-436`, `K-INST-437` |
+| **solved-page plaintext as a running key** - the convention the book's own solved sections use - at every one of 1 769 offsets, both signs | certified scorer with a non-periodic plant | corpus best −3.958, plant read at −3.564 at its true offset, uniform −4.010; `K-INST-442` |
 | a number-theoretic keystream (primes, $\pi(n)$, $\sigma(n)$, $\varphi(n)$, $n^2$, gaps, $\tau$, $n!$) | prefilter + decode | `EXP-215-ARITHMETIC`, `EXP-216-INTERRUPTERS` |
 | natural-constant digit streams, documented numbers, gematria sums as running keys | decode | `EXP-269-KEYLESS-CONST`, `EXP-750-NATURAL-CONSTANT-KEYSTREAMS`, `EXP-754-DOCUMENTED-NUMBERS`, `EXP-797-WORD-SUM-KEYS` |
 | string-seed dictionary | 2 500 207 candidates | `K-EX-48` |
