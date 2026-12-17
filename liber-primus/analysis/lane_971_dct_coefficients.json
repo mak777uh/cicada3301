@@ -1,0 +1,142 @@
+{
+ "lane": "971",
+ "pages_imbalance": 0.15448999999999996,
+ "pages_p_median": 0.0,
+ "plant_sizes": [
+  5000,
+  50000,
+  300000
+ ],
+ "rows": [
+  {
+   "ac_nonzero": 0.0699,
+   "chi2": 9948.1,
+   "eligible": 399216,
+   "imbalance": 0.1462,
+   "p": 0.0,
+   "page": "lp_ext/jpg/0.jpg",
+   "plant_p": [
+    0.1437251,
+    0.12837483,
+    0.03634103
+   ]
+  },
+  {
+   "ac_nonzero": 0.0675,
+   "chi2": 10456.9,
+   "eligible": 386639,
+   "imbalance": 0.1524,
+   "p": 0.0,
+   "page": "lp_ext/jpg/1.jpg",
+   "plant_p": [
+    0.15051384,
+    0.13109138,
+    0.03316861
+   ]
+  },
+  {
+   "ac_nonzero": 0.0604,
+   "chi2": 10935.6,
+   "eligible": 347835,
+   "imbalance": 0.1589,
+   "p": 0.0,
+   "page": "lp_ext/jpg/10.jpg",
+   "plant_p": [
+    0.1567689,
+    0.1349184,
+    0.02332942
+   ]
+  },
+  {
+   "ac_nonzero": 0.0591,
+   "chi2": 10806.4,
+   "eligible": 340170,
+   "imbalance": 0.1588,
+   "p": 0.0,
+   "page": "lp_ext/jpg/11.jpg",
+   "plant_p": [
+    0.156846,
+    0.13446402,
+    0.01768183
+   ]
+  },
+  {
+   "ac_nonzero": 0.0596,
+   "chi2": 10825.7,
+   "eligible": 344139,
+   "imbalance": 0.1613,
+   "p": 0.0,
+   "page": "lp_ext/jpg/12.jpg",
+   "plant_p": [
+    0.15886452,
+    0.13739934,
+    0.0212364
+   ]
+  },
+  {
+   "ac_nonzero": 0.0602,
+   "chi2": 10792.1,
+   "eligible": 347504,
+   "imbalance": 0.1556,
+   "p": 0.0,
+   "page": "lp_ext/jpg/13.jpg",
+   "plant_p": [
+    0.15344916,
+    0.13347955,
+    0.02100956
+   ]
+  },
+  {
+   "ac_nonzero": 0.0402,
+   "chi2": 5920.1,
+   "eligible": 221155,
+   "imbalance": 0.1547,
+   "p": 0.0,
+   "page": "lp_ext/jpg/14.jpg",
+   "plant_p": [
+    0.15061028,
+    0.11987182,
+    0.00782749
+   ]
+  },
+  {
+   "ac_nonzero": 0.0484,
+   "chi2": 6470.2,
+   "eligible": 272448,
+   "imbalance": 0.1496,
+   "p": 0.0,
+   "page": "lp_ext/jpg/15.jpg",
+   "plant_p": [
+    0.14704874,
+    0.12479624,
+    0.00653699
+   ]
+  },
+  {
+   "ac_nonzero": 0.0564,
+   "chi2": 10827.6,
+   "eligible": 338308,
+   "imbalance": 0.1519,
+   "p": 0.0,
+   "page": "lp_ext/jpg/16.jpg",
+   "plant_p": [
+    0.14968527,
+    0.12889908,
+    0.01832371
+   ]
+  },
+  {
+   "ac_nonzero": 0.0546,
+   "chi2": 11019.8,
+   "eligible": 328164,
+   "imbalance": 0.1555,
+   "p": 0.0,
+   "page": "lp_ext/jpg/17.jpg",
+   "plant_p": [
+    0.15333274,
+    0.1328347,
+    0.0141539
+   ]
+  }
+ ]
+}
