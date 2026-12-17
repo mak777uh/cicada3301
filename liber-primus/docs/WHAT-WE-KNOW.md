@@ -95,9 +95,13 @@ thread usually disputes:
 
 1. **The key's provenance outside the corpus.** The one route with no ceiling on it: a generator, a seed, a file, a page. Nothing in the text can
    bound it. What this repo can do is falsify a candidate in 37 runes once it exists.
-2. **A plaintext-derived key, with a crib.** A rule keyed on the plaintext is self-referential and unplantable in general, so it cannot be certified
-   by the instruments used in §4; the two families that *can* be planted are dead. A crib - any known plaintext at a known position - would make
-   the class testable.
+2. **A plaintext-derived key** - ~~with a crib~~ **the recursive family is now closed, crib or no crib** - `K-STAT-98` showed the
+   standard plaintext-keyed rule *is* plantable after all: `c_i = p_i ± p_{i-d}` composed with a length-preserving repair has a local search
+   state, so an exact Viterbi pass decodes it, recovering its own plants at 0.969-1.000 rune agreement. Against that decoder the corpus reads
+   with data that is *not* in the class at lags 1, 2 and 3 and at both signs (`K-STAT-99`, `K-STAT-100`, `K-STAT-101`). What remains open is the
+   narrow and different case of a rule that reads the plaintext at an *unbounded* distance - a whole-text digest, a sorted lexicon, a keyed
+   shuffle of the finished text - which is not a period-`d` recursion and therefore needs a different instrument; and the provenance case (1),
+   where the "plaintext" the rule reads is not this text at all.
 3. **The source document of the renders** (`K-EXT-50`): it would name the typeface and expose the kerning the transcription throws away. The test
    for a candidate is arithmetic: 2400x3600 at 400 dpi, same custom luma table, Artifex sRGB profile.
 4. **Sub-pixel channels are bounded, not searched**: at 400 dpi a kerning signal below one pixel is not readable from the rasters
