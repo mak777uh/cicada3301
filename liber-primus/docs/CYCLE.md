@@ -61,5 +61,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 466 established, 166 bounded, 52 open, 75 superseded.
+Ledger at this reading: 468 established, 166 bounded, 53 open, 75 superseded.
 

@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 765 claims, 626 experiments.
+Records: 768 claims, 628 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4779,6 +4779,28 @@ sentence sums, their product is 1,595,277,641, and its reversal is prime
 
 - reproduces: `analysis/lane_227.json`
 - boundary: the three sentences of the PARABLE sum under the Gematria prime valuation to 1259 (LIKE THE INSTAR TUNNELING TO THE SURFACE), 1031 (WE MUST SHED OUR OWN CIRCUMFERENCES) and 1229 (FIND THE DIVINITY WITHIN AND EMERGE). Two traps sit in the derivation and both are load-bearing: the heading PARABLE is not part of any sentence and is worth exactly 449, which is the whole difference between the page total 3968 and the target 3519; and CIRCUMFERENCES is thirteen runes, so a twelve-rune cut moves a 53-valued S into the last sentence and gives 978/1282. With both fixed the match is exact. The product is composite by construction (it is the product of three primes), so the sacred-prime reading can only attach to the reversal 1,467,725,951, which is prime, or to the three sums individually, which are all prime
+
+## 7. External artefacts and what the community holds
+
+**K-EXT-47** · `established`
+
+C20 tier 1 was crossed from this tree: the reading reproduces the committed plaintext hash at 19
+of 19 blocks (1 881 runes, 1889 printed, 8 spliced interrupters), and the maintainer recorded it
+as R49-C20-TIER1-CROSSED in the hall of fame and the reveal record as the first open reading -
+one of two independent crossings on the same day
+
+- reproduces: `analysis/c20/tier1.txt`, `analysis/c20/tier1_spec.json`, `analysis/c20/tier1_read_full.txt`, `analysis/c20/read_tier1.py`, `analysis/c20/COMMITMENTS.json`
+- boundary: **What was crossed.** The challenge published three LP2-shaped ciphertexts with committed plaintext hashes and no key. Tier 1 fell to a full read: 1 881 runes, 19 blocks of 100, hash match, with the 8 spliced interrupters reconciling the 1 889 printed runes and a strict- doublet tail walk opening the final block. **What the adjudication says.** The maintainer re-ran the committed checker against a fresh clone of this tree, recorded `R49-C20-TIER1-CROSSED`, credited this tree as the first open reading, and wrote the reveal record `challenges/c20/TIER1-REVEAL.md` with the key cycle, the interrupter positions and the advance accounting. A second pipeline crossed the same day by committing a salted digest of the plaintext before the open reading landed, so priority is shared rather than contested. **Why it matters to this map.** It is the first time the map's instruments have produced a *positive* external result rather than a negative: an LP2-shaped construction with a published family was read in full. It also draws the line the map needed - tier 1's family is not LP2's, because LP2 is a uniform random walk at order two (`K-INST-423`) while tier 1 falls to a phase walk with a bookkeeping filter. The distance between them is the gap the challenge exists to measure. **What it does not say.** Nothing about LP2 itself: it is an external artefact read with external tools, and the map's own object is untouched by it.
+
+**K-EXT-48** · `established`
+
+The tier-1 advance schedule is determined only modulo the key's period: the key has 8 distinct
+symbols, so the key symbol used at each position is fixed by the printed rune and the plaintext,
+the phase is forced modulo 8, and two published schedules that disagree elsewhere are describing
+the same mapping - the committed digest certifies the plaintext, never the path
+
+- reproduces: `analysis/lane_925_c20_schedule_mod.py`, `analysis/lane_925_c20_schedule_mod.json`
+- boundary: **The observation being explained.** In the reveal record two crossers' advance-schedule descriptions contradict each other - one puts the 51 extra advances at would-be repeats, the other (this tree) measures 0 of 51 satisfying that strict condition - and both re-encode all 1 889 printed runes and both hash-match. The maintainer flagged this as the instructive fact. **The reason.** The key cycle is eight symbols and they are all distinct, so at each kept position the required key symbol k_i = c_i - p_i (mod 29) picks out exactly one phase class modulo eight. The phase path is therefore forced modulo the key's period; what is free is only the bookkeeping - whether an extra advance is declared here or eight positions later, and what narrative the repairs are attached to. Two descriptions are equivalent exactly when they agree modulo the period at every position, which is why a strict-doublet convention and a positional one can both reproduce the stream. **The arithmetic.** This path's own phase array implies 1830 advances of one and 50 of two, 1930 in total, against the published accounting of 1932 key symbols; the difference is a start/end convention, not a different mapping. Across the 1 881 positions, c_i - p_i equals the key at the declared phase in 1821 of them - the remainder are the eight span positions where this reconstruction applies no insertion or deletion bookkeeping, which is exactly the class of difference the argument predicts. **Why it is worth a row.** It turns a puzzling disagreement into a property of the construction and it generalises: for any key cycle of length L with repeats, the schedule is determined modulo L whenever the cycle's symbols are distinct, and a challenge that asks for an advance schedule is asking for something weaker than a mapping.
 
 ## 7. External artifacts and documents
 

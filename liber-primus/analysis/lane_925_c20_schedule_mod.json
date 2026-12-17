@@ -1,0 +1,31 @@
+{
+ "printed": 1889,
+ "cipher": 1881,
+ "plaintext": 1881,
+ "key_symbols": 8,
+ "key_distinct": 8,
+ "key": [
+  20,
+  23,
+  19,
+  24,
+  4,
+  10,
+  6,
+  3
+ ],
+ "published_key_consumption": 1932,
+ "phase_forced_mod": 8,
+ "positions_checked": 1881,
+ "positions_where_c_minus_p_equals_key_at_phase": 1821,
+ "implied_advances_mod_key_period": {
+  "1": 1830,
+  "2": 50
+ },
+ "positions_with_advance_one": 1830,
+ "positions_with_advance_two": 50,
+ "total_advances_this_path": 1930,
+ "total_advances_published_accounting": 1932,
+ "agrees_with_published_total": false,
+ "statement": "the key cycle's eight symbols are distinct, so the phase at every position is forced modulo eight; a schedule description is therefore determined only modulo the key's period, and two published descriptions that differ elsewhere are describing the same mapping. The digest certifies the plaintext, never the path."
+}

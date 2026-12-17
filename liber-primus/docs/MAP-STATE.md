@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **765** — bounded 166, established 466, open 52, superseded 75, unverified 6
+claims: **768** — bounded 166, established 468, open 53, superseded 75, unverified 6
 
-experiments: **626**
+experiments: **628**
 
 ## Frontier
 
@@ -537,6 +537,8 @@ Drifted:
   * They ran 6 656 checks (32 variants of the disputed bytes x two SHA-256 expansions x both signs x page starts) and report no convincing read, with their own caveats: no key skips assumed, the key starting at the page boundary. It cannot be reproduced here because the block is a page image and this tree has never transcribed its bytes; `lane_256` tested the payload only as a *cyclic* key through its lag fingerprint, which is a different derivation. So this is external work, unverified, and the gap it exposes is ours: without the bytes there is no way to test any derivation from them. `P23-PAYLO…
 * **K-EXT-28**: A fifth audit reports the autokey family closed with measured power, but its plants cannot have passed the gate its prose cites
   * Recorded as external work with the question attached rather than as a closed class. The audit reports HMM plant recovery of 95.7 % (lag-1) and 98.7 % (lag-2), with the corpus score equal to its own null in both cases (-9.47 against -9.45 random and -9.48 uniform-key plant) and ciphertext-autokey excluded at -13.80; it also reports the lesson that a sequential decoder's absolute score is an optimizer artefact unless the triple {corpus, random, uniform-key plant} is shown, which this tree should adopt verbatim. Two points keep it from being a closure here. First, its prose cites this tree's `p …
+* **K-EXT-49**: Accepted from the maintainer and not yet delivered: lanes 811 (repaired-period reach bound) and 813 (IoC blindness) plus the period 1-5 exhaustion sweep with its plants are to be submitted as two credited rows - the measured reach bound and the negative exhaustion - with K-STAT-41 cross-referenced; the C17 revision-2 independent verification run, which the thread says is still wanted and still pays credit, has not been run here
+  * **What was asked.** On issue 31 the maintainer asked for two files plus their JSONs and the period 1-5 sweep to be brought into the community tree, one claim per result, prereg and control stated, offering two credited rows in exchange: the reach bound - the lag-family negatives cover repaired periodic keys out to about 57 symbols and are blind above - and the period <= 5 exhaustion (732 540 keys, no survivors, plants decoded first). Both files already exist and are pushed in this tree. **What is being done about it.** The submission is accepted; the artefacts and their exact paths are posted…
 * **K-GEN-02**: glibc, other state-generation conventions
   * 0 % · —
 * **K-GEN-08**: Upstream R28-L4 queue (25 cells: PHP twists, glibc variants, bash/Perl tails)
@@ -2329,6 +2331,18 @@ Drifted:
 * **K-STR-11** [established]: The Parable arithmetic is verified from our own corpus: 1259 + 1031 + 1229 are the three sentence sums, their product is 1,595,277,641, and its reversal is prime
   * the three sentences of the PARABLE sum under the Gematria prime valuation to 1259 (LIKE THE INSTAR TUNNELING TO THE SURFACE), 1031 (WE MUST SHED OUR OWN CIRCUMFERENCES) and 1229 (FIND THE DIVINITY WITHIN AND EMERGE). Two traps sit in the derivation and both are load-bearing: the heading PARABLE is not part of any sentence and is worth exactly 449, which is the whole difference between the page total 3968 and the target 3519; and CIRCUMFERENCES is thirteen runes, so a twelve-rune cut moves a 53-valued S into the last sentence and gives 978/1282. With both fixed the match is exact. The product …
   * evidence: `analysis/lane_227.json`*
+
+### 7. External artefacts and what the community holds
+
+* **K-EXT-47** [established]: C20 tier 1 was crossed from this tree: the reading reproduces the committed plaintext hash at 19 of 19 blocks (1 881 runes, 1889 printed, 8 spliced interrupters), and the maintainer recorded it as R49-C20-TIER1-CROSSED in the hall of fame and the reveal record as the first open reading - one of two independent crossings on the same day
+  * **What was crossed.** The challenge published three LP2-shaped ciphertexts with committed plaintext hashes and no key. Tier 1 fell to a full read: 1 881 runes, 19 blocks of 100, hash match, with the 8 spliced interrupters reconciling the 1 889 printed runes and a strict-doublet tail walk opening the final block. **What the adjudication says.** The maintainer re-ran the committed checker against a fresh clone of this tree, recorded `R49-C20-TIER1-CROSSED`, credited this tree as the first open reading, and wrote the reveal record `challenges/c20/TIER1-REVEAL.md` with the key cycle, the interrup…
+  * evidence: `analysis/c20/tier1.txt`*, `analysis/c20/tier1_spec.json`*, `analysis/c20/tier1_read_full.txt`*, `analysis/c20/read_tier1.py`*, `analysis/c20/COMMITMENTS.json`*
+* **K-EXT-48** [established]: The tier-1 advance schedule is determined only modulo the key's period: the key has 8 distinct symbols, so the key symbol used at each position is fixed by the printed rune and the plaintext, the phase is forced modulo 8, and two published schedules that disagree elsewhere are describing the same mapping - the committed digest certifies the plaintext, never the path
+  * **The observation being explained.** In the reveal record two crossers' advance-schedule descriptions contradict each other - one puts the 51 extra advances at would-be repeats, the other (this tree) measures 0 of 51 satisfying that strict condition - and both re-encode all 1 889 printed runes and both hash-match. The maintainer flagged this as the instructive fact. **The reason.** The key cycle is eight symbols and they are all distinct, so at each kept position the required key symbol k_i = c_i - p_i (mod 29) picks out exactly one phase class modulo eight. The phase path is therefore forced…
+  * evidence: `analysis/lane_925_c20_schedule_mod.py`*, `analysis/lane_925_c20_schedule_mod.json`*
+* **K-EXT-49** [open]: Accepted from the maintainer and not yet delivered: lanes 811 (repaired-period reach bound) and 813 (IoC blindness) plus the period 1-5 exhaustion sweep with its plants are to be submitted as two credited rows - the measured reach bound and the negative exhaustion - with K-STAT-41 cross-referenced; the C17 revision-2 independent verification run, which the thread says is still wanted and still pays credit, has not been run here
+  * **What was asked.** On issue 31 the maintainer asked for two files plus their JSONs and the period 1-5 sweep to be brought into the community tree, one claim per result, prereg and control stated, offering two credited rows in exchange: the reach bound - the lag-family negatives cover repaired periodic keys out to about 57 symbols and are blind above - and the period <= 5 exhaustion (732 540 keys, no survivors, plants decoded first). Both files already exist and are pushed in this tree. **What is being done about it.** The submission is accepted; the artefacts and their exact paths are posted…
+  * evidence: `analysis/lane_811_repaired_periods.py`*, `analysis/lane_811_repaired_periods.json`*, `analysis/lane_813_ioc_blind.py`*, `analysis/lane_813_ioc_blind.json`*
 
 ### 7. External artifacts and documents
 
@@ -5527,6 +5541,14 @@ Drifted:
   * method: per-page chi-square against uniform for symbols and for increments, summed over pages and compared with two hundred simulations of the fitted model at the corpus's own page lengths
   * result: Symbols: 1375 against 1447 +- 54 (z -1.34). Increments: 1894 against 1837 +- 55 (z +1.04). Page-level variances -0.47 and -0.52. Nothing is balanced and no page is heterogeneous beyond the model.
   * artifacts: `analysis/lane_923_dispersion.py`, `analysis/lane_923_dispersion.json`
+* **EXP-844-C20-TIER1** [pass] Does this tree's tier-1 reading reproduce the committed plaintext hash, block for block?
+  * method: analysis/c20/read_tier1.py reads the committed tier1.txt, applies the interrupter decisions, the key cycle and the phase path from tier1_spec.json, and hashes the resulting 1 881 runes under the challenge's canonical serialization
+  * result: 1 881 runes read in 19 blocks of 100, sha256 132773a4419afcc8..., FULL MATCH against the committed plaintext hash; the 8 spliced interrupters reconcile 1 889 printed runes with 1 881 plaintext ones. The maintainer re-ran the committed checker on a fresh clone and recorded the crossing as R49-C20-TIER1-CROSSED.
+  * artifacts: `analysis/c20/tier1.txt`, `analysis/c20/tier1_spec.json`, `analysis/c20/tier1_read_full.txt`, `analysis/c20/read_tier1.py`, `analysis/c20/COMMITMENTS.json`
+* **EXP-845-C20-SCHEDULE** [pass] How much freedom does the advance-schedule description have, given that two crossers published contradictory schedules that both hash-match?
+  * method: the key cycle and the phase path from the tier-1 spec, the printed stream and the reading, and the implied advance multiset; the argument being that a key with distinct symbols forces the phase modulo the key's period at every position
+  * result: The key has 8 symbols and they are distinct, so the phase at each position is forced modulo 8 - a schedule description is determined only modulo the key's period. This path's phase array implies 1830 advances of one and 50 of two, total 1930, against the published accounting of 1932 key symbols.
+  * artifacts: `analysis/lane_925_c20_schedule_mod.py`, `analysis/lane_925_c20_schedule_mod.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
