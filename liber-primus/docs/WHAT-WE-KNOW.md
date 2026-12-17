@@ -7,7 +7,7 @@ produces it, and every number either comes from a file in this repository or is 
 - Corpus: **12 956 runes**, 29-symbol alphabet, 55 pages, from `data/krisyotam_runes.txt` through
   [`analysis/corpus_canonical.py`](../analysis/corpus_canonical.py), which refuses to load if the transcription is not the one every count in the
   ledger is stated for.
-- Ledger: **1 414 records** (777 claims, 637 experiments) in [`analysis/map-ledger.jsonl`](../analysis/map-ledger.jsonl), rendered as
+- Ledger: **1 451 records** (799 claims, 652 experiments) in [`analysis/map-ledger.jsonl`](../analysis/map-ledger.jsonl), rendered as
   [`MAP-STATE.md`](MAP-STATE.md). Positive claims: [`POSITIVE.md`](POSITIVE.md). The 241 negatives: [`ELIMINATED.md`](ELIMINATED.md).
 - Map: **135 rows, no debt** in [`ELEPHANT-MAP.md`](ELEPHANT-MAP.md) - one row per thing we know, each with its statistic, its null, what it
   excludes and what it leaves.
@@ -120,12 +120,13 @@ Kept visible on purpose, because an auditor should be able to check that the cor
 - In `lane_934`, the first encoder keyed on the plaintext instead of the ciphertext; its plants scored -4.10 against an English reference of -2.965
   and that mismatch is how the bug surfaced. The committed numbers are from the corrected sequential recurrence.
 - In `lane_935`, the first version parsed the JFIF density field two bytes off and reported a 36865 dpi page; caught by its own output.
-- 77 claims are `superseded` and stay in the ledger with that status. `map_ledger.py check` now reports **zero problems** over 1 427 records:
+- 80 claims are `superseded` and stay in the ledger with that status. `map_ledger.py check` now reports **zero problems** over 1 451 records:
   three absolute `/mnt/c/...` evidence paths were rewritten to repository-relative form and sixteen pins that pointed at *generated* files
   (`docs/ELEPHANT-MAP.md`, `docs/MAP-STATE.md`, `analysis/lane_791_closure_map.json`, ...) were re-pinned to the programs that produce them. The
   earlier note here called those "6 problems, all Windows path artefacts", which was a workaround; `K-COR-95`, `analysis/lane_940_ledger_paths.py`.
-- **The Lean gates and preflight have not been re-run this cycle** (`docs/LEAN-LOOP.md` says why). No claim in this repository asserts
-  `PREFLIGHT_GREEN`.
+- **Preflight is re-run and green** - five gates, 0 failed, 0 skipped, on a clean ledger of 1 451 records (line below). The Lean gate is
+  the one thing still not re-run on the development host (`docs/LEAN-LOOP.md` says why, and the container is written but never built), so
+  no claim here asserts a Lean build; the 84 theorems and their footprints are what the repository actually carries.
 
 ## 7. Check us in five minutes
 
@@ -146,16 +147,23 @@ Status on the development host: `PREFLIGHT_GREEN`, five gates, 0 failed, 0 skipp
 1. §1.1's law: is $\rho(s)$ the right closure for a *repair* filter (length preserved) as well as for a thinning one? We verified the thinning
    model and the fixed-point recursion; the repair reading is argued, not simulated.
 2. §3.1: try to build a **non-uniform** key whose ciphertext is this uniform. The sharpness row (28 of 29 symbols) is the bar.
-3. §3.4: recompute $2^{b}e^{-nR}$ with your own redundancy estimate. The number moves by orders of magnitude with $R$, and $R$ is the one
-   quantity in this file we did not measure ourselves.
+3. §3.4: ~~$R$ is the one quantity in this file we did not measure ourselves~~ **done** - `K-STAT-89` measures it on the solved pages at
+   0.6076 nats/rune (order 1) and 0.4468 (order 2), which pins a 32-bit key at 37.8 to 49.6 runes rather than the 37.2 the map carried. What is
+   still worth an auditor's time is the exponent itself: recompute $2^{b}e^{-nR}$ with a redundancy estimate of your own and say how far the
+   cost moves.
 4. §2.5's incidence floor: does "at least 152 destroyed positions" survive an adversarial deletion *rule* rather than an adversarial choice? We
    state the floor as a bound, not an estimate.
 5. `K-INST-438`/`K-INST-439`: re-run the plants and try to break the scorer - a map that scores above -3.5 on this instrument would be a finding.
 6. `K-EXT-50`: verify the JPEG markers yourself; then try to find a file that passes the 400 dpi / custom-table test.
 7. ~~`K-INST-424`: re-derive the drift 374 ± 20~~ **done** - `EXP-860-FILTER-MODELS`, and the claim's phrasing was wrong (see §6); the
    remaining attack is the third placement: a filter applied to the *key* rather than to either stream, which neither argument covers.
-8. The 86 doublets: check them against the renders, address by address. We established they cannot be imaging noise; nobody has checked them
-   against the page files glyph by glyph.
+8. ~~The 86 doublets: check them against the renders, address by address~~ **done, as far as one render can go** - `EXP-869-EQUAL-RELATION`,
+   `EXP-870-GLYPH-CLASSIFIER`. The drop covers 46.4 per cent of the runes (27 body pages, `K-EXT-55`), nine of its pages carry exactly the
+   transcription's rune count, and on the pages it covers every transcribed within-word repeat is visible as an identical glyph pair
+   (30 of 30 at IoU 0.86, 17 false alarms in 3 807 non-repeats), while a 29-class reader trained on one half of the pages reads 1 934 of
+   1 934 held-out glyphs and agrees position by position on 2 391 glyphs with zero disagreements (`K-COR-101`, `K-COR-103`). What is left of
+   this item is the other 53.6 per cent, which needs a second render or the source document - no transcription can serve, there is one
+   lineage (`K-EXT-54`).
 9. The C20 tier 1 crossing (`K-EXT-47`, `K-EXT-48`, `K-EXT-49`): reproduce the 1 881-rune reading and its committed hash; it is the one
    independent confirmation that this instrument can read a real plaintext.
 10. `NOT-CLAIMED.md` - if any claim here overstates what its artifact shows, that file is where the correction belongs.
@@ -174,7 +182,7 @@ Status on the development host: `PREFLIGHT_GREEN`, five gates, 0 failed, 0 skipp
 | [`NOT-CLAIMED.md`](../NOT-CLAIMED.md) | what we explicitly do **not** claim - the file that wins over every other |
 | [`HYPOTHESES-RU.md`](HYPOTHESES-RU.md) | the same picture in Russian |
 | [`EXTERNAL-AUDIT-BRIEF.md`](EXTERNAL-AUDIT-BRIEF.md) | the brief for an outside auditor |
-| `analysis/map-ledger.jsonl` | the ledger itself: 1 414 records, evidence pinned by sha256 |
+| `analysis/map-ledger.jsonl` | the ledger itself: 1 451 records, evidence pinned by sha256 |
 
 Generated by hand from the artifacts above; when a number here disagrees with [`MATH.md`](MATH.md) or the ledger, **they win** and this file is
 wrong.
