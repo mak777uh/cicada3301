@@ -101,6 +101,14 @@ thread usually disputes:
 4. **Sub-pixel channels are bounded, not searched**: at 400 dpi a kerning signal below one pixel is not readable from the rasters
    ([MATH §6](MATH.md#6-what-this-mathematics-cannot-do)).
 
+## 5b. The decision rule, written down so the plan cannot grow without end
+
+The corpus is opaque by theorem (§3.1) and the surfaces below it are finite. So a trigger, agreed rather than improvised: **if the last two bounded key
+spaces (the `keyskip1` S2 remainder and the 25 gated L4 cells) both close NULL, and neither a source document nor the typeface is found within the
+agreed window, then activity moves off the ciphertext** - to the container (artwork, drop-caps, hint channels) and to semantic channels - rather than
+opening further families around the corpus. Without a trigger of this kind an instrument plan grows indefinitely against an object the project's own
+theorem makes unreadable.
+
 ## 6. Where this repo has been wrong
 
 Kept visible on purpose, because an auditor should be able to check that the correction culture is real:

@@ -14,7 +14,7 @@
   {
    "gate": "ledger",
    "ok": true,
-   "detail": "checked 1431 records (787 claims, 644 experiments)"
+   "detail": "checked 1433 records (788 claims, 645 experiments)"
   },
   {
    "gate": "scorer",

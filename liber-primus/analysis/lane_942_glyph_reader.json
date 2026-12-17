@@ -1,0 +1,74 @@
+{
+ "pages": [
+  {
+   "image": "16.jpg",
+   "lines": 12,
+   "glyphs": 331,
+   "glyphs_per_line": [
+    21,
+    32,
+    29,
+    31,
+    27,
+    29,
+    26,
+    24,
+    25,
+    30,
+    28,
+    29
+   ],
+   "split_runs": 6,
+   "width_median": 35.0,
+   "width_p05": 9.0,
+   "width_p95": 65.5,
+   "visual_doublets": [
+    {
+     "line": 3,
+     "index": 29,
+     "iou": 0.936,
+     "x": 1690,
+     "width": 43
+    }
+   ],
+   "visual_doublet_count": 1
+  },
+  {
+   "image": "55.jpg",
+   "lines": 2,
+   "glyphs": 104,
+   "glyphs_per_line": [
+    31,
+    73
+   ],
+   "split_runs": 73,
+   "width_median": 21.0,
+   "width_p05": 10.0,
+   "width_p95": 60.24999999999997,
+   "visual_doublets": [],
+   "visual_doublet_count": 0
+  },
+  {
+   "image": "0.jpg",
+   "lines": 1,
+   "glyphs": 32,
+   "glyphs_per_line": [
+    32
+   ],
+   "split_runs": 32,
+   "width_median": 16.0,
+   "width_p05": 15.0,
+   "width_p95": 325.1499999999999,
+   "visual_doublets": [
+    {
+     "line": 0,
+     "index": 8,
+     "iou": 0.907,
+     "x": 438,
+     "width": 15
+    }
+   ],
+   "visual_doublet_count": 1
+  }
+ ]
+}
