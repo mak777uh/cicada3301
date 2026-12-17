@@ -1,0 +1,484 @@
+{
+ "corpus": {
+  "gap_acf1": 0.38001968924100965,
+  "gap_mean": 150.78823529411764,
+  "gap_sd": 142.4465302464007,
+  "max_gap": 712,
+  "repeats": 86,
+  "rho": 0.00663836356619066,
+  "runes": 12956
+ },
+ "lane": "943",
+ "longest_page": 277,
+ "mean_within_page_gap": 86.04736842105264,
+ "null": {
+  "gap_acf1": [
+   -0.013963774261158307,
+   0.0976588345725935
+  ],
+  "gap_sd": [
+   147.58095644341952,
+   21.45552749805518
+  ],
+  "model": "one-parameter Markov, rho fitted",
+  "scan_max": [
+   14,
+   2.0332178928978566
+  ],
+  "scan_min": [
+   2,
+   1.02454563099942
+  ],
+  "seed": 3301,
+  "sims": 400
+ },
+ "page_notes": {
+  "densest_pages": [
+   "19",
+   "24",
+   "27",
+   "29",
+   "44",
+   "3"
+  ],
+  "driest_pages": [
+   "5",
+   "7",
+   "13",
+   "14",
+   "15",
+   "17"
+  ]
+ },
+ "pages_with_2plus": 22,
+ "per_page": {
+  "0": {
+   "gaps": [
+    85
+   ],
+   "repeats": 1,
+   "runes": 262
+  },
+  "1": {
+   "gaps": [
+    249
+   ],
+   "repeats": 1,
+   "runes": 266
+  },
+  "10": {
+   "gaps": [
+    235
+   ],
+   "repeats": 1,
+   "runes": 263
+  },
+  "11": {
+   "gaps": [
+    160
+   ],
+   "repeats": 1,
+   "runes": 273
+  },
+  "12": {
+   "gaps": [
+    400
+   ],
+   "repeats": 1,
+   "runes": 261
+  },
+  "13": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 272
+  },
+  "14": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 137
+  },
+  "15": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 159
+  },
+  "16": {
+   "gaps": [
+    712
+   ],
+   "repeats": 1,
+   "runes": 267
+  },
+  "17": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 273
+  },
+  "18": {
+   "gaps": [
+    537
+   ],
+   "repeats": 1,
+   "runes": 260
+  },
+  "19": {
+   "gaps": [
+    191,
+    27,
+    65,
+    41,
+    61
+   ],
+   "repeats": 5,
+   "runes": 271
+  },
+  "2": {
+   "gaps": [
+    197
+   ],
+   "repeats": 1,
+   "runes": 201
+  },
+  "20": {
+   "gaps": [
+    301
+   ],
+   "repeats": 1,
+   "runes": 269
+  },
+  "21": {
+   "gaps": [
+    186
+   ],
+   "repeats": 1,
+   "runes": 273
+  },
+  "22": {
+   "gaps": [
+    215
+   ],
+   "repeats": 1,
+   "runes": 131
+  },
+  "23": {
+   "gaps": [
+    158
+   ],
+   "repeats": 1,
+   "runes": 213
+  },
+  "24": {
+   "gaps": [
+    137,
+    7,
+    47,
+    11,
+    134
+   ],
+   "repeats": 5,
+   "runes": 270
+  },
+  "25": {
+   "gaps": [
+    50,
+    61,
+    143
+   ],
+   "repeats": 3,
+   "runes": 273
+  },
+  "26": {
+   "gaps": [
+    99,
+    42
+   ],
+   "repeats": 2,
+   "runes": 265
+  },
+  "27": {
+   "gaps": [
+    177,
+    69,
+    6,
+    33,
+    106
+   ],
+   "repeats": 5,
+   "runes": 234
+  },
+  "28": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 269
+  },
+  "29": {
+   "gaps": [
+    362,
+    26,
+    26,
+    62
+   ],
+   "repeats": 4,
+   "runes": 277
+  },
+  "3": {
+   "gaps": [
+    129,
+    127,
+    23
+   ],
+   "repeats": 3,
+   "runes": 217
+  },
+  "30": {
+   "gaps": [
+    149,
+    188
+   ],
+   "repeats": 2,
+   "runes": 263
+  },
+  "31": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 269
+  },
+  "32": {
+   "gaps": [
+    300,
+    74
+   ],
+   "repeats": 2,
+   "runes": 121
+  },
+  "33": {
+   "gaps": [
+    169,
+    30
+   ],
+   "repeats": 2,
+   "runes": 214
+  },
+  "34": {
+   "gaps": [
+    54,
+    113,
+    76
+   ],
+   "repeats": 3,
+   "runes": 261
+  },
+  "35": {
+   "gaps": [
+    246,
+    7,
+    62
+   ],
+   "repeats": 3,
+   "runes": 271
+  },
+  "36": {
+   "gaps": [
+    26,
+    50,
+    158
+   ],
+   "repeats": 3,
+   "runes": 238
+  },
+  "37": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 228
+  },
+  "38": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 228
+  },
+  "39": {
+   "gaps": [
+    662
+   ],
+   "repeats": 1,
+   "runes": 240
+  },
+  "4": {
+   "gaps": [
+    47,
+    59
+   ],
+   "repeats": 2,
+   "runes": 261
+  },
+  "40": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 231
+  },
+  "41": {
+   "gaps": [
+    321,
+    223
+   ],
+   "repeats": 2,
+   "runes": 273
+  },
+  "42": {
+   "gaps": [
+    26
+   ],
+   "repeats": 1,
+   "runes": 272
+  },
+  "43": {
+   "gaps": [
+    342,
+    61,
+    43
+   ],
+   "repeats": 3,
+   "runes": 274
+  },
+  "44": {
+   "gaps": [
+    138,
+    11,
+    81,
+    112
+   ],
+   "repeats": 4,
+   "runes": 273
+  },
+  "45": {
+   "gaps": [
+    149,
+    86
+   ],
+   "repeats": 2,
+   "runes": 270
+  },
+  "46": {
+   "gaps": [
+    155
+   ],
+   "repeats": 1,
+   "runes": 270
+  },
+  "47": {
+   "gaps": [
+    255,
+    60
+   ],
+   "repeats": 2,
+   "runes": 274
+  },
+  "48": {
+   "gaps": [
+    186
+   ],
+   "repeats": 1,
+   "runes": 271
+  },
+  "49": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 66
+  },
+  "5": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 263
+  },
+  "50": {
+   "gaps": [
+    270
+   ],
+   "repeats": 1,
+   "runes": 92
+  },
+  "51": {
+   "gaps": [
+    259
+   ],
+   "repeats": 1,
+   "runes": 263
+  },
+  "52": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 179
+  },
+  "53": {
+   "gaps": [
+    294,
+    136
+   ],
+   "repeats": 2,
+   "runes": 232
+  },
+  "54": {
+   "gaps": [
+    135
+   ],
+   "repeats": 1,
+   "runes": 76
+  },
+  "6": {
+   "gaps": [
+    553
+   ],
+   "repeats": 1,
+   "runes": 196
+  },
+  "7": {
+   "gaps": [],
+   "repeats": 0,
+   "runes": 208
+  },
+  "8": {
+   "gaps": [
+    390,
+    35,
+    10
+   ],
+   "repeats": 3,
+   "runes": 255
+  },
+  "9": {
+   "gaps": [
+    166,
+    49,
+    104
+   ],
+   "repeats": 3,
+   "runes": 268
+  }
+ },
+ "scan": {
+  "max_window_pages": [
+   22,
+   27
+  ],
+  "max_window_runes": [
+   5450,
+   6650
+  ],
+  "min_window_pages": [
+   12,
+   18
+  ],
+  "min_window_runes": [
+   3140,
+   4340
+  ],
+  "observed_max": 16,
+  "observed_min": 1,
+  "p_max": 0.295,
+  "p_min": 0.1575,
+  "window": 1200,
+  "z_max": 0.6861045266583637,
+  "z_min": -1.481144376673311
+ },
+ "verdict": "stationary"
+}

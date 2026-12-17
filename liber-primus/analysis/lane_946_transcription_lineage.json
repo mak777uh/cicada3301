@@ -1,0 +1,56 @@
+{
+ "corpus": {
+  "doublets": 86,
+  "runes": 12956
+ },
+ "lane": "946",
+ "open_liber_primus_cross_check": {
+  "commit": "f2267b0c2f1e1d2662806b90b9c3a2953b3a7023",
+  "cross_check": {
+   "against": "https://github.com/Taiiwo/cicada (cicada/liber_primus.txt) at 8e44135491ecb65ef047ae58ae720444a697214f",
+   "caveat": "the two files share a lineage, so agreement shows consistency, not independent confirmation",
+   "date": "2026-11-28",
+   "result": "rune-identical (15933 runes, 0 differences), same page and word marks; segment marks differ (15 vs 18 segments)"
+  },
+  "license": "none stated: fetched, never redistributed here",
+  "name": "Liber Primus rune transcription (master), rtkd/iddqd",
+  "numbering": "pages and segments are indices over this transcription's % and $ marks (72 pages, 18 segments); they are not the community's LP page numbers",
+  "path": "liber-primus__transcription--master/liber-primus__transcription--master.txt",
+  "pinned": "2026-11-28",
+  "repo": "https://github.com/rtkd/iddqd",
+  "sha256": "e21743ccd9a07f3845d52a329c61b9fa69e9ca6a44ee3ba0db8f28a0d7065004",
+  "url": "https://raw.githubusercontent.com/rtkd/iddqd/f2267b0c2f1e1d2662806b90b9c3a2953b3a7023/liber-primus__transcription--master/liber-primus__transcription--master.txt"
+ },
+ "sources": [
+  {
+   "best_offset": 2797,
+   "doublets": 163,
+   "first_400_agreement": 1.0,
+   "name": "Taiiwo/cicada",
+   "prefix": 2797,
+   "runes": 15933,
+   "sha256_file": "f408585f34cbc7cca2522d22a31ac71d8b0407660a4f0450a2e81990fa805fb3",
+   "sha256_indices": "50ca45d692553da2e7a9e4d3b7a054531fc7b5dce657198bfe4d18cfe75dda49",
+   "suffix": 180,
+   "url": "https://raw.githubusercontent.com/Taiiwo/cicada/master/cicada/liber_primus.txt",
+   "window_agreement": 1.0,
+   "window_mismatches": 0,
+   "window_sha256_indices": "4fabc5bd14e5f4c774a23422b444a77040d140eacbdc18f9f0f0d22306eebd91"
+  },
+  {
+   "best_offset": 2797,
+   "doublets": 163,
+   "first_400_agreement": 1.0,
+   "name": "rtkd/iddqd (pinned commit f2267b0, the file open-liber-primus pins)",
+   "prefix": 2797,
+   "runes": 15933,
+   "sha256_file": "e21743ccd9a07f3845d52a329c61b9fa69e9ca6a44ee3ba0db8f28a0d7065004",
+   "sha256_indices": "50ca45d692553da2e7a9e4d3b7a054531fc7b5dce657198bfe4d18cfe75dda49",
+   "suffix": 180,
+   "url": "https://raw.githubusercontent.com/rtkd/iddqd/f2267b0c2f1e1d2662806b90b9c3a2953b3a7023/liber-primus__transcription--master/liber-primus__transcription--master.txt",
+   "window_agreement": 1.0,
+   "window_mismatches": 0,
+   "window_sha256_indices": "4fabc5bd14e5f4c774a23422b444a77040d140eacbdc18f9f0f0d22306eebd91"
+  }
+ ]
+}
