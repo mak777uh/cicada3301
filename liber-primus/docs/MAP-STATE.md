@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **829** — bounded 181, established 504, open 55, superseded 83, unverified 6
+claims: **830** — bounded 181, established 505, open 55, superseded 83, unverified 6
 
-experiments: **679**
+experiments: **680**
 
 ## Frontier
 
@@ -810,6 +810,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-EXT-65** [established]: The thirteen single-word tokens on the front matter page at rune offset 780 (SHADOWS ATHEREL BUFFERS UOID CARNAL OBSCURA FORM MOBIUS ANALOG UOID MOURNFUL ATHEREL CABAL) are not a wallet mnemonic under any public word list - 0 of 12 match BIP-39, Electrum, Monero or SLIP-39 as spelled, and 1 of 12 as normalised, where the construction needs 12 and a checksum - and each also occurs exactly once in the master, so they are titles on a contents page whose sections the transcription does not carry as headings
   * **Why the test and not the opinion.** Twelve single words on a page is the shape of a BIP-39 seed phrase, and that is cheap to falsify because mnemonic lists are finite and public. **The numbers.** With the page's own spellings, BIP-39 and Electrum each match 0 of the twelve tokens, Monero 0 of 12, SLIP-39 0 of 12; under the normalised spellings (AETHERIOL for ATHEREL, ANALOGUOID for ANALOG UOID, VOID for UOID) only VOID matches, so 1 of 12. A BIP-39 phrase needs every word in the list and then a 4-bit checksum in the last word, so a single miss falsifies the reading and eleven misses end it.…
   * evidence: `analysis/lane_963_word_list.py`*, `analysis/lane_963_word_list.json`*
+* **K-EXT-66** [established]: The drop is not one encoder path: 75 files fall into four quantisation-table classes, the largest two being 47a34ca1 (43 pages, chroma present) and e1d5a316 (23 pages, every one of them with zero chroma coefficients), and the split does not follow page type - 18 of the 31 text pages sit in the first class and 12 in the second - so a subset of pages was produced or re-exported by a different path, which makes 'one render lineage' too strong for the pixel domain and requires every pixel statistic to be split by class
+  * **Why this changes what the pixel work means.** `K-EXT-50` established that the pages are Ghostscript renders with a custom quantiser and no EXIF, and the tree has been treating that as one lineage. The tables say otherwise: four distinct table sets, one of which (23 pages) has its chroma discarded entirely. A re-export that drops colour is the ordinary explanation and no tampering is implied - but the consequences are concrete: `K-COR-114`'s capacity census is path-specific, and every pixel-domain statistic in lanes 967-972 mixes pages from two paths, so a difference between them would have …
+  * evidence: `analysis/lane_973_provenance_split.py`*, `analysis/lane_973_provenance_split.out`*
 
 ### 1. Corpus and transcription
 
@@ -5987,6 +5990,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Coefficient-level reading of Cb and Cr on the same pages, with the same pair-imbalance statistic and the same calibration: synthetic payloads of 20 000 and 80 000 bits planted into each component, written back through the reader and re-read, then the pages themselves. Plus a direct capacity census - how many non-zero AC coefficients each component actually has - because a channel with no coefficients to write into cannot carry a payload whatever the detector says
   * result: The chroma has almost no capacity, so there is nothing to find there. Eligible AC coefficients per page: luma 221 155-399 216, Cb 0-2 066, Cr 0-4 786 - and on several pages exactly zero, the page rendered as pure greyscale with Cb and Cr identically empty. Where coefficients exist the detector does fire as calibrated (page 0: Cb 0.1695 -> 0.0962 at 20 000 bits, Cr 0.3437 -> 0.0623), so the empty readings are capacity, not blindness. A channel bounded at a few thousand coefficients can hold a few hundred bytes at most, on a handful of pages.
   * artifacts: `analysis/lane_972_chroma.py`, `analysis/lane_972_chroma.json`
+* **EXP-898-PROVENANCE-SPLIT** [pass] Lane 972 found that some pages carry no chroma at all and others do. Is that a difference in content, or does the drop in fact carry more than one encoder path?
+  * method: Every file in the drop, read at the coefficient level: the quantisation tables hashed, the chroma AC census, and the text-line census of lane 967 joined in, so that 'which path' and 'which page type' can be compared directly
+  * result: Four quantisation-table classes across 75 files. Class 47a34ca1 holds 43 pages with chroma present (3 exceptions); class e1d5a316 holds 23 pages of which **all 23 are chroma-empty**; two more classes hold 5 and 4 pages, all with one or two text lines. The split does not follow page type: 18 of the 31 text pages sit in 47a34ca1 and 12 in e1d5a316, so two encoder paths both carry rune text. What is perfect is the chroma law: no page carrying e1d5a316 has a single non-zero chroma coefficient.
+  * artifacts: `analysis/lane_973_provenance_split.py`, `analysis/lane_973_provenance_split.out`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

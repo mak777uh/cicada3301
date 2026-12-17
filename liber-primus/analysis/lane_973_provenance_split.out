@@ -1,0 +1,8 @@
+table class -> pages, median lines, chroma-empty share
+  47a34ca1: 43 pages, median lines    2, max   14, chroma-empty 3/43
+  e1d5a316: 23 pages, median lines    7, max   12, chroma-empty 23/23
+  daf4e31c:  5 pages, median lines    1, max    1, chroma-empty 0/5
+  8ca36e68:  4 pages, median lines    1, max    2, chroma-empty 2/4
+
+text pages (>=6 lines) by class: {'47a34ca1': 18, 'e1d5a316': 12}
+non-text pages by class:       {'47a34ca1': 25, 'e1d5a316': 11, '8ca36e68': 4, 'daf4e31c': 5}
