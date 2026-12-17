@@ -1,0 +1,123 @@
+{
+ "calibration": -2.088,
+ "closest": {
+  "gap_to_reference": -0.514,
+  "rule": "diff",
+  "sign": 1
+ },
+ "lane": "975",
+ "rows": [
+  {
+   "agreement": 0.9983,
+   "floors": [
+    -2.568,
+    -2.623
+   ],
+   "gap_to_floor": 0.003,
+   "gap_to_reference": -0.532,
+   "reference": -2.061,
+   "rule": "sum",
+   "seconds": 9.48,
+   "sign": 1,
+   "target": -2.593
+  },
+  {
+   "agreement": 0.9908,
+   "floors": [
+    -2.586,
+    -2.592
+   ],
+   "gap_to_floor": -0.007,
+   "gap_to_reference": -0.538,
+   "reference": -2.057,
+   "rule": "sum",
+   "seconds": 9.929,
+   "sign": -1,
+   "target": -2.596
+  },
+  {
+   "agreement": 0.9975,
+   "floors": [
+    -2.584,
+    -2.533
+   ],
+   "gap_to_floor": -0.015,
+   "gap_to_reference": -0.514,
+   "reference": -2.059,
+   "rule": "diff",
+   "seconds": 8.619,
+   "sign": 1,
+   "target": -2.574
+  },
+  {
+   "agreement": 1.0,
+   "floors": [
+    -2.585,
+    -2.553
+   ],
+   "gap_to_floor": -0.036,
+   "gap_to_reference": -0.544,
+   "reference": -2.061,
+   "rule": "diff",
+   "seconds": 7.879,
+   "sign": -1,
+   "target": -2.605
+  },
+  {
+   "agreement": 1.0,
+   "floors": [
+    -2.585,
+    -2.575
+   ],
+   "gap_to_floor": 0.002,
+   "gap_to_reference": -0.517,
+   "reference": -2.061,
+   "rule": "prod",
+   "seconds": 7.991,
+   "sign": 1,
+   "target": -2.578
+  },
+  {
+   "agreement": 0.9975,
+   "floors": [
+    -2.61,
+    -2.568
+   ],
+   "gap_to_floor": 0.008,
+   "gap_to_reference": -0.522,
+   "reference": -2.059,
+   "rule": "prod",
+   "seconds": 7.578,
+   "sign": -1,
+   "target": -2.581
+  },
+  {
+   "agreement": 0.9983,
+   "floors": [
+    -2.605,
+    -2.623
+   ],
+   "gap_to_floor": 0.01,
+   "gap_to_reference": -0.544,
+   "reference": -2.061,
+   "rule": "weighted",
+   "seconds": 3.9,
+   "sign": 1,
+   "target": -2.604
+  },
+  {
+   "agreement": 0.9975,
+   "floors": [
+    -2.581,
+    -2.603
+   ],
+   "gap_to_floor": 0.001,
+   "gap_to_reference": -0.525,
+   "reference": -2.067,
+   "rule": "weighted",
+   "seconds": 4.94,
+   "sign": -1,
+   "target": -2.592
+  }
+ ]
+}
