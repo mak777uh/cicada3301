@@ -1,0 +1,58 @@
+{
+ "runes": 12956,
+ "genuine_chain_score": -2.965,
+ "uniform_score": -3.9953935474649955,
+ "families": {
+  "reverse": {
+   "1": {
+    "corpus": -3.989217618584115,
+    "plant": -3.7305110658886687
+   },
+   "-1": {
+    "corpus": -3.989217618584115,
+    "plant": -3.7305110658886687
+   }
+  },
+  "cyclic_shift": {
+   "best": {
+    "1": {
+     "score": -3.9482578621200894,
+     "shift": 2492
+    },
+    "-1": {
+     "score": -3.9482578621200894,
+     "shift": 10464
+    }
+   },
+   "shifts_tested": 12955
+  },
+  "previous_page": {
+   "1": {
+    "corpus": -4.008401849392745
+   },
+   "-1": {
+    "corpus": -4.009979256888336
+   }
+  },
+  "page_reset_chain": {
+   "best_L": 1,
+   "best": -3.9662401321880982,
+   "median": -3.9926946410878643
+  },
+  "words": {
+   "count_read": 3367,
+   "mean_len": 3.9013959013959014,
+   "median_len": 3.0
+  },
+  "transposition": {
+   "best_W": 2,
+   "best": -4.465908118654582,
+   "median": -4.465908118654582
+  },
+  "plants": {
+   "page_reset_plant": -2.9645403869962705,
+   "english_reference": -2.9645403869962705,
+   "uniform_reference": -3.9953935474649955
+  }
+ }
+}
