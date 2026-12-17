@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 756 claims, 618 experiments.
+Records: 759 claims, 620 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1141,6 +1141,41 @@ must come from the plaintext side or from outside the corpus
 
 - reproduces: `analysis/lane_919_mechanism_discriminator.py`, `analysis/lane_919_mechanism_discriminator.json`
 - boundary: **What was asked.** EXP-834 named the open end of its row: the class test excludes stationary addition but cannot say whether the suppression rejects a key draw or deletes a plaintext symbol. Those are different encoders and, until now, nothing in the map bore on the choice. **What was built.** Both mechanisms plus an unfiltered control, generated at the corpus's length with the fitted suppression, sixty runs each, and seven statistics on the first-difference sequence: the doublet rate, the lag-1 autocorrelation of the doublet indicator, P(doublet|doublet) against P(doublet|not doublet), the conditional entropy H(d_i|d_i-1), and the mean and coefficient of variation of the gaps between doublets. **What it gives.** The largest separation is 0.15 sigma (gap_cv) and the corpus lies within 0.95 sigma of both mechanisms on all seven statistics - inside both distributions, not between them. The reason is structural rather than statistical: both mechanisms suppress the same candidate, so the only observable they could differ on is whether the *next* position's alignment shifts, and at a doublet rate of 1.6 per hundred positions that shift is invisible in any statistic that averages over 12 955 positions. **What the same run does establish.** The unfiltered control gives a doublet rate of 0.0344 against the corpus's 0.0066 while reproducing every other statistic's shape, so the departure is the filter and not the statistics; and P(doublet|doublet) is exactly zero in the corpus where unfiltered addition would give about fifteen triples and the fitted law 0.56 - the filter is visible on a feature that is not the rate it was fitted to. **What it does not say.** It does not rank the mechanisms by plausibility, and it cannot exclude that both are wrong and the position- dependence has a third source. What it does is close the last question that ciphertext-only statistics could have answered, and say so plainly instead of leaving the row's `next` field pointing at work that has now been done.
+
+**K-INST-423** · `established`
+
+The corpus is a symmetric random walk on Z_29 with a deficit at zero increment: one free
+parameter, s = 0.81288 [0.77315, 0.85251], zero-increment probability 0.00664, with unigrams
+uniform, increments iid, no order-3 structure and a lag-repeat spectrum flat at 1/29 for every
+lag of two or more - so the plaintext is not present in the object in any statistically
+recoverable sense, and the four hundred frequency negatives in the map were asking a uniform
+source to remember its source text
+
+- reproduces: `analysis/lane_920_object_census.py`, `analysis/lane_920_object_census.json`
+- boundary: **The derivation.** Take the filter the doublet law fitted - redraw the key draw when it would print the previous symbol, with probability s - and close it. Because the key draws are uniform and independent, c_i = p_i + k_i is uniform whatever the plaintext distribution is; therefore the increment d_i = c_i - c_{i-1} is independent of c_{i-1}, hence the increments are iid with P(0) = (1/29)(1-s)/(1-s/29) and every other value equal. Six consequences follow with no free parameters, and all six hold. **The six checks.** Pair table against the one-parameter model: chi2 867.2 on 839 df, p 0.243 - the entire order-2 structure of 12 955 symbols is explained by one number. Unigrams: chi2 26.4 on 28 df, p 0.553. Lag-repeat spectrum, 39 lags from 2 to 40: mean z -0.05, max |z| 2.86 - the suppression window is exactly one position and nothing longer is suppressed. Higher-lag conditional increment entropy: a constant +0.0086 to +0.0091 above the marginal at every lag from 2 to 8, which is the estimator's bias and not dependence, since real dependence would decay. Pair-of-increments: chi2 680.9 on 728 df, p 0.893, so nothing survives at order three. English plaintext through the same encoder: 0.00656 +- 0.00059 against the corpus's 0.00664, z +0.13 - the estimator is plaintext-free. **What that means for the map.** The object is not a text that resists decryption; it is a uniform random walk whose only plaintext-independent feature is the deficit at zero. Every statistic that depends on frequencies, n-gram shapes, periods, acrostics or word boundaries is dead *by construction* rather than by being unlucky, which is exactly what a four-hundred-claim negative literature looks like from above. Participation ratio 28.94 of 29, mutual information between consecutive symbols 0.0149 of log 29. **What it does not say.** It does not say the plaintext does not exist, only that it is not recoverable from c without the key, and it does not exclude a second component of the construction outside this model - but any such component would have to be invisible in the pair table, which is a strong constraint.
+
+**K-INST-424** · `established`
+
+A periodic key and the fitted filter cannot both be present: the filter makes the key index
+advance by one plus the fire count, drift 374 +- 20 symbols over the corpus, so a reused key
+stays aligned only for periods above roughly 117 and the probability of no drift at all is
+1.1e-160 - every period test the map and the community ran was structurally void rather than
+underpowered
+
+- reproduces: `analysis/lane_920_object_census.py`, `analysis/lane_920_object_census.json`
+- boundary: **The argument.** Under the model the encoder consumes one key draw per position plus one extra per fire. The key index at position i is therefore i + F_i with F the cumulative fire count, which over the corpus is 374 +- 20 symbols - about one part in thirty-five of the text's length. A key reused with period P is observable only where the positions compared have equal key index modulo P, i.e. only where the cumulative fire count is 0 modulo P, and the probability that the drift never occurs is 1.1e-160. **The consequence.** For every period below the drift's own spread the two halves of a repeated key are shifted against each other by an amount that varies along the book, so they cannot be detected by any statistic that assumes a fixed offset - and for periods above it there are too few repeats in 12 955 symbols to find. This is the strongest structural statement in the map about a class of attacks rather than about the corpus: the null results of the period and lag sweeps, and of the key-reuse vocabulary screens, are entailed by the filter rather than evidence that no reuse exists. **What it does not say.** It does not prove the cipher is an OTP; it proves that period and reuse tests cannot be the instrument that decides the question, so the surviving route to the key is outside the corpus - the toolchain that produced the text, the release signatures, a private pad - or through the one feature the key cannot hide, the filter itself.
+
+**K-INST-425** · `bounded`
+
+The map's only soft flag is real but is about arrangement, not rate: gaps between doublets are
+exactly geometric in size (six gaps of 390 or more against 6.4 expected) while their ordering is
+non-random, gap autocorrelation +0.380 against a permutation null of -0.014 +- 0.106 (p 0.0003,
++0.257 without the two largest), with a Fano factor of 0.9-1.0 at every window from 4 to 512 and
+the quiet stretches crossing page boundaries mid-page - so it is neither a smooth rate
+modulation nor a per-page encoder
+
+- reproduces: `analysis/lane_920_object_census.py`, `analysis/lane_920_object_census.json`
+- boundary: **What was measured.** Six gaps of 390 or more where the fitted geometric mean of 150.8 predicts 6.4 - so the marginal law of the gaps is exactly what the model says. Their arrangement is not: gaps 8 and 9 are 553 and 390, and gaps 17, 18 and 19 are 400, 712 and 537, which gives a lag-1 autocorrelation of +0.380 against a permutation null of -0.014 +- 0.106 over 20 000 shuffles (p 0.0003) and a geometric null of -0.013 +- 0.105 (p 0.0006). Removing the two largest gaps leaves +0.257, so this is not one pair of outliers. **What it is not.** The Fano factor of the fire counts is 0.9-1.0 at every window from 4 to 512, so a smooth rate modulation is not indicated; and the quiet stretches span pages 5-7, 7-9, 12-19 and 37-40, crossing page boundaries mid-page, so a per-page encoder difference is excluded. **What is left.** Three readings, in order of cost: a suppression strength that decays inside stretches of a few hundred runes; a transcription artefact on those pages - which is testable against the page images for the price of looking; or a filter that is recursive in the sense that a fire suppresses the next few candidates as well. The second is worth checking first because it is cheap and because it would remove the only internal anomaly left in the object.
 
 **K-STAT-40** · `established`
 

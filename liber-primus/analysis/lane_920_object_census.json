@@ -1,0 +1,434 @@
+{
+ "runes": 12956,
+ "pages": 55,
+ "doublets": 86,
+ "differences": 12955,
+ "C1": {
+  "theorem": "the ciphertext's increments are iid when the suppression acts on the key draw and the key is uniform",
+  "forced": [
+   "uniform unigrams",
+   "iid increments",
+   "flat lag-repeat spectrum at 1/29 for every lag >= 2",
+   "no order-3 structure beyond the increments",
+   "plaintext-free doublet estimator",
+   "key-index drift by the fire count"
+  ],
+  "measured_ac1_doublet_indicator": -0.006683245259558598
+ },
+ "C2": {
+  "P_doublet": 0.00663836356619066,
+  "s": 0.8128836739451394,
+  "s_interval": [
+   0.7731483618506413,
+   0.8525072714537891
+  ],
+  "draws_per_position": 1.0288388377350168,
+  "fires_predicted": 373.60714285714306,
+  "fires_sd": 19.60565068103181
+ },
+ "C3": {
+  "pi0_theory": 0.006638363566190664,
+  "pi0_observed": 0.00663836356619066,
+  "H_exact_normalised": 0.994860931954483,
+  "H_plugin": 0.994386573757386,
+  "H_miller_madow": 0.994707503040383
+ },
+ "C4": {
+  "chi2": 867.1908028487426,
+  "df": 839,
+  "p": 0.24294357798937685,
+  "min_expected": 2.9655172413793123,
+  "max_offdiag_z": 3.554736467574588
+ },
+ "C5": {
+  "chi2": 26.361685705464648,
+  "df": 28,
+  "p": 0.5531710072407238,
+  "min_cell": 399.0,
+  "max_cell": 492.0
+ },
+ "C6": {
+  "spectrum": {
+   "2": {
+    "observed": 441,
+    "expected": 446.6896551724138,
+    "z": -0.26920492377964855
+   },
+   "3": {
+    "observed": 439,
+    "expected": 446.6551724137931,
+    "z": -0.36221696952065685
+   },
+   "4": {
+    "observed": 459,
+    "expected": 446.62068965517244,
+    "z": 0.5857698733178447
+   },
+   "5": {
+    "observed": 479,
+    "expected": 446.58620689655174,
+    "z": 1.5338299121684558
+   },
+   "6": {
+    "observed": 455,
+    "expected": 446.55172413793105,
+    "z": 0.3997902525564401
+   },
+   "7": {
+    "observed": 451,
+    "expected": 446.51724137931035,
+    "z": 0.21214179435829553
+   },
+   "8": {
+    "observed": 438,
+    "expected": 446.48275862068965,
+    "z": -0.40145305093825684
+   },
+   "9": {
+    "observed": 463,
+    "expected": 446.44827586206895,
+    "z": 0.7833532767771509
+   },
+   "10": {
+    "observed": 442,
+    "expected": 446.41379310344826,
+    "z": -0.20890227489019955
+   },
+   "11": {
+    "observed": 386,
+    "expected": 446.37931034482756,
+    "z": -2.857828215618964
+   },
+   "12": {
+    "observed": 437,
+    "expected": 446.3448275862069,
+    "z": -0.4423194529344459
+   },
+   "13": {
+    "observed": 446,
+    "expected": 446.3103448275862,
+    "z": -0.014690143388587552
+   },
+   "14": {
+    "observed": 437,
+    "expected": 446.2758620689655,
+    "z": -0.43908902624409785
+   },
+   "15": {
+    "observed": 436,
+    "expected": 446.2413793103448,
+    "z": -0.48481219075259124
+   },
+   "16": {
+    "observed": 434,
+    "expected": 446.2068965517241,
+    "z": -0.5778792825243126
+   },
+   "17": {
+    "observed": 453,
+    "expected": 446.17241379310343,
+    "z": 0.32323310557773477
+   },
+   "18": {
+    "observed": 467,
+    "expected": 446.13793103448273,
+    "z": 0.987694879582583
+   },
+   "19": {
+    "observed": 440,
+    "expected": 446.1034482758621,
+    "z": -0.28897314086319725
+   },
+   "20": {
+    "observed": 444,
+    "expected": 446.0689655172414,
+    "z": -0.09796078304624956
+   },
+   "21": {
+    "observed": 411,
+    "expected": 446.0344827586207,
+    "z": -1.658866712380485
+   },
+   "22": {
+    "observed": 436,
+    "expected": 446.0,
+    "z": -0.47351372381037843
+   },
+   "23": {
+    "observed": 453,
+    "expected": 445.9655172413793,
+    "z": 0.33310528997840916
+   },
+   "24": {
+    "observed": 476,
+    "expected": 445.9310344827586,
+    "z": 1.4239168785667633
+   },
+   "25": {
+    "observed": 474,
+    "expected": 445.8965517241379,
+    "z": 1.3308912014349794
+   },
+   "26": {
+    "observed": 462,
+    "expected": 445.86206896551727,
+    "z": 0.7642713712146405
+   },
+   "27": {
+    "observed": 435,
+    "expected": 445.82758620689657,
+    "z": -0.5128001946914378
+   },
+   "28": {
+    "observed": 434,
+    "expected": 445.7931034482759,
+    "z": -0.5585492016394797
+   },
+   "29": {
+    "observed": 451,
+    "expected": 445.7586206896552,
+    "z": 0.24825369119907795
+   },
+   "30": {
+    "observed": 438,
+    "expected": 445.7241379310345,
+    "z": -0.3658616962660287
+   },
+   "31": {
+    "observed": 440,
+    "expected": 445.6896551724138,
+    "z": -0.2695067639560241
+   },
+   "32": {
+    "observed": 434,
+    "expected": 445.6551724137931,
+    "z": -0.5521018808476422
+   },
+   "33": {
+    "observed": 475,
+    "expected": 445.62068965517244,
+    "z": 1.3917426091201184
+   },
+   "34": {
+    "observed": 431,
+    "expected": 445.58620689655174,
+    "z": -0.6909975381154273
+   },
+   "35": {
+    "observed": 468,
+    "expected": 445.55172413793105,
+    "z": 1.0634912630601552
+   },
+   "36": {
+    "observed": 421,
+    "expected": 445.51724137931035,
+    "z": -1.1615538401567063
+   },
+   "37": {
+    "observed": 433,
+    "expected": 445.48275862068965,
+    "z": -0.5914187955324752
+   },
+   "38": {
+    "observed": 463,
+    "expected": 445.44827586206895,
+    "z": 0.8316127578891417
+   },
+   "39": {
+    "observed": 432,
+    "expected": 445.41379310344826,
+    "z": -0.6355793413201083
+   },
+   "40": {
+    "observed": 438,
+    "expected": 445.37931034482756,
+    "z": -0.3496638670169772
+   }
+  },
+  "z_mean": -0.05263191931878429,
+  "z_max": 2.857828215618964,
+  "z_sd": 0.865176343702229
+ },
+ "C7": {
+  "2": {
+   "H_cond": 0.9852371022211903,
+   "H_marginal": 0.994386573757386,
+   "drop": 0.009149471536195719
+  },
+  "3": {
+   "H_cond": 0.9853743217081422,
+   "H_marginal": 0.994386573757386,
+   "drop": 0.00901225204924383
+  },
+  "4": {
+   "H_cond": 0.9857626801165681,
+   "H_marginal": 0.994386573757386,
+   "drop": 0.008623893640817948
+  },
+  "5": {
+   "H_cond": 0.9855402138116879,
+   "H_marginal": 0.994386573757386,
+   "drop": 0.008846359945698157
+  },
+  "6": {
+   "H_cond": 0.9856084730791547,
+   "H_marginal": 0.994386573757386,
+   "drop": 0.00877810067823137
+  },
+  "7": {
+   "H_cond": 0.9855996088743082,
+   "H_marginal": 0.994386573757386,
+   "drop": 0.008786964883077841
+  },
+  "8": {
+   "H_cond": 0.9855057583993415,
+   "H_marginal": 0.994386573757386,
+   "drop": 0.008880815358044525
+  }
+ },
+ "C8": {
+  "1": {
+   "cells": 29,
+   "observed": 29,
+   "H_n_per_symbol_plugin": 0.9996958857145009,
+   "H_n_per_symbol_mm": 1.0000167902267907
+  },
+  "2": {
+   "cells": 841,
+   "observed": 840,
+   "H_n_per_symbol_plugin": 0.9923755263333366,
+   "H_n_per_symbol_mm": 0.9971837346982393
+  },
+  "3": {
+   "cells": 24389,
+   "observed": 9945,
+   "H_n_per_symbol_plugin": 0.9033071607823994,
+   "H_n_per_symbol_mm": 0.9413020077831815
+  }
+ },
+ "C9": {
+  "english_plaintext_doublet_rate": {
+   "mean": 0.006561679790026247,
+   "sd": 0.0005896801891143341
+  },
+  "corpus": 0.00663836356619066,
+  "z": 0.1300429920828575
+ },
+ "C10": {
+  "fires_mean": 373.60714285714306,
+  "fires_sd": 19.60565068103181,
+  "max_aligned_period": 117,
+  "probability_no_drift": 1.0966783828695014e-160,
+  "statement": "a key reused with period P is observable only if the cumulative fire count is 0 mod P at the positions compared, which for the fitted s fails at every P above the drift's own spread"
+ },
+ "C11": {
+  "participation_ratio": 28.94111326552392,
+  "effective_alphabet_frac": 0.9979694229491007,
+  "mutual_information_normalised": 0.01494599737630626
+ },
+ "C12": {
+  "chi2": 680.8689785520261,
+  "df_kept": 728,
+  "p": 0.8934909102932692,
+  "cells_kept": 784
+ },
+ "C13": {
+  "page_chi2": 58.75334092367462,
+  "df": 54,
+  "p": 0.30559718100271394,
+  "pages": 55,
+  "doublets_observed": 86,
+  "doublets_expected": 85.64152836742575,
+  "ac1_doublet_indicator": -0.006683245259558598,
+  "ac1_null_mean": -0.00016257580721805312,
+  "ac1_null_sd": 0.008593287620522461,
+  "ac1_exact_one_sided_p": 0.73575,
+  "ac1_exact_two_sided_p": 0.43225,
+  "gap_ac1": 0.38001968924100965,
+  "gap_ac1_null_mean": -0.013744639419290898,
+  "gap_ac1_null_sd": 0.1056191617687457,
+  "gap_ac1_exact_p": 0.00025,
+  "gap_ac1_null_max": 0.4353957220019556,
+  "fano": {
+   "4": {
+    "windows": 3238,
+    "mean": 0.026559604694255712,
+    "fano": 0.9737411183194317
+   },
+   "8": {
+    "windows": 1619,
+    "mean": 0.053119209388511425,
+    "fano": 0.9474660074165637
+   },
+   "16": {
+    "windows": 809,
+    "mean": 0.10630407911001236,
+    "fano": 0.9646557679023715
+   },
+   "32": {
+    "windows": 404,
+    "mean": 0.2103960396039604,
+    "fano": 0.909502262443439
+   },
+   "64": {
+    "windows": 202,
+    "mean": 0.4207920792079208,
+    "fano": 0.8894937079309335
+   },
+   "128": {
+    "windows": 101,
+    "mean": 0.8415841584158416,
+    "fano": 1.0155294117647065
+   },
+   "256": {
+    "windows": 50,
+    "mean": 1.68,
+    "fano": 0.95821185617104
+   },
+   "512": {
+    "windows": 25,
+    "mean": 3.36,
+    "fano": 0.9890873015873017
+   }
+  }
+ },
+ "C14": {
+  "generator": "c_0 uniform on Z_29; d_i iid with P(0) = 0.006638 and P(x) = 0.035477 otherwise; c_i = c_{i-1} + d_i mod 29",
+  "free_parameters": 1,
+  "parameter": "s = 0.81288",
+  "meaning": "the corpus is a symmetric random walk on Z_29 with a deficit at zero increment; the plaintext is not in it"
+ },
+ "C15": {
+  "dead_by_construction": [
+   "unigram and n-gram frequencies",
+   "index of coincidence and every frequency-based crib",
+   "all period and lag tests",
+   "all row/column/acrostic readings",
+   "every statistic that depends on the plaintext"
+  ],
+  "why": "c is uniform, its increments are iid, and the plaintext enters only through a uniform key that erases it",
+  "live": [
+   "the filter itself, which is the only plaintext-independent deviation in the whole object",
+   "the key, which no statistic of c can reach",
+   "outside the corpus: the toolchain that produced the transcription, the release signatures, a private pad"
+  ],
+  "implied_if_filter": "the encoder was written deliberately: a suppression rule is not an accident of typesetting"
+ },
+ "readable": {
+  "C1": "theorem stated; six forced consequences listed, each checked in C4-C13",
+  "C2": "s = 0.81288 [0.77315, 0.85251]; 1.0288 key draws per position, 373.6 +- 19.6 fires",
+  "C3": "H(d) exact 0.99486, plug-in 0.99439, Miller-Madow 0.99471 (the shortfall is estimator bias, not structure)",
+  "C4": "chi2 867.2 on 839 df, p = 0.243; worst cell z = 3.55",
+  "C5": "chi2 26.4 on 28 df, p = 0.553 (cells 399..492)",
+  "C6": "39 lags: mean z -0.05, max |z| 2.86, sd 0.87 - flat at 1/29, the window is one position",
+  "C7": "H(d_i|d_i-j) - H(d) = j2 +0.0091, j3 +0.0090, j4 +0.0086, j5 +0.0088, j6 +0.0088, j7 +0.0088, j8 +0.0089",
+  "C8": "H_n/n = 1: 0.9997 (MM 1.0000, 29/29 cells filled), 2: 0.9924 (MM 0.9972, 840/841 cells filled), 3: 0.9033 (MM 0.9413, 9945/24389 cells filled)",
+  "C9": "English plaintext under the same key gives 0.00656 +- 0.00059 against the corpus's 0.00664 (z +0.13): estimator is plaintext-free",
+  "C10": "drift 374 +- 20 symbols over the corpus; a reused key stays aligned only for periods above ~118, and the probability of no drift at all is 1.1e-160 - period tests and this filter cannot both be present",
+  "C11": "participation ratio 28.94 of 29 (99.8%); I(c_i;c_i-1) = 0.0149 of log 29",
+  "C12": "pair-of-increments chi2 680.9 on 728 df, p = 0.893 - no order-3 structure beyond the increments",
+  "C13": "page chi2 58.8 on 54 df (p = 0.306); clustering flag ac1 -0.007 against exact null -0.000 +- 0.009, exact p = 0.432; the map's gap-based flag +0.380 against an exact null of -0.014 +- 0.106, p = 0.000",
+  "C14": "one free parameter: the corpus is a symmetric random walk on Z_29 with a zero-increment deficit of 0.00664",
+  "C15": "dead by construction: every frequency, period, acrostic and plaintext-dependent statistic; live: the filter, the key, the toolchain"
+ }
+}
