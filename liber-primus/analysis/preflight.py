@@ -2,11 +2,13 @@
 
 A reviewer's point, taken literally: reproducibility is the law, and nobody checks the mathematics while the ledger reports problems. This script runs
 the gates that can run anywhere and reports a single verdict, so a green line means the corpus is the one the ledger describes, the ledger is
-internally consistent, the mathematics regenerates to the same numbers, and the certified scorer still separates English from noise. The Lean gate is
+internally consistent, the mathematics regenerates to the same numbers, and the certified scorer still separates English from noise, and the instrument
+still reads the book's own known-plaintext page while calling the corpus noise. The positive-control gate is
+included because a ledger of negatives is worthless if the instrument cannot read anything; the Lean gate is
 reported separately and honestly: it needs a Lean toolchain, and if none is installed the verdict says so instead of pretending.
 
     python analysis/preflight.py            # every gate that needs no Lean toolchain
-    python analysis/preflight.py --fast      # skip the two slowest (dossier, scorer)
+    python analysis/preflight.py --fast      # skip the three slowest (dossier, scorer, control)
     python analysis/preflight.py --lean      # add `lake build`, which needs a Lean toolchain and takes minutes
 
 Exit code 0 only when every gate that ran passed and none was skipped for a missing toolchain, i.e. PREFLIGHT_GREEN.
@@ -73,6 +75,13 @@ def gate_fingerprint():
     return (len(a) == 12956 and doublets == 86), "%d runes, %d doublets, filter s = %.5f" % (len(a), doublets, s)
 
 
+def gate_control():
+    """The positive control: the same instrument must read a real plaintext page and call the corpus noise."""
+    code, out = run(["analysis/lane_955_positive_control.py"])
+    line = [l for l in out.splitlines() if l.startswith("positive control:")]
+    return code == 0 and bool(line), (line[0] if line else out.strip().splitlines()[-1] if out.strip() else "no output")
+
+
 def gate_lean():
     """Lean is the one gate that needs a toolchain the host may not have; it reports a skip rather than a failure."""
     lake = shutil.which("lake")
@@ -88,7 +97,7 @@ def main():
     fast = "--fast" in sys.argv
     gates = [("corpus", gate_corpus), ("fingerprint", gate_fingerprint), ("ledger", gate_ledger)]
     if not fast:
-        gates += [("scorer", gate_scorer), ("dossier", gate_dossier)]
+        gates += [("scorer", gate_scorer), ("dossier", gate_dossier), ("control", gate_control)]
     if "--lean" in sys.argv:
         gates.append(("lean", gate_lean))
 
