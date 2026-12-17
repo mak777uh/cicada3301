@@ -144,7 +144,7 @@ python analysis/preflight.py --lean        # adds lake build over lean/lp2; need
 Status on the development host: `PREFLIGHT_GREEN`, five gates, 0 failed, 0 skipped. What that line does **not** cover is in
 [`PREFLIGHT.md`](PREFLIGHT.md): the Lean gate is opt-in and has not been re-run, and the container is written but never built.
 
-## 8. If you are an auditor, attack these ten
+## 8. If you are an auditor, attack these eleven
 
 1. §1.1's law: is $\rho(s)$ the right closure for a *repair* filter (length preserved) as well as for a thinning one? We verified the thinning
    model and the fixed-point recursion; the repair reading is argued, not simulated.
@@ -169,6 +169,11 @@ Status on the development host: `PREFLIGHT_GREEN`, five gates, 0 failed, 0 skipp
 9. The C20 tier 1 crossing (`K-EXT-47`, `K-EXT-48`, `K-EXT-49`): reproduce the 1 881-rune reading and its committed hash; it is the one
    independent confirmation that this instrument can read a real plaintext.
 10. `NOT-CLAIMED.md` - if any claim here overstates what its artifact shows, that file is where the correction belongs.
+11. `K-STAT-98`/`K-STAT-99`, the exact decoder for autokey-with-repair: the whole exclusion rests on a decoder whose own recovery is 0.969-1.000
+    rune agreement on plants and whose margin is only about half a nat between the class and the floor. Two attacks worth an auditor's time -
+    give it a plant encoded with a repair rule the decoder's rate does not match (a different replacement distribution, or repairs that fire
+    anywhere rather than only on a repeat), and re-measure the margin with your own letter model. A stronger model widens the gap in our favour; a
+    plant it cannot read narrows the exclusion to the exact family lane 957 planted.
 
 ## 9. Document map
 

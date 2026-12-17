@@ -1,0 +1,98 @@
+{
+ "lane": "963",
+ "list_under_test": [
+  "SHADOWS",
+  "AETHERIOL",
+  "BUFFERS",
+  "VOID",
+  "CARNAL",
+  "OBSCURA",
+  "FORM",
+  "MOBIUS",
+  "ANALOGUOID",
+  "MOURNFUL",
+  "AETHERIOL",
+  "CABAL"
+ ],
+ "membership": {
+  "bip39": {
+   "all_twelve": false,
+   "hits": [
+    "VOID"
+   ],
+   "words_in_user_list": 1
+  },
+  "electrum": {
+   "all_twelve": false,
+   "hits": [
+    "VOID"
+   ],
+   "words_in_user_list": 1
+  },
+  "monero": {
+   "all_twelve": false,
+   "hits": [],
+   "words_in_user_list": 0
+  },
+  "slip39": {
+   "all_twelve": false,
+   "hits": [],
+   "words_in_user_list": 0
+  }
+ },
+ "page_words": [
+  "W",
+  "JEI",
+  "EWUTP",
+  "FP",
+  "OWTSPI",
+  "IPEJNGPH",
+  "FPO",
+  "CE",
+  "U",
+  "WIP",
+  "APJYEOP",
+  "SE",
+  "YEOP",
+  "TSU",
+  "HC",
+  "WO",
+  "NGOTSIUYSRO",
+  "HE",
+  "THEUI",
+  "UOIOTEOWXJP",
+  "FIT",
+  "OYD",
+  "HW",
+  "C",
+  "THE",
+  "L"
+ ],
+ "whole_master_counts": {
+  "AETHERIOL": 0,
+  "ANALOGUOID": 0,
+  "BUFFERS": 1,
+  "CABAL": 1,
+  "CARNAL": 1,
+  "FORM": 1,
+  "MOBIUS": 1,
+  "MOURNFUL": 1,
+  "OBSCURA": 1,
+  "SHADOWS": 1,
+  "VOID": 0
+ },
+ "wordlists": {
+  "bip39": {
+   "size": 2048
+  },
+  "electrum": {
+   "size": 2048
+  },
+  "monero": {
+   "size": 1556
+  },
+  "slip39": {
+   "size": 1024
+  }
+ }
+}
