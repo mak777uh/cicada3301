@@ -1,0 +1,21 @@
+"""record lane 977: the filter's two forms are one chain, so the audit's demand is met by proof."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import map_ledger as L
+
+A = ["analysis/lane_977_filter_forms.py", "analysis/lane_977_filter_forms.json"]
+
+L.record_experiment(
+    "EXP-902-FILTER-FORMS",
+    "Auditor item 3 says the repair law was argued but never simulated, while the thinning law was. Is there anything to simulate - can the corpus tell the deletion form from the repair form at all?",
+    "Both forms solved in closed form as order-1 Markov chains on the last emitted rune (thinning's geometric skip sum, repair's reroll), the two transition matrices built at the corpus's own q and compared to machine precision, the exact window laws of order 2, 3 and 4 derived from the matrices and checked against 1 500 000-rune simulated streams of each mechanism",
+    "At matched q the two chains are identical, not merely similar: a = b-thinned 0.0066383636 against repair 0.0066383636, difference 3.5e-18, with b = (1-a)/28 in both by the row sum, so the exact laws of order 2, 3 and 4 agree to 1.4e-19, 5.1e-21 and 2.1e-22 and the per-window log-likelihood ratio is 1.1e-15. Held at the same s instead, the gap is 1.9e-4 in q = 0.26 of the corpus's own standard error. The corpus determines one number, q = 86/12 955, which is s = 0.81288 in the thinning convention and s = 0.80749 in the repair convention.",
+    "pass", A, lane="977")
+
+L.record_claim(
+    "K-INST-444",
+    "The filter's two forms are the same Markov chain at a matched repeat rate: thinning gives a = (1/29)(1-s)/(1-s/29) and repair gives a = (1-s)/29, but with b = (1-a)/28 fixed by the row sum the output laws coincide - transition entries equal to 3.5e-18 and the exact laws of order 2, 3 and 4 equal to 1e-19 - so the corpus determines only q = 86/12 955 = 0.00664, which is s = 0.81288 in the thinning convention and s = 0.80749 in the repair convention, 0.0054 apart",
+    detail="**Why this replaces a simulation with a proof.** The brief's auditor asked for the repair law to be simulated the way the thinning law was, and the honest answer is that no simulation can add anything, because at matched repeat rate the two mechanisms *are* the same order-1 chain. Thinning: from state v a draw equal to v is skipped with probability s, so the return to the same state sums geometrically, giving a_T = (1/29)(1-s)/(1-s/29) and b_T = (1/29)/(1-s/29). Repair: a reroll with probability s replaces a repeat by a fresh non-equal rune, giving a_R = (1-s)/29 and b_R = (1-s)/29 + s/28. Since both rows sum to one, b is determined by a, and setting both a's equal to q = 0.0066383636 makes b = 0.0354772013 in both - to 3.5e-18. Identical matrices, identical laws of every order, so no statistic at any sample size separates the forms. **What the corpus actually measures.** One number, q, and its standard error 7.1e-4. The strength s is meaningful only relative to a named form: s_thinning = (1-29q)/(1-q) = 0.81288, s_repair = 1-29q = 0.80749. MATH.md quotes 0.81288 and calls the law rho(s), which is the thinning convention; the earlier rate sweep quoted 0.807 as the doublet-consistent rate, which is the repair convention; both are the same measurement. **What is not claimed.** That the two forms are the same *encoder*: they differ in the mechanism, in the length of the produced text relative to the plaintext, and hence in what happens to key alignment - which is exactly why the exact decoder of `K-STAT-98` carries both channels and why a periodic key is excluded under one and not the other. What is claimed is narrower and stronger: nothing in the corpus distinguishes them, so a claim tied to one form must name the form. **The floor's reach.** `adjCount_delete_bounds` (MATH 2.5) turns 86 doublets into at least 152 destroyed positions and hence a 1.17 % incidence floor - a statement about *deletion*. A repair destroys no position, so the floor says nothing about repair, and the repair channel was never required to satisfy it.",
+    epistemic="established", evidence=A, experiment="EXP-902-FILTER-FORMS",
+    section="1. What the corpus is", lane="977")
+print("recorded 1 experiment and 1 claim")

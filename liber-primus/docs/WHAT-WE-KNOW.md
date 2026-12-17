@@ -23,7 +23,7 @@ produces it, and every number either comes from a file in this repository or is 
 
 | # | what we know | the number | where |
 |---|---|---|---|
-| 1.1 | The only structure in the corpus is an adjacent-repeat deficit, and it is one free parameter: the encoder's filter strength. The law is $\rho(s) = \frac{1}{29}\frac{1-s}{1-s/29}$, verified by simulation. | corpus 86 repeats in 12 955 pairs = 0.664 % against 3.448 % for a uniform stream | [MATH §1.1](MATH.md#11-the-repair-law), `K-INST-419` |
+| 1.1 | The only structure in the corpus is an adjacent-repeat deficit, and it is one free parameter: the encoder's filter strength. The law is $\rho(s) = \frac{1}{29}\frac{1-s}{1-s/29}$ - the **thinning** convention, verified by simulation; the repair form is $(1-s)/29$, and at a matched repeat rate the two are the *same chain*, so the corpus fixes only $q$ and a strength must be printed with its convention. | corpus 86 repeats in 12 955 pairs = 0.664 % against 3.448 % for a uniform stream; $q = 0.00664 \pm 0.00071$ is $s = 0.81288$ (thinning) or $s = 0.80749$ (repair) | [MATH §1.1](MATH.md#11-the-repair-law), `K-INST-419`, `K-INST-444` |
 | 1.2 | Inverting the law gives the filter's strength and its interval. | **s = 0.81288**, ledger interval [0.77315, 0.85251] | [MATH §1.2](MATH.md#12-inverting-it-on-the-corpus) |
 | 1.3 | Equivalently: a symmetric random walk on $\mathbb{Z}_{29}$ with a deficit at zero increment; unigrams uniform, increments iid, no order-3 structure. | zero-increment probability 0.00664 | [MATH §1.3](MATH.md#13-what-the-object-is-in-one-sentence), `K-INST-423` |
 | 1.4 | The corpus's own monogram is uniform. | $\chi^2$ = 26.4 on 28 df, p = 0.553; counts 399..492 | [MATH §1.4](MATH.md#14-the-corpuss-own-uniformity), `K-STAT-15` |
@@ -126,11 +126,11 @@ Kept visible on purpose, because an auditor should be able to check that the cor
 - In `lane_934`, the first encoder keyed on the plaintext instead of the ciphertext; its plants scored -4.10 against an English reference of -2.965
   and that mismatch is how the bug surfaced. The committed numbers are from the corrected sequential recurrence.
 - In `lane_935`, the first version parsed the JFIF density field two bytes off and reported a 36865 dpi page; caught by its own output.
-- 80 claims are `superseded` and stay in the ledger with that status. `map_ledger.py check` now reports **zero problems** over 1 451 records:
+- 80 claims are `superseded` and stay in the ledger with that status. `map_ledger.py check` now reports **zero problems** over 1 518 records:
   three absolute `/mnt/c/...` evidence paths were rewritten to repository-relative form and sixteen pins that pointed at *generated* files
   (`docs/ELEPHANT-MAP.md`, `docs/MAP-STATE.md`, `analysis/lane_791_closure_map.json`, ...) were re-pinned to the programs that produce them. The
   earlier note here called those "6 problems, all Windows path artefacts", which was a workaround; `K-COR-95`, `analysis/lane_940_ledger_paths.py`.
-- **Preflight is re-run and green** - five gates, 0 failed, 0 skipped, on a clean ledger of 1 451 records (line below). The Lean gate is
+- **Preflight is re-run and green** - five gates, 0 failed, 0 skipped, on a clean ledger of 1 518 records (line below). The Lean gate is
   the one thing still not re-run on the development host (`docs/LEAN-LOOP.md` says why, and the container is written but never built), so
   no claim here asserts a Lean build; the 84 theorems and their footprints are what the repository actually carries.
 
@@ -150,8 +150,13 @@ Status on the development host: `PREFLIGHT_GREEN`, five gates, 0 failed, 0 skipp
 
 ## 8. If you are an auditor, attack these eleven
 
-1. §1.1's law: is $\rho(s)$ the right closure for a *repair* filter (length preserved) as well as for a thinning one? We verified the thinning
-   model and the fixed-point recursion; the repair reading is argued, not simulated.
+1. §1.1's law: ~~is $\rho(s)$ the right closure for a *repair* filter as well as for a thinning one?~~ **closed by proof rather than by
+   simulation** - `K-INST-444`. Solved as order-1 chains on the last emitted rune, thinning has $a = \frac{1}{29}\frac{1-s}{1-s/29}$ and repair
+   has $a = \frac{1-s}{29}$; the row sum forces $b = (1-a)/28$ in both, so at a matched repeat rate the two matrices coincide to
+   $3.5\times10^{-18}$, and the exact laws of order 2, 3 and 4 to $10^{-19}$. No sample size separates the forms because there is nothing to
+   separate: the corpus measures $q = 0.00664$, and the strength is $0.81288$ in the thinning convention or $0.80749$ in the repair one. What
+   an auditor can still attack is the *encoder* side - the forms differ in whether a position is lost, which is precisely what decides key
+   alignment, and that is where `K-STAT-98` carries both channels.
 2. §3.1: try to build a **non-uniform** key whose ciphertext is this uniform. The sharpness row (28 of 29 symbols) is the bar.
 3. §3.4: ~~$R$ is the one quantity in this file we did not measure ourselves~~ **done** - `K-STAT-89` measures it on the solved pages at
    0.6076 nats/rune (order 1) and 0.4468 (order 2), which pins a 32-bit key at 37.8 to 49.6 runes rather than the 37.2 the map carried. What is
@@ -193,7 +198,7 @@ Status on the development host: `PREFLIGHT_GREEN`, five gates, 0 failed, 0 skipp
 | [`NOT-CLAIMED.md`](../NOT-CLAIMED.md) | what we explicitly do **not** claim - the file that wins over every other |
 | [`HYPOTHESES-RU.md`](HYPOTHESES-RU.md) | the same picture in Russian |
 | [`EXTERNAL-AUDIT-BRIEF.md`](EXTERNAL-AUDIT-BRIEF.md) | the brief for an outside auditor |
-| `analysis/map-ledger.jsonl` | the ledger itself: 1 451 records, evidence pinned by sha256 |
+| `analysis/map-ledger.jsonl` | the ledger itself: 1 518 records, evidence pinned by sha256 |
 
 Generated by hand from the artifacts above; when a number here disagrees with [`MATH.md`](MATH.md) or the ledger, **they win** and this file is
 wrong.

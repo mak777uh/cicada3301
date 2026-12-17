@@ -9,7 +9,7 @@ they mean different things:
 
 ```
 python analysis/lane_936_math_dossier.py     # every recomputed number in this document, ~30 s
-python analysis/map_ledger.py check          # the ledger's own consistency (6 known Windows path artefacts)
+python analysis/map_ledger.py check          # the ledger's own consistency: zero problems over 1 518 records
 python analysis/corpus_canonical.py          # the corpus, asserted: 12 956 runes, 86 doublets, or it refuses to load
 ```
 

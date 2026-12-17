@@ -1,0 +1,68 @@
+{
+ "doublets": 86,
+ "incidence_floor": {
+  "applies_to": "deletion families only",
+  "repair_family": "a repair loses no position, so the bound and the 1.17 % floor say nothing about repair",
+  "s_measured_under_each_name": {
+   "repair": 0.80749,
+   "thinning": 0.81288
+  },
+  "theorem": "adjCount_delete_bounds (MATH 2.5): d destroyed positions move the doublet count by at most 2d, giving 152 destroyed positions / 1.17 %",
+  "why_it_matters": "the repair channel was never screened against that floor, and never needed to be - it was never a deletion"
+ },
+ "lane": "977",
+ "matched_at_q": {
+  "max_abs_difference_in_transition": 3.469446951953614e-18,
+  "repair_a": 0.006638363566190661,
+  "repair_b": 0.035477201301207476,
+  "row_sums": [
+   1.0,
+   1.0
+  ],
+  "thinning_a": 0.006638363566190664,
+  "thinning_b": 0.035477201301207476,
+  "verdict": "identical order-1 chains at matched q, so identical laws of every order"
+ },
+ "pairs": 12955,
+ "q_corpus": 0.006638,
+ "q_standard_error": 0.000713,
+ "s_repair": 0.80749,
+ "s_thinning": 0.81288,
+ "same_s_differs": {
+  "gap": 0.000186,
+  "gap_in_standard_errors": 0.261,
+  "q_repair": 0.006452,
+  "q_thinning": 0.006638,
+  "s": 0.81288,
+  "verdict": "inside the corpus's own standard error on q, so also not separable here"
+ },
+ "separation": {
+  "k": 3,
+  "max_abs_per_window_llr": 1.110223024625156e-15,
+  "total_llr_over_a_corpus_length_stream": 1.144305824554726e-13,
+  "verdict": "zero at matched q: the identical law gives an LLR of exactly 0, so no sample size separates the forms; separation exists only if one insists on the same s, where the gap is 0.27 of one standard error"
+ },
+ "strength_gap": 0.0054,
+ "window_laws": {
+  "2": {
+   "cells": 841,
+   "corpus_vs_exact_repair_kl": 0.03404,
+   "corpus_vs_exact_thinning_kl": 0.03404,
+   "exact_thinning_vs_repair_max_abs": 0.0,
+   "exact_vs_simulated_repair_tv": 0.0091,
+   "exact_vs_simulated_thinning_tv": 0.0094
+  },
+  "3": {
+   "cells": 24389,
+   "corpus_vs_exact_repair_kl": 0.93415,
+   "corpus_vs_exact_thinning_kl": 0.93415,
+   "exact_thinning_vs_repair_max_abs": 0.0,
+   "exact_vs_simulated_repair_tv": 0.0502,
+   "exact_vs_simulated_thinning_tv": 0.05
+  },
+  "4": {
+   "cells": 707281,
+   "exact_thinning_vs_repair_max_abs": 0.0
+  }
+ }
+}
