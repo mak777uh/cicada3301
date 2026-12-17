@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 782 claims, 641 experiments.
+Records: 783 claims, 642 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1203,17 +1203,6 @@ source to remember its source text
 
 - reproduces: `analysis/lane_920_object_census.py`, `analysis/lane_920_object_census.json`
 - boundary: **The derivation.** Take the filter the doublet law fitted - redraw the key draw when it would print the previous symbol, with probability s - and close it. Because the key draws are uniform and independent, c_i = p_i + k_i is uniform whatever the plaintext distribution is; therefore the increment d_i = c_i - c_{i-1} is independent of c_{i-1}, hence the increments are iid with P(0) = (1/29)(1-s)/(1-s/29) and every other value equal. Six consequences follow with no free parameters, and all six hold. **The six checks.** Pair table against the one-parameter model: chi2 867.2 on 839 df, p 0.243 - the entire order-2 structure of 12 955 symbols is explained by one number. Unigrams: chi2 26.4 on 28 df, p 0.553. Lag-repeat spectrum, 39 lags from 2 to 40: mean z -0.05, max |z| 2.86 - the suppression window is exactly one position and nothing longer is suppressed. Higher-lag conditional increment entropy: a constant +0.0086 to +0.0091 above the marginal at every lag from 2 to 8, which is the estimator's bias and not dependence, since real dependence would decay. Pair-of-increments: chi2 680.9 on 728 df, p 0.893, so nothing survives at order three. English plaintext through the same encoder: 0.00656 +- 0.00059 against the corpus's 0.00664, z +0.13 - the estimator is plaintext-free. **What that means for the map.** The object is not a text that resists decryption; it is a uniform random walk whose only plaintext-independent feature is the deficit at zero. Every statistic that depends on frequencies, n-gram shapes, periods, acrostics or word boundaries is dead *by construction* rather than by being unlucky, which is exactly what a four-hundred-claim negative literature looks like from above. Participation ratio 28.94 of 29, mutual information between consecutive symbols 0.0149 of log 29. **What it does not say.** It does not say the plaintext does not exist, only that it is not recoverable from c without the key, and it does not exclude a second component of the construction outside this model - but any such component would have to be invisible in the pair table, which is a strong constraint.
-
-**K-INST-424** · `established`
-
-A periodic key and the fitted filter cannot both be present: the filter makes the key index
-advance by one plus the fire count, drift 374 +- 20 symbols over the corpus, so a reused key
-stays aligned only for periods above roughly 117 and the probability of no drift at all is
-1.1e-160 - every period test the map and the community ran was structurally void rather than
-underpowered
-
-- reproduces: `analysis/lane_920_object_census.py`, `analysis/lane_920_object_census.json`
-- boundary: **The argument.** Under the model the encoder consumes one key draw per position plus one extra per fire. The key index at position i is therefore i + F_i with F the cumulative fire count, which over the corpus is 374 +- 20 symbols - about one part in thirty-five of the text's length. A key reused with period P is observable only where the positions compared have equal key index modulo P, i.e. only where the cumulative fire count is 0 modulo P, and the probability that the drift never occurs is 1.1e-160. **The consequence.** For every period below the drift's own spread the two halves of a repeated key are shifted against each other by an amount that varies along the book, so they cannot be detected by any statistic that assumes a fixed offset - and for periods above it there are too few repeats in 12 955 symbols to find. This is the strongest structural statement in the map about a class of attacks rather than about the corpus: the null results of the period and lag sweeps, and of the key-reuse vocabulary screens, are entailed by the filter rather than evidence that no reuse exists. **What it does not say.** It does not prove the cipher is an OTP; it proves that period and reuse tests cannot be the instrument that decides the question, so the surviving route to the key is outside the corpus - the toolchain that produced the text, the release signatures, a private pad - or through the one feature the key cannot hide, the filter itself.
 
 **K-INST-425** · `bounded`
 
@@ -3920,6 +3909,18 @@ transcription's own word structure.
 
 - reproduces: `analysis/lane_398_interrupter_words.json`
 - boundary: Word starts are 27.7 % of 03.jpg's runes, 25.6 % of 04.jpg's and 30.4 % of 14.jpg's; the recovered interrupters land on one 3 of 7 (p 0.30), 1 of 4 (0.69) and 0 of 2 (1.00), pooled 4 of 13. This closes the hint K-COR-74 left open from four positions and it closes the practical hope that followed from it - that a page's word delimiting would let a screen resynchronise without a key. The pattern has to be searched (K-COR-81), and nothing cheaper is available.
+
+**K-INST-440** · `established`
+
+The periodic-key exclusion holds under both placements of the filter but by different arguments:
+with the filter after the key addition the drift is 348 to 384 fires over the corpus (the
+ledger's 374 +- 20) and a period-L key is aligned over only L/0.0297 runes; with the filter
+before it there is no drift, and the exclusion rests on the lag spectrum, where a prose rate of
+0.06126 at a period's multiples would show against a measured maximum of 0.03982 over lags
+2..300
+
+- reproduces: `analysis/lane_939_filter_models.py`, `analysis/lane_939_filter_models.json`
+- boundary: **Why this claim exists.** `K-INST-424` said a periodic key and the fitted filter cannot both be present, and supported it with a drift of 374 +- 20 symbols. That drift exists only if the filter acts after the key is added; the corpus's statistics cannot distinguish the two placements, because equality of adjacent symbols survives addition. So the old wording asserted one mechanism where the evidence supports two arguments, and it is superseded here rather than defended. **The models.** Three readings of the filter - thinning s = 0.8055, repair over 28 s = 0.8165, repair over 29 s = 0.7925 - all reproduce the corpus's 0.00664 inside the ledger's interval, so the object's one parameter does not depend on which reading the author used. **The drift, placement by placement.** After the key addition the key index advances by one plus the fires: 348 to 384 fires over the corpus, a decay of 0.0269 to 0.0297 per rune, so a period-13 key is aligned over roughly 470 runes and a period-300 key over 10 400, and the residual excess is below the screen's resolution. Before the key addition the index advances once per printed rune, there is no drift, and a periodic key would instead imprint the plaintext's own lag structure - 0.06126 at its multiples against a measured maximum of 0.03982 (mean 0.03441, uniform 0.03448), about 17 sigma. **What does not change.** Periodic-key screens stay cheap and the ladder's single success came from a benchmark whose filter consumes the key. **What an auditor should check next.** The pre-key argument assumes the plaintext's lag structure is preserved by the placement; if the filter were applied to the key instead of to either stream, neither argument applies, and that is not excluded here.
 
 **K-STR-01** · `bounded`
 

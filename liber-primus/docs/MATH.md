@@ -132,12 +132,22 @@ implied key passes every uniformity test - so the corpus confirms any plaintext 
 §3.1 seen from the other side, and it is the reason this campaign stopped looking for a plaintext that *fits* and started looking for a key that
 *exists* somewhere.
 
-### 3.3 A periodic key and the filter cannot coexist
+### 3.3 A periodic key cannot survive the filter, but the argument depends on where the filter sits
 
-The filter makes the key index advance by one plus the number of repaired positions, so a reused key cannot stay aligned: the drift is 374 $\pm$ 20
-symbols over the corpus. Recorded as `K-INST-424`. Consequence: every periodic-key screen is a screen against a mechanism the object's own filter
-excludes, which is why the periodic ladder's negatives are cheap and why its one success came from a sealed benchmark built with a filter that
-consumes the key (C20 tier 1, `K-INST-273`).
+If the filter acts after the key is added, the key index advances by one plus the number of fires, so alignment decays: the drift is 374 $\pm$ 20
+symbols over the corpus. That was stated as a single mechanism by `K-INST-424`, which `K-INST-440` now supersedes in phrasing: the drift exists only in this
+placement, and the other one needs a different argument - given below, because both readings are consistent with the corpus's own statistics and
+the map should not have asserted one. What survives unchanged is the consequence: periodic-key screens are cheap, and the ladder's one success
+came from a sealed benchmark built with a filter that consumes the key (C20 tier 1, `K-INST-273`).
+
+**Where the filter sits, and why the argument has to be made twice** (`analysis/lane_939_filter_models.py`):
+
+| filter placement | key index | drift over the corpus | how a periodic key dies |
+|---|---|---|---|
+| after the key is added | advances 1 + fires | 348 to 384 fires across the three models | alignment decays by 0.0297 per rune, so a period-$L$ key is aligned over only $L/	heta$ runes - about 470 for $L = 13$ and 10 400 for $L = 300$ - and the surviving excess falls under the screen's resolution |
+| before the key is added | advances 1 always, no drift | none | it cannot decay, so it imprints the plaintext's own lag structure: a prose rate of 0.06126 at multiples of the period, against a measured maximum of 0.03982 over lags 2..300 (mean 0.03441, uniform 0.03448), about 17 sigma |
+
+Three filter models - thinning, repair over 28, repair over 29 with re-fire - all reproduce the corpus's 0.00664 at a strength inside the ledger's interval (thinning 0.8055, repair28 0.8165, repair29 0.7925), so the corpus cannot tell them apart and the strength does not depend on which one the author used. The periodic-key exclusion survives both placements, but its argument changes with them, and the record now says so.
 
 ### 3.4 The unicity bound: information is not the barrier, search time is
 

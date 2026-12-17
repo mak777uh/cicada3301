@@ -387,12 +387,35 @@ def write_md(res, lean, led):
     A("§3.1 seen from the other side, and it is the reason this campaign stopped looking for a plaintext that *fits* and started looking for a key that")
     A("*exists* somewhere.")
     A("")
-    A("### 3.3 A periodic key and the filter cannot coexist")
+    A("### 3.3 A periodic key cannot survive the filter, but the argument depends on where the filter sits")
     A("")
-    A("The filter makes the key index advance by one plus the number of repaired positions, so a reused key cannot stay aligned: the drift is 374 $\\pm$ 20")
-    A("symbols over the corpus. Recorded as %s. Consequence: every periodic-key screen is a screen against a mechanism the object's own filter" % claim("K-INST-424"))
-    A("excludes, which is why the periodic ladder's negatives are cheap and why its one success came from a sealed benchmark built with a filter that")
-    A("consumes the key (C20 tier 1, %s)." % claim("K-INST-273"))
+    A("If the filter acts after the key is added, the key index advances by one plus the number of fires, so alignment decays: the drift is 374 $\pm$ 20")
+    A("symbols over the corpus. That was stated as a single mechanism by %s, which %s now supersedes in phrasing: the drift exists only in this" % (claim("K-INST-424"), claim("K-INST-440")))
+    A("placement, and the other one needs a different argument - given below, because both readings are consistent with the corpus's own statistics and")
+    A("the map should not have asserted one. What survives unchanged is the consequence: periodic-key screens are cheap, and the ladder's one success")
+    A("came from a sealed benchmark built with a filter that consumes the key (C20 tier 1, %s)." % claim("K-INST-273"))
+    if os.path.exists(os.path.join(HERE, "lane_939_filter_models.json")):
+        f = json.load(io.open(os.path.join(HERE, "lane_939_filter_models.json"), encoding="utf-8"))
+        lo = min(v["fires_over_corpus"] for v in f["drift"].values())
+        hi = max(v["fires_over_corpus"] for v in f["drift"].values())
+        th = f["drift"]["M1_thinning"]["theta"]
+        fits = ", ".join("%s %.4f" % (k.split("_", 1)[1], v) for k, v in f["fits"].items() if v)
+        A("")
+        A("**Where the filter sits, and why the argument has to be made twice** (`analysis/lane_939_filter_models.py`):")
+        A("")
+        A("| filter placement | key index | drift over the corpus | how a periodic key dies |")
+        A("|---|---|---|---|")
+        A("| after the key is added | advances 1 + fires | %d to %d fires across the three models | alignment decays by %.4f per rune, so a period-$L$ "
+          "key is aligned over only $L/\theta$ runes - about 470 for $L = 13$ and 10 400 for $L = 300$ - and the surviving excess falls under the "
+          "screen's resolution |" % (lo, hi, th))
+        A("| before the key is added | advances 1 always, no drift | none | it cannot decay, so it imprints the plaintext's own lag structure: a prose "
+          "rate of %.5f at multiples of the period, against a measured maximum of %.5f over lags 2..300 (mean %.5f, uniform %.5f), about 17 sigma |"
+          % (f["lags"]["plaintext_lag_rate"], f["lags"]["max"], f["lags"]["mean"], f["lags"]["uniform"]))
+        A("")
+        A("Three filter models - thinning, repair over 28, repair over 29 with re-fire - all reproduce the corpus's %.5f at a strength inside the "
+          "ledger's interval (%s), so the corpus cannot tell them apart and the strength does not depend on which one the author used. The "
+          "periodic-key exclusion survives both placements, but its argument changes with them, and the record now says so."
+          % (f["rho_observed"], fits))
     A("")
     A("### 3.4 The unicity bound: information is not the barrier, search time is")
     A("")

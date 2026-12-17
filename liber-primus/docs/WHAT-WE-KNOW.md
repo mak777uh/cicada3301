@@ -57,8 +57,12 @@ count, and one far above it has to explain where the extra destruction went. Tha
 2. **The corpus verifies nothing.** For every 12 956-symbol plaintext there is exactly one key, and the implied key passes every uniformity test.
    `K-INST-430`, [MATH §3.2](MATH.md#32-the-corpus-verifies-nothing). Four hundred frequency negatives in this map were asking a uniform
    source to remember its source text.
-3. **A periodic key and the filter cannot coexist**: the filter advances the key index by one plus the fire count, drift 374 ± 20 symbols over
-   the corpus. `K-INST-424`, [MATH §3.3](MATH.md#33-a-periodic-key-and-the-filter-cannot-coexist).
+3. **A periodic key cannot survive the filter, but by two different arguments.** If the filter sits after the key addition, the index advances by
+   one plus the fires - 348 to 384 fires over the corpus, so a period-*L* key stays aligned over only *L*/0.03 runes (≈470 for *L* = 13). If it
+   sits before, there is no drift at all and the exclusion rests on the lag spectrum: a prose rate of 0.0613 at a period's multiples against a
+   measured maximum of 0.0398 over lags 2..300, about 17σ. Three filter models all fit the corpus's 0.664 % at *s* ∈ [0.79, 0.82], so the
+   strength does not depend on the model. `K-INST-440` (supersedes the phrasing of `K-INST-424`), `EXP-860-FILTER-MODELS`,
+   [MATH §3.3](MATH.md#33-a-periodic-key-cannot-survive-the-filter-but-the-argument-depends-on-where-the-filter-sits).
 4. **Unicity: the barrier is search time, not information.** With out-of-sample redundancy 0.596 nats/rune, a 32-bit key is pinned by 37.2 runes
    (348x the text available), and the expected number of wrong candidates at full length is $2^{32}e^{-nR} = 10^{-3344}$.
    `K-INST-427`, [MATH §3.4](MATH.md#34-the-unicity-bound-information-is-not-the-barrier-search-time-is).
@@ -100,6 +104,8 @@ Kept visible on purpose, because an auditor should be able to check that the cor
 
 - `K-INST-432` ("the sweep cannot be accelerated") is **superseded** by the cascade screen, 5.5x faster; the earlier number came from drift caps
   that were too small, not from a theorem.
+- `K-INST-424` ("a periodic key and the filter cannot coexist") over-claimed: the drift it rests on exists only when the filter follows the key
+  addition. **Superseded in phrasing** by `K-INST-440`, which states both placements and measures each argument; the conclusion survives.
 - In `lane_934`, the first encoder keyed on the plaintext instead of the ciphertext; its plants scored -4.10 against an English reference of -2.965
   and that mismatch is how the bug surfaced. The committed numbers are from the corrected sequential recurrence.
 - In `lane_935`, the first version parsed the JFIF density field two bytes off and reported a 36865 dpi page; caught by its own output.
@@ -128,7 +134,8 @@ python analysis/lane_934_word_anchored_decode.py   # the certified scorer and it
    state the floor as a bound, not an estimate.
 5. `K-INST-438`/`K-INST-439`: re-run the plants and try to break the scorer - a map that scores above -3.5 on this instrument would be a finding.
 6. `K-EXT-50`: verify the JPEG markers yourself; then try to find a file that passes the 400 dpi / custom-table test.
-7. `K-INST-424`: re-derive the drift 374 ± 20; if the filter's fire count is not what we think, the drift is not either.
+7. ~~`K-INST-424`: re-derive the drift 374 ± 20~~ **done** - `EXP-860-FILTER-MODELS`, and the claim's phrasing was wrong (see §6); the
+   remaining attack is the third placement: a filter applied to the *key* rather than to either stream, which neither argument covers.
 8. The 86 doublets: check them against the renders, address by address. We established they cannot be imaging noise; nobody has checked them
    against the page files glyph by glyph.
 9. The C20 tier 1 crossing (`K-EXT-47`, `K-EXT-48`, `K-EXT-49`): reproduce the 1 881-rune reading and its committed hash; it is the one
