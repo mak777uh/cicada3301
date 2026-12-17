@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 780 claims, 640 experiments.
+Records: 782 claims, 641 experiments.
 
 ## 0. Recorded by experiments
 
@@ -493,6 +493,15 @@ not one reader's artefact
 - reproduces: `analysis/lane_937_external_lineage.py`, `analysis/lane_937_external_lineage.json`, `analysis/external/wulfic_master.txt`, `analysis/external/wulfic_p16.hdr`, `analysis/external/wulfic_enhanced.hdr`
 - boundary: **What was compared.** Our canonical stream (12 956 runes, `analysis/corpus_canonical.py`) against `Wulfic/Cicada3301-Liber_Primus:data/canonical/liber_primus_master.txt`, reduced to its rune stream (15 933 runes; it also carries the solved pages, hence the excess). **The result.** `ours in theirs` is true at offset 2797; 12 917 of 12 917 distinct 40-grams agree (100.00 per cent); a `difflib` sequence alignment finds exactly one block of 12 956 runes and no other block of 40 or more. **What it buys.** Every corpus-level statistic in this tree - the 86 doublets, the filter strength 0.81288, the uniform monogram, the flat lag spectrum - is a statement about a text two separate publications agree on rune for rune, so a transcription slip cannot be the explanation for any of them. **The caveat, stated because it cannot be excluded from the files.** Both transcriptions may descend from one upstream master; agreement then reflects that master rather than two independent readings, and nothing in the two files distinguishes the cases.
 
+**K-COR-94** · `established`
+
+Page numbering is not shared between archives: two pairs of same-named pages taken from
+different archives are different pages (pixel correlation 0.034 and 0.063, ink IoU 0.010 and
+0.081), so no image may be paired across archives by filename
+
+- reproduces: `analysis/lane_938_image_survey.py`, `analysis/lane_938_image_survey.json`, `analysis/external/archive_survey_cache.json`
+- boundary: **What was compared.** `2014onion7/0.jpg` against `liber-primus-complete/00.jpg`, and `2014onion7/3.jpg` against `liber-primus-complete/03.jpg`, both decoded to greyscale and compared at 2400 x 3600. **The numbers.** Correlations 0.034 and 0.063; ink intersection- over-union 0.0096 and 0.081; ink fractions 0.1005 against 0.0027 and 0.0669 against 0.1377 - i.e. the same names point at different pages, one of them nearly blank. **Why it matters.** The map already records that three numbering schemes are in circulation and that they do not differ by a constant; this is the pixel-level confirmation, and it means a cross-archive image comparison has to be established by content first. **The method that works.** Match on ink fraction and layout signature, or on the archive's own per-page `runes.txt`, never on the filename.
+
 **K-EXT-08** · `established`
 
 The only image-based test of the merge hypothesis does not support it, and its published count
@@ -533,6 +542,17 @@ second view of any glyph and image work cannot verify a doublet or repair a tran
 
 - reproduces: `analysis/lane_937_external_lineage.py`, `analysis/lane_937_external_lineage.json`, `analysis/external/wulfic_master.txt`, `analysis/external/wulfic_p16.hdr`, `analysis/external/wulfic_enhanced.hdr`
 - boundary: **What was measured.** The JPEG marker block of each source: geometry, JFIF density, DQT by sha256, ICC by presence and profile description. **The tables.** One luma table across every source (ab45b515fbe9), one chroma table (620cadf17e12) - the same flat table lane 935 showed is not on the IJG quality grid, so it is a table someone configured, not a scanner's or a photo editor's output. **The profiles.** The 58 onion originals carry 'Artifex Software sRGB ICC Profile', copyright Artifex 2011, on all 58; the 'enhanced' image carries the same profile; the archive's page image carries none, which is what a re-save with the profile stripped looks like. **The consequence.** A different capture would have to have been given the same hand-written table, which no scanner or camera does. So the community's 'alternate scans' are derivatives of one render, and two things people keep proposing are impossible rather than untried: comparing glyphs across archives to settle whether a doublet is drawn once or twice, and re-deriving the transcription from 'better' images. **What would change this.** A file with different DQT hashes and a capture profile - a scan of a printed copy, a different renderer's output, or the source document itself.
+
+**K-EXT-52** · `established`
+
+The public page images hold exactly one rendering of the book: 66 of 75 files carry the 2014
+render's custom luma table, the nine exceptions carry ordinary tool defaults (four at IJG
+quality 100, an all-ones table, and five with a table that also appears on unrelated web
+images), and the second hidden service of the signed message is a byte-identical mirror - so no
+image anywhere is a second capture
+
+- reproduces: `analysis/lane_938_image_survey.py`, `analysis/lane_938_image_survey.json`, `analysis/external/archive_survey_cache.json`
+- boundary: **The table map.** 66 files with `ab45b515fbe9` - the flat `3, 2, 2, 2, 2, 2, 3, 2 ...` table which lane 935 showed is not any of the hundred IJG scalings; 5 with `30f3a6678f1a` (`8, 6, 6, 7, 6, 5, 8, 7 ...`), a table that also appears on this archive's unrelated game and screenshot images, so it is a tool default rather than a capture signature; 4 with `7c8975e1e60a`, which is exactly IJG quality 100 - every entry 1 - i.e. a near-lossless re- save of an existing file. **The mirror.** The hidden service named in the 2014 signed message, `ky2khlqdf7qdznac.onion`, holds 58 page files whose sha256 prefixes equal the first onion's on every page tested, so it is the same drop, not another rendering. **What follows.** A second capture would show a different table; none exists in the archives we can reach. Two things people propose are therefore impossible, not untried: checking a doublet by comparing archives, and improving the transcription from better imaging. **The test for a genuinely new file** is arithmetic: a luma table other than `ab45b515fbe9` and a capture profile.
 
 ## 1. The corpus as data: transcription, segmentation, what the text is
 
