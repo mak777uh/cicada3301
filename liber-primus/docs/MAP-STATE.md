@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **821** — bounded 178, established 500, open 55, superseded 82, unverified 6
+claims: **822** — bounded 178, established 501, open 55, superseded 82, unverified 6
 
-experiments: **672**
+experiments: **673**
 
 ## Frontier
 
@@ -2067,6 +2067,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-102** [established]: The repair-autokey exclusion does not depend on the repair rate: swept over eleven rates at lag 1 with matched plants, every rate up to 0.2 keeps the corpus 0.19-0.87 nats below a class member recovered at 0.828-0.999 agreement, and above 0.4 the decoder loses its own plants (0.570 and 0.068) so no reading there is evidence either way - which matters because the rate at which a rewrite-anywhere channel reproduces the corpus's doublet deficit is 0.807, and at that rate the construction destroys 81 per cent of the plaintext by design rather than enciphering it
   * **Why the sweep.** The excluded class had one parameter fixed by the corpus, and an exclusion that holds only at the fixed value is the kind of record an auditor is right to attack. The rate enters the score in one line, so the sweep costs one pass per rate. **The numbers.** Matched cells at lag 1: r 0.005 gap -0.874, 0.010 -0.750, 0.015 -0.687, 0.020 -0.635, 0.0278 -0.572, 0.040 -0.512, 0.060 -0.416, 0.100 -0.304, 0.200 -0.187, with plants recovered at 0.828-0.999 agreement throughout. At r 0.400 and 0.807 the plant recovery is 0.570 and 0.068, so the decoder is out of its depth and the corp…
   * evidence: `analysis/lane_965_rate_grid.py`*, `analysis/lane_965_rate_grid.json`*
+* **K-STAT-103** [established]: At lag 3 the second sign behaves like the first and tighter: a plant of the class decodes back to -2.066 at 0.9983 rune agreement, uniform random runes decode to -2.536, and the corpus decodes to -2.534 - 0.002 nats from the floor and 0.468 below membership - so autokey-with-repair is now excluded at lags 1, 2 and 3 at both signs, from measurement at every cell rather than by symmetry
+  * **Why it was owed.** `K-STAT-100` covered lags 1-2 at both signs and `K-STAT-101` covered lag 3 at one, so the family was closed with a symmetry argument at one cell. Symmetry is exactly what this project does not accept in place of a measurement: the two signs differ in how the chain alternates, and a decoder is not obliged to treat them alike. **The numbers.** Sign -1, lag 3: reference -2.066 (0.9983), floor -2.536, target -2.534. Sign +1 for comparison: reference -2.056 (0.9975), floors -2.553 and -2.546, target -2.536. Every cell of the family now has its own plant and its own floor, and …
+  * evidence: `analysis/lane_966_sign_minus_lag3.py`*, `analysis/lane_966_sign_minus_lag3.json`*
 
 ### 4. Classes excluded
 
@@ -5927,6 +5930,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: A channel that rewrites a fraction r of positions with a fresh rune, swept over eleven rates at lag 1, each cell matched - the plant is encoded at r and decoded at r, so the decoder's power is measured at the same rate as its reading - then the corpus decoded at that same r. The first version of this lane had a scaling bug (r*29 positions rewritten instead of r) which destroyed its own plants and was discarded rather than reported
   * result: For every rate up to 0.2 the plant is recovered at 0.828-0.999 rune agreement and the corpus sits 0.19-0.87 nats below it: 0.005 -0.874, 0.010 -0.750, 0.015 -0.687, 0.020 -0.635, 0.0278 -0.572, 0.040 -0.512, 0.060 -0.416, 0.100 -0.304, 0.200 -0.187. At 0.4 the plant itself is only 0.570 recovered and at 0.807 only 0.068, so above 0.4 the instrument has no power and its gap (-0.032, +0.039) says nothing. The single-rate exclusion therefore holds across a 40-fold range of rates, and what it does not cover is exactly the range where nothing can be read.
   * artifacts: `analysis/lane_965_rate_grid.py`, `analysis/lane_965_rate_grid.json`
+* **EXP-891-SIGN-MINUS-LAG3** [pass] K-STAT-100 closed lags 1-2 at both signs and K-STAT-101 gave lag 3 at sign +1. Does the lag-3 exclusion survive the other sign, or is it another half-measured family?
+  * method: The lean version of the same cell: the exact decoder at lag 3 (27 000 states), sign -1, with one plant of 1 200 runes from the book's own prose as the class reference and one floor at the same sign - uniform random runes of the corpus's full length - then the corpus. Lane 964 attempted all five decodes per sign and was stopped under load after 90 minutes; this lane is the same measurement with the parts lane 962 already supplies removed
+  * result: The second sign reads exactly like the first: the plant comes back at 0.9983 rune agreement to -2.066 in 30 s, the uniform-random floor lands at -2.536 in 260 s, and the corpus lands at -2.534 in 274 s. So the corpus is +0.002 nats from the floor and -0.468 from membership - two thousandths of a nat from data that carries no plaintext at all. That is the tightest of the six cells measured for this class (lags 1, 2, 3 at both signs) and it makes the whole family closed rather than half closed.
+  * artifacts: `analysis/lane_966_sign_minus_lag3.py`, `analysis/lane_966_sign_minus_lag3.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

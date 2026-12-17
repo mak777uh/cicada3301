@@ -1,0 +1,22 @@
+{
+ "floor_uniform": {
+  "lm_nats_per_rune": -2.536,
+  "seconds": 259.541
+ },
+ "gap_to_floor": 0.002,
+ "gap_to_reference": -0.468,
+ "lag": 3,
+ "lane": "966",
+ "reference": {
+  "agreement": 0.9983,
+  "lm_nats_per_rune": -2.066,
+  "seconds": 29.928
+ },
+ "repair_rate": 0.02784,
+ "sign": -1,
+ "target": {
+  "head": "\u16cb\u16aa\u16d7\u16d6\u16a2\u16be\u16cf\u16a2\u16aa\u16c8\u16a9\u16be\u16d6\u16b3\u16da\u16aa\u16c1\u16da\u16b7\u16a9\u16de\u16cb\u16b3\u16a9\u16b1\u16de\u16da\u16e0\u16be\u16cf\u16a9\u16d7\u16bb\u16d6\u16e0\u16b1\u16aa\u16be\u16de\u16a9\u16a3\u16a9\u16a2\u16c1\u16da\u16c1\u16be\u16a6\u16d6\u16b1",
+  "lm_nats_per_rune": -2.534,
+  "seconds": 274.116
+ }
+}
