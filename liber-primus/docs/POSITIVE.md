@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 778 claims, 639 experiments.
+Records: 780 claims, 640 experiments.
 
 ## 0. Recorded by experiments
 
@@ -483,6 +483,16 @@ pages, while lane_828's loader returns 13 875 on 60, and its docstring says 12 9
 - reproduces: `analysis/lane_828_f_rune_budget.json`, `analysis/lane_876_anend_convention.json`
 - boundary: The audit's F count and this tree's differed because they counted different objects, not because either miscounted. `lane_828`'s artifact records `corpus_runes: 13875, pages: 60, F_observed: 493, expected: 478.45` while the module's own docstring says 'measured here, on the 12 956-rune corpus' - so the mismatch was invisible from the claim text, and `K-STAT-46` repeated the artifact's numbers as if they described the pin. On the pin the same quantity is F = 458 of 12956 (expectation 446.76). Both figures are internally correct; what was missing is the corpus label. Consequence for the tree, and it generalises past this one claim: every count that rests on a loader must carry the loader's own numbers, and `lane_876` now prints them first for that reason. What it does not affect: the conclusions on either side - the printed-null carrier is excluded on the pin with at most 52 of 359 suppressions, and on the master lineage with at most 43.
 
+**K-COR-93** · `established`
+
+The corpus is confirmed by an independent transcription: our 12 956 runes appear verbatim and
+contiguous inside a 15 933-rune transcription published by another archive, at offset 2797, with
+all 12917 distinct 40-grams shared and a single matching block of 12956 runes - so the corpus is
+not one reader's artefact
+
+- reproduces: `analysis/lane_937_external_lineage.py`, `analysis/lane_937_external_lineage.json`, `analysis/external/wulfic_master.txt`, `analysis/external/wulfic_p16.hdr`, `analysis/external/wulfic_enhanced.hdr`
+- boundary: **What was compared.** Our canonical stream (12 956 runes, `analysis/corpus_canonical.py`) against `Wulfic/Cicada3301-Liber_Primus:data/canonical/liber_primus_master.txt`, reduced to its rune stream (15 933 runes; it also carries the solved pages, hence the excess). **The result.** `ours in theirs` is true at offset 2797; 12 917 of 12 917 distinct 40-grams agree (100.00 per cent); a `difflib` sequence alignment finds exactly one block of 12 956 runes and no other block of 40 or more. **What it buys.** Every corpus-level statistic in this tree - the 86 doublets, the filter strength 0.81288, the uniform monogram, the flat lag spectrum - is a statement about a text two separate publications agree on rune for rune, so a transcription slip cannot be the explanation for any of them. **The caveat, stated because it cannot be excluded from the files.** Both transcriptions may descend from one upstream master; agreement then reflects that master rather than two independent readings, and nothing in the two files distinguishes the cases.
+
 **K-EXT-08** · `established`
 
 The only image-based test of the merge hypothesis does not support it, and its published count
@@ -513,6 +523,16 @@ the pipeline was a program, not a scanner
 
 - reproduces: `analysis/lane_935_onion7_image_forensics.py`, `analysis/lane_935_onion7_image_forensics.json`
 - boundary: **What was read.** The 58 files `0.jpg`..`57.jpg` from `krisyotam/cicada3301`, `archives/cijhho/2014/Liber Primus/A drop box of all unmodified files/2014onion7/`, parsed at the byte level: APP0, APP2, DQT, SOF0, DHT, COM, EXIF. Nothing but `struct`, so the finding does not depend on an image library. **The geometry.** 2400 x 3600 pixels on every page at a JFIF density of 400 dpi, which is 6.00 by 9.00 inches - a standard book trim. **The profile.** Every file embeds an ICC profile whose description tag is 'Artifex Software sRGB ICC Profile' and whose copyright tag is 'Copyright Artifex Software 2011', class `mntr`, RGB to XYZ. Artifex is the company behind Ghostscript, and that profile is the one Ghostscript's own JPEG and PNG devices attach, so the raster came out of Ghostscript from a digital document - a scanned page carries a scanner's profile or none. **The quantiser.** The luma table is flat - [3, 2, 2, 2, 2, 2, 3, 2] - and it is the same table on all 58 pages, with a single variant; the chroma table likewise appears only on the 35 colour pages. It is not any of the hundred IJG quality scalings: fitting a scalar multiple of the IJG base leaves a maximum error of ten quantisation steps, so the encoder was handed its own table rather than a quality setting. **The per-page switch.** 35 pages are three-component at 4:2:0 and 23 are single-component grayscale, in runs (16 to 21, 24 to 25, 28 to 31, 41 to 48, 50 to 52) - a producer that chose the gray device for pages without colour, which is a script's decision. **The negative controls.** No EXIF, no COM, no thumbnail, no camera or scanner tag in any of the 58 files. **Consequences.** There is no paper in the chain, so the 86 doublets in the transcription cannot be imaging artefacts and the filter is authorial - the map had assumed that and no lane had established it; the pipeline was deterministic and configured, so the source document existed and its settings are now known well enough to tell a primary render from a later re-render; and the 400 dpi 6 x 9 figure is the test a candidate 'original' file has to pass. **What this does not give.** The typeface and the kerning, which is what the source PDF would expose: the files are raster, so glyph advances are quantised to a pixel, and a kerning channel below one pixel at 400 dpi is not readable from them.
+
+**K-EXT-51** · `established`
+
+No published image is independent of the 2014 render: the onion7 originals, the per-page images
+and the 'enhanced' images of another archive all carry the same custom luma quantisation table
+(ab45b515fbe9) and the same Artifex sRGB profile where a profile is present, so there is no
+second view of any glyph and image work cannot verify a doublet or repair a transcription
+
+- reproduces: `analysis/lane_937_external_lineage.py`, `analysis/lane_937_external_lineage.json`, `analysis/external/wulfic_master.txt`, `analysis/external/wulfic_p16.hdr`, `analysis/external/wulfic_enhanced.hdr`
+- boundary: **What was measured.** The JPEG marker block of each source: geometry, JFIF density, DQT by sha256, ICC by presence and profile description. **The tables.** One luma table across every source (ab45b515fbe9), one chroma table (620cadf17e12) - the same flat table lane 935 showed is not on the IJG quality grid, so it is a table someone configured, not a scanner's or a photo editor's output. **The profiles.** The 58 onion originals carry 'Artifex Software sRGB ICC Profile', copyright Artifex 2011, on all 58; the 'enhanced' image carries the same profile; the archive's page image carries none, which is what a re-save with the profile stripped looks like. **The consequence.** A different capture would have to have been given the same hand-written table, which no scanner or camera does. So the community's 'alternate scans' are derivatives of one render, and two things people keep proposing are impossible rather than untried: comparing glyphs across archives to settle whether a doublet is drawn once or twice, and re-deriving the transcription from 'better' images. **What would change this.** A file with different DQT hashes and a capture profile - a scan of a printed copy, a different renderer's output, or the source document itself.
 
 ## 1. The corpus as data: transcription, segmentation, what the text is
 

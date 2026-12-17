@@ -1,0 +1,77 @@
+{
+ "transcription": {
+  "ours_runes": 12956,
+  "theirs_runes": 15933,
+  "contained_verbatim": true,
+  "offset": 2797,
+  "distinct_blocks_40_or_longer": 1,
+  "largest_block": 12956,
+  "block_starts": [
+   [
+    0,
+    2797,
+    12956
+   ]
+  ],
+  "grams_ours": 12917,
+  "grams_found_in_theirs": 12917,
+  "gram_agreement": 1.0,
+  "sha256_ours": "79b14e630946b64c",
+  "sha256_theirs": "ee1f3d0d10e98a6f"
+ },
+ "images": {
+  "sources": {
+   "onion7_original": {
+    "files": 58,
+    "dqt_variants": [
+     "{\"0\": \"ab45b515fbe9\", \"1\": \"620cadf17e12\"}",
+     "{\"0\": \"ab45b515fbe9\"}"
+    ],
+    "icc_present": 58,
+    "geom": [
+     [
+      2400,
+      3600,
+      1
+     ],
+     [
+      2400,
+      3600,
+      3
+     ]
+    ]
+   },
+   "wulfic_page_16": {
+    "files": 1,
+    "dqt_variants": [
+     "{\"0\": \"ab45b515fbe9\", \"1\": \"620cadf17e12\"}"
+    ],
+    "icc_present": 0,
+    "geom": [
+     [
+      2400,
+      3600,
+      3
+     ]
+    ]
+   },
+   "wulfic_enhanced_2": {
+    "files": 1,
+    "dqt_variants": [
+     "{\"0\": \"ab45b515fbe9\", \"1\": \"620cadf17e12\"}"
+    ],
+    "icc_present": 1,
+    "geom": [
+     null
+    ]
+   }
+  },
+  "distinct_luma_tables": [
+   "ab45b515fbe9"
+  ],
+  "distinct_chroma_tables": [
+   "620cadf17e12"
+  ],
+  "one_pipeline": true
+ }
+}

@@ -4,21 +4,34 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **778** — bounded 171, established 472, open 53, superseded 76, unverified 6
+claims: **780** — bounded 171, established 474, open 53, superseded 76, unverified 6
 
-experiments: **639**
+experiments: **640**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 19 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
+* K-INST-312 — docs/SCRIPTS.md (changed)
+* K-INST-353 — analysis/lane_791_closure_map.json (changed)
+* K-INST-353 — docs/CLOSURE-MAP.md (changed)
+* K-INST-354 — analysis/lane_791_closure_map.json (changed)
+* K-INST-354 — docs/CLOSURE-MAP.md (changed)
+* K-STAT-34 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-35 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-36 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-37 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-38 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-39 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-40 — docs/ELEPHANT-MAP.md (changed)
+* K-INST-366 — docs/ELEPHANT-MAP.md (changed)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin (missing)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin (missing)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin (missing)
@@ -842,6 +855,9 @@ Drifted:
 * **K-COR-91** [established]: Two corpora live in this tree and their counts were not labelled: the pin is 12 956 runes on 55 pages, while lane_828's loader returns 13 875 on 60, and its docstring says 12 956
   * The audit's F count and this tree's differed because they counted different objects, not because either miscounted. `lane_828`'s artifact records `corpus_runes: 13875, pages: 60, F_observed: 493, expected: 478.45` while the module's own docstring says 'measured here, on the 12 956-rune corpus' - so the mismatch was invisible from the claim text, and `K-STAT-46` repeated the artifact's numbers as if they described the pin. On the pin the same quantity is F = 458 of 12956 (expectation 446.76). Both figures are internally correct; what was missing is the corpus label. Consequence for the tree, a…
   * evidence: `analysis/lane_828_f_rune_budget.json`*, `analysis/lane_876_anend_convention.json`*
+* **K-COR-93** [established]: The corpus is confirmed by an independent transcription: our 12 956 runes appear verbatim and contiguous inside a 15 933-rune transcription published by another archive, at offset 2797, with all 12917 distinct 40-grams shared and a single matching block of 12956 runes - so the corpus is not one reader's artefact
+  * **What was compared.** Our canonical stream (12 956 runes, `analysis/corpus_canonical.py`) against `Wulfic/Cicada3301-Liber_Primus:data/canonical/liber_primus_master.txt`, reduced to its rune stream (15 933 runes; it also carries the solved pages, hence the excess). **The result.** `ours in theirs` is true at offset 2797; 12 917 of 12 917 distinct 40-grams agree (100.00 per cent); a `difflib` sequence alignment finds exactly one block of 12 956 runes and no other block of 40 or more. **What it buys.** Every corpus-level statistic in this tree - the 86 doublets, the filter strength 0.81288, th…
+  * evidence: `analysis/lane_937_external_lineage.py`*, `analysis/lane_937_external_lineage.json`*, `analysis/external/wulfic_master.txt`*, `analysis/external/wulfic_p16.hdr`*, `analysis/external/wulfic_enhanced.hdr`*
 * **K-EXT-08** [established]: The only image-based test of the merge hypothesis does not support it, and its published count of 372 image doublets is an upper bound, not a measurement
   * `work/doublet_audit.py` correlates adjacent glyph bitmaps on the page masters and calibrates on count-matched lines. Its result file has doublet similarities 0.844-1.000 (median 0.994) against a highest non-doublet of 0.953, so the separation is not clean and the threshold that actually fires is the fallback percentile-1 value 0.860: 372 counts look-alike runes as well. The untabulated signal is in `extra_lines`: of 57 lines whose glyph count disagrees with the transcription, 47 have FEWER glyphs in the image and only 10 have MORE — a merged doubled rune requires MORE — and in those 10 the hi…
   * evidence: `data/sources/EXTERNAL-pnotisdev-2026-12-11.md`*, `analysis/lane_317_glyph_widths.json`*
@@ -851,6 +867,9 @@ Drifted:
 * **K-EXT-50** [established]: The 2014 onion's page files are Ghostscript renders of a digital document at 400 dpi on 6 x 9 inches - one geometry, one custom quantisation table and one Artifex sRGB profile across all 58 pages, with no EXIF and no comment segment - so the 86 doublets are in the typeset source and the pipeline was a program, not a scanner
   * **What was read.** The 58 files `0.jpg`..`57.jpg` from `krisyotam/cicada3301`, `archives/cijhho/2014/Liber Primus/A drop box of all unmodified files/2014onion7/`, parsed at the byte level: APP0, APP2, DQT, SOF0, DHT, COM, EXIF. Nothing but `struct`, so the finding does not depend on an image library. **The geometry.** 2400 x 3600 pixels on every page at a JFIF density of 400 dpi, which is 6.00 by 9.00 inches - a standard book trim. **The profile.** Every file embeds an ICC profile whose description tag is 'Artifex Software sRGB ICC Profile' and whose copyright tag is 'Copyright Artifex Softwa…
   * evidence: `analysis/lane_935_onion7_image_forensics.py`*, `analysis/lane_935_onion7_image_forensics.json`*
+* **K-EXT-51** [established]: No published image is independent of the 2014 render: the onion7 originals, the per-page images and the 'enhanced' images of another archive all carry the same custom luma quantisation table (ab45b515fbe9) and the same Artifex sRGB profile where a profile is present, so there is no second view of any glyph and image work cannot verify a doublet or repair a transcription
+  * **What was measured.** The JPEG marker block of each source: geometry, JFIF density, DQT by sha256, ICC by presence and profile description. **The tables.** One luma table across every source (ab45b515fbe9), one chroma table (620cadf17e12) - the same flat table lane 935 showed is not on the IJG quality grid, so it is a table someone configured, not a scanner's or a photo editor's output. **The profiles.** The 58 onion originals carry 'Artifex Software sRGB ICC Profile', copyright Artifex 2011, on all 58; the 'enhanced' image carries the same profile; the archive's page image carries none, whi…
+  * evidence: `analysis/lane_937_external_lineage.py`*, `analysis/lane_937_external_lineage.json`*, `analysis/external/wulfic_master.txt`*, `analysis/external/wulfic_p16.hdr`*, `analysis/external/wulfic_enhanced.hdr`*
 
 ### 1. The corpus as data: transcription, segmentation, what the text is
 
@@ -5635,6 +5654,10 @@ Drifted:
   * method: the lane 926 screen at its own settings - 400 screen runes, drift cap 24, read bar -3.2 - over seeds 0..999 999, with a plant built from solved-page plaintext at seed 500 000 and ranked among 401 candidates by the same score
   * result: 0 of 1,000,000 seeds survive: the best screen score is -4.3675 at seed 864845, against a read bar of -3.2. The plant reads -2.8901 and ranks 1 of 401, so the screen would have caught the answer. Throughput 727.7 seeds per second, which prices 2^32 at 68.3 days on one core and 2^40 at 17487 days.
   * artifacts: `analysis/lane_926_mt-randint_0_1000000.json`
+* **EXP-857-EXTERNAL-LINEAGE** [pass] Does any other public archive hold a view of this corpus that is independent of ours - a second transcription, or a second image of the same page?
+  * method: the 15 933-rune master transcription published in Wulfic/Cicada3301-Liber_Primus is downloaded and reduced to its rune stream, then compared with our canonical 12 956-rune stream by substring containment, by hashing every 40-gram, and by sequence alignment; in parallel the JPEG marker blocks of that archive's page image and of its 'enhanced' image are parsed and their DQT and ICC content compared with all 58 onion7 originals
+  * result: The corpus is contained verbatim at offset 2797: 12917 of 12917 distinct 40-grams found, one matching block of 12956 runes and none other above 40. Every image source lists the same single luma table (ab45b515fbe9) and the same chroma table where it has one (620cadf17e12); the onion files carry the Artifex sRGB profile on all 58, the enhanced image carries it too, and the page image carries none.
+  * artifacts: `analysis/lane_937_external_lineage.py`, `analysis/lane_937_external_lineage.json`, `analysis/external/wulfic_master.txt`, `analysis/external/wulfic_p16.hdr`, `analysis/external/wulfic_enhanced.hdr`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
