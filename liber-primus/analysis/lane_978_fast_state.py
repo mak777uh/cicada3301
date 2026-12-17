@@ -119,6 +119,11 @@ def decode_fast(c, R, offs, sign, lm, rate, rstate, trace=False):
     log_chain = math.log(1.0 - rate)
     log_free = math.log(rate / (N - 1))
     log_flat = -math.log(N)
+
+    def free_cost(vals, args):
+        """A non-hit predecessor costs log_free, unless it is the padded slate,
+        where lane 976 charges log_flat because the rule cannot be computed."""
+        return vals + np.where(args == PAD, log_flat, log_free)
     vs = np.arange(N)
     start = sum(PAD * B ** (rstate - 1 - k) for k in range(rstate))
     score = np.full(S, -np.inf)
@@ -136,49 +141,66 @@ def decode_fast(c, R, offs, sign, lm, rate, rstate, trace=False):
         sc2[arg1, g_idx] = -np.inf
         arg2 = sc2.argmax(axis=0)
         top2 = sc2[arg2, g_idx]
-        lms3 = lms.reshape(B, G)
+        # the letter-model accumulator of the two best predecessors; a state is
+        # addressed flat as x0*G + g, so this is not lms[arg1]
+        lm1 = lms[arg1 * G + g_idx]
+        lm2 = lms[arg2 * G + g_idx]
+        row = g_idx[:, None]
         kk = ((sign * (c[i] - vs)) % N)              # the rule value v demands
 
         if T["mode"] == "x0":
             x0hit = T["inv"][T["safe_l"][:, None], kk[None, :]]      # (G, N)
             hit = x0hit >= 0
-            sel = np.take_along_axis(sc, np.maximum(x0hit, 0), axis=0)
-            lmsel = np.take_along_axis(lms3, np.maximum(x0hit, 0), axis=0)
+            flat = np.maximum(x0hit, 0) * G + row
+            sel = score[flat]
+            lmsel = lms[flat]
             chain_val = np.where(hit, sel + log_chain, -np.inf)
-            free_arg = np.where(x0hit == arg1[:, None], arg2[:, None], arg1[:, None])
-            free_val = np.where(x0hit == arg1[:, None], top2[:, None],
-                                top1[:, None]) + log_free
+            hit_is_best = x0hit == arg1[:, None]
+            free_arg = np.where(hit_is_best, arg2[:, None], arg1[:, None])
+            free_val = free_cost(np.where(hit_is_best, top2[:, None], top1[:, None]),
+                                 free_arg)
+            free_lm = np.where(hit_is_best, lm2[:, None], lm1[:, None])
             take_chain = chain_val > free_val
             newval = np.where(take_chain, chain_val, free_val)
             newarg = np.where(take_chain, x0hit, free_arg)
-            newlm = np.where(take_chain, lmsel,
-                             np.where(free_arg == arg1[:, None],
-                                      lms[arg1][:, None],
-                                      np.take_along_axis(lms3, free_arg, axis=0)))
+            newlm = np.where(take_chain, lmsel, free_lm)
             cg = (ok_g & (T["kind"][T["safe_l"]] == 1))[:, None]
             if cg.any():
                 chit = cg & (kk[None, :] == T["const_val"][T["safe_l"]][:, None])
-                newval = np.where(cg, np.where(chit, top1[:, None] + log_chain,
-                                               top1[:, None] + log_free), newval)
+                chain_ok = chit & (arg1[:, None] != PAD)
+                newval = np.where(cg, np.where(chain_ok, top1[:, None] + log_chain,
+                                               free_cost(top1[:, None],
+                                                         np.broadcast_to(arg1[:, None],
+                                                                         (G, N)))), newval)
                 newarg = np.where(cg, arg1[:, None], newarg)
-                newlm = np.where(cg, lms[arg1][:, None], newlm)
+                newlm = np.where(cg, lm1[:, None], newlm)
         else:
+            # the rule reads two runes inside the group, so the padded slate's
+            # value as a predecessor is irrelevant to the cost: it is the same for
+            # every predecessor, exactly as in lane 976
             chit = (ok_g[:, None] & (kk[None, :] == T["kval"][:, None]))
             newval = np.where(chit, top1[:, None] + log_chain, top1[:, None] + log_free)
             newarg = np.broadcast_to(arg1[:, None], (G, N)).copy()
-            newlm = np.broadcast_to(lms[arg1][:, None], (G, N)).copy()
+            newlm = np.broadcast_to(lm1[:, None], (G, N)).copy()
 
         if bad_g.any():
             bg = bad_g[:, None]
             newval = np.where(bg, top1[:, None] + log_flat, newval)
             newarg = np.where(bg, arg1[:, None], newarg)
-            newlm = np.where(bg, lms[arg1][:, None], newlm)
+            newlm = np.where(bg, lm1[:, None], newlm)
 
         newval = newval + lmf_g
+        # the new state is (g, v) with index g*B + v, so the padded v slots are dead
+        nv = np.full((G, B), -np.inf)
+        nv[:, :N] = newval
+        nl = np.zeros((G, B))
+        nl[:, :N] = newlm + lmf_g
         if trace:
-            back[i][: G * N] = newarg.ravel()
-        score = newval.ravel()
-        lms = (newlm + lmf_g).ravel()
+            na = np.zeros((G, B), dtype=np.int8)
+            na[:, :N] = newarg
+            back[i][:] = na.ravel()
+        score = nv.ravel()
+        lms = nl.ravel()
     dt = time.time() - t0
 
     s = int(np.argmax(score))
@@ -378,6 +400,7 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--rstate-filter", type=int, default=None)
     ap.add_argument("--merge", action="store_true")
     a = ap.parse_args()
     if a.check:
@@ -385,7 +408,7 @@ def main():
     if a.merge:
         return merge()
     if a.all:
-        return run_all(a.jobs, a.plant, None)
+        return run_all(a.jobs, a.plant, a.rstate_filter)
     offs = tuple(int(v) for v in a.offs.split(","))
     return one_cell(a.rule, offs, a.sign, a.rstate, a.plant,
                     a.out or part_path(a.rule, offs, a.sign, a.rstate))

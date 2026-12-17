@@ -1,0 +1,1003 @@
+{
+ "all_accumulators_agree": true,
+ "all_plants_recovered": true,
+ "cells": 24,
+ "lane": "978",
+ "rows": [
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.566,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5793,
+     "name": "uniform",
+     "seconds": 26.103
+    },
+    {
+     "lm_nats_per_rune": -2.5535,
+     "name": "english_as_cipher",
+     "seconds": 18.358
+    }
+   ],
+   "gap_to_floor": -0.039,
+   "gap_to_plant": -0.544,
+   "lane": "978",
+   "offsets": [
+    1,
+    2
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 1.591,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "diff",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.6052,
+    "seconds": 14.532
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.553,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.574,
+     "name": "uniform",
+     "seconds": 25.532
+    },
+    {
+     "lm_nats_per_rune": -2.5329,
+     "name": "english_as_cipher",
+     "seconds": 18.357
+    }
+   ],
+   "gap_to_floor": -0.021,
+   "gap_to_plant": -0.512,
+   "lane": "978",
+   "offsets": [
+    1,
+    2
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 1.571,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "diff",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5736,
+    "seconds": 14.398
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.545,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5559,
+     "name": "uniform",
+     "seconds": 49.461
+    },
+    {
+     "lm_nats_per_rune": -2.5335,
+     "name": "english_as_cipher",
+     "seconds": 40.405
+    }
+   ],
+   "gap_to_floor": -0.028,
+   "gap_to_plant": -0.506,
+   "lane": "978",
+   "offsets": [
+    1,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 0.9975,
+    "len": 1200,
+    "lm_by_score_call": -2.0674,
+    "lm_nats_per_rune": -2.0674,
+    "seconds": 2.079,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "diff",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.573,
+    "seconds": 42.541
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.561,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5587,
+     "name": "uniform",
+     "seconds": 49.809
+    },
+    {
+     "lm_nats_per_rune": -2.5639,
+     "name": "english_as_cipher",
+     "seconds": 40.454
+    }
+   ],
+   "gap_to_floor": 0.009,
+   "gap_to_plant": -0.49,
+   "lane": "978",
+   "offsets": [
+    1,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 2.055,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "diff",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5516,
+    "seconds": 42.701
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.539,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5524,
+     "name": "uniform",
+     "seconds": 51.094
+    },
+    {
+     "lm_nats_per_rune": -2.5263,
+     "name": "english_as_cipher",
+     "seconds": 43.044
+    }
+   ],
+   "gap_to_floor": -0.013,
+   "gap_to_plant": -0.49,
+   "lane": "978",
+   "offsets": [
+    2,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 3.592,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "diff",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5516,
+    "seconds": 38.368
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.545,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5474,
+     "name": "uniform",
+     "seconds": 53.223
+    },
+    {
+     "lm_nats_per_rune": -2.5417,
+     "name": "english_as_cipher",
+     "seconds": 43.477
+    }
+   ],
+   "gap_to_floor": -0.013,
+   "gap_to_plant": -0.496,
+   "lane": "978",
+   "offsets": [
+    2,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 3.471,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "diff",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5575,
+    "seconds": 37.507
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.57,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.572,
+     "name": "uniform",
+     "seconds": 17.768
+    },
+    {
+     "lm_nats_per_rune": -2.5681,
+     "name": "english_as_cipher",
+     "seconds": 18.106
+    }
+   ],
+   "gap_to_floor": -0.011,
+   "gap_to_plant": -0.519,
+   "lane": "978",
+   "offsets": [
+    1,
+    2
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 1.542,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "prod",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5806,
+    "seconds": 11.945
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.572,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5691,
+     "name": "uniform",
+     "seconds": 17.528
+    },
+    {
+     "lm_nats_per_rune": -2.5748,
+     "name": "english_as_cipher",
+     "seconds": 18.521
+    }
+   ],
+   "gap_to_floor": -0.006,
+   "gap_to_plant": -0.517,
+   "lane": "978",
+   "offsets": [
+    1,
+    2
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 1.48,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "prod",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5778,
+    "seconds": 12.065
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.569,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5525,
+     "name": "uniform",
+     "seconds": 41.731
+    },
+    {
+     "lm_nats_per_rune": -2.5854,
+     "name": "english_as_cipher",
+     "seconds": 40.914
+    }
+   ],
+   "gap_to_floor": 0.025,
+   "gap_to_plant": -0.483,
+   "lane": "978",
+   "offsets": [
+    1,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 4.099,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "prod",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5439,
+    "seconds": 40.087
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.536,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5543,
+     "name": "uniform",
+     "seconds": 41.601
+    },
+    {
+     "lm_nats_per_rune": -2.5181,
+     "name": "english_as_cipher",
+     "seconds": 40.681
+    }
+   ],
+   "gap_to_floor": -0.014,
+   "gap_to_plant": -0.49,
+   "lane": "978",
+   "offsets": [
+    1,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 0.9992,
+    "len": 1200,
+    "lm_by_score_call": -2.0593,
+    "lm_nats_per_rune": -2.0593,
+    "seconds": 4.014,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "prod",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5496,
+    "seconds": 40.106
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.534,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5533,
+     "name": "uniform",
+     "seconds": 43.67
+    },
+    {
+     "lm_nats_per_rune": -2.5141,
+     "name": "english_as_cipher",
+     "seconds": 37.317
+    }
+   ],
+   "gap_to_floor": -0.003,
+   "gap_to_plant": -0.476,
+   "lane": "978",
+   "offsets": [
+    2,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 3.854,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "prod",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5367,
+    "seconds": 34.738
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.536,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5443,
+     "name": "uniform",
+     "seconds": 43.704
+    },
+    {
+     "lm_nats_per_rune": -2.5276,
+     "name": "english_as_cipher",
+     "seconds": 37.393
+    }
+   ],
+   "gap_to_floor": -0.007,
+   "gap_to_plant": -0.482,
+   "lane": "978",
+   "offsets": [
+    2,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 3.898,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "prod",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5431,
+    "seconds": 34.699
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.587,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5823,
+     "name": "uniform",
+     "seconds": 18.017
+    },
+    {
+     "lm_nats_per_rune": -2.5922,
+     "name": "english_as_cipher",
+     "seconds": 15.485
+    }
+   ],
+   "gap_to_floor": -0.009,
+   "gap_to_plant": -0.535,
+   "lane": "978",
+   "offsets": [
+    1,
+    2
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 1.339,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "sum",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5958,
+    "seconds": 22.79
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.59,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.558,
+     "name": "uniform",
+     "seconds": 17.91
+    },
+    {
+     "lm_nats_per_rune": -2.6229,
+     "name": "english_as_cipher",
+     "seconds": 15.57
+    }
+   ],
+   "gap_to_floor": -0.003,
+   "gap_to_plant": -0.534,
+   "lane": "978",
+   "offsets": [
+    1,
+    2
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 0.9975,
+    "len": 1200,
+    "lm_by_score_call": -2.0591,
+    "lm_nats_per_rune": -2.0591,
+    "seconds": 1.367,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "sum",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5929,
+    "seconds": 22.35
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.583,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5592,
+     "name": "uniform",
+     "seconds": 34.722
+    },
+    {
+     "lm_nats_per_rune": -2.6074,
+     "name": "english_as_cipher",
+     "seconds": 45.044
+    }
+   ],
+   "gap_to_floor": 0.033,
+   "gap_to_plant": -0.489,
+   "lane": "978",
+   "offsets": [
+    1,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 2.738,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "sum",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5504,
+    "seconds": 46.842
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.577,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5497,
+     "name": "uniform",
+     "seconds": 34.839
+    },
+    {
+     "lm_nats_per_rune": -2.6041,
+     "name": "english_as_cipher",
+     "seconds": 45.608
+    }
+   ],
+   "gap_to_floor": 0.035,
+   "gap_to_plant": -0.481,
+   "lane": "978",
+   "offsets": [
+    1,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 2.745,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "sum",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.542,
+    "seconds": 46.854
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.558,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5623,
+     "name": "uniform",
+     "seconds": 45.549
+    },
+    {
+     "lm_nats_per_rune": -2.5527,
+     "name": "english_as_cipher",
+     "seconds": 43.537
+    }
+   ],
+   "gap_to_floor": 0.011,
+   "gap_to_plant": -0.486,
+   "lane": "978",
+   "offsets": [
+    2,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 5.976,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "sum",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5469,
+    "seconds": 37.553
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.567,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5425,
+     "name": "uniform",
+     "seconds": 45.854
+    },
+    {
+     "lm_nats_per_rune": -2.5908,
+     "name": "english_as_cipher",
+     "seconds": 43.161
+    }
+   ],
+   "gap_to_floor": 0.025,
+   "gap_to_plant": -0.481,
+   "lane": "978",
+   "offsets": [
+    2,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 5.869,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "sum",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5421,
+    "seconds": 37.615
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.594,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5849,
+     "name": "uniform",
+     "seconds": 13.303
+    },
+    {
+     "lm_nats_per_rune": -2.603,
+     "name": "english_as_cipher",
+     "seconds": 12.759
+    }
+   ],
+   "gap_to_floor": 0.002,
+   "gap_to_plant": -0.53,
+   "lane": "978",
+   "offsets": [
+    1,
+    2
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 1.564,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "weighted",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5916,
+    "seconds": 12.262
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.6,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5778,
+     "name": "uniform",
+     "seconds": 13.6
+    },
+    {
+     "lm_nats_per_rune": -2.6228,
+     "name": "english_as_cipher",
+     "seconds": 12.744
+    }
+   ],
+   "gap_to_floor": -0.004,
+   "gap_to_plant": -0.543,
+   "lane": "978",
+   "offsets": [
+    1,
+    2
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 1.506,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "weighted",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.6042,
+    "seconds": 12.258
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.564,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5507,
+     "name": "uniform",
+     "seconds": 32.411
+    },
+    {
+     "lm_nats_per_rune": -2.5777,
+     "name": "english_as_cipher",
+     "seconds": 60.626
+    }
+   ],
+   "gap_to_floor": 0.029,
+   "gap_to_plant": -0.474,
+   "lane": "978",
+   "offsets": [
+    1,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 2.961,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "weighted",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5352,
+    "seconds": 44.088
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.561,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5318,
+     "name": "uniform",
+     "seconds": 32.031
+    },
+    {
+     "lm_nats_per_rune": -2.5907,
+     "name": "english_as_cipher",
+     "seconds": 59.464
+    }
+   ],
+   "gap_to_floor": 0.03,
+   "gap_to_plant": -0.47,
+   "lane": "978",
+   "offsets": [
+    1,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 2.946,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "weighted",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5306,
+    "seconds": 45.123
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.574,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5516,
+     "name": "uniform",
+     "seconds": 32.122
+    },
+    {
+     "lm_nats_per_rune": -2.5958,
+     "name": "english_as_cipher",
+     "seconds": 59.352
+    }
+   ],
+   "gap_to_floor": 0.051,
+   "gap_to_plant": -0.458,
+   "lane": "978",
+   "offsets": [
+    2,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 0.9992,
+    "len": 1200,
+    "lm_by_score_call": -2.065,
+    "lm_nats_per_rune": -2.065,
+    "seconds": 2.972,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "weighted",
+   "sign": -1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5233,
+    "seconds": 45.107
+   }
+  },
+  {
+   "calibration": -2.088,
+   "floor_mean": -2.552,
+   "floors": [
+    {
+     "lm_nats_per_rune": -2.5697,
+     "name": "uniform",
+     "seconds": 32.047
+    },
+    {
+     "lm_nats_per_rune": -2.5341,
+     "name": "english_as_cipher",
+     "seconds": 59.696
+    }
+   ],
+   "gap_to_floor": 0.006,
+   "gap_to_plant": -0.484,
+   "lane": "978",
+   "offsets": [
+    2,
+    3
+   ],
+   "plant": {
+    "accumulator_matches": true,
+    "agreement": 1.0,
+    "len": 1200,
+    "lm_by_score_call": -2.0611,
+    "lm_nats_per_rune": -2.0611,
+    "seconds": 2.959,
+    "start_state_recovered": true
+   },
+   "repair_rate": 0.02784,
+   "rule": "weighted",
+   "sign": 1,
+   "state_runes": 3,
+   "state_space": 27000,
+   "target": {
+    "lm_nats_per_rune": -2.5456,
+    "seconds": 44.991
+   }
+  }
+ ],
+ "worst_cell": {
+  "gap_to_floor": 0.051,
+  "gap_to_plant": -0.458,
+  "offsets": [
+   2,
+   3
+  ],
+  "rule": "weighted",
+  "sign": -1,
+  "state_runes": 3
+ }
+}
