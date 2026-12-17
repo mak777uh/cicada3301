@@ -4,33 +4,21 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **776** — bounded 170, established 471, open 53, superseded 76, unverified 6
+claims: **777** — bounded 170, established 472, open 53, superseded 76, unverified 6
 
-experiments: **636**
+experiments: **637**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 18 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
-* K-INST-353 — analysis/lane_791_closure_map.json (changed)
-* K-INST-353 — docs/CLOSURE-MAP.md (changed)
-* K-INST-354 — analysis/lane_791_closure_map.json (changed)
-* K-INST-354 — docs/CLOSURE-MAP.md (changed)
-* K-STAT-34 — docs/ELEPHANT-MAP.md (changed)
-* K-STAT-35 — docs/ELEPHANT-MAP.md (changed)
-* K-STAT-36 — docs/ELEPHANT-MAP.md (changed)
-* K-STAT-37 — docs/ELEPHANT-MAP.md (changed)
-* K-STAT-38 — docs/ELEPHANT-MAP.md (changed)
-* K-STAT-39 — docs/ELEPHANT-MAP.md (changed)
-* K-STAT-40 — docs/ELEPHANT-MAP.md (changed)
-* K-INST-366 — docs/ELEPHANT-MAP.md (changed)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin (missing)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin (missing)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin (missing)
@@ -858,6 +846,9 @@ Drifted:
 * **K-EXT-16** [established]: Three results of an independent toolkit (Leo-Y-Zhang/LiberPrimusAnalysis, one session, September 2026) replicate what this map measured: the doublet statistic on a separate transcription source is 86 of 12 955 pairs = 0.66 %, z -17.4, against our 88 of 12 985 = 0.678 %, z -17.3; key-skip-on-collision is, in their words, the only ciphertext-independent-key construction matching the fingerprint, which is our K-INST-132 reached independently; and their crops of the surviving doublet sites from the page images show both runes normal and identical, so the transcription did not merge them.
   * Their overall conclusion is narrower than their headline - they say only a chain cipher reproduces the fingerprint while their own fingerprint run says key-skip-on-collision reproduces it too - but the measurements are careful and independently sourced, which is what makes them worth recording: the doublet statistic is the single number this whole campaign's mechanism rests on, and it now has a second transcription behind it. The crop result also bears on K-OPEN-14: the doublets that survive are genuine in the images, so the transcription's retention of 0.1965 is a measurement of the cipher a…
   * evidence: `docs/UPSTREAM-SYNC-2026-12-13.md`*
+* **K-EXT-50** [established]: The 2014 onion's page files are Ghostscript renders of a digital document at 400 dpi on 6 x 9 inches - one geometry, one custom quantisation table and one Artifex sRGB profile across all 58 pages, with no EXIF and no comment segment - so the 86 doublets are in the typeset source and the pipeline was a program, not a scanner
+  * **What was read.** The 58 files `0.jpg`..`57.jpg` from `krisyotam/cicada3301`, `archives/cijhho/2014/Liber Primus/A drop box of all unmodified files/2014onion7/`, parsed at the byte level: APP0, APP2, DQT, SOF0, DHT, COM, EXIF. Nothing but `struct`, so the finding does not depend on an image library. **The geometry.** 2400 x 3600 pixels on every page at a JFIF density of 400 dpi, which is 6.00 by 9.00 inches - a standard book trim. **The profile.** Every file embeds an ICC profile whose description tag is 'Artifex Software sRGB ICC Profile' and whose copyright tag is 'Copyright Artifex Softwa…
+  * evidence: `analysis/lane_935_onion7_image_forensics.py`*, `analysis/lane_935_onion7_image_forensics.json`*
 
 ### 1. The corpus as data: transcription, segmentation, what the text is
 
@@ -5627,6 +5618,10 @@ Drifted:
   * method: the words are taken from the transcription itself, so each family is one pass over 12 956 runes rather than a search: the key is read at an in-word offset from the word above, at the word's own head, from its length, from its ordinal, or from the previous rune inside the word with three head conventions; every family is decoded in both signs and scored under the solved-page unigram, and every family carries a plant built by the same sequential ciphertext-keyed recurrence from solved-page plaintext
   * result: Every family lands at the uniform value: the best is the page-start chain at -3.964, and the whole set spans -4.008 to -3.964 against uniform -3.995 and English -2.965. All fourteen plants decode at exactly -2.965, so the instrument is certified family by family. Two families cannot key every rune - c_i = p_i + c_i forces p_i = 0 - so 3 316 word heads drop out of the head-keyed and zero-head families, and the previous-word key covers 12 948 of 12 956.
   * artifacts: `analysis/lane_934_word_anchored_decode.py`, `analysis/lane_934_word_anchored_decode.json`
+* **EXP-854-ONION7-FORENSICS** [pass] What are the 'unmodified files' served by the 2014 hidden service - scans of a printed book, or renders of a digital document?
+  * method: the first 8 KiB of each of the 58 page files is downloaded by HTTP range request and parsed at the byte level with struct - APP0 JFIF density, APP2 ICC profile and its tag table, DQT, SOF0 component sampling, COM and EXIF - and the luma quantisation table is compared with every one of the hundred IJG quality scalings
+  * result: All 58 pages are 2400 x 3600 at 400 dpi, which is 6 x 9 inches exactly; every file carries the same embedded ICC profile, 'Artifex Software sRGB ICC Profile', 'Copyright Artifex Software 2011' - Artifex being the company behind Ghostscript; the luma quantisation table [3, 2, 2, 2, 2, 2, 3, 2] is identical on all 58 pages and is not any IJG quality scaling, the closest scalar multiple of the IJG base leaving ten steps of error; 35 pages are three-component at 4:2:0 and 23 are single-component grayscale; no EXIF and no comment segment appears anywhere. The set is 0..57 in the hidden service's o…
+  * artifacts: `analysis/lane_935_onion7_image_forensics.py`, `analysis/lane_935_onion7_image_forensics.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

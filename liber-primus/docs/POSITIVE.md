@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 776 claims, 636 experiments.
+Records: 777 claims, 637 experiments.
 
 ## 0. Recorded by experiments
 
@@ -503,6 +503,16 @@ did not merge them.
 
 - reproduces: `docs/UPSTREAM-SYNC-2026-12-13.md`
 - boundary: Their overall conclusion is narrower than their headline - they say only a chain cipher reproduces the fingerprint while their own fingerprint run says key-skip-on-collision reproduces it too - but the measurements are careful and independently sourced, which is what makes them worth recording: the doublet statistic is the single number this whole campaign's mechanism rests on, and it now has a second transcription behind it. The crop result also bears on K-OPEN-14: the doublets that survive are genuine in the images, so the transcription's retention of 0.1965 is a measurement of the cipher and not an artefact of glyph merging.
+
+**K-EXT-50** · `established`
+
+The 2014 onion's page files are Ghostscript renders of a digital document at 400 dpi on 6 x 9
+inches - one geometry, one custom quantisation table and one Artifex sRGB profile across all 58
+pages, with no EXIF and no comment segment - so the 86 doublets are in the typeset source and
+the pipeline was a program, not a scanner
+
+- reproduces: `analysis/lane_935_onion7_image_forensics.py`, `analysis/lane_935_onion7_image_forensics.json`
+- boundary: **What was read.** The 58 files `0.jpg`..`57.jpg` from `krisyotam/cicada3301`, `archives/cijhho/2014/Liber Primus/A drop box of all unmodified files/2014onion7/`, parsed at the byte level: APP0, APP2, DQT, SOF0, DHT, COM, EXIF. Nothing but `struct`, so the finding does not depend on an image library. **The geometry.** 2400 x 3600 pixels on every page at a JFIF density of 400 dpi, which is 6.00 by 9.00 inches - a standard book trim. **The profile.** Every file embeds an ICC profile whose description tag is 'Artifex Software sRGB ICC Profile' and whose copyright tag is 'Copyright Artifex Software 2011', class `mntr`, RGB to XYZ. Artifex is the company behind Ghostscript, and that profile is the one Ghostscript's own JPEG and PNG devices attach, so the raster came out of Ghostscript from a digital document - a scanned page carries a scanner's profile or none. **The quantiser.** The luma table is flat - [3, 2, 2, 2, 2, 2, 3, 2] - and it is the same table on all 58 pages, with a single variant; the chroma table likewise appears only on the 35 colour pages. It is not any of the hundred IJG quality scalings: fitting a scalar multiple of the IJG base leaves a maximum error of ten quantisation steps, so the encoder was handed its own table rather than a quality setting. **The per-page switch.** 35 pages are three-component at 4:2:0 and 23 are single-component grayscale, in runs (16 to 21, 24 to 25, 28 to 31, 41 to 48, 50 to 52) - a producer that chose the gray device for pages without colour, which is a script's decision. **The negative controls.** No EXIF, no COM, no thumbnail, no camera or scanner tag in any of the 58 files. **Consequences.** There is no paper in the chain, so the 86 doublets in the transcription cannot be imaging artefacts and the filter is authorial - the map had assumed that and no lane had established it; the pipeline was deterministic and configured, so the source document existed and its settings are now known well enough to tell a primary render from a later re-render; and the 400 dpi 6 x 9 figure is the test a candidate 'original' file has to pass. **What this does not give.** The typeface and the kerning, which is what the source PDF would expose: the files are raster, so glyph advances are quantised to a pixel, and a kerning channel below one pixel at 400 dpi is not readable from them.
 
 ## 1. The corpus as data: transcription, segmentation, what the text is
 
