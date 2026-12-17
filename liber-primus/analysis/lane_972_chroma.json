@@ -1,0 +1,69 @@
+{
+ "lane": "972",
+ "rows": [
+  {
+   "Cb": {
+    "page": 0.1695,
+    "plant20k": 0.0962,
+    "plant80k": 0.1151
+   },
+   "Cr": {
+    "page": 0.3437,
+    "plant20k": 0.0623,
+    "plant80k": 0.0565
+   },
+   "page": "lp_ext/jpg/0.jpg"
+  },
+  {
+   "Cb": {
+    "page": null,
+    "plant20k": null,
+    "plant80k": null
+   },
+   "Cr": {
+    "page": null,
+    "plant20k": null,
+    "plant80k": null
+   },
+   "page": "lp_ext/jpg/1.jpg"
+  },
+  {
+   "Cb": {
+    "page": null,
+    "plant20k": null,
+    "plant80k": null
+   },
+   "Cr": {
+    "page": null,
+    "plant20k": null,
+    "plant80k": null
+   },
+   "page": "lp_ext/jpg/10.jpg"
+  },
+  {
+   "Cb": {
+    "page": null,
+    "plant20k": null,
+    "plant80k": null
+   },
+   "Cr": {
+    "page": null,
+    "plant20k": null,
+    "plant80k": null
+   },
+   "page": "lp_ext/jpg/11.jpg"
+  }
+ ],
+ "summary": {
+  "Cb": {
+   "pages_mean": 0.1695,
+   "plant20k_mean": 0.0962,
+   "plant80k_mean": 0.1151
+  },
+  "Cr": {
+   "pages_mean": 0.3437,
+   "plant20k_mean": 0.0623,
+   "plant80k_mean": 0.0565
+  }
+ }
+}
