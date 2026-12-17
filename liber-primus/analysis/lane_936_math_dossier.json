@@ -1,0 +1,690 @@
+{
+ "filter_law": [
+  {
+   "s": 0.0,
+   "law": 0.034482758620689655,
+   "sim": 0.034488362209055226,
+   "pairs": 319992,
+   "expansion": 1.0,
+   "expansion_predicted": 1.0,
+   "z": 0.017372197878138873
+  },
+  {
+   "s": 0.5,
+   "law": 0.017543859649122806,
+   "sim": 0.0172761869032896,
+   "pairs": 314537,
+   "expansion": 1.0173425106105645,
+   "expansion_predicted": 1.0175438596491229,
+   "z": -1.143459708777431
+  },
+  {
+   "s": 0.807,
+   "law": 0.006845670911219095,
+   "sim": 0.006837667284960668,
+   "pairs": 311071,
+   "expansion": 1.0286776027954314,
+   "expansion_predicted": 1.0286241265562373,
+   "z": -0.05413774775288296
+  },
+  {
+   "s": 0.95,
+   "law": 0.0017825311942959018,
+   "sim": 0.001677255893017574,
+   "pairs": 309434,
+   "expansion": 1.034119479579372,
+   "expansion_predicted": 1.0338680926916222,
+   "z": -1.388287318073503
+  }
+ ],
+ "inversion": {
+  "repeats": 86,
+  "pairs": 12955,
+  "rho": 0.00663836356619066,
+  "s": 0.8128836739451394,
+  "s_lo": 0.7687756275613303,
+  "s_hi": 0.8485777294711627,
+  "expected_repeats_at_uniform": 446.7241379310345
+ },
+ "invariance": {
+  "corpus_adjacent_equal": 86,
+  "max_deviation_under_200_relabellings": 0
+ },
+ "deletion": {
+  "holds": true,
+  "worst_excess_over_2d": 0,
+  "trials": 400,
+  "length": 9,
+  "alphabet": 4
+ },
+ "uniform_key": {
+  "uniform_29": {
+   "mutual_information_nats": 3.3306690738755076e-16,
+   "ciphertext_max_deviation_from_uniform": 6.938893903907228e-18
+  },
+  "uniform_28": {
+   "mutual_information_nats": 0.030074374700129507,
+   "ciphertext_max_deviation_from_uniform": 0.016625615763546795
+  }
+ },
+ "monogram": {
+  "n": 12956,
+  "min_count": 399,
+  "max_count": 492,
+  "max_abs_deviation": 0.0036862164780530372,
+  "chi2": 26.361685705464648,
+  "df": 28,
+  "p": 0.5531710072407238
+ },
+ "lags": {
+  "lag1": 0.00663836356619066,
+  "uniform": 0.034482758620689655,
+  "mean_lags_2_40": 0.03439681220054414,
+  "z_lag1": -17.369026499663445,
+  "z_mean_lags_2_40": -0.33455097072965084,
+  "pairs_lags_2_40": 504465
+ },
+ "unicity": {
+  "redundancy_nats_per_rune": 0.596,
+  "bits_per_rune": 0.8598462443698222,
+  "runes_to_pin_32": 37.215956003218544,
+  "runes_to_pin_128": 148.86382401287418,
+  "positions_available": 12955,
+  "ensemble_log10": 18945.366062780977,
+  "wrong_candidates_log10_32bit": -3343.632907920502,
+  "wrong_candidates_log10_128bit": -3314.73402833676
+ },
+ "lean": {
+  "count": 84,
+  "rows": [
+   {
+    "file": "lean/lp2/LP2/Certificate.lean",
+    "line": 31,
+    "kind": "theorem",
+    "name": "checkTriple_sound",
+    "statement": "theorem checkTriple_sound {q : Nat} {P K C : List Nat} (h : checkTriple q P K C = true) : encList q P K = C"
+   },
+   {
+    "file": "lean/lp2/LP2/Certificate.lean",
+    "line": 36,
+    "kind": "theorem",
+    "name": "checkTriple_complete",
+    "statement": "theorem checkTriple_complete {q : Nat} {P K C : List Nat} (hlen : P.length = K.length) (h : encList q P K = C) : checkTriple q P K C = true"
+   },
+   {
+    "file": "lean/lp2/LP2/Certificate.lean",
+    "line": 46,
+    "kind": "theorem",
+    "name": "checkSolution_sound",
+    "statement": "theorem checkSolution_sound {q : Nat} {P C : List Nat} (h : checkSolution q P C = true) : encList q P (keyFor q P C) = C"
+   },
+   {
+    "file": "lean/lp2/LP2/Certificate.lean",
+    "line": 52,
+    "kind": "theorem",
+    "name": "checkSolution_complete",
+    "statement": "theorem checkSolution_complete {q : Nat} {P C : List Nat} (hq : 0 < q) (hlen : P.length = C.length) (hP : \u2200 x \u2208 P, x < q) (hC : \u2200 x \u2208 C, x < q) : checkSolution q P C = true"
+   },
+   {
+    "file": "lean/lp2/LP2/Corpus.lean",
+    "line": 29,
+    "kind": "theorem",
+    "name": "corpus_len",
+    "statement": "theorem corpus_len : corpus.length = 12956"
+   },
+   {
+    "file": "lean/lp2/LP2/Corpus.lean",
+    "line": 32,
+    "kind": "theorem",
+    "name": "corpus_has_doublet",
+    "statement": "theorem corpus_has_doublet : hasDoublet corpus = true"
+   },
+   {
+    "file": "lean/lp2/LP2/Corpus.lean",
+    "line": 34,
+    "kind": "theorem",
+    "name": "corpus_not_noAdj",
+    "statement": "theorem corpus_not_noAdj : \u00ac NoAdj corpus"
+   },
+   {
+    "file": "lean/lp2/LP2/Corpus.lean",
+    "line": 38,
+    "kind": "theorem",
+    "name": "strict_keyskip_cannot_print_corpus",
+    "statement": "theorem strict_keyskip_cannot_print_corpus {P K : Type} (f : P \u2192 K \u2192 Nat) (ps : List P) (ks : List K) : go f none ps ks \u2260 corpus"
+   },
+   {
+    "file": "lean/lp2/LP2/Deletion.lean",
+    "line": 37,
+    "kind": "theorem",
+    "name": "delete_middle_creates_iff",
+    "statement": "theorem delete_middle_creates_iff (a b c : A) (t : List A) : hasDoublet (a :: c :: t) = true \u2194 (a = c \u2228 hasDoublet (c :: t) = true)"
+   },
+   {
+    "file": "lean/lp2/LP2/Deletion.lean",
+    "line": 42,
+    "kind": "theorem",
+    "name": "delete_middle_creates",
+    "statement": "theorem delete_middle_creates (a b c : A) (t : List A) (h : a = c) : hasDoublet (a :: c :: t) = true"
+   },
+   {
+    "file": "lean/lp2/LP2/Deletion.lean",
+    "line": 48,
+    "kind": "theorem",
+    "name": "delete_middle_conserves",
+    "statement": "theorem delete_middle_conserves (a b c : A) (t : List A) (h : a \u2260 c) (ht : hasDoublet (c :: t) = false) : hasDoublet (a :: c :: t) = false"
+   },
+   {
+    "file": "lean/lp2/LP2/Deletion.lean",
+    "line": 67,
+    "kind": "theorem",
+    "name": "adjCount_pair",
+    "statement": "theorem adjCount_pair (a b : A) (t : List A) : adjCount (a :: b :: t) = (if a = b then 1 else 0) + adjCount (b :: t)"
+   },
+   {
+    "file": "lean/lp2/LP2/Deletion.lean",
+    "line": 79,
+    "kind": "theorem",
+    "name": "deletion_delta",
+    "statement": "theorem deletion_delta (a b c : A) (t : List A) : adjCount (a :: c :: t) + (if a = b then 1 else 0) + (if b = c then 1 else 0) = adjCount (a :: b :: c :: t) + (if a = c then 1 else 0)"
+   },
+   {
+    "file": "lean/lp2/LP2/Deletion.lean",
+    "line": 94,
+    "kind": "theorem",
+    "name": "adjCount_delete_bounds",
+    "statement": "theorem adjCount_delete_bounds (a b c : A) (t : List A) : adjCount (a :: b :: c :: t) \u2264 adjCount (a :: c :: t) + 1 \u2227 adjCount (a :: c :: t) \u2264 adjCount (a :: b :: c :: t) + 1"
+   },
+   {
+    "file": "lean/lp2/LP2/Deletion.lean",
+    "line": 113,
+    "kind": "theorem",
+    "name": "adjCount_delete_abs_le_one",
+    "statement": "theorem adjCount_delete_abs_le_one (a b c : A) (t : List A) : adjCount (a :: c :: t) + 1 \u2265 adjCount (a :: b :: c :: t) \u2227 adjCount (a :: b :: c :: t) + 1 \u2265 adjCount (a :: c :: t)"
+   },
+   {
+    "file": "lean/lp2/LP2/Deletion.lean",
+    "line": 133,
+    "kind": "theorem",
+    "name": "adjCount_map_of_injective",
+    "statement": "theorem adjCount_map_of_injective {B : Type} [DecidableEq B] (f : A \u2192 B) (hf : \u2200 a b, f a = f b \u2192 a = b) : \u2200 l : List A, adjCount (l.map f) = adjCount l | [] => rfl | [_] => rfl | a :: b :: t => by"
+   },
+   {
+    "file": "lean/lp2/LP2/DeletionIter.lean",
+    "line": 41,
+    "kind": "theorem",
+    "name": "ite_eq_one_le",
+    "statement": "theorem ite_eq_one_le (a b : A) : (if a = b then 1 else 0) \u2264 1"
+   },
+   {
+    "file": "lean/lp2/LP2/DeletionIter.lean",
+    "line": 45,
+    "kind": "theorem",
+    "name": "junction_le_one",
+    "statement": "theorem junction_le_one (prev : Option A) (b : A) : junction prev b \u2264 1"
+   },
+   {
+    "file": "lean/lp2/LP2/DeletionIter.lean",
+    "line": 52,
+    "kind": "theorem",
+    "name": "adjCount_eq_adjCountFrom_none",
+    "statement": "theorem adjCount_eq_adjCountFrom_none : \u2200 l : List A, adjCount l = adjCountFrom none l | [] => rfl | [_] => rfl | a :: b :: t => by rw [adjCount_pair a b t, adjCount_eq_adjCountFrom_none (b :: t)]"
+   },
+   {
+    "file": "lean/lp2/LP2/DeletionIter.lean",
+    "line": 61,
+    "kind": "theorem",
+    "name": "adjCountFrom_head_le",
+    "statement": "theorem adjCountFrom_head_le (prev : Option A) (a : A) (l : List A) : adjCountFrom (some a) l \u2264 adjCountFrom prev l + 1"
+   },
+   {
+    "file": "lean/lp2/LP2/DeletionIter.lean",
+    "line": 73,
+    "kind": "theorem",
+    "name": "adjCountFrom_le_length",
+    "statement": "theorem adjCountFrom_le_length (prev : Option A) : \u2200 l : List A, adjCountFrom prev l \u2264 l.length | [] => by simp [adjCountFrom] | b :: t => by have h1"
+   },
+   {
+    "file": "lean/lp2/LP2/DeletionIter.lean",
+    "line": 84,
+    "kind": "theorem",
+    "name": "adjCountFrom_sublist_bound",
+    "statement": "theorem adjCountFrom_sublist_bound (prev : Option A) (l' l : List A) (h : l'.Sublist l) : adjCountFrom prev l + 2 * l'.length \u2264 adjCountFrom prev l' + 2 * l.length"
+   },
+   {
+    "file": "lean/lp2/LP2/DeletionIter.lean",
+    "line": 120,
+    "kind": "theorem",
+    "name": "adjCount_delete_iter",
+    "statement": "theorem adjCount_delete_iter {l' l : List A} (h : l'.Sublist l) : adjCount l + 2 * l'.length \u2264 adjCount l' + 2 * l.length"
+   },
+   {
+    "file": "lean/lp2/LP2/DeletionIter.lean",
+    "line": 128,
+    "kind": "theorem",
+    "name": "delete_iter_incidence",
+    "statement": "theorem delete_iter_incidence {l' l : List A} (h : l'.Sublist l) (hsrc : adjCount l = 389) (htgt : adjCount l' = 86) : 152 \u2264 l.length - l'.length"
+   },
+   {
+    "file": "lean/lp2/LP2/Doublet.lean",
+    "line": 63,
+    "kind": "theorem",
+    "name": "hits_eq_fires_add_doublets",
+    "statement": "theorem hits_eq_fires_add_doublets (prev : Nat) (t : List Pos) : hitsOf prev t = firesOf t + doubletsOf prev t"
+   },
+   {
+    "file": "lean/lp2/LP2/Doublet.lean",
+    "line": 73,
+    "kind": "theorem",
+    "name": "draws_eq_length_add_fires",
+    "statement": "theorem draws_eq_length_add_fires (t : List Pos) : drawsOf t = t.length + firesOf t"
+   },
+   {
+    "file": "lean/lp2/LP2/Doublet.lean",
+    "line": 83,
+    "kind": "theorem",
+    "name": "doublet_iff_hit",
+    "statement": "theorem doublet_iff_hit (prev : Nat) (_k last : Nat) : (if last = prev then 1 else 0) = 1 \u2194 last = prev"
+   },
+   {
+    "file": "lean/lp2/LP2/Doublet.lean",
+    "line": 90,
+    "kind": "theorem",
+    "name": "doublets_le_draws",
+    "statement": "theorem doublets_le_draws (prev : Nat) (t : List Pos) : doubletsOf prev t \u2264 drawsOf t"
+   },
+   {
+    "file": "lean/lp2/LP2/Doublet.lean",
+    "line": 101,
+    "kind": "theorem",
+    "name": "fires_from_doublets",
+    "statement": "theorem fires_from_doublets (positions fires doublets : Nat) (hhits : 29 * (fires + doublets) = positions + fires) : 28 * fires = positions - 29 * doublets"
+   },
+   {
+    "file": "lean/lp2/LP2/Doublet.lean",
+    "line": 114,
+    "kind": "theorem",
+    "name": "doublet_iff_difference_match",
+    "statement": "theorem doublet_iff_difference_match {p q k l : Nat} (hp : p < 29) (hq : q < 29) (hk : k < 29) (hl : l < 29) : ((p + k) % 29 = (q + l) % 29) \u2194 ((p + 29 - q) % 29 = (l + 29 - k) % 29)"
+   },
+   {
+    "file": "lean/lp2/LP2/Doublet.lean",
+    "line": 120,
+    "kind": "theorem",
+    "name": "doublet_forces_difference",
+    "statement": "theorem doublet_forces_difference {p q k l d : Nat} (hp : p < 29) (hq : q < 29) (hk : k < 29) (hl : l < 29) (_hd : d < 29) (hkey : (l + 29 - k) % 29 = d) (h : (p + k) % 29 = (q + l) % 29) : (p + 29 - q) % 29 = d"
+   },
+   {
+    "file": "lean/lp2/LP2/Filter.lean",
+    "line": 49,
+    "kind": "theorem",
+    "name": "emit_ne",
+    "statement": "theorem emit_ne [DecidableEq A] (f : P \u2192 K \u2192 A) (p : P) (prev : Option A) (ks : List K) (c : A) (rest : List K) (h : emit f p prev ks = (some c, rest)) : \u2200 a, prev = some a \u2192 a \u2260 c"
+   },
+   {
+    "file": "lean/lp2/LP2/Filter.lean",
+    "line": 67,
+    "kind": "theorem",
+    "name": "go_noAdj",
+    "statement": "theorem go_noAdj [DecidableEq A] (f : P \u2192 K \u2192 A) (ps : List P) (ks : List K) (prev : Option A) : NoAdjFrom prev (go f prev ps ks)"
+   },
+   {
+    "file": "lean/lp2/LP2/Filter.lean",
+    "line": 80,
+    "kind": "theorem",
+    "name": "not_in_range",
+    "statement": "theorem not_in_range [DecidableEq A] (f : P \u2192 K \u2192 A) (C : List A) (hC : \u00ac NoAdj C) (ps : List P) (ks : List K) : go f none ps ks \u2260 C"
+   },
+   {
+    "file": "lean/lp2/LP2/Filter.lean",
+    "line": 91,
+    "kind": "theorem",
+    "name": "hasDoublet_iff",
+    "statement": "theorem hasDoublet_iff [DecidableEq A] : \u2200 l : List A, hasDoublet l = true \u2194 \u00ac NoAdj l"
+   },
+   {
+    "file": "lean/lp2/LP2/Identifiability.lean",
+    "line": 29,
+    "kind": "theorem",
+    "name": "dec_enc",
+    "statement": "theorem dec_enc {q : Nat} (_hq : 0 < q) {p k : Nat} (hp : p < q) (hk : k < q) : dec q (enc q p k) k = p"
+   },
+   {
+    "file": "lean/lp2/LP2/Identifiability.lean",
+    "line": 45,
+    "kind": "theorem",
+    "name": "enc_keyFor",
+    "statement": "theorem enc_keyFor {q : Nat} (hq : 0 < q) {p c : Nat} (hp : p < q) (hc : c < q) : enc q p ((c + q - p) % q) = c"
+   },
+   {
+    "file": "lean/lp2/LP2/Identifiability.lean",
+    "line": 61,
+    "kind": "theorem",
+    "name": "key_for_symbol",
+    "statement": "theorem key_for_symbol {q : Nat} (hq : 0 < q) {p c : Nat} (hp : p < q) (hc : c < q) : \u2203 k, k < q \u2227 enc q p k = c"
+   },
+   {
+    "file": "lean/lp2/LP2/Identifiability.lean",
+    "line": 67,
+    "kind": "theorem",
+    "name": "dec_of_enc",
+    "statement": "theorem dec_of_enc {q : Nat} (hq : 0 < q) {p k : Nat} (hp : p < q) (hk : k < q) : (enc q p k + q - p) % q = k"
+   },
+   {
+    "file": "lean/lp2/LP2/Identifiability.lean",
+    "line": 91,
+    "kind": "theorem",
+    "name": "enc_key_unique",
+    "statement": "theorem enc_key_unique {q : Nat} (hq : 0 < q) {p : Nat} (hp : p < q) {c : Nat} (hc : c < q) (k : Nat) (hk : k < q) : enc q p k = c \u2194 k = (c + q - p) % q"
+   },
+   {
+    "file": "lean/lp2/LP2/Identifiability.lean",
+    "line": 109,
+    "kind": "theorem",
+    "name": "keyFor_length",
+    "statement": "theorem keyFor_length (q : Nat) : \u2200 P C : List Nat, (keyFor q P C).length = min P.length C.length | [], _ => by simp [keyFor] | _ :: _, [] => by simp [keyFor] | _ :: ps, _ :: cs => by simp only [keyFor, List.zipWith_cons_cons, List.length_cons, List.length_zipWith]"
+   },
+   {
+    "file": "lean/lp2/LP2/Identifiability.lean",
+    "line": 118,
+    "kind": "theorem",
+    "name": "key_for_plain",
+    "statement": "theorem key_for_plain (q : Nat) (hq : 0 < q) : \u2200 (P C : List Nat), P.length = C.length \u2192 (\u2200 x \u2208 P, x < q) \u2192 (\u2200 x \u2208 C, x < q) \u2192 encList q P (keyFor q P C) = C | [], [], _, _, _ => by simp [encList, keyFor] | [], _ :: _, h, _, _ => by simp at h"
+   },
+   {
+    "file": "lean/lp2/LP2/Invariants.lean",
+    "line": 34,
+    "kind": "theorem",
+    "name": "cnt_map_of_injective",
+    "statement": "theorem cnt_map_of_injective {f : Nat \u2192 Nat} (hf : \u2200 a b, f a = f b \u2192 a = b) : \u2200 (s : List Nat) (x : Nat), cnt (f x) (s.map f) = cnt x s"
+   },
+   {
+    "file": "lean/lp2/LP2/Invariants.lean",
+    "line": 56,
+    "kind": "theorem",
+    "name": "coincidences_map",
+    "statement": "theorem coincidences_map {f : Nat \u2192 Nat} (hf : \u2200 a b, f a = f b \u2192 a = b) (s : List Nat) : coincidences (s.map f) = coincidences s"
+   },
+   {
+    "file": "lean/lp2/LP2/Invariants.lean",
+    "line": 74,
+    "kind": "theorem",
+    "name": "diff_shift_invariant",
+    "statement": "theorem diff_shift_invariant (q k1 k2 m : Nat) : (k2 + m) + q - (k1 + m) = k2 + q - k1"
+   },
+   {
+    "file": "lean/lp2/LP2/Invariants.lean",
+    "line": 80,
+    "kind": "theorem",
+    "name": "keyDiff_shift_invariant",
+    "statement": "theorem keyDiff_shift_invariant (q k1 k2 m : Nat) : keyDiff q (k2 + m) (k1 + m) = keyDiff q k2 k1"
+   },
+   {
+    "file": "lean/lp2/LP2/Invariants.lean",
+    "line": 100,
+    "kind": "theorem",
+    "name": "skipVal_shift_29",
+    "statement": "theorem skipVal_shift_29 (c kNext kCur m : Fin 29) : skipVal 29 c.val ((kNext.val + m.val) % 29) ((kCur.val + m.val) % 29) = skipVal 29 c.val kNext.val kCur.val"
+   },
+   {
+    "file": "lean/lp2/LP2/Main.lean",
+    "line": 41,
+    "kind": "theorem",
+    "name": "corpus_all_lt",
+    "statement": "theorem corpus_all_lt : corpus.all (fun x => decide (x < 29)) = true"
+   },
+   {
+    "file": "lean/lp2/LP2/Main.lean",
+    "line": 44,
+    "kind": "theorem",
+    "name": "corpus_entries_lt",
+    "statement": "theorem corpus_entries_lt : \u2200 x \u2208 corpus, x < 29"
+   },
+   {
+    "file": "lean/lp2/LP2/Main.lean",
+    "line": 49,
+    "kind": "theorem",
+    "name": "any_plaintext_fits_corpus",
+    "statement": "theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956) (hb : \u2200 x \u2208 P, x < 29) : \u2203 K : List Nat, encList 29 P K = corpus"
+   },
+   {
+    "file": "lean/lp2/LP2/Multiplicity.lean",
+    "line": 29,
+    "kind": "theorem",
+    "name": "fire_key_congruent",
+    "statement": "theorem fire_key_congruent {p a b t : Nat} (ha : (p + a) % 29 = t % 29) (hb : (p + b) % 29 = t % 29) : a % 29 = b % 29"
+   },
+   {
+    "file": "lean/lp2/LP2/Multiplicity.lean",
+    "line": 38,
+    "kind": "theorem",
+    "name": "fire_chain_congruent",
+    "statement": "theorem fire_chain_congruent {p t : Nat} (ks : List Nat) (h : \u2200 k \u2208 ks, (p + k) % 29 = t % 29) : \u2200 a \u2208 ks, \u2200 b \u2208 ks, a % 29 = b % 29"
+   },
+   {
+    "file": "lean/lp2/LP2/Multiplicity.lean",
+    "line": 46,
+    "kind": "theorem",
+    "name": "fire_twice_needs_repeat",
+    "statement": "theorem fire_twice_needs_repeat {p t a b : Nat} (hdiff : a % 29 \u2260 b % 29) : \u00ac ((p + a) % 29 = t % 29 \u2227 (p + b) % 29 = t % 29)"
+   },
+   {
+    "file": "lean/lp2/LP2/Periodic.lean",
+    "line": 37,
+    "kind": "theorem",
+    "name": "checkPeriodic_sound",
+    "statement": "theorem checkPeriodic_sound {q : Nat} {cycle P C : List Nat} (h : checkPeriodic q cycle P C = true) : encipherWith q cycle P = C"
+   },
+   {
+    "file": "lean/lp2/LP2/Periodic.lean",
+    "line": 42,
+    "kind": "theorem",
+    "name": "checkPeriodic_complete",
+    "statement": "theorem checkPeriodic_complete {q : Nat} {cycle P C : List Nat} (hlen : P.length = C.length) (h : encipherWith q cycle P = C) : checkPeriodic q cycle P C = true"
+   },
+   {
+    "file": "lean/lp2/LP2/Periodic.lean",
+    "line": 48,
+    "kind": "theorem",
+    "name": "cycleSymbol_period",
+    "statement": "theorem cycleSymbol_period (cycle : List Nat) (i : Nat) (h : 0 < cycle.length) : cycleSymbol cycle (i + cycle.length) = cycleSymbol cycle i"
+   },
+   {
+    "file": "lean/lp2/LP2/SampleBound.lean",
+    "line": 45,
+    "kind": "theorem",
+    "name": "lag2_needs_more_than_the_book",
+    "statement": "theorem lag2_needs_more_than_the_book : 464600 * sampleDen < 9 * decayDen ^ 4"
+   },
+   {
+    "file": "lean/lp2/LP2/SampleBound.lean",
+    "line": 50,
+    "kind": "theorem",
+    "name": "lag2_between_464600_and_464700",
+    "statement": "theorem lag2_between_464600_and_464700 : 464600 * sampleDen < 9 * decayDen ^ 4 \u2227 9 * decayDen ^ 4 < 464700 * sampleDen"
+   },
+   {
+    "file": "lean/lp2/LP2/SampleBound.lean",
+    "line": 55,
+    "kind": "theorem",
+    "name": "lag2_needs_more_for_five_sigma",
+    "statement": "theorem lag2_needs_more_for_five_sigma : 1290000 * sampleDen < 25 * decayDen ^ 4"
+   },
+   {
+    "file": "lean/lp2/LP2/SampleBound.lean",
+    "line": 59,
+    "kind": "theorem",
+    "name": "corpus_is_thirty_five_times_short",
+    "statement": "theorem corpus_is_thirty_five_times_short : 35 * 12956 < 464600"
+   },
+   {
+    "file": "lean/lp2/LP2/SampleBound.lean",
+    "line": 64,
+    "kind": "theorem",
+    "name": "excess_below_three_sigma",
+    "statement": "theorem excess_below_three_sigma : (28 * decayNum ^ 2 * 12956) ^ 2 < 9 * 12956 * 28 * 29 * decayDen ^ 4"
+   },
+   {
+    "file": "lean/lp2/LP2/SampleBound.lean",
+    "line": 69,
+    "kind": "theorem",
+    "name": "excess_below_a_fifth_of_the_bar",
+    "statement": "theorem excess_below_a_fifth_of_the_bar : (5 * (28 * decayNum ^ 2 * 12956)) ^ 2 < 9 * 12956 * 28 * 29 * decayDen ^ 4"
+   },
+   {
+    "file": "lean/lp2/LP2/Silent.lean",
+    "line": 36,
+    "kind": "theorem",
+    "name": "silentPrint_accounts",
+    "statement": "theorem silentPrint_accounts (threshold : Nat) (val : A \u2192 Nat) (l : List A) : (silentPrint threshold val l).1.length + (silentPrint threshold val l).2 = l.length"
+   },
+   {
+    "file": "lean/lp2/LP2/Silent.lean",
+    "line": 49,
+    "kind": "theorem",
+    "name": "silentPrint_all_kept",
+    "statement": "theorem silentPrint_all_kept (threshold : Nat) (val : A \u2192 Nat) (l : List A) (h : \u2200 x \u2208 l, val x < threshold) : (silentPrint threshold val l).2 = 0"
+   },
+   {
+    "file": "lean/lp2/LP2/Silent.lean",
+    "line": 61,
+    "kind": "theorem",
+    "name": "silentPrint_all_kept_stream",
+    "statement": "theorem silentPrint_all_kept_stream (threshold : Nat) (val : A \u2192 Nat) (l : List A) (h : \u2200 x \u2208 l, val x < threshold) : (silentPrint threshold val l).1 = l"
+   },
+   {
+    "file": "lean/lp2/LP2/Silent.lean",
+    "line": 74,
+    "kind": "theorem",
+    "name": "silent_one_hidden_joins",
+    "statement": "theorem silent_one_hidden_joins (a h : A) (val : A \u2192 Nat) (threshold : Nat) (ha : val a < threshold) (hh : \u00ac val h < threshold) : (silentPrint threshold val [a, h, a]).1 = [a, a]"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentBound.lean",
+    "line": 30,
+    "kind": "theorem",
+    "name": "adjCount_cons_cons",
+    "statement": "theorem adjCount_cons_cons {B : Type} [DecidableEq B] (x a : B) (pi : List B) : adjCount (x :: a :: pi) = (if x = a then 1 else 0) + adjCount (a :: pi)"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentBound.lean",
+    "line": 51,
+    "kind": "theorem",
+    "name": "dbl_eq_adjCount",
+    "statement": "theorem dbl_eq_adjCount (threshold : Nat) (val : A \u2192 Nat) : \u2200 (l : List A) (last : Option A), dbl threshold val last l = adjCount (withLast last (silentPrint threshold val l).1) | [], none => by simp [dbl, withLast, silentPrint, adjCount] | [], some x => by simp [dbl, withLast, silentPrint, adjCount"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentBound.lean",
+    "line": 84,
+    "kind": "theorem",
+    "name": "noAdj_from_head",
+    "statement": "theorem noAdj_from_head (a : A) (t : List A) (h : NoAdj (a :: t)) : NoAdjFrom (some a) t"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentBound.lean",
+    "line": 89,
+    "kind": "theorem",
+    "name": "noAdj_tail",
+    "statement": "theorem noAdj_tail (a : A) (t : List A) (h : NoAdj (a :: t)) : NoAdj t"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentBound.lean",
+    "line": 99,
+    "kind": "theorem",
+    "name": "noAdj_head_ne",
+    "statement": "theorem noAdj_head_ne (a b : A) (t : List A) (h : NoAdj (a :: b :: t)) : a \u2260 b"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentBound.lean",
+    "line": 106,
+    "kind": "theorem",
+    "name": "dbl_le_hidden",
+    "statement": "theorem dbl_le_hidden (threshold : Nat) (val : A \u2192 Nat) : \u2200 (l : List A) (last : Option A) (hs : Nat), NoAdj l \u2192 (hs = 0 \u2192 NoAdjFrom last l) \u2192 dbl threshold val last l \u2264 hs + (silentPrint threshold val l).2 | [], last, hs, _, _ => by simp [dbl, silentPrint] | a :: t, last, hs, hna, hpair => by"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentBound.lean",
+    "line": 131,
+    "kind": "theorem",
+    "name": "silent_print_doublets_le_hidden",
+    "statement": "theorem silent_print_doublets_le_hidden (threshold : Nat) (val : A \u2192 Nat) (l : List A) (h : NoAdj l) : adjCount (silentPrint threshold val l).1 \u2264 (silentPrint threshold val l).2"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentJoin.lean",
+    "line": 35,
+    "kind": "theorem",
+    "name": "silentPrint_eq_filter",
+    "statement": "theorem silentPrint_eq_filter (threshold : Nat) (val : A \u2192 Nat) : \u2200 l : List A, (silentPrint threshold val l).1 = l.filter (fun x => val x < threshold) | [] => rfl | a :: t => by simp only [silentPrint, silentPrint_eq_filter threshold val t]"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentJoin.lean",
+    "line": 47,
+    "kind": "theorem",
+    "name": "adjCount_silent_upper",
+    "statement": "theorem adjCount_silent_upper (p : A \u2192 Bool) (l : List A) : adjCount l + 2 * (l.filter p).length \u2264 adjCount (l.filter p) + 2 * l.length"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentJoin.lean",
+    "line": 53,
+    "kind": "theorem",
+    "name": "silentPrint_join_bound",
+    "statement": "theorem silentPrint_join_bound (threshold : Nat) (val : A \u2192 Nat) (l : List A) : adjCount l + 2 * (silentPrint threshold val l).1.length \u2264 adjCount (silentPrint threshold val l).1 + 2 * l.length"
+   },
+   {
+    "file": "lean/lp2/LP2/SilentJoin.lean",
+    "line": 64,
+    "kind": "theorem",
+    "name": "silent_incidence",
+    "statement": "theorem silent_incidence (threshold : Nat) (val : A \u2192 Nat) (l : List A) (hsrc : adjCount l = 389) (htgt : adjCount (silentPrint threshold val l).1 = 86) : 152 \u2264 (silentPrint threshold val l).2"
+   },
+   {
+    "file": "lean/lp2/LP2/StrictOuter.lean",
+    "line": 49,
+    "kind": "theorem",
+    "name": "strictPrint_noAdj",
+    "statement": "theorem strictPrint_noAdj (l : List A) : \u2200 prev : Option A, NoAdjFrom prev (strictPrint l prev) | none => by cases l with | nil => simp [strictPrint, NoAdjFrom] | cons a t =>"
+   },
+   {
+    "file": "lean/lp2/LP2/StrictOuter.lean",
+    "line": 73,
+    "kind": "theorem",
+    "name": "strictPrint_ne_of_doublet",
+    "statement": "theorem strictPrint_ne_of_doublet (C : List A) (hC : \u00ac NoAdj C) (l : List A) : strictPrint l none \u2260 C"
+   },
+   {
+    "file": "lean/lp2/LP2/StrictOuter.lean",
+    "line": 81,
+    "kind": "theorem",
+    "name": "twolayer_strict_outer_ne",
+    "statement": "theorem twolayer_strict_outer_ne (C : List A) (hC : \u00ac NoAdj C) (inner : List A) (g : List A \u2192 List A) (h : \u2200 x : List A, g x = strictPrint (inner ++ x) none) : g [] \u2260 C"
+   },
+   {
+    "file": "lean/lp2/LP2/TwoLayer.lean",
+    "line": 34,
+    "kind": "theorem",
+    "name": "adjCount_comp_injective",
+    "statement": "theorem adjCount_comp_injective {B : Type} [DecidableEq B] (f : A \u2192 B) (hf : \u2200 a b, f a = f b \u2192 a = b) {l' l : List A} (h : l'.Sublist l) : adjCount l + 2 * l'.length \u2264 adjCount (l'.map f) + 2 * l.length"
+   },
+   {
+    "file": "lean/lp2/LP2/TwoLayer.lean",
+    "line": 42,
+    "kind": "theorem",
+    "name": "adjCount_silent_then_map",
+    "statement": "theorem adjCount_silent_then_map {B : Type} [DecidableEq B] (p : A \u2192 Bool) (f : A \u2192 B) (hf : \u2200 a b, f a = f b \u2192 a = b) (l : List A) : adjCount l + 2 * (l.filter p).length \u2264 adjCount ((l.filter p).map f) + 2 * l.length"
+   },
+   {
+    "file": "lean/lp2/LP2/TwoLayer.lean",
+    "line": 49,
+    "kind": "theorem",
+    "name": "adjCount_comp_two_sublists",
+    "statement": "theorem adjCount_comp_two_sublists {l'' l' l : List A} (h\u2081 : l''.Sublist l') (h\u2082 : l'.Sublist l) : adjCount l + 2 * l''.length \u2264 adjCount l'' + 2 * l.length"
+   },
+   {
+    "file": "lean/lp2/LP2/TwoLayer.lean",
+    "line": 57,
+    "kind": "theorem",
+    "name": "two_layer_incidence",
+    "statement": "theorem two_layer_incidence {B : Type} [DecidableEq B] (f : A \u2192 B) (hf : \u2200 a b, f a = f b \u2192 a = b) {l' l : List A} (h : l'.Sublist l) (hsrc : adjCount l = 389) (htgt : adjCount (l'.map f) = 86) : 152 \u2264 l.length - l'.length"
+   }
+  ]
+ }
+}

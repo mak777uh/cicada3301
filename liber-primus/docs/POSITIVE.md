@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 777 claims, 637 experiments.
+Records: 778 claims, 639 experiments.
 
 ## 0. Recorded by experiments
 
@@ -4428,6 +4428,15 @@ reproduces itself.
 
 - reproduces: `analysis/round27/ORACLE-35563892.md`, `analysis/round27/P1-engine/run/HIT-CANDIDATE.pre-log-2026-09.json`, `analysis/round27/P1-engine/grind27.c`
 - boundary: The diagnosis matters more than the verdict, because the wrong one would have invalidated a lane. STATUS's flagged_survivors is a hard-coded empty list (grind27.c:805) - it says nothing about hits and never has. STATUS's n_claim_bar_hits prints G_NHITS (grind27.c:818), a process-global that run_lane() zeroes at lane start (:919) while HIT-CANDIDATE.json survives the resume, so the two files on disk are the expected signature of an interrupted lane, not of a cross-paste between lanes. The ninth intake's version - that G_NHITS is not persisted and so S1's hit is relabelled S2 - is the same observation with the direction inverted, and it is falsified by the file's own bar field, which is S2's. NOT FIXED on purpose: grind27.c is the evidence the ledger pins by sha256, and a one-line fix (clear or re-label the hits file at lane start, or print a persisted counter) would invalidate every pin that cites the engine. Recorded as a decision for the owner, with the exact line numbers, rather than applied.
+
+**K-GEN-10** · `bounded`
+
+One million `mt-randint` seeds hold nothing: 0 survivors, best screen score -4.3675 against a
+read bar of -3.2, plant rank 1 of 401, at 727.7 seeds per second - so the full 2^32 space of
+this family is 68.3 days of one core, not a plan
+
+- reproduces: `analysis/lane_926_mt-randint_0_1000000.json`
+- boundary: **What was run.** Lane 926's screen, unchanged: the first 400 runes, drift cap 24, read bar -3.2, over seeds 0..999 999 of the `mt-randint` reduction. **The plant.** Solved-page plaintext enciphered under the same family's stream at the fitted suppression, at seed 500 000, reads -2.8901 and ranks 1 of 401 - the screen is not blind to an answer in range. **The result.** The best of the million reads -4.3675 at seed 864845, which is wrong-key level, and nothing is kept. **The price.** 727.7 seeds per second is 68.3 days for 2^32 and 17487 days for 2^40, so the family is closed here and the rest of the 32-bit space would be a purchase rather than a measurement. **What it does not say.** Nothing about the other reductions (mt-float, py27, glibc, java): each is its own sweep, and the mt-float range stands at 100 000 seeds.
 
 **K-INST-202** · `established`
 

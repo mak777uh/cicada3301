@@ -17,6 +17,10 @@ cryptanalysis rig, a provenance-verified dataset, and the consolidated findings.
 > **Start here:** [`SOLVERS-DOSSIER.md`](SOLVERS-DOSSIER.md) — what's verified,
 > what's ruled out (with reproduce commands), and the genuinely open threads.
 
+> **For an outside audit:** [`docs/WHAT-WE-KNOW.md`](docs/WHAT-WE-KNOW.md) is the one document to hand to a reviewer — what we understand,
+> what is excluded and by what argument, what is open, and where this repo has been wrong. The mathematics behind it is in
+> [`docs/MATH.md`](docs/MATH.md), every closed form and theorem with its derivation and a live check (`python analysis/lane_936_math_dossier.py`).
+
 ## Quick status
 - A minority of pages are decrypted (A Warning, Welcome, Some Wisdom, An End, Parable).
 - The majority remain **unsolved** and are **one-time-pad-class** (full-length

@@ -1,0 +1,28 @@
+{
+ "family": "mt-randint",
+ "seeds_tested": 1000000,
+ "start": 0,
+ "screen_runes": 400,
+ "max_drift": 24,
+ "read_bar": -3.2,
+ "elapsed_s": 1374.13,
+ "seeds_per_second": 727.7,
+ "plant": {
+  "seed": 500000,
+  "score_per_rune": -2.8901,
+  "rank_among_401": 1,
+  "clears_read_bar": true,
+  "time_s": 0.492,
+  "construction": "solved-page runes enciphered under this family's stream at the fitted suppression"
+ },
+ "best_screen_score": -4.367484647072038,
+ "best_screen_seed": 864845,
+ "kept_above_read_bar": [],
+ "kept_count": 0,
+ "projection": {
+  "days_for_2_pow_32": 68.31,
+  "days_for_2_pow_40": 17487.0,
+  "years_for_2_pow_48": 12256.44
+ },
+ "note": "the screen only sees the first 400 runes, where the filter's drift cannot exceed about 19; survivors are re-read at full length by the same decoder"
+}
