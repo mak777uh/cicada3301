@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 759 claims, 620 experiments.
+Records: 761 claims, 622 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1176,6 +1176,27 @@ modulation nor a per-page encoder
 
 - reproduces: `analysis/lane_920_object_census.py`, `analysis/lane_920_object_census.json`
 - boundary: **What was measured.** Six gaps of 390 or more where the fitted geometric mean of 150.8 predicts 6.4 - so the marginal law of the gaps is exactly what the model says. Their arrangement is not: gaps 8 and 9 are 553 and 390, and gaps 17, 18 and 19 are 400, 712 and 537, which gives a lag-1 autocorrelation of +0.380 against a permutation null of -0.014 +- 0.106 over 20 000 shuffles (p 0.0003) and a geometric null of -0.013 +- 0.105 (p 0.0006). Removing the two largest gaps leaves +0.257, so this is not one pair of outliers. **What it is not.** The Fano factor of the fire counts is 0.9-1.0 at every window from 4 to 512, so a smooth rate modulation is not indicated; and the quiet stretches span pages 5-7, 7-9, 12-19 and 37-40, crossing page boundaries mid-page, so a per-page encoder difference is excluded. **What is left.** Three readings, in order of cost: a suppression strength that decays inside stretches of a few hundred runes; a transcription artefact on those pages - which is testable against the page images for the price of looking; or a filter that is recursive in the sense that a fire suppresses the next few candidates as well. The second is worth checking first because it is cheap and because it would remove the only internal anomaly left in the object.
+
+**K-INST-426** · `bounded`
+
+The arrangement anomaly in the inter-doublet gaps is local, not a varying suppression strength:
+the gap autocorrelation is +0.380 at lag 1 (z +3.7) and +0.024 at lag 2 (z +0.3) with no later
+lag above 1.9 sigma, so a strength that decays along the book is excluded and what remains is a
+handful of long quiet stretches bunched in one region (pages 12-19), a transcription slip there,
+or a filter that fires twice
+
+- reproduces: `analysis/lane_921_gap_shape_and_unicity.py`, `analysis/lane_921_gap_shape_and_unicity.json`
+- boundary: **Why the map's cheap branch is gone.** `E130` proposed testing the anomaly against the relikd transcription in `data/sources/`. That transcription cannot arbitrate: `K-COR-13` established it is the same rune stream as ours, and recounting confirms the total matches to the rune. **What was done instead.** The shape of the dependence separates the two surviving readings without needing a second witness. If the suppression strength varied along the book - decaying inside stretches of a few hundred runes - the gap sequence would correlate over several lags and lose correlation gradually, and the permutation null tests exactly that, because it preserves the multiset of gaps and permutes their order. Measured at every lag from 1 to 10: +0.380 (z +3.7), +0.024 (z +0.3), then -0.137, -0.125, -0.175, -0.024, +0.058, +0.006, +0.054, +0.205, none of them above 1.9 sigma. **The reading.** One lag is significant and it is the first, which is what a pair and a triple of long quiet stretches sitting next to each other produces - and the corpus has exactly that, at gaps 8-9 (553, 390) and 17-19 (400, 712, 537), all inside pages 12-19. So the anomaly is a property of one region, not of the encoder. **What survives.** Three readings remain and they are now cheap to rank: a transcription slip in that one region - the only one testable without new data, since it needs the page images and nothing else; a strength that drops to zero for a few hundred runes there; or a filter that suppresses two candidates after a fire, which would put a small deficit of doublets immediately after each doublet - measurable in principle, though with 86 events it is not measurable here. **What it does not say.** It does not weaken `K-INST-423`: the pair table, the unigram counts and the lag spectrum are all computed over the whole corpus and none of them depends on where in the book a doublet falls.
+
+**K-INST-427** · `established`
+
+The barrier between the corpus and its plaintext is search time, not information: the
+plaintext's redundancy measured out of sample is 0.596 nats per rune, so a key of b bits is
+pinned by 37.2 runes for b = 32 and 148.8 for b = 128, against 12 955 positions available - 348
+times the text a 32-bit key needs - with 10^-3344 wrong keys expected at full length
+
+- reproduces: `analysis/lane_921_gap_shape_and_unicity.py`, `analysis/lane_921_gap_shape_and_unicity.json`
+- boundary: **The formula.** Under the model the ciphertext is uniform and independent of the plaintext, so no statistic of c can reach p; the only question left is how much text is needed to pin a key of a given entropy, which is the unicity distance U = H(K)/D with D the plaintext's redundancy per rune. **The measurement of D.** On the solved pages a plug-in estimate collapses - H3 comes out at 1.391 nats because nearly every trigram context occurs once in 1 879 runes - so the estimate is made out of sample: fit on one half, score the other, both directions, backing off to the order-1 distribution where a context was seen fewer than twice. That gives H1 3.006, H2 2.716, H3 2.771 nats against log 29 = 3.367, so D = 0.596 nats per rune. The order-3 figure is worse than order-2, which is honest: 1 879 runes cannot support an order-3 model, and using the worse figure makes the redundancy an underestimate and the unicity distances an overestimate - the safe direction for the claim being made. **The numbers.** U = 27.9 runes at 24 bits, 37.2 at 32, 46.5 at 40, 55.8 at 48, 74.4 at 64, 148.8 at 128; the corpus has 12 955. The expected number of keys of a 32-bit space that decrypt the whole book to something as prose-like as the truth is 10^-3344, i.e. none, ever. **What that changes.** It converts 'the key is out of reach' into a statement with a parameter: the work is 2^b x 40 rune-operations to reject a wrong key, about 1.7e11 for 32 bits, 4.4e13 for 40, 1.1e16 for 48 and 7.4e20 for 64. So a generator with a seed of forty bits or fewer is within reach of an ordinary machine and one with sixty-four is not, and that is the quantity to establish about the toolchain rather than any property of the text. **What it does not say.** It says nothing about whether the key was generated by a seeded generator; it prices the question.
 
 **K-STAT-40** · `established`
 

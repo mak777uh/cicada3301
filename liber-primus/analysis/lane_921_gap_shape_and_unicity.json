@@ -1,0 +1,140 @@
+{
+ "doublets": 86,
+ "gaps": 85,
+ "gap_mean": 150.78823529411764,
+ "pi0": 0.00663836356619066,
+ "A": {
+  "lag_autocorrelation_of_gaps": {
+   "1": {
+    "ac": 0.38001968924100965,
+    "null_mean": -0.011215350405093624,
+    "null_sd": 0.10551085304956892,
+    "z": 3.708007549349462,
+    "p": 0.00035
+   },
+   "2": {
+    "ac": 0.024218963632273046,
+    "null_mean": -0.01246173772800256,
+    "null_sd": 0.1067380682810253,
+    "z": 0.34365153830309936,
+    "p": 0.82975
+   },
+   "3": {
+    "ac": -0.13681289710967198,
+    "null_mean": -0.011308706119727105,
+    "null_sd": 0.10698501888624139,
+    "z": -1.1731006106882607,
+    "p": 0.20505
+   },
+   "4": {
+    "ac": -0.125463325859058,
+    "null_mean": -0.01204229171753148,
+    "null_sd": 0.10682290222133298,
+    "z": -1.0617670160891386,
+    "p": 0.24365
+   },
+   "5": {
+    "ac": -0.17534504738437645,
+    "null_mean": -0.012579635145412181,
+    "null_sd": 0.10787266531464769,
+    "z": -1.5088661410580986,
+    "p": 0.10265
+   },
+   "6": {
+    "ac": -0.023513323172930038,
+    "null_mean": -0.010367178333229386,
+    "null_sd": 0.10864758014114254,
+    "z": -0.12099804544770054,
+    "p": 0.83505
+   },
+   "7": {
+    "ac": 0.058347399917711984,
+    "null_mean": -0.011546310053804536,
+    "null_sd": 0.10953799538760331,
+    "z": 0.6380773148549564,
+    "p": 0.6097
+   },
+   "8": {
+    "ac": 0.006235555280261756,
+    "null_mean": -0.012650054733553498,
+    "null_sd": 0.11079351579431947,
+    "z": 0.1704577192845391,
+    "p": 0.95345
+   },
+   "9": {
+    "ac": 0.05377609519249461,
+    "null_mean": -0.011777872488030371,
+    "null_sd": 0.11041515402803505,
+    "z": 0.5937044444450121,
+    "p": 0.6385
+   },
+   "10": {
+    "ac": 0.2049963191625473,
+    "null_mean": -0.01184195492036826,
+    "null_sd": 0.1116978572890048,
+    "z": 1.9412930502495902,
+    "p": 0.06315
+   }
+  },
+  "note": "permutation null preserves the multiset of gaps, so every lag tests only their arrangement",
+  "reading": "local bunching: correlation at lag 1 (z +3.71) with nothing at lag 2 (z +0.34)"
+ },
+ "B": {
+  "plaintext_runes": 1769,
+  "H1": 2.964250324054119,
+  "H2_conditional": 2.305197392682339,
+  "H3_conditional": 1.2221735096844848,
+  "H3_conditional_mm": 1.3905379692204214,
+  "log29": 3.367295829986474,
+  "redundancy_per_rune_H2": 1.0620984373041353,
+  "redundancy_per_rune_H3": 1.9767578607660528,
+  "cross_validated": {
+   "H1": 3.0062175100499475,
+   "H2": 2.715795565308934,
+   "H3": 2.771238697927454,
+   "source": "fit on one half of the solved plaintext, scored on the other, both directions, backing off to the order-1 distribution where a context was seen fewer than twice"
+  },
+  "redundancy_cv_H3": 0.5960571320590202,
+  "redundancy_plug_in_H3": 1.9767578607660528,
+  "by_key_entropy": {
+   "24": {
+    "key_entropy_nats": 16.635532333438686,
+    "unicity_runes": 27.909291641176896,
+    "crib_fraction_of_corpus": 0.002154325869639282,
+    "log10_expected_wrong_keys_at_full_length": -3346.362589133245
+   },
+   "32": {
+    "key_entropy_nats": 22.18070977791825,
+    "unicity_runes": 37.21238885490253,
+    "crib_fraction_of_corpus": 0.0028724344928523758,
+    "log10_expected_wrong_keys_at_full_length": -3343.954349167933
+   },
+   "40": {
+    "key_entropy_nats": 27.725887222397812,
+    "unicity_runes": 46.515486068628164,
+    "crib_fraction_of_corpus": 0.00359054311606547,
+    "log10_expected_wrong_keys_at_full_length": -3341.546109202621
+   },
+   "48": {
+    "key_entropy_nats": 33.27106466687737,
+    "unicity_runes": 55.81858328235379,
+    "crib_fraction_of_corpus": 0.004308651739278564,
+    "log10_expected_wrong_keys_at_full_length": -3339.137869237309
+   },
+   "64": {
+    "key_entropy_nats": 44.3614195558365,
+    "unicity_runes": 74.42477770980506,
+    "crib_fraction_of_corpus": 0.0057448689857047515,
+    "log10_expected_wrong_keys_at_full_length": -3334.3213893066854
+   },
+   "128": {
+    "key_entropy_nats": 88.722839111673,
+    "unicity_runes": 148.8495554196101,
+    "crib_fraction_of_corpus": 0.011489737971409503,
+    "log10_expected_wrong_keys_at_full_length": -3315.0554695841906
+   }
+  },
+  "reading": "the corpus carries 348 times the text needed to pin a 32-bit key; the barrier is search time, not information",
+  "redundancy_used": 0.5960571320590202
+ }
+}
