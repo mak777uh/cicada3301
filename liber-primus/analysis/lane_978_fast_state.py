@@ -277,14 +277,16 @@ def part_path(rule, offs, sign, rstate):
                                                  "p" if sign > 0 else "m", rstate))
 
 
-def one_cell(rule, offs, sign, rstate, plant_len, out_path):
+def one_cell(rule, offs, sign, rstate, plant_len, out_path, slice_len=0):
     lm, calib, rate, corpus, english = W.setup()
     R = W.rule_table(RULES[rule])
     key = zlib.crc32(("%s|%s|%d|%d" % (rule, offs, sign, rstate)).encode())
     rng = np.random.default_rng(SEED + key % 100000)
+    target_text = corpus[:slice_len] if slice_len else corpus
     res = {"lane": "978", "rule": rule, "offsets": list(offs), "sign": sign,
            "state_runes": rstate, "state_space": B ** rstate,
-           "calibration": round(calib, 3), "repair_rate": round(float(rate), 5)}
+           "calibration": round(calib, 3), "repair_rate": round(float(rate), 5),
+           "target_runes": int(len(target_text))}
     truth = english[:plant_len]
     c = W.encode_beyond(truth, R, offs, sign, rate, rng)
     rec, st = decode_fast(c, R, offs, sign, lm, rate, rstate, trace=True)
@@ -302,14 +304,14 @@ def one_cell(rule, offs, sign, rstate, plant_len, out_path):
              "accumulator agrees" if res["plant"]["accumulator_matches"] else "DISAGREES"),
           flush=True)
     floors = []
-    for name, stream in (("uniform", rng.integers(0, N, len(corpus))),
-                         ("english_as_cipher", english)):
+    for name, stream in (("uniform", rng.integers(0, N, len(target_text))),
+                         ("english_as_cipher", english[:len(target_text)])):
         _, st = decode_fast(stream, R, offs, sign, lm, rate, rstate)
         floors.append({"name": name, "lm_nats_per_rune": st["lm_nats_per_rune"],
                        "seconds": st["seconds"]})
         print("  floor %-17s %+.3f in %.0f s" % (name, st["lm_nats_per_rune"], st["seconds"]),
               flush=True)
-    _, st = decode_fast(corpus, R, offs, sign, lm, rate, rstate)
+    _, st = decode_fast(target_text, R, offs, sign, lm, rate, rstate)
     res["floors"] = floors
     res["floor_mean"] = round(float(np.mean([f["lm_nats_per_rune"] for f in floors])), 3)
     res["target"] = {"lm_nats_per_rune": st["lm_nats_per_rune"], "seconds": st["seconds"]}
@@ -324,7 +326,7 @@ def one_cell(rule, offs, sign, rstate, plant_len, out_path):
     return 0
 
 
-def run_all(jobs, plant_len, rstate_filter):
+def run_all(jobs, plant_len, rstate_filter, slice_len=0):
     queue = [c for c in cells(rstate_filter) if not os.path.exists(part_path(*c))]
     print("%d cell(s) to run, %d at a time" % (len(queue), jobs), flush=True)
     running, done = [], 0
@@ -334,7 +336,7 @@ def run_all(jobs, plant_len, rstate_filter):
             cmd = [sys.executable, "-u", os.path.abspath(__file__),
                    "--rule", rule, "--offs", ",".join(map(str, offs)), "--sign", str(sign),
                    "--rstate", str(rstate), "--plant", str(plant_len),
-                   "--out", part_path(rule, offs, sign, rstate)]
+                   "--slice", str(slice_len), "--out", part_path(rule, offs, sign, rstate)]
             log = open(part_path(rule, offs, sign, rstate) + ".log", "w", encoding="utf-8")
             running.append((subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT), log,
                             (rule, offs, sign, rstate)))
@@ -401,6 +403,7 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--rstate-filter", type=int, default=None)
+    ap.add_argument("--slice", type=int, default=0)
     ap.add_argument("--merge", action="store_true")
     a = ap.parse_args()
     if a.check:
@@ -408,10 +411,10 @@ def main():
     if a.merge:
         return merge()
     if a.all:
-        return run_all(a.jobs, a.plant, a.rstate_filter)
+        return run_all(a.jobs, a.plant, a.rstate_filter, a.slice)
     offs = tuple(int(v) for v in a.offs.split(","))
     return one_cell(a.rule, offs, a.sign, a.rstate, a.plant,
-                    a.out or part_path(a.rule, offs, a.sign, a.rstate))
+                    a.out or part_path(a.rule, offs, a.sign, a.rstate), a.slice)
 
 
 if __name__ == "__main__":
