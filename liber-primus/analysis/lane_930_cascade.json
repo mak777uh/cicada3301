@@ -1,0 +1,51 @@
+{
+ "family": "mt-randint",
+ "seeds_tested": 20000,
+ "start": 0,
+ "stages": [
+  {
+   "w": 40,
+   "cap": 9,
+   "plant": -3.3231045319499137,
+   "null_mean": -4.92792050123031,
+   "null_q999": -3.888490005074635,
+   "boundary": -3.6057972685122746,
+   "plant_clears": true
+  },
+  {
+   "w": 120,
+   "cap": 11,
+   "plant": -3.156347771982666,
+   "null_mean": -4.864147769869982,
+   "null_q999": -4.28540096166546,
+   "boundary": -3.720874366824063,
+   "plant_clears": true
+  },
+  {
+   "w": 400,
+   "cap": 16,
+   "plant": -2.8835252694121567,
+   "null_mean": -4.802989212664172,
+   "null_q999": -4.533213071399794,
+   "boundary": -3.708369170405975,
+   "plant_clears": true
+  }
+ ],
+ "alive_after_each_stage": [
+  1,
+  0,
+  0
+ ],
+ "elapsed_s": 4.79,
+ "seeds_per_second": 4176.0,
+ "fixed_screen_rate": 761,
+ "speedup_vs_fixed": 5.49,
+ "best_first_stage": {
+  "score": -3.4852235220283405,
+  "seed": 18988
+ },
+ "read_bar": -3.2,
+ "projection_days_2_pow_32": 11.9,
+ "projection_days_2_pow_40": 3047.4,
+ "note": "boundaries are the midpoint between the built plant's score and the null's 99.9th percentile, both measured on this corpus with this decoder at each stage's own drift cap; a plant that failed any stage would abort the run"
+}

@@ -1,0 +1,68 @@
+{
+ "runes": 12956,
+ "chaining": {
+  "A_cbc": {
+   "best_L": 216,
+   "best_score": -3.959230990241281,
+   "median_score": -3.9968668656295865,
+   "top5": [
+    216,
+    254,
+    298,
+    276,
+    1
+   ]
+  },
+  "B_beaufort": {
+   "best_L": 281,
+   "best_score": -3.9641457428878137,
+   "median_score": -3.9959832064794996,
+   "top5": [
+    281,
+    1,
+    272,
+    258,
+    26
+   ]
+  },
+  "A_plant": {
+   "true_L": 37,
+   "argmax_L": 1,
+   "score_at_true_L": -3.965571435979382,
+   "best_other": -3.9224999109859966
+  }
+ },
+ "autokey": {
+  "best_L": 64,
+  "best_mean_kl": 0.4986444240283953,
+  "worst_mean_kl": 0.5921796087724899,
+  "profile_head": {
+   "64": {
+    "mean_kl": 0.4986444240283953,
+    "max_kl": 0.5698457782180645,
+    "chains_under_0.05": 0
+   },
+   "62": {
+    "mean_kl": 0.5050064504980184,
+    "max_kl": 0.5768625147798255,
+    "chains_under_0.05": 0
+   },
+   "63": {
+    "mean_kl": 0.5075403119344257,
+    "max_kl": 0.5794525897625906,
+    "chains_under_0.05": 0
+   },
+   "51": {
+    "mean_kl": 0.5101794195217177,
+    "max_kl": 0.5691078847062861,
+    "chains_under_0.05": 0
+   },
+   "59": {
+    "mean_kl": 0.5113693124901006,
+    "max_kl": 0.5737666679983612,
+    "chains_under_0.05": 0
+   }
+  },
+  "null_reference": "a chain of English accepts a rotation at KL near 0.02-0.06; a sum of ciphertext symbols does not"
+ }
+}
