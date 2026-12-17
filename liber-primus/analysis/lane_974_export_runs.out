@@ -1,0 +1,6 @@
+class -> page numbers, and the contiguous runs they form
+  lp_ext   47a34ca1  n=35  runs=[(0, 15), (22, 23), (26, 27), (32, 40), (49, 49), (53, 57)]
+  lp_ext   e1d5a316  n=23  runs=[(16, 21), (24, 25), (28, 31), (41, 48), (50, 52)]
+  lp_full  47a34ca1  n= 8  runs=[(4, 7), (9, 9), (14, 16)]
+  lp_full  8ca36e68  n= 4  runs=[(0, 2), (13, 13)]
+  lp_full  daf4e31c  n= 5  runs=[(3, 3), (8, 8), (10, 12)]

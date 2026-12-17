@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **830** — bounded 181, established 505, open 55, superseded 83, unverified 6
+claims: **831** — bounded 181, established 506, open 55, superseded 83, unverified 6
 
-experiments: **680**
+experiments: **681**
 
 ## Frontier
 
@@ -813,6 +813,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-EXT-66** [established]: The drop is not one encoder path: 75 files fall into four quantisation-table classes, the largest two being 47a34ca1 (43 pages, chroma present) and e1d5a316 (23 pages, every one of them with zero chroma coefficients), and the split does not follow page type - 18 of the 31 text pages sit in the first class and 12 in the second - so a subset of pages was produced or re-exported by a different path, which makes 'one render lineage' too strong for the pixel domain and requires every pixel statistic to be split by class
   * **Why this changes what the pixel work means.** `K-EXT-50` established that the pages are Ghostscript renders with a custom quantiser and no EXIF, and the tree has been treating that as one lineage. The tables say otherwise: four distinct table sets, one of which (23 pages) has its chroma discarded entirely. A re-export that drops colour is the ordinary explanation and no tampering is implied - but the consequences are concrete: `K-COR-114`'s capacity census is path-specific, and every pixel-domain statistic in lanes 967-972 mixes pages from two paths, so a difference between them would have …
   * evidence: `analysis/lane_973_provenance_split.py`*, `analysis/lane_973_provenance_split.out`*
+* **K-EXT-67** [established]: The 58-page drop was assembled from two export passes over contiguous page ranges that tile the range exactly: class 47a34ca1 covers 0-15, 22-23, 26-27, 32-40, 49 and 53-57 while class e1d5a316 covers 16-21, 24-25, 28-31, 41-48 and 50-52, with no gap and no overlap between them - so the split is a batch structure and not a scattered re-export of individual pages, and the second 17-page set is a third assembly altogether (three classes, none of them the chroma-empty one)
+  * **Why the shape matters.** `K-EXT-66` established that the drop is not one encoder path. A scattered split would suggest individual pages were touched, which is what a tampering story looks like; a complementary split into contiguous blocks is what a batch looks like - two fetches, two exports, two partial scans merged in page order. The measurement settles which: the runs are contiguous, the two classes do not overlap anywhere, and together they cover 0-57 with no gap at all. **The numbers.** 47a34ca1: 35 pages, runs (0-15), (22-23), (26-27), (32-40), (49), (53-57). e1d5a316: 23 pages, runs …
+  * evidence: `analysis/lane_974_export_runs.py`*, `analysis/lane_974_export_runs.out`*
 
 ### 1. Corpus and transcription
 
@@ -5994,6 +5997,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: Every file in the drop, read at the coefficient level: the quantisation tables hashed, the chroma AC census, and the text-line census of lane 967 joined in, so that 'which path' and 'which page type' can be compared directly
   * result: Four quantisation-table classes across 75 files. Class 47a34ca1 holds 43 pages with chroma present (3 exceptions); class e1d5a316 holds 23 pages of which **all 23 are chroma-empty**; two more classes hold 5 and 4 pages, all with one or two text lines. The split does not follow page type: 18 of the 31 text pages sit in 47a34ca1 and 12 in e1d5a316, so two encoder paths both carry rune text. What is perfect is the chroma law: no page carrying e1d5a316 has a single non-zero chroma coefficient.
   * artifacts: `analysis/lane_973_provenance_split.py`, `analysis/lane_973_provenance_split.out`
+* **EXP-899-EXPORT-RUNS** [pass] K-EXT-66 established that the drop carries four quantisation-table classes and that the split does not follow page type. Is the split scattered, which would mean individual pages were re-exported, or does it come in contiguous runs, which would mean the drop was assembled in passes?
+  * method: Every file's quantisation tables hashed, the pages grouped by class and directory, and the page numbers of each class collapsed into contiguous runs, so the shape of the split is visible directly
+  * result: The two big classes are complements that tile the range. In the 58-page drop: class 47a34ca1 holds 35 pages in runs 0-15, 22-23, 26-27, 32-40, 49, 53-57, and class e1d5a316 holds 23 pages in runs 16-21, 24-25, 28-31, 41-48, 50-52. Together they cover 0-57 with no gap and no overlap, alternating in blocks. The 17-page second set carries three classes instead (47a34ca1 in 4-7, 9, 14-16; 8ca36e68 in 0-2, 13; daf4e31c in 3, 8, 10-12) and none of the chroma-empty class.
+  * artifacts: `analysis/lane_974_export_runs.py`, `analysis/lane_974_export_runs.out`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
