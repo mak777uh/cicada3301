@@ -38,6 +38,8 @@ LP2.delete_middle_creates : Quot.sound, propext
 LP2.delete_middle_creates_iff : Quot.sound, propext
 LP2.deletion_delta : Quot.sound, propext
 LP2.diff_shift_invariant : Quot.sound, propext
+LP2.doublet_forces_difference : Quot.sound, propext
+LP2.doublet_iff_difference_match : Quot.sound, propext
 LP2.doublet_iff_hit : propext
 LP2.doublets_le_draws : Quot.sound, propext
 LP2.draws_eq_length_add_fires : Quot.sound, propext

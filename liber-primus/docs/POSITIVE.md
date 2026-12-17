@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 753 claims, 615 experiments.
+Records: 754 claims, 616 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1108,6 +1108,17 @@ best of 32 generator-sign pairs reaches a prose score -4.2018 against -2.6604 fo
 
 - reproduces: `analysis/lane_915_arithmetic_registers.py`, `analysis/lane_915_arithmetic_registers.json`
 - boundary: **Why it needed redoing.** `K-EX-13` and `K-EX-14` kept four of sixteen streams and excluded them on a quadgram score, which is a test of English. A plaintext that is a number list would score as noise under the true key, so the old exclusion covered prose and nothing else. **The instrument, measured first.** An absolute-drift DP reads a numeric plant at 0.988 under a random stream and 0.989 under n^2, a prose plant at 0.976 and 0.974; a true decode scores -2.1841 and -2.6604. So the decoder is not the bottleneck for this family, which is the condition the closure map's U column asks for. **The result.** Over 32 generator-sign pairs the delta maximum is +0.2916 (prime, sign +1) against a bar of +0.3768 that a family of that size reaches by chance, and the best prose score is -4.2018 (sigma(n), sign -1) against the plant's -2.6604. **Scale.** 1.54 nats per rune is the distance between a true decode and the best of this family - not a near miss, and larger than the whole spread of the family's own scores. **What it covers.** A 1500-rune prefix, drift up to 64, at most two fires per position, both signs, all sixteen streams: the family as `K-EX-13` defined it, in two registers instead of one. It does not cover drifted or interrupted variants of these streams beyond that window, and it does not cover a stream that is arithmetic in value but filtered by a rule the encoder applies to the plaintext rather than the key.
+
+**K-INST-420** · `established`
+
+The corpus's difference spectrum is what the fitted repair law produces and nothing more (chi-
+square 344.3 against a simulated null of 331.1 +- 17.4, z +0.75), and deconvolving it by prose
+yields an object with a negative entry (-0.2244) - so no stationary keystream pairs with a prose
+plaintext to give this spectrum, which re-derives the output-feedback requirement from circulant
+algebra instead of from the doublet rate
+
+- reproduces: `lean/lp2/LP2/Doublet.lean`, `analysis/lane_917_difference_spectrum.py`, `analysis/lane_917_difference_spectrum.json`
+- boundary: **The bridge, proved.** `doublet_iff_difference_match` and `doublet_forces_difference` in `lean/lp2/LP2/Doublet.lean`: two printed symbols coincide exactly when the plaintext difference equals the negated key difference. So the doublet count is a count of agreements between two spectra on Z/29, and convolution is the right language. **The structure.** Chi- square over 28 difference bins is 344.3, which looks like structure until it is calibrated: `d_i` and `d_{i+1}` share a rune, so the statistic is not chi-square distributed and the null has to be simulated. Twenty corpora under the fitted law give 331.1 +- 17.4 (z +0.75); excluding the doublet bin, 53.0 against 42.6 +- 9.7 (z +1.07). Both are inside the noise, so the apparent structure is the filter. **The deconvolution.** Convolution by `d_p` is a circulant operator whose eigenvalues are the DFT of `d_p`; inverting it on the corpus gives an implied key spectrum with minimum entry -0.2244 and L1 deviation 1.963 from uniform - negative entries, so no distribution. A stationary key therefore cannot pair with prose here, and the requirement for output feedback is re-derived without using a doublet count. **The bound and its limit.** Uniform is an eigenvector of every circulant operator, so the key's deviation is bounded by the corpus's flatness times 1/min|lambda|; for prose min|lambda| is 0.0357, giving the loose bound 0.8474 that excludes `n`, `pi(n)` and leaves the other 14 streams inside it. It is an exact criterion where it bites, and it makes no claim where it does not - which is why `EXP-831` swept the family rather than resting on this. **What it leaves.** A plaintext whose difference spectrum is flatter than prose's makes the bound tight (uniform plaintext gives `T = I` and the bound is the corpus's own 0.0303), so the criterion could become sharp against a plaintext class we do not have a sample of.
 
 **K-STAT-40** · `established`
 

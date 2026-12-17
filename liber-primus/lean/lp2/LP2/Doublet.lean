@@ -103,4 +103,24 @@ theorem fires_from_doublets (positions fires doublets : Nat)
     28 * fires = positions - 29 * doublets := by
   omega
 
+
+/-! ### The bridge to the difference spectrum
+
+  A ciphertext doublet at a position says something about the *plaintext difference* and the *key difference*, and nothing else: if the
+  printed symbols are `p + k` and `q + l`, they are equal exactly when `p - q ≡ l - k (mod 29)`. The count of doublets is therefore a count
+  of matches between two difference spectra, which is what puts the circulant algebra of `analysis/lane_917` on a proved footing. -/
+/-- Two printed symbols coincide exactly when the plaintext difference equals the negated key difference.  All four symbols are runes,
+    so all four are below 29. -/
+theorem doublet_iff_difference_match {p q k l : Nat} (hp : p < 29) (hq : q < 29) (hk : k < 29) (hl : l < 29) :
+    ((p + k) % 29 = (q + l) % 29) ↔ ((p + 29 - q) % 29 = (l + 29 - k) % 29) := by
+  constructor <;> intro h <;> omega
+
+/-- The same statement in the form the spectrum uses: a doublet forces the plaintext difference into the single residue class that the
+    key difference names. -/
+theorem doublet_forces_difference {p q k l d : Nat} (hp : p < 29) (hq : q < 29) (hk : k < 29) (hl : l < 29) (_hd : d < 29)
+    (hkey : (l + 29 - k) % 29 = d) (h : (p + k) % 29 = (q + l) % 29) :
+    (p + 29 - q) % 29 = d := by
+  have := (doublet_iff_difference_match hp hq hk hl).mp h
+  omega
+
 end LP2

@@ -4,16 +4,16 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **753** — bounded 163, established 457, open 52, superseded 75, unverified 6
+claims: **754** — bounded 163, established 458, open 52, superseded 75, unverified 6
 
-experiments: **615**
+experiments: **616**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 14 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 19 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
@@ -21,18 +21,23 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 Drifted:
 * K-INST-309 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-319 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-319 — lean/lp2/README.md (changed)
 * K-INST-320 — lean/lp2/LP2/Main.lean (changed)
 * K-INST-320 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-321 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-321 — lean/lp2/README.md (changed)
 * K-INST-324 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-324 — lean/lp2/README.md (changed)
 * K-INST-326 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-356 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-362 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-376 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-376 — lean/lp2/README.md (changed)
 * K-INST-380 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-382 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-383 — lean/lp2/AXIOMS.txt (changed)
 * K-INST-384 — lean/lp2/AXIOMS.txt (changed)
+* K-INST-419 — lean/lp2/LP2/Doublet.lean (changed)
 
 ## Do not repeat: rejected or bounded
 
@@ -1040,6 +1045,9 @@ Drifted:
 * **K-INST-418** [bounded]: The arithmetic keystream family is excluded in both registers, not only in English: with a decoder that reads 0.989 of a number list and 0.974 of prose under the same stream shapes, the best of 32 generator-sign pairs reaches a prose score -4.2018 against -2.6604 for a true decode (1.54 nats per rune short) and a register delta +0.2916 against a family-size bar of +0.3768
   * **Why it needed redoing.** `K-EX-13` and `K-EX-14` kept four of sixteen streams and excluded them on a quadgram score, which is a test of English. A plaintext that is a number list would score as noise under the true key, so the old exclusion covered prose and nothing else. **The instrument, measured first.** An absolute-drift DP reads a numeric plant at 0.988 under a random stream and 0.989 under n^2, a prose plant at 0.976 and 0.974; a true decode scores -2.1841 and -2.6604. So the decoder is not the bottleneck for this family, which is the condition the closure map's U column asks for. **T…
   * evidence: `analysis/lane_915_arithmetic_registers.py`*, `analysis/lane_915_arithmetic_registers.json`*
+* **K-INST-420** [established]: The corpus's difference spectrum is what the fitted repair law produces and nothing more (chi-square 344.3 against a simulated null of 331.1 +- 17.4, z +0.75), and deconvolving it by prose yields an object with a negative entry (-0.2244) - so no stationary keystream pairs with a prose plaintext to give this spectrum, which re-derives the output-feedback requirement from circulant algebra instead of from the doublet rate
+  * **The bridge, proved.** `doublet_iff_difference_match` and `doublet_forces_difference` in `lean/lp2/LP2/Doublet.lean`: two printed symbols coincide exactly when the plaintext difference equals the negated key difference. So the doublet count is a count of agreements between two spectra on Z/29, and convolution is the right language. **The structure.** Chi-square over 28 difference bins is 344.3, which looks like structure until it is calibrated: `d_i` and `d_{i+1}` share a rune, so the statistic is not chi-square distributed and the null has to be simulated. Twenty corpora under the fitted la…
+  * evidence: `lean/lp2/LP2/Doublet.lean`*, `analysis/lane_917_difference_spectrum.py`*, `analysis/lane_917_difference_spectrum.json`*
 * **K-STAT-34** [superseded]: The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41 (z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a structure.
   * Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that do…
   * evidence: `analysis/lane_800_doublet_changepoints.py`*, `analysis/lane_800_doublet_changepoints.json`*, `docs/ELEPHANT-MAP.md`*, `analysis/lane_806_page_breaks.py`*
@@ -5449,6 +5457,10 @@ Drifted:
   * method: the counting identities proved in lean/lp2/LP2/Doublet.lean combined with the exactness of a uniform key over 29 symbols, which gives P = (1/29)(1-s)/(1-s/29); checked against the encoder at four suppressions, inverted on the corpus with a counting error bar, and used to compute the fire count and the key consumption the corpus implies
   * result: The law holds to the simulation's own error at every suppression tried (s = 0: 0.03448 against 0.03455; s = 0.807: 0.00685 against 0.00675 +- 0.00161), and it inverts: 86 doublets in 12955 pairs give s = 0.8129 [0.8326, 0.7932]. It then predicts the unobserved: 374 fires, i.e. 13329.6 draws for 12956 positions = 1.0288 per position, against 1.0288 from 1/(1 - s/29) at the fitted s - the two derivations agree. The solved page inside LP2 goes the other way (0.0455 against the uniform floor 0.0345, implied s negative), which is marginal at 0.035 probability on 45 runes.
   * artifacts: `lean/lp2/LP2/Doublet.lean`, `analysis/lane_916_doublet_law.py`, `analysis/lane_916_doublet_law.json`
+* **EXP-833-DIFFERENCE-SPECTRUM** [pass] Does the corpus's difference spectrum carry structure beyond the filter the doublet law already describes, and does the circulant algebra exclude any keystream family without a sweep?
+  * method: the difference distribution of the corpus against a simulated null of twenty corpora under the fitted repair law (the chi-square of a difference histogram is not calibrated on overlapping differences); deconvolution of the corpus's spectrum by a transliterated prose reference; and the operator-norm bound on the key's deviation from uniform
+  * result: The structure is the filter. chi-square 344.3 (28 bins) against a null of 331.1 +- 17.4, z +0.75; without the doublet bin 53.0 against 42.6 +- 9.7, z +1.07. Deconvolution by prose gives an implied key with minimum entry -0.2244 - not a distribution - so no stationary key pairs with prose to produce this spectrum. The norm bound is 0.8474, which excludes `n`, `pi(n)` and leaves 14 of the sixteen arithmetic streams inside it.
+  * artifacts: `lean/lp2/LP2/Doublet.lean`, `analysis/lane_917_difference_spectrum.py`, `analysis/lane_917_difference_spectrum.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

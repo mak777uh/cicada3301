@@ -1,0 +1,126 @@
+{
+ "corpus": {
+  "runes": 12956,
+  "differences": 12955,
+  "dev_l1": 0.07892572432425238,
+  "dev_l2": 0.030270773259603107,
+  "flat_chi2_all_bins": 344.2567348514088,
+  "flat_chi2_without_doublet_bin": 52.97651818629472,
+  "zero_difference_share": 0.00663836356619066,
+  "uniform_zero_share": 0.034482758620689655
+ },
+ "simulated_null": {
+  "runs": 20,
+  "chi2_all_mean": 331.10230798919343,
+  "chi2_all_sd": 17.44832865071246,
+  "chi2_nz_mean": 42.600605411304386,
+  "chi2_nz_sd": 9.73558623755305,
+  "z_all": 0.7539075590302013,
+  "z_nz": 1.065771749313601
+ },
+ "plaintext_reference": "KJV transliterated through the gematria table, 200 000 runes",
+ "circulant": {
+  "min_abs_lambda": 0.03572234530196959,
+  "norm_inverse": 27.99368270886917
+ },
+ "bound": {
+  "l2_bound_on_key_deviation": 0.8473904219814508,
+  "interpretation": "any admissible key's difference spectrum is within this L2 distance of uniform"
+ },
+ "implied_key": {
+  "dev_l1": 1.9627541634148922,
+  "min_entry": -0.22439961024935628,
+  "admissible": false
+ },
+ "arithmetic_family": {
+  "n": {
+   "dev_l1": 1.931034482758621,
+   "dev_l2": 0.9826073688810354
+  },
+  "n^2": {
+   "dev_l1": 0.0013451638771762656,
+   "dev_l2": 0.0004101067318758739
+  },
+  "n^3": {
+   "dev_l1": 0.9655172413793104,
+   "dev_l2": 0.18246146748353392
+  },
+  "index*prime": {
+   "dev_l1": 0.06384354709366996,
+   "dev_l2": 0.015391931146334786
+  },
+  "phi(n)": {
+   "dev_l1": 0.05723844754292018,
+   "dev_l2": 0.013009716339320989
+  },
+  "prime": {
+   "dev_l1": 1.196212846315027,
+   "dev_l2": 0.29375084253342243
+  },
+  "prime-1": {
+   "dev_l1": 1.196212846315027,
+   "dev_l2": 0.29375084253342243
+  },
+  "prime+1": {
+   "dev_l1": 1.196212846315027,
+   "dev_l2": 0.29375084253342243
+  },
+  "sigma(n)": {
+   "dev_l1": 0.053133973148459517,
+   "dev_l2": 0.012762230625321133
+  },
+  "tau(n)": {
+   "dev_l1": 0.6676324253477163,
+   "dev_l2": 0.15799769991944065
+  },
+  "pi(n)": {
+   "dev_l1": 1.8620689655172415,
+   "dev_l2": 0.8533931611688255
+  },
+  "prime gap": {
+   "dev_l1": 0.8346741857878264,
+   "dev_l2": 0.1956075071680148
+  },
+  "triangular": {
+   "dev_l1": 0.0013451638771762656,
+   "dev_l2": 0.0004101067318758739
+  },
+  "prime^2": {
+   "dev_l1": 0.08684929853152945,
+   "dev_l2": 0.01893996943633352
+  },
+  "fibonacci": {
+   "dev_l1": 1.3103448275862073,
+   "dev_l2": 0.2966256580182703
+  },
+  "n!": {
+   "dev_l1": 1.3103448275862073,
+   "dev_l2": 0.25596346938078074
+  }
+ },
+ "family_worst": {
+  "generator": "n",
+  "dev_l2": 0.9826073688810354
+ },
+ "excluded_by_bound": [
+  "n",
+  "pi(n)"
+ ],
+ "inside_bound": [
+  "fibonacci",
+  "index*prime",
+  "n!",
+  "n^2",
+  "n^3",
+  "phi(n)",
+  "prime",
+  "prime gap",
+  "prime+1",
+  "prime-1",
+  "prime^2",
+  "sigma(n)",
+  "tau(n)",
+  "triangular"
+ ],
+ "note": "Convolution by the plaintext's difference distribution is a circulant operator on Z/29, so the key's spectrum is the deconvolution of the corpus's spectrum by it. The bound uses the operator norm of the inverse, which is the reciprocal of the smallest modulus of the plaintext's DFT; it is a rigorous bound on the key's deviation from uniform, not an estimate."
+}

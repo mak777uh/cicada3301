@@ -18,7 +18,7 @@ The cheapest way to unpriced the board is `P17-HMAC` (0.4 h, UNASSIGNED lane): C
 |---|---|---|
 | WEB | network attention | cursor none recorded, unread: unknown |
 | HARDWARE | machine time | a sweep is running (lane S2, exact); its live coverage, rate and candidate counts are in `analysis/cycle-state.json`, which is regenerated every cycle rather than checked |
-| LEAN | seconds | 4 excluded classes rest on a theorem, 82 theorems and lemmas, 82 with a pinned footprint |
+| LEAN | seconds | 4 excluded classes rest on a theorem, 84 theorems and lemmas, 84 with a pinned footprint |
 
 ## What the hardware lane is telling the theorem lane
 
@@ -61,5 +61,5 @@ A candidate file exists, and the numbers move every checkpoint, so they are writ
 
 Live state, regenerated and not checked: `analysis/cycle-state.json`.
 
-Ledger at this reading: 457 established, 163 bounded, 52 open, 75 superseded.
+Ledger at this reading: 458 established, 163 bounded, 52 open, 75 superseded.
 

@@ -150,4 +150,6 @@ theorem any_plaintext_fits_corpus (P : List Nat) (hlen : P.length = 12956)
 #print axioms doublet_iff_hit
 #print axioms doublets_le_draws
 #print axioms fires_from_doublets
+#print axioms doublet_iff_difference_match
+#print axioms doublet_forces_difference
 end LP2
