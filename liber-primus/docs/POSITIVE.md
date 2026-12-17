@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 755 claims, 617 experiments.
+Records: 756 claims, 618 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1130,6 +1130,17 @@ survives a key-free, search-free test of the whole difference spectrum
 
 - reproduces: `analysis/lane_918_stationary_distance.py`, `analysis/lane_918_stationary_distance.json`
 - boundary: **The statistic.** For a fixed plaintext reference, the difference spectra reachable by a stationary additive key are exactly `d_p * d_k` with `d_k` a probability vector. The distance from the corpus to that set is a linear program over 29 variables and needs neither a key nor a reference key stream - which is what makes it stronger than the operator-norm bound of EXP-833, whose 0.847 was loose because prose's smallest Fourier eigenvalue is 0.0357. **The numbers.** Prose reference 0.0398, Benford list 0.0371, uniform 0.0789. Truly stationary constructions give 0.0034 +- 0.0020 (max 0.0078 over twenty runs), the fitted repair law gives 0.0417 +- 0.0018 (min 0.0384). **The reading.** Against the stationary class the corpus is at z = +18.12: excluded, with an effect size an order of magnitude above the sampling noise of the class. Against the repair law it is at z = -1.05: inside, on a statistic that law was not fitted to - the law was fitted to the doublet *rate*, this test uses the whole 28-bin difference distribution. **Why that matters.** Every other surviving- mechanism claim in the closure map rests on the doublet rate or on a decoder's reading of a page. This one rests on neither: it is linear algebra over the corpus's own differences, calibrated by two constructions that differ only in whether the filter is present. **What it does not say.** It does not choose between the surviving mechanisms inside the non- stationary class - delete, silent, two-layer - because all of them are non-stationary and this test only measures the departure. It also cannot rule out that the position-dependence sits in a second component of the construction rather than in a filter on the first.
+
+**K-INST-422** · `bounded`
+
+The two surviving mechanisms inside the non-stationary class - a redrawn key draw and a dropped
+plaintext symbol - are indistinguishable from the ciphertext's difference process at this
+length: the best of seven statistics separates them by 0.15 sigma and the corpus sits within
+0.95 sigma of both, so mechanism identification cannot come from ciphertext-only statistics and
+must come from the plaintext side or from outside the corpus
+
+- reproduces: `analysis/lane_919_mechanism_discriminator.py`, `analysis/lane_919_mechanism_discriminator.json`
+- boundary: **What was asked.** EXP-834 named the open end of its row: the class test excludes stationary addition but cannot say whether the suppression rejects a key draw or deletes a plaintext symbol. Those are different encoders and, until now, nothing in the map bore on the choice. **What was built.** Both mechanisms plus an unfiltered control, generated at the corpus's length with the fitted suppression, sixty runs each, and seven statistics on the first-difference sequence: the doublet rate, the lag-1 autocorrelation of the doublet indicator, P(doublet|doublet) against P(doublet|not doublet), the conditional entropy H(d_i|d_i-1), and the mean and coefficient of variation of the gaps between doublets. **What it gives.** The largest separation is 0.15 sigma (gap_cv) and the corpus lies within 0.95 sigma of both mechanisms on all seven statistics - inside both distributions, not between them. The reason is structural rather than statistical: both mechanisms suppress the same candidate, so the only observable they could differ on is whether the *next* position's alignment shifts, and at a doublet rate of 1.6 per hundred positions that shift is invisible in any statistic that averages over 12 955 positions. **What the same run does establish.** The unfiltered control gives a doublet rate of 0.0344 against the corpus's 0.0066 while reproducing every other statistic's shape, so the departure is the filter and not the statistics; and P(doublet|doublet) is exactly zero in the corpus where unfiltered addition would give about fifteen triples and the fitted law 0.56 - the filter is visible on a feature that is not the rate it was fitted to. **What it does not say.** It does not rank the mechanisms by plausibility, and it cannot exclude that both are wrong and the position- dependence has a third source. What it does is close the last question that ciphertext-only statistics could have answered, and say so plainly instead of leaving the row's `next` field pointing at work that has now been done.
 
 **K-STAT-40** · `established`
 

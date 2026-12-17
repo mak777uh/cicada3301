@@ -1,0 +1,136 @@
+{
+ "corpus_stats": {
+  "doublet_rate": 0.00663836356619066,
+  "ac1_zero": -0.006683245259558598,
+  "p_zero_after_zero": 0.0,
+  "p_zero_after_nonzero": 0.006683245259558595,
+  "cond_entropy": 0.986969389689039,
+  "gap_mean": 150.78823529411764,
+  "gap_cv": 0.9446793376721588
+ },
+ "mechanisms": {
+  "burn": {
+   "doublet_rate": {
+    "mean": 0.006692396758008491,
+    "sd": 0.0006430927371930857,
+    "z_corpus": -0.08402083975270848
+   },
+   "ac1_zero": {
+    "mean": -0.00022498532244531494,
+    "sd": 0.009403022904385177,
+    "z_corpus": -0.6868280554864352
+   },
+   "p_zero_after_zero": {
+    "mean": 0.006469114464894869,
+    "sd": 0.009367453415692426,
+    "z_corpus": -0.6905947836428801
+   },
+   "p_zero_after_nonzero": {
+    "mean": 0.006694369555813468,
+    "sd": 0.000647276419307021,
+    "z_corpus": -0.017186314722823254
+   },
+   "cond_entropy": {
+    "mean": 0.9865239237786745,
+    "sd": 0.0004688911747466515,
+    "z_corpus": 0.9500411488982092
+   },
+   "gap_mean": {
+    "mean": 148.9886832869206,
+    "sd": 15.181675740755406,
+    "z_corpus": 0.11853447787493679
+   },
+   "gap_cv": {
+    "mean": 0.9770081898914147,
+    "sd": 0.09869978734773033,
+    "z_corpus": -0.3275473340723391
+   }
+  },
+  "delete": {
+   "doublet_rate": {
+    "mean": 0.006651228611861571,
+    "sd": 0.0006391998944954836,
+    "z_corpus": -0.02012679567330924
+   },
+   "ac1_zero": {
+    "mean": 0.0015590485764612496,
+    "sd": 0.011029975898260344,
+    "z_corpus": -0.7472630867053688
+   },
+   "p_zero_after_zero": {
+    "mean": 0.008201350236025721,
+    "sd": 0.010892420434105246,
+    "z_corpus": -0.7529410277211189
+   },
+   "p_zero_after_nonzero": {
+    "mean": 0.0066423016595644774,
+    "sd": 0.0006516850052245453,
+    "z_corpus": 0.06282728567616815
+   },
+   "cond_entropy": {
+    "mean": 0.9864836605733355,
+    "sd": 0.0005327891914736285,
+    "z_corpus": 0.9116722401219927
+   },
+   "gap_mean": {
+    "mean": 149.74553041183984,
+    "sd": 15.135106287355477,
+    "z_corpus": 0.0688931324617736
+   },
+   "gap_cv": {
+    "mean": 0.999836995361519,
+    "sd": 0.11681090621646055,
+    "z_corpus": -0.47219612856310156
+   }
+  },
+  "additive": {
+   "doublet_rate": {
+    "mean": 0.03442943522449504,
+    "sd": 0.001379596055801292,
+    "z_corpus": -20.144354241548534
+   },
+   "ac1_zero": {
+    "mean": 0.0010121824826206708,
+    "sd": 0.008902985857072722,
+    "z_corpus": -0.8643648171209726
+   },
+   "p_zero_after_zero": {
+    "mean": 0.03540428875868725,
+    "sd": 0.008716640437425842,
+    "z_corpus": -4.061689708649114
+   },
+   "p_zero_after_nonzero": {
+    "mean": 0.03439204522818204,
+    "sd": 0.001406602815889073,
+    "z_corpus": -19.699093202162768
+   },
+   "cond_entropy": {
+    "mean": 0.9910829359508766,
+    "sd": 0.0003471681666367196,
+    "z_corpus": -11.848857865306623
+   },
+   "gap_mean": {
+    "mean": 29.01852046387462,
+    "sd": 1.1615423666379021,
+    "z_corpus": 104.83450137312414
+   },
+   "gap_cv": {
+    "mean": 0.9758421624071516,
+    "sd": 0.053347368334364695,
+    "z_corpus": -0.5841492412460514
+   }
+  }
+ },
+ "separation_burn_vs_delete": {
+  "doublet_rate": 0.04540327292776429,
+  "ac1_zero": 0.12308741011348331,
+  "p_zero_after_zero": 0.120575330760389,
+  "p_zero_after_nonzero": 0.05668736542868244,
+  "cond_entropy": 0.05672994269420018,
+  "gap_mean": 0.03530527101884115,
+  "gap_cv": 0.14927984239288597
+ },
+ "runs": 60,
+ "s": 0.81287,
+ "note": "The three mechanisms are generated at the corpus's length with the same suppression, so the doublet rate is matched by construction and cannot discriminate - it is reported as the sanity check. Separation is the difference between the burn and delete means in pooled standard deviations; z_corpus places the corpus against each mechanism's own spread."
+}

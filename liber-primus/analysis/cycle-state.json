@@ -1,5 +1,5 @@
 {
- "written_at": "2026-12-17T00:17:53Z",
+ "written_at": "2026-12-17T00:40:19Z",
  "lanes": {
   "WEB": {
    "cursor": null,
@@ -14,7 +14,7 @@
    "workers": 12,
    "best_pmax": 7.670723299260088,
    "claim_bar": 7.6342,
-   "checkpoint_age_s": 154025.9,
+   "checkpoint_age_s": 155372.3,
    "candidate_file": true
   },
   "LEAN": {
@@ -32,7 +32,7 @@
   "workers": 12,
   "best_pmax": 7.670723299260088,
   "claim_bar": 7.6342,
-  "checkpoint_age_s": 154025.9,
+  "checkpoint_age_s": 155372.3,
   "candidate_file": true
  },
  "candidate_signature": {
