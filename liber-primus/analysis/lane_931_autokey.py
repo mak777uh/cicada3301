@@ -66,6 +66,17 @@ def rotation_distance(counts, q):
     return best
 
 
+def chain_counts_signed(c, L, r):
+    """The Beaufort-autokey chain: p_i = p_{i-L} - c_i, so along a residue class the constant is added instead of alternating."""
+    idx = np.arange(r, len(c), L)
+    chain = np.empty(len(idx), dtype=np.int64)
+    s = 0
+    for m, i in enumerate(idx):
+        s = (s - int(c[i])) % N
+        chain[m] = s
+    return np.bincount(chain, minlength=N)
+
+
 def chain_counts(c, L, r):
     idx = np.arange(r, len(c), L)
     chain = np.empty(len(idx), dtype=np.int64)
@@ -95,15 +106,17 @@ def main():
         fam[name] = {"best_L": int(bestL), "best_score": float(row[bestL]),
                      "median_score": float(np.median(list(row.values()))),
                      "top5": sorted(row, key=row.get, reverse=True)[:5]}
-    # plant for A: build a chained ciphertext from solved-page runes and see whether the right lag wins
+    # plant for A: a chained ciphertext built sequentially - the first attempt built it with a vector expression whose right-hand
+    # side read uninitialised memory beyond the seed, which is why the plant could not be recovered at its own lag
     plant_pt = np.resize(pt, len(c))
-    plant_cbc = np.empty(len(c), dtype=np.int64)
     Lp = 37
-    plant_cbc[:Lp] = plant_pt[:Lp]
-    plant_cbc[Lp:] = (plant_pt[Lp:] + plant_cbc[:-Lp]) % N
+    pc = np.empty(len(c), dtype=np.int64)
+    pc[:Lp] = plant_pt[:Lp]
+    for i in range(Lp, len(c)):
+        pc[i] = (int(plant_pt[i]) + int(pc[i - Lp])) % N
     prow = {}
     for L in range(1, 121):
-        p = (plant_cbc[L:] - plant_cbc[:-L]) % N
+        p = (pc[L:] - pc[:-L]) % N
         prow[L] = score(p, logp, logu)
     fam["A_plant"] = {"true_L": Lp, "argmax_L": int(max(prow, key=prow.get)),
                       "score_at_true_L": float(prow[Lp]),
@@ -116,10 +129,18 @@ def main():
         dists = [rotation_distance(chain_counts(c, L, r), q) for r in range(L)]
         prof[L] = {"mean_kl": float(np.mean(dists)), "max_kl": float(np.max(dists)),
                    "chains_under_0.05": int(np.sum(np.array(dists) < 0.05))}
+    prof_signed = {}
+    for L in range(2, 65):
+        dists = [rotation_distance(chain_counts_signed(c, L, r), q) for r in range(L)]
+        prof_signed[L] = {"mean_kl": float(np.mean(dists)), "max_kl": float(np.max(dists)),
+                          "chains_under_0.05": int(np.sum(np.array(dists) < 0.05))}
+    osorted = sorted(prof_signed, key=lambda L: prof_signed[L]["mean_kl"])
     order = sorted(prof, key=lambda L: prof[L]["mean_kl"])
     res["autokey"] = {"best_L": int(order[0]), "best_mean_kl": prof[order[0]]["mean_kl"],
                       "worst_mean_kl": prof[order[-1]]["mean_kl"],
                       "profile_head": {str(L): prof[L] for L in order[:5]},
+                      "beaufort_best_L": int(osorted[0]),
+                      "beaufort_best_mean_kl": prof_signed[osorted[0]]["mean_kl"],
                       "null_reference": "a chain of English accepts a rotation at KL near 0.02-0.06; a sum of ciphertext symbols does not"}
 
     json.dump(res, open(OUT, "w"), indent=1)

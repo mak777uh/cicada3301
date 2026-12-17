@@ -27,9 +27,9 @@
   },
   "A_plant": {
    "true_L": 37,
-   "argmax_L": 1,
-   "score_at_true_L": -3.965571435979382,
-   "best_other": -3.9224999109859966
+   "argmax_L": 37,
+   "score_at_true_L": -2.963882491733927,
+   "best_other": -3.9626786544755244
   }
  },
  "autokey": {
@@ -63,6 +63,8 @@
     "chains_under_0.05": 0
    }
   },
+  "beaufort_best_L": 63,
+  "beaufort_best_mean_kl": 0.5057874963669368,
   "null_reference": "a chain of English accepts a rotation at KL near 0.02-0.06; a sum of ciphertext symbols does not"
  }
 }

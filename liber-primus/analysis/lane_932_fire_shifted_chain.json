@@ -1,0 +1,40 @@
+{
+ "runes": 12956,
+ "doublets": 86,
+ "plant": {
+  "true_L": 41,
+  "recovers_exactly": true,
+  "score_at_true_L": -2.9645403869962705
+ },
+ "families": {
+  "fire_shifted_chain": {
+   "best_L": 271,
+   "best_score": -3.9661719968877156,
+   "median_score": -3.9975477596540046,
+   "top5": [
+    271,
+    171,
+    249,
+    7,
+    244
+   ]
+  },
+  "fire_shifted_beaufort": {
+   "best_L": 150,
+   "best_score": -3.9653402339975448,
+   "median_score": -3.995674270026208,
+   "top5": [
+    150,
+    49,
+    295,
+    71,
+    178
+   ]
+  }
+ },
+ "reference": {
+  "genuine_chain_of_english": -2.9645403869962705,
+  "fixed_lag_best": -3.959,
+  "uniform_sequence": -3.9953935474649955
+ }
+}
