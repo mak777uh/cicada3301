@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 754 claims, 616 experiments.
+Records: 755 claims, 617 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1119,6 +1119,17 @@ algebra instead of from the doublet rate
 
 - reproduces: `lean/lp2/LP2/Doublet.lean`, `analysis/lane_917_difference_spectrum.py`, `analysis/lane_917_difference_spectrum.json`
 - boundary: **The bridge, proved.** `doublet_iff_difference_match` and `doublet_forces_difference` in `lean/lp2/LP2/Doublet.lean`: two printed symbols coincide exactly when the plaintext difference equals the negated key difference. So the doublet count is a count of agreements between two spectra on Z/29, and convolution is the right language. **The structure.** Chi- square over 28 difference bins is 344.3, which looks like structure until it is calibrated: `d_i` and `d_{i+1}` share a rune, so the statistic is not chi-square distributed and the null has to be simulated. Twenty corpora under the fitted law give 331.1 +- 17.4 (z +0.75); excluding the doublet bin, 53.0 against 42.6 +- 9.7 (z +1.07). Both are inside the noise, so the apparent structure is the filter. **The deconvolution.** Convolution by `d_p` is a circulant operator whose eigenvalues are the DFT of `d_p`; inverting it on the corpus gives an implied key spectrum with minimum entry -0.2244 and L1 deviation 1.963 from uniform - negative entries, so no distribution. A stationary key therefore cannot pair with prose here, and the requirement for output feedback is re-derived without using a doublet count. **The bound and its limit.** Uniform is an eigenvector of every circulant operator, so the key's deviation is bounded by the corpus's flatness times 1/min|lambda|; for prose min|lambda| is 0.0357, giving the loose bound 0.8474 that excludes `n`, `pi(n)` and leaves the other 14 streams inside it. It is an exact criterion where it bites, and it makes no claim where it does not - which is why `EXP-831` swept the family rather than resting on this. **What it leaves.** A plaintext whose difference spectrum is flatter than prose's makes the bound tight (uniform plaintext gives `T = I` and the bound is the corpus's own 0.0303), so the criterion could become sharp against a plaintext class we do not have a sample of.
+
+**K-INST-421** · `established`
+
+The corpus's difference spectrum lies 0.0398 (L1) from the stationary-additive class - +18.12
+sigma outside the 0.0034 +- 0.0020 that a truly stationary construction produces - and -1.05
+sigma inside the 0.0417 +- 0.0018 of the fitted repair law, so the filter is not merely
+consistent with the doublet rate it was calibrated on: it is the only class in the map that
+survives a key-free, search-free test of the whole difference spectrum
+
+- reproduces: `analysis/lane_918_stationary_distance.py`, `analysis/lane_918_stationary_distance.json`
+- boundary: **The statistic.** For a fixed plaintext reference, the difference spectra reachable by a stationary additive key are exactly `d_p * d_k` with `d_k` a probability vector. The distance from the corpus to that set is a linear program over 29 variables and needs neither a key nor a reference key stream - which is what makes it stronger than the operator-norm bound of EXP-833, whose 0.847 was loose because prose's smallest Fourier eigenvalue is 0.0357. **The numbers.** Prose reference 0.0398, Benford list 0.0371, uniform 0.0789. Truly stationary constructions give 0.0034 +- 0.0020 (max 0.0078 over twenty runs), the fitted repair law gives 0.0417 +- 0.0018 (min 0.0384). **The reading.** Against the stationary class the corpus is at z = +18.12: excluded, with an effect size an order of magnitude above the sampling noise of the class. Against the repair law it is at z = -1.05: inside, on a statistic that law was not fitted to - the law was fitted to the doublet *rate*, this test uses the whole 28-bin difference distribution. **Why that matters.** Every other surviving- mechanism claim in the closure map rests on the doublet rate or on a decoder's reading of a page. This one rests on neither: it is linear algebra over the corpus's own differences, calibrated by two constructions that differ only in whether the filter is present. **What it does not say.** It does not choose between the surviving mechanisms inside the non- stationary class - delete, silent, two-layer - because all of them are non-stationary and this test only measures the departure. It also cannot rule out that the position-dependence sits in a second component of the construction rather than in a filter on the first.
 
 **K-STAT-40** · `established`
 

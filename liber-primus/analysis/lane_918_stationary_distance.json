@@ -1,0 +1,33 @@
+{
+ "corpus": {
+  "runes": 12956,
+  "differences": 12955
+ },
+ "observed": {
+  "prose_kjv": {
+   "D": 0.039790126810611934,
+   "implied_key_min_entry": 0.0
+  },
+  "benford_list": {
+   "D": 0.037122465571268345,
+   "implied_key_min_entry": 0.0
+  },
+  "uniform": {
+   "D": 0.07892572432425238,
+   "implied_key_min_entry": 0.0
+  }
+ },
+ "null_stationary": {
+  "mean": 0.003413444105101255,
+  "sd": 0.0020079720807888485,
+  "max": 0.00779606220348219
+ },
+ "null_repair": {
+  "mean": 0.04166113961399491,
+  "sd": 0.0017841370648216527,
+  "min": 0.038448957120324596
+ },
+ "z_vs_stationary": 18.11612972786942,
+ "z_vs_repair": -1.0486934217523294,
+ "note": "D is the L1 distance from the corpus's difference spectrum to the set reachable by a stationary additive key, for a given plaintext reference; it is a linear program over the key-difference simplex, so it needs no key search. The two nulls are what the same statistic looks like for a construction that is stationary (random key, D expected 0 up to sampling) and for the fitted repair law (non-stationary, so D is expected positive). The corpus is only interpretable against the second."
+}
