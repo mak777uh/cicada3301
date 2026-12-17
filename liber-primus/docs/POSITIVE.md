@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 771 claims, 631 experiments.
+Records: 776 claims, 636 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1262,6 +1262,61 @@ than 65
 
 - reproduces: `analysis/lane_930_cascade.py`, `analysis/lane_930_cascade.json`
 - boundary: **What was wrong before.** `K-INST-432` said the price of a sweep is model-bound because the separation is a tenth of a nat per rune. The number was real but it measured the wrong thing: `lane_927` derived its boundary from the null's 1e-4 quantile on raw sums with drift caps far below what each window needs - one repair allowed at twelve runes - so the plant sat inside the noise and the boundary was unreachable. A weak instrument was read as a property of the model. **What the corrected measurement gives.** With the cap at 3 sigma of 0.0288 n plus 6, the plant scores -3.323 per rune at forty runes against a null whose 99.9th percentile is -3.888; the midpoint -3.606 kills 99.975 % of candidates and keeps the plant. Two further stages at 120 and 400 runes remove what survives. The plant is certified at every stage before the sweep starts, so the speed is not bought with power. **What it changes.** The wall-clock price of a 32-bit generator falls from 65 days to 11.9 per family per index map on this machine, and the ratio 32 to 40 bits stays what it was - a factor of 256 - so the account of what is reachable at all does not change, only the constant. **What is still true from the old row.** That an exhaustive 32-bit sweep is a week and a half rather than an afternoon, and that the map's real barrier is the generator's identity rather than the plaintext's statistics.
+
+**K-INST-435** · `bounded`
+
+Plaintext autokey - the book as its own key, c_i = p_i + p_{i-L} - is excluded for every lag
+from 2 to 64 without using a language model: along a residue class the recurrence makes the
+plaintext the alternating sum of the ciphertext plus one constant, so it must be a rotation of
+English's unigram distribution, and no lag produces one (best mean rotation distance 0.499, no
+chain below 0.05, against 0.03 for real English and 0.5 for ciphertext noise) Extended by
+K-INST-436: the Beaufort sign is excluded as well (best mean rotation distance 0.506), and the
+chaining families that were void in that run are now certified and excluded.
+
+- reproduces: `analysis/lane_931_autokey.py`, `analysis/lane_931_autokey.json`
+- boundary: **Why the test is model-free.** For autokey, p_i = c_i - p_{i-L}, so along the class of positions congruent to r modulo L the plaintext is a chain: p_r, then c_{r+L} - p_r, then c_{r+2L} - c_{r+L} + p_r, and so on. The whole chain is the alternating sum of the ciphertext, shifted by one unknown constant - that is, a rotation of the alphabet applied to a known sequence. So the question 'is this chain English?' becomes 'is its histogram a rotation of English's histogram?', a KL distance with no model, no decoder and no drift term. **The numbers.** Over lags 2 to 64 the best mean KL is 0.499 and the worst 0.592; no chain, at any lag, comes below 0.05, where a genuine chain of English scores about 0.03 and a chain that is a sum of many ciphertext symbols scores about 0.5. **What it excludes.** Autokey proper, and by the same argument any construction in which the key at a position is the plaintext at a fixed earlier position, which is the family a book-as-its-own-key design would use. **What it does not exclude.** Autokey with a different sign convention (Beaufort autokey), autokey with an interleaved filter, and the two chaining families of the same experiment, whose plant did not certify and whose numbers are therefore void rather than negative.
+
+**K-INST-436** · `established`
+
+Four structural key families are excluded, each with a certified control: ciphertext chaining
+(best -3.959 per rune over lags 1..300), Beaufort chaining (-3.964), plaintext autokey (rotation
+distance 0.499 over lags 2..64) and Beaufort autokey (0.506), against -2.964 and 0.03 for
+genuine constructions - so no construction in which the key is derived from a fixed earlier
+position of the text describes the corpus
+
+- reproduces: `analysis/lane_931_autokey.py`, `analysis/lane_931_autokey.json`
+- boundary: **Why these families matter more than another sweep.** If the key is derived from the text, its entropy is zero and decryption is arithmetic; a sweep can never reach that, because a sweep assumes the key is drawn. Four derivations are cheap to test and none had been tested here. **The chaining tests.** For c_i = p_i + c_{i-L} the plaintext is p_i = c_i - c_{i-L}, computed for every lag, so the test costs nothing and needs no search. The plant - a chained ciphertext built sequentially from solved-page runes at lag 37 - recovers at exactly 37 with -2.964 per rune against -3.963 for the best wrong lag, so the instrument separates a true chain from noise by a full nat. On the corpus the best lag out of 300 reaches -3.959 and the median is -3.997, which is what a uniform sequence earns; Beaufort chaining gives -3.964. **The autokey tests.** Along the residues modulo L the autokey recurrence chains, so the plaintext there is the alternating sum of the ciphertext plus one constant - a rotation of the alphabet. A chain of English therefore has to look like a rotation of English's unigram distribution, at rotation distance near 0.03, while a sum of ciphertext symbols is rotation- invariant with distance near 0.5. Over every lag from 2 to 64 the best mean distance is 0.499 and no single chain among thousands falls below 0.05; the Beaufort sign is the same story at 0.506. **What the four together exclude.** Every construction of the form key at i = text at i - L, in both signs, including the book-as-its-own-key design the map kept circling. **What they do not exclude.** A derivation with a varying lag (page- or word- anchored), a derivation through the filter (a fire shifts the index, which would break a fixed-lag chain by exactly the fire count), and any key drawn from outside the corpus.
+
+**K-INST-437** · `established`
+
+The fire-shifted self-key is excluded: no lag from 1 to 300 makes c_i = p_i + c_{i-L-F(i)} or
+its Beaufort twin read as English (best -3.966 and -3.965 per rune against -2.965 for a
+certified chain of English and -3.995 for uniform) - so every construction of the form 'key at i
+= ciphertext at a lag' is now excluded, with the filter in the index or without it
+
+- reproduces: `analysis/lane_932_fire_shifted_chain.py`, `analysis/lane_932_fire_shifted_chain.json`
+- boundary: **Why this one mattered.** The map's drift theorem kills fixed-lag periodicity because the filter moves the key index by one at every fire. A derivation that uses the *ciphertext* at a lag in key positions is immune to that argument: the shift is what the drift is made of, and the decoder can compute it, because every fire prints a doublet and so the cumulative count is visible from the corpus alone. That made it the last self-referential form standing. **The test.** For every lag the plaintext is computed by arithmetic - no search, no key space - and scored under the English unigram. The plant, built by the identical rule from solved-page runes, recovers byte for byte and scores -2.965 against -3.995 for uniform, which certifies both the inverse and the metric. The corpus reaches -3.966 at its best of 300 lags, with a median of -3.998, and the Beaufort sign -3.965. **What it closes.** Together with `K-INST-436` this excludes the whole class: key at i equal to the ciphertext at a lag, fixed or fire-shifted, in both signs. **What it leaves.** A derivation anchored to pages or words rather than to positions, a derivation from the plaintext rather than the ciphertext (whose certification would need a crib), and a key drawn from outside the corpus - which remains where the map says the answer is.
+
+**K-INST-438** · `bounded`
+
+No structural index map makes the corpus read as English: reversal -3.989, the best of 12 955
+cyclic shifts -3.948, previous page -4.008, the best page-reset chain -3.966 and the best
+transposition -4.466, against -2.965 for a certified chain of English and -3.995 for uniform -
+so the key is not the same text read through the book's own reversal, its pages, or a
+transposition
+
+- reproduces: `analysis/lane_933_structural_index_maps.py`, `analysis/lane_933_structural_index_maps.json`
+- boundary: **What was tested and how.** Six index maps, each giving the plaintext by arithmetic rather than by search: reversal of the whole corpus in both signs; every cyclic shift of the corpus in both signs, 12 955 of them; the text of the page above, aligned at its head; a chaining that resets at every page head, for lags 1 to 60; and the column-major read of the text at every width from 2 to 60. **The certification.** A forward map can be planted, and the page- reset one is: built from solved-page plaintext it decodes at -2.965, which is the English reference to three decimals, while uniform sequences score -3.995. A self-referential map cannot be planted at all - c_i = p_i + c_sigma(i) is a linear system over Z_29, invertible only when the index permutation's cycles admit a solution - so those four families rest on the metric that the plant certifies, and the record says so instead of implying a control they do not have. **The numbers.** Every family lands in the band a uniform sequence occupies: the highest of all is the best of the 12 955 cyclic shifts at -3.948, and a maximum over thirteen thousand draws of a noise statistic is expected to sit above the mean, so even that is not a candidate. **What it excludes.** The key being the corpus itself under reversal, translation, page alignment or transposition. **What it leaves.** Word-anchored indexing, which this run measured the shape of (13 000 words, mean length 3.90) but did not decode; a derivation from the plaintext, whose certification would need a crib; and a key from outside the corpus.
+
+**K-INST-439** · `bounded`
+
+No word-anchored key derivation makes the corpus read as English: the best of fourteen families
+- the page-start word chain at -3.964 - sits 0.031 above uniform and a full nat below the
+English reference, with every family's plant decoding at exactly -2.965, so the key is not read
+off the book's own word boundaries
+
+- reproduces: `analysis/lane_934_word_anchored_decode.py`, `analysis/lane_934_word_anchored_decode.json`
+- boundary: **What was tested.** Every key that the ciphertext's own spacing makes computable: the previous word at the same in-word offset (12 948 runes keyed), the current word's head rune (9 640), the word's length and its ordinal (all 12 956, since the key comes from the segmentation rather than the text), and a chaining inside each word with the head taken as identity, as the last rune of the word above, or as the page's first rune (9 640 to 12 955 runes). Both signs everywhere. **The certification.** Each family is forward - its key is in an earlier word, or at the head of its own - so each is plantable, and each plant is built by the identical sequential recurrence from solved-page plaintext: all fourteen decode at -2.965, the English reference to three decimals. The first encoder written for this lane keyed on the plaintext (c_i = p_i + p_idx) rather than on the ciphertext, and its plants scored -4.100; that mismatch is how the error surfaced, and the numbers above are from the corrected encoder. **The structural point.** Two runes cannot be keyed by a self-referential rule at all, because c_i = p_i + c_i has no solution unless p_i = 0 - which is why word heads drop out of two families and why the whole class is smaller than it looks. **What it excludes.** The key being derived from the book's word segmentation in any of the seven ways tested, which was the last structural map left open by `K-INST-438`. **What it leaves.** A derivation from the plaintext, whose certification would need a crib, and the key's provenance outside the corpus.
 
 **K-STAT-40** · `established`
 

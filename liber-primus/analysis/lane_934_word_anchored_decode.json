@@ -1,0 +1,92 @@
+{
+ "families": {
+  "W1_prev_word_c+": {
+   "corpus": -4.00782563829699,
+   "plant": -2.9645403869962705
+  },
+  "W1_prev_word_c-": {
+   "corpus": -3.9760285999731897,
+   "plant": -2.9645403869962705
+  },
+  "W2_word_head_c+": {
+   "corpus": -3.9942450364022766,
+   "plant": -2.9645403869962705
+  },
+  "W2_word_head_c-": {
+   "corpus": -4.001569200294491,
+   "plant": -2.9645403869962705
+  },
+  "W3_word_length_+": {
+   "corpus": -3.9927037900832394,
+   "plant": -2.9645403869962705
+  },
+  "W3_word_length_-": {
+   "corpus": -3.97835370402371,
+   "plant": -2.9645403869962705
+  },
+  "W4_word_ordinal_+": {
+   "corpus": -3.999905532678801,
+   "plant": -2.9645403869962705
+  },
+  "W4_word_ordinal_-": {
+   "corpus": -3.987493249983349,
+   "plant": -2.9645403869962705
+  },
+  "W_chain_zero_c+": {
+   "corpus": -3.9776411551559443,
+   "plant": -2.9645403869962705
+  },
+  "W_chain_zero_c-": {
+   "corpus": -3.9815689538156804,
+   "plant": -2.9645403869962705
+  },
+  "W_chain_prevlast_c+": {
+   "corpus": -3.967755654091594,
+   "plant": -2.9645403869962705
+  },
+  "W_chain_prevlast_c-": {
+   "corpus": -3.9647193944998294,
+   "plant": -2.9645403869962705
+  },
+  "W_chain_pagestart_c+": {
+   "corpus": -3.967903300531914,
+   "plant": -2.9645403869962705
+  },
+  "W_chain_pagestart_c-": {
+   "corpus": -3.963845480626356,
+   "plant": -2.9645403869962705
+  }
+ },
+ "references": {
+  "english": -2.9645403869962705,
+  "uniform": -3.995,
+  "ciphertext_raw": -4.003891933635387
+ },
+ "runs": 12956,
+ "words": 3316,
+ "keyed_runes": {
+  "W1_prev_word_c+": 12948,
+  "W1_prev_word_c-": 12948,
+  "W2_word_head_c+": 9640,
+  "W2_word_head_c-": 9640,
+  "W3_word_length_+": 12956,
+  "W3_word_length_-": 12956,
+  "W4_word_ordinal_+": 12956,
+  "W4_word_ordinal_-": 12956,
+  "W_chain_zero_c+": 9640,
+  "W_chain_zero_c-": 9640,
+  "W_chain_prevlast_c+": 12955,
+  "W_chain_prevlast_c-": 12955,
+  "W_chain_pagestart_c+": 12901,
+  "W_chain_pagestart_c-": 12901
+ },
+ "keyed_runes_note": "runes a family can actually key; word heads drop out of W2 and of the zero-head chain because c_i = p_i + c_i has no solution, and W3/W4 are keyed everywhere because their key comes from the segmentation, not the ciphertext",
+ "best": {
+  "family": "W_chain_pagestart_c-",
+  "corpus": -3.963845480626356,
+  "plant": -2.9645403869962705,
+  "gap_to_uniform": 0.031154519373643996,
+  "gap_to_english": -0.9988454806263563
+ },
+ "verdict": "negative: every word-anchored family sits at the uniform value"
+}

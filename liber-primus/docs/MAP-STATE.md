@@ -4,21 +4,33 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **775** — bounded 169, established 471, open 53, superseded 76, unverified 6
+claims: **776** — bounded 170, established 471, open 53, superseded 76, unverified 6
 
-experiments: **635**
+experiments: **636**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 18 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
+* K-INST-353 — analysis/lane_791_closure_map.json (changed)
+* K-INST-353 — docs/CLOSURE-MAP.md (changed)
+* K-INST-354 — analysis/lane_791_closure_map.json (changed)
+* K-INST-354 — docs/CLOSURE-MAP.md (changed)
+* K-STAT-34 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-35 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-36 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-37 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-38 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-39 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-40 — docs/ELEPHANT-MAP.md (changed)
+* K-INST-366 — docs/ELEPHANT-MAP.md (changed)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin (missing)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin (missing)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin (missing)
@@ -424,6 +436,8 @@ Drifted:
   * **Why the test is model-free.** For autokey, p_i = c_i - p_{i-L}, so along the class of positions congruent to r modulo L the plaintext is a chain: p_r, then c_{r+L} - p_r, then c_{r+2L} - c_{r+L} + p_r, and so on. The whole chain is the alternating sum of the ciphertext, shifted by one unknown constant - that is, a rotation of the alphabet applied to a known sequence. So the question 'is this chain English?' becomes 'is its histogram a rotation of English's histogram?', a KL distance with no model, no decoder and no drift term. **The numbers.** Over lags 2 to 64 the best mean KL is 0.499 and…
 * **K-INST-438** — bounded negative: No structural index map makes the corpus read as English: reversal -3.989, the best of 12 955 cyclic shifts -3.948, previous page -4.008, the best page-reset chain -3.966 and the best transposition -4.466, against -2.965 for a certified chain of English and -3.995 for uniform - so the key is not the same text read through the book's own reversal, its pages, or a transposition
   * **What was tested and how.** Six index maps, each giving the plaintext by arithmetic rather than by search: reversal of the whole corpus in both signs; every cyclic shift of the corpus in both signs, 12 955 of them; the text of the page above, aligned at its head; a chaining that resets at every page head, for lags 1 to 60; and the column-major read of the text at every width from 2 to 60. **The certification.** A forward map can be planted, and the page-reset one is: built from solved-page plaintext it decodes at -2.965, which is the English reference to three decimals, while uniform sequenc…
+* **K-INST-439** — bounded negative: No word-anchored key derivation makes the corpus read as English: the best of fourteen families - the page-start word chain at -3.964 - sits 0.031 above uniform and a full nat below the English reference, with every family's plant decoding at exactly -2.965, so the key is not read off the book's own word boundaries
+  * **What was tested.** Every key that the ciphertext's own spacing makes computable: the previous word at the same in-word offset (12 948 runes keyed), the current word's head rune (9 640), the word's length and its ordinal (all 12 956, since the key comes from the segmentation rather than the text), and a chaining inside each word with the head taken as identity, as the last rune of the word above, or as the page's first rune (9 640 to 12 955 runes). Both signs everywhere. **The certification.** Each family is forward - its key is in an earlier word, or at the head of its own - so each is plan…
 * **K-OPEN-05** — **rejected**: T7 — clustering of long inter-doublet gaps
   * r = +0.380, p = 0.0010 (independent check 0.00025); it is the only measured structure with no generative explanation · ordering-sensitive statistic with a smooth-heterogeneity plant
 * **K-OPEN-06** — **rejected**: A transcription error at gpos 9877
@@ -1105,6 +1119,9 @@ Drifted:
 * **K-INST-438** [bounded]: No structural index map makes the corpus read as English: reversal -3.989, the best of 12 955 cyclic shifts -3.948, previous page -4.008, the best page-reset chain -3.966 and the best transposition -4.466, against -2.965 for a certified chain of English and -3.995 for uniform - so the key is not the same text read through the book's own reversal, its pages, or a transposition
   * **What was tested and how.** Six index maps, each giving the plaintext by arithmetic rather than by search: reversal of the whole corpus in both signs; every cyclic shift of the corpus in both signs, 12 955 of them; the text of the page above, aligned at its head; a chaining that resets at every page head, for lags 1 to 60; and the column-major read of the text at every width from 2 to 60. **The certification.** A forward map can be planted, and the page-reset one is: built from solved-page plaintext it decodes at -2.965, which is the English reference to three decimals, while uniform sequenc…
   * evidence: `analysis/lane_933_structural_index_maps.py`*, `analysis/lane_933_structural_index_maps.json`*
+* **K-INST-439** [bounded]: No word-anchored key derivation makes the corpus read as English: the best of fourteen families - the page-start word chain at -3.964 - sits 0.031 above uniform and a full nat below the English reference, with every family's plant decoding at exactly -2.965, so the key is not read off the book's own word boundaries
+  * **What was tested.** Every key that the ciphertext's own spacing makes computable: the previous word at the same in-word offset (12 948 runes keyed), the current word's head rune (9 640), the word's length and its ordinal (all 12 956, since the key comes from the segmentation rather than the text), and a chaining inside each word with the head taken as identity, as the last rune of the word above, or as the page's first rune (9 640 to 12 955 runes). Both signs everywhere. **The certification.** Each family is forward - its key is in an earlier word, or at the head of its own - so each is plan…
+  * evidence: `analysis/lane_934_word_anchored_decode.py`*, `analysis/lane_934_word_anchored_decode.json`*
 * **K-STAT-34** [superseded]: The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41 (z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a structure.
   * Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that do…
   * evidence: `analysis/lane_800_doublet_changepoints.py`*, `analysis/lane_800_doublet_changepoints.json`*, `docs/ELEPHANT-MAP.md`*, `analysis/lane_806_page_breaks.py`*
@@ -5606,6 +5623,10 @@ Drifted:
   * method: for each map the plaintext is computed by arithmetic (p_i = c_i - c_map(i)) in both signs and scored under the English unigram; 12 955 cyclic shifts, 60 page-reset lags, 59 transposition widths, and the reversal; the page-reset family carries a plant built by the same rule, and the metric is certified by that plant for every family
   * result: Every map sits at the uniform value: reverse -3.989 and -3.989, best cyclic shift -3.948 out of 12 955, previous page -4.008, page-reset chain -3.966 at its best lag of 60, transposition -4.466. The page-reset plant decodes at -2.965, which is exactly the English reference, so the instrument separates a true map from noise by a full nat.
   * artifacts: `analysis/lane_933_structural_index_maps.py`, `analysis/lane_933_structural_index_maps.json`
+* **EXP-853-WORD-ANCHORED** [pass] Is the key a function of the ciphertext's own word segmentation - the previous word, the word head, the word's length or ordinal, or a chaining that resets at word heads?
+  * method: the words are taken from the transcription itself, so each family is one pass over 12 956 runes rather than a search: the key is read at an in-word offset from the word above, at the word's own head, from its length, from its ordinal, or from the previous rune inside the word with three head conventions; every family is decoded in both signs and scored under the solved-page unigram, and every family carries a plant built by the same sequential ciphertext-keyed recurrence from solved-page plaintext
+  * result: Every family lands at the uniform value: the best is the page-start chain at -3.964, and the whole set spans -4.008 to -3.964 against uniform -3.995 and English -2.965. All fourteen plants decode at exactly -2.965, so the instrument is certified family by family. Two families cannot key every rune - c_i = p_i + c_i forces p_i = 0 - so 3 316 word heads drop out of the head-keyed and zero-head families, and the previous-word key covers 12 948 of 12 956.
+  * artifacts: `analysis/lane_934_word_anchored_decode.py`, `analysis/lane_934_word_anchored_decode.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
