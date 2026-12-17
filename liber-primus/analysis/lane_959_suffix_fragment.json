@@ -1,0 +1,86 @@
+{
+ "combined_if_counted": {
+  "distinct": 29,
+  "doublets": 88,
+  "ioc_x29": 1.0,
+  "monogram_chi2": 25.6,
+  "runes": 13041
+ },
+ "fragment_head": "\u16ab\u16c4\u16df\u16cb\u16b1\u16d7\u16a3\u16da\u16a9\u16bb\u16a9\u16ab\u16b3\u16a6\u16b7\u16b9\u16b9\u16da\u16ab\u16c9\u16a9\u16aa\u16c8\u16d7\u16de\u16de\u16a2\u16b7\u16b9\u16da\u16de\u16be\u16a3\u16c4\u16b3\u16a0\u16e1\u16ab\u16cf\u16c8",
+ "lane": "959",
+ "non_rune_channel": {
+  "digits": 572,
+  "dropped_total": 875,
+  "latin_letters": 303,
+  "long_runs": [
+   "36367763ab73783c7af284446c",
+   "59466b4cd653239a311cb7116",
+   "d4618dee09a8425893dc7500b",
+   "464fdaf1672d7bef5e891c6e227",
+   "4568926a49fb4f45132c2a8b4"
+  ],
+  "structural_punctuation": 0
+ },
+ "parable_head": "\u16c8\u16aa\u16b1\u16aa\u16d2\u16da\u16d6\u16da\u16c1\u16b3\u16d6\u16a6\u16d6\u16c1\u16be\u16cb\u16cf\u16aa\u16b1\u16cf\u16a2\u16be\u16be\u16d6\u16da\u16dd\u16cf\u16a9\u16a6\u16d6\u16cb\u16a2\u16b1\u16a0\u16aa\u16b3\u16d6\u16b9\u16d6\u16d7",
+ "profiles": {
+  "PARABLE page (95, plain)": {
+   "distinct": 22,
+   "doublets": 1,
+   "ioc_x29": 1.819,
+   "monogram_chi2": 104.9,
+   "runes": 95
+  },
+  "corpus (unsolved, canonical)": {
+   "distinct": 29,
+   "doublets": 86,
+   "ioc_x29": 1.0,
+   "monogram_chi2": 26.4,
+   "runes": 12956
+  },
+  "fragment (85, new)": {
+   "distinct": 29,
+   "doublets": 2,
+   "ioc_x29": 0.942,
+   "monogram_chi2": 23.2,
+   "runes": 85
+  }
+ },
+ "window_reference": {
+  "corpus": {
+   "doublets": [
+    0.567,
+    0.727
+   ],
+   "ioc_x29": [
+    0.978,
+    0.084
+   ],
+   "monogram_chi2": [
+    26.185,
+    7.056
+   ]
+  },
+  "parable": {
+   "doublets": [
+    1.0,
+    0.0
+   ],
+   "ioc_x29": [
+    1.831,
+    0.067
+   ],
+   "monogram_chi2": [
+    97.856,
+    5.598
+   ]
+  }
+ },
+ "z_scores": {
+  "corpus:doublets": 1.97,
+  "corpus:ioc_x29": -0.43,
+  "corpus:monogram_chi2": -0.42,
+  "parable:doublets": null,
+  "parable:ioc_x29": -13.27,
+  "parable:monogram_chi2": -13.34
+ }
+}

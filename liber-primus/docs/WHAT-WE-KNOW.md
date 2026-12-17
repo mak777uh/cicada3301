@@ -6,8 +6,9 @@ produces it, and every number either comes from a file in this repository or is 
 
 - Corpus: **12 956 runes**, 29-symbol alphabet, 55 pages, from `data/krisyotam_runes.txt` through
   [`analysis/corpus_canonical.py`](../analysis/corpus_canonical.py), which refuses to load if the transcription is not the one every count in the
-  ledger is stated for.
-- Ledger: **1 451 records** (799 claims, 652 experiments) in [`analysis/map-ledger.jsonl`](../analysis/map-ledger.jsonl), rendered as
+  ledger is stated for. A further **85 runes of the same class** sit outside it, wrapping the book's five-line hex block, and 95 more after them are
+  the PARABLE page's plaintext: the three counts (12 956 / 13 041 / 13 556) are named in `K-COR-106`, `K-COR-107` and `K-INST-361`.
+- Ledger: **1 485 records** (817 claims, 668 experiments) in [`analysis/map-ledger.jsonl`](../analysis/map-ledger.jsonl), rendered as
   [`MAP-STATE.md`](MAP-STATE.md). Positive claims: [`POSITIVE.md`](POSITIVE.md). The 241 negatives: [`ELIMINATED.md`](ELIMINATED.md).
 - Map: **135 rows, no debt** in [`ELEPHANT-MAP.md`](ELEPHANT-MAP.md) - one row per thing we know, each with its statistic, its null, what it
   excludes and what it leaves.
@@ -83,6 +84,7 @@ thread usually disputes:
 | the key being the corpus through reversal / cyclic shift / previous page / page-reset chain / transposition | certified scorer | 13 000+ maps, best -3.948 against an English plant at -2.965, `K-INST-438` |
 | the key being the corpus's word structure (14 families: previous word, word head, word length, word ordinal, three head conventions, both signs) | certified scorer | best -3.964, every plant at -2.965, `K-INST-439` |
 | the key being the ciphertext at a lag (fixed or fire-shifted), chaining, autokey | certified plant recovery | `K-INST-436`, `K-INST-437` |
+| autokey on the **plaintext** composed with a length-preserving repair that reproduces the corpus's own doublet rate, lags 1 and 2 | exact MAP decoder, run against its own floor | the class's own pages decode at 0.969-1.000 rune agreement to −2.061..−2.091 nats/rune, the floors sit at −2.547..−2.669, and the corpus sits at −2.638 / −2.596 - with the floor, not with the class; `K-STAT-98`, `K-STAT-99` |
 | **solved-page plaintext as a running key** - the convention the book's own solved sections use - at every one of 1 769 offsets, both signs | certified scorer with a non-periodic plant | corpus best −3.958, plant read at −3.564 at its true offset, uniform −4.010; `K-INST-442` |
 | a number-theoretic keystream (primes, $\pi(n)$, $\sigma(n)$, $\varphi(n)$, $n^2$, gaps, $\tau$, $n!$) | prefilter + decode | `EXP-215-ARITHMETIC`, `EXP-216-INTERRUPTERS` |
 | natural-constant digit streams, documented numbers, gematria sums as running keys | decode | `EXP-269-KEYLESS-CONST`, `EXP-750-NATURAL-CONSTANT-KEYSTREAMS`, `EXP-754-DOCUMENTED-NUMBERS`, `EXP-797-WORD-SUM-KEYS` |

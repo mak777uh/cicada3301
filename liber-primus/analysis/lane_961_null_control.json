@@ -1,0 +1,217 @@
+{
+ "calibration": -2.088,
+ "lane": "961",
+ "rows": [
+  {
+   "agreement": 0.9867,
+   "draw": 0,
+   "kind": "reference (recovered plant)",
+   "lag": 1,
+   "lm_nats_per_rune": -2.064
+  },
+  {
+   "agreement": 0.9692,
+   "draw": 1,
+   "kind": "reference (recovered plant)",
+   "lag": 1,
+   "lm_nats_per_rune": -2.091
+  },
+  {
+   "agreement": 0.9767,
+   "draw": 2,
+   "kind": "reference (recovered plant)",
+   "lag": 1,
+   "lm_nats_per_rune": -2.079
+  },
+  {
+   "draw": 0,
+   "head": "\u16aa\u16b9\u16c1\u16a0\u16bb\u16e0\u16de\u16a9\u16a0\u16a0\u16b1\u16d6\u16cf\u16a2\u16a6\u16aa\u16cf\u16a6\u16c1\u16b7\u16de\u16aa\u16a3\u16d7\u16a9\u16cf\u16b1\u16aa\u16a3\u16b1\u16d6\u16de\u16a9\u16a0\u16a6\u16d6\u16da\u16de\u16be\u16a9",
+   "kind": "floor: uniform random",
+   "lag": 1,
+   "lm_nats_per_rune": -2.669
+  },
+  {
+   "draw": 1,
+   "head": "\u16aa\u16b9\u16d7\u16a9\u16a6\u16a3\u16a6\u16a2\u16d7\u16d6\u16a9\u16a0\u16b3\u16a9\u16b1\u16de\u16a2\u16cb\u16d6\u16cf\u16cb\u16bb\u16d6\u16d7\u16cf\u16b9\u16d6\u16b3\u16a9\u16dd\u16a3\u16d6\u16c1\u16bb\u16a9\u16da\u16d6\u16be\u16b3\u16d6",
+   "kind": "floor: uniform random",
+   "lag": 1,
+   "lm_nats_per_rune": -2.656
+  },
+  {
+   "draw": 2,
+   "head": "\u16aa\u16b9\u16a6\u16aa\u16cf\u16a2\u16b1\u16d6\u16d6\u16b9\u16bb\u16aa\u16da\u16b9\u16aa\u16cb\u16d6\u16a9\u16a3\u16a9\u16be\u16a9\u16cf\u16d2\u16b1\u16e0\u16de\u16a9\u16be\u16d6\u16cb\u16a9\u16be\u16a6\u16cb\u16a9\u16a9\u16cf\u16be\u16a9",
+   "kind": "floor: uniform random",
+   "lag": 1,
+   "lm_nats_per_rune": -2.648
+  },
+  {
+   "draw": 3,
+   "head": "\u16aa\u16b9\u16a6\u16aa\u16cf\u16a6\u16d6\u16a3\u16da\u16aa\u16d2\u16d6\u16cf\u16a2\u16de\u16b7\u16df\u16a6\u16a2\u16cf\u16a9\u16a3\u16d6\u16cf\u16aa\u16be\u16de\u16d6\u16d2\u16a9\u16a2\u16cb\u16da\u16c1\u16d6\u16de\u16d2\u16a2\u16a0\u16a0",
+   "kind": "floor: uniform random",
+   "lag": 1,
+   "lm_nats_per_rune": -2.636
+  },
+  {
+   "draw": 4,
+   "head": "\u16cf\u16cb\u16d2\u16b1\u16d6\u16be\u16d7\u16a3\u16d6\u16d7\u16a3\u16d7\u16d6\u16cf\u16d7\u16a3\u16bb\u16c1\u16cb\u16c8\u16b1\u16d6\u16da\u16a9\u16b1\u16a6\u16d2\u16d6\u16cb\u16bb\u16bb\u16a9\u16a2\u16aa\u16a6\u16b3\u16bb\u16bb\u16aa\u16d7",
+   "kind": "floor: uniform random",
+   "lag": 1,
+   "lm_nats_per_rune": -2.624
+  },
+  {
+   "draw": 0,
+   "head": "\u16aa\u16b9\u16d2\u16d6\u16da\u16a2\u16cf\u16a6\u16d6\u16bb\u16c1\u16da\u16e1\u16d2\u16cb\u16cf\u16b3\u16aa\u16be\u16de\u16b9\u16aa\u16cb\u16a0\u16aa\u16bb\u16aa\u16de\u16aa\u16d7\u16cb\u16a9\u16c9\u16a6\u16b3\u16a9\u16dd\u16aa\u16be\u16de",
+   "kind": "floor: English as ciphertext",
+   "lag": 1,
+   "lm_nats_per_rune": -2.584
+  },
+  {
+   "draw": 1,
+   "head": "\u16aa\u16b9\u16d2\u16d6\u16da\u16a2\u16cf\u16a6\u16d6\u16bb\u16c1\u16da\u16e1\u16d2\u16cb\u16cf\u16b3\u16aa\u16be\u16de\u16b9\u16aa\u16cb\u16a0\u16aa\u16bb\u16aa\u16de\u16aa\u16d7\u16cb\u16a9\u16c9\u16a6\u16b3\u16a9\u16dd\u16aa\u16be\u16de",
+   "kind": "floor: English as ciphertext",
+   "lag": 1,
+   "lm_nats_per_rune": -2.584
+  },
+  {
+   "draw": 2,
+   "head": "\u16aa\u16b9\u16d2\u16d6\u16da\u16a2\u16cf\u16a6\u16d6\u16bb\u16c1\u16da\u16e1\u16d2\u16cb\u16cf\u16b3\u16aa\u16be\u16de\u16b9\u16aa\u16cb\u16a0\u16aa\u16bb\u16aa\u16de\u16aa\u16d7\u16cb\u16a9\u16c9\u16a6\u16b3\u16a9\u16dd\u16aa\u16be\u16de",
+   "kind": "floor: English as ciphertext",
+   "lag": 1,
+   "lm_nats_per_rune": -2.584
+  },
+  {
+   "draw": 3,
+   "head": "\u16aa\u16b9\u16d2\u16d6\u16da\u16a2\u16cf\u16a6\u16d6\u16bb\u16c1\u16da\u16e1\u16d2\u16cb\u16cf\u16b3\u16aa\u16be\u16de\u16b9\u16aa\u16cb\u16a0\u16aa\u16bb\u16aa\u16de\u16aa\u16d7\u16cb\u16a9\u16c9\u16a6\u16b3\u16a9\u16dd\u16aa\u16be\u16de",
+   "kind": "floor: English as ciphertext",
+   "lag": 1,
+   "lm_nats_per_rune": -2.584
+  },
+  {
+   "draw": 4,
+   "head": "\u16aa\u16b9\u16d2\u16d6\u16da\u16a2\u16cf\u16a6\u16d6\u16bb\u16c1\u16da\u16e1\u16d2\u16cb\u16cf\u16b3\u16aa\u16be\u16de\u16b9\u16aa\u16cb\u16a0\u16aa\u16bb\u16aa\u16de\u16aa\u16d7\u16cb\u16a9\u16c9\u16a6\u16b3\u16a9\u16dd\u16aa\u16be\u16de",
+   "kind": "floor: English as ciphertext",
+   "lag": 1,
+   "lm_nats_per_rune": -2.584
+  },
+  {
+   "head": "\u16c8\u16aa\u16be\u16de\u16cf\u16a9\u16aa\u16b3\u16c1\u16cf\u16a3\u16aa\u16be\u16de\u16d2\u16d6\u16b9\u16bb\u16a9\u16a2\u16a6\u16b9\u16aa\u16c9\u16b1\u16a9\u16c9\u16c1\u16c8\u16be\u16a9\u16b9\u16c1\u16da\u16d6\u16b9\u16c1\u16a0\u16a6\u16a3",
+   "kind": "target (corpus)",
+   "lag": 1,
+   "lm_nats_per_rune": -2.638
+  },
+  {
+   "agreement": 1.0,
+   "draw": 0,
+   "kind": "reference (recovered plant)",
+   "lag": 2,
+   "lm_nats_per_rune": -2.061
+  },
+  {
+   "agreement": 0.9908,
+   "draw": 1,
+   "kind": "reference (recovered plant)",
+   "lag": 2,
+   "lm_nats_per_rune": -2.066
+  },
+  {
+   "agreement": 0.995,
+   "draw": 2,
+   "kind": "reference (recovered plant)",
+   "lag": 2,
+   "lm_nats_per_rune": -2.079
+  },
+  {
+   "draw": 0,
+   "head": "\u16cb\u16aa\u16c1\u16b1\u16da\u16a3\u16b3\u16a9\u16a6\u16a9\u16a2\u16da\u16a0\u16aa\u16d2\u16a9\u16cf\u16aa\u16c8\u16da\u16c1\u16cb\u16c1\u16be\u16de\u16c8\u16a2\u16cf\u16a9\u16e0\u16cf\u16a6\u16a2\u16a3\u16cb\u16d6\u16cb\u16cb\u16aa\u16a3",
+   "kind": "floor: uniform random",
+   "lag": 2,
+   "lm_nats_per_rune": -2.594
+  },
+  {
+   "draw": 1,
+   "head": "\u16aa\u16b9\u16aa\u16c9\u16c1\u16cb\u16bb\u16a9\u16be\u16e1\u16be\u16cb\u16a0\u16c1\u16cf\u16a6\u16b1\u16a9\u16cb\u16d6\u16d6\u16aa\u16be\u16d6\u16a6\u16d2\u16a3\u16a6\u16d6\u16de\u16cb\u16d2\u16a2\u16cf\u16b9\u16a9\u16a9\u16a6\u16a9\u16a2",
+   "kind": "floor: uniform random",
+   "lag": 2,
+   "lm_nats_per_rune": -2.589
+  },
+  {
+   "draw": 2,
+   "head": "\u16c8\u16c8\u16bb\u16cb\u16aa\u16d7\u16c1\u16de\u16c1\u16de\u16b9\u16bb\u16a9\u16d7\u16d2\u16d6\u16c1\u16b1\u16a0\u16a9\u16b1\u16d6\u16c8\u16b1\u16c1\u16cb\u16c1\u16c9\u16dd\u16cf\u16a9\u16c8\u16bb\u16c1\u16cb\u16a6\u16d6\u16b1\u16d6\u16aa",
+   "kind": "floor: uniform random",
+   "lag": 2,
+   "lm_nats_per_rune": -2.599
+  },
+  {
+   "draw": 3,
+   "head": "\u16cb\u16cf\u16a9\u16cb\u16d6\u16a9\u16be\u16e0\u16b1\u16cb\u16c8\u16bb\u16b9\u16c1\u16a6\u16de\u16a9\u16b9\u16be\u16aa\u16b1\u16d7\u16a3\u16a0\u16aa\u16a6\u16d6\u16b3\u16c1\u16cf\u16a6\u16c1\u16be\u16b1\u16aa\u16be\u16b9\u16bb\u16d6\u16b1",
+   "kind": "floor: uniform random",
+   "lag": 2,
+   "lm_nats_per_rune": -2.593
+  },
+  {
+   "draw": 4,
+   "head": "\u16aa\u16b9\u16a3\u16e0\u16b1\u16aa\u16a9\u16d7\u16a9\u16cf\u16cb\u16bb\u16c1\u16cb\u16d2\u16a9\u16b1\u16da\u16c1\u16d6\u16cb\u16b3\u16da\u16a9\u16b1\u16de\u16a3\u16c8\u16cf\u16aa\u16b7\u16b7\u16da\u16a2\u16c8\u16cb\u16a9\u16a2\u16b9\u16c1",
+   "kind": "floor: uniform random",
+   "lag": 2,
+   "lm_nats_per_rune": -2.578
+  },
+  {
+   "draw": 0,
+   "head": "\u16cf\u16cb\u16bb\u16d6\u16a2\u16be\u16cf\u16c1\u16cb\u16a0\u16a9\u16a2\u16cb\u16bb\u16d6\u16de\u16a9\u16b7\u16a2\u16a3\u16d6\u16b3\u16bb\u16c1\u16be\u16a6\u16de\u16a9\u16aa\u16be\u16c1\u16be\u16a9\u16b9\u16b1\u16a2\u16da\u16cb\u16a2\u16d2",
+   "kind": "floor: English as ciphertext",
+   "lag": 2,
+   "lm_nats_per_rune": -2.547
+  },
+  {
+   "draw": 1,
+   "head": "\u16cf\u16cb\u16bb\u16d6\u16a2\u16be\u16cf\u16c1\u16cb\u16a0\u16a9\u16a2\u16cb\u16bb\u16d6\u16de\u16a9\u16b7\u16a2\u16a3\u16d6\u16b3\u16bb\u16c1\u16be\u16a6\u16de\u16a9\u16aa\u16be\u16c1\u16be\u16a9\u16b9\u16b1\u16a2\u16da\u16cb\u16a2\u16d2",
+   "kind": "floor: English as ciphertext",
+   "lag": 2,
+   "lm_nats_per_rune": -2.547
+  },
+  {
+   "draw": 2,
+   "head": "\u16cf\u16cb\u16bb\u16d6\u16a2\u16be\u16cf\u16c1\u16cb\u16a0\u16a9\u16a2\u16cb\u16bb\u16d6\u16de\u16a9\u16b7\u16a2\u16a3\u16d6\u16b3\u16bb\u16c1\u16be\u16a6\u16de\u16a9\u16aa\u16be\u16c1\u16be\u16a9\u16b9\u16b1\u16a2\u16da\u16cb\u16a2\u16d2",
+   "kind": "floor: English as ciphertext",
+   "lag": 2,
+   "lm_nats_per_rune": -2.547
+  },
+  {
+   "draw": 3,
+   "head": "\u16cf\u16cb\u16bb\u16d6\u16a2\u16be\u16cf\u16c1\u16cb\u16a0\u16a9\u16a2\u16cb\u16bb\u16d6\u16de\u16a9\u16b7\u16a2\u16a3\u16d6\u16b3\u16bb\u16c1\u16be\u16a6\u16de\u16a9\u16aa\u16be\u16c1\u16be\u16a9\u16b9\u16b1\u16a2\u16da\u16cb\u16a2\u16d2",
+   "kind": "floor: English as ciphertext",
+   "lag": 2,
+   "lm_nats_per_rune": -2.547
+  },
+  {
+   "draw": 4,
+   "head": "\u16cf\u16cb\u16bb\u16d6\u16a2\u16be\u16cf\u16c1\u16cb\u16a0\u16a9\u16a2\u16cb\u16bb\u16d6\u16de\u16a9\u16b7\u16a2\u16a3\u16d6\u16b3\u16bb\u16c1\u16be\u16a6\u16de\u16a9\u16aa\u16be\u16c1\u16be\u16a9\u16b9\u16b1\u16a2\u16da\u16cb\u16a2\u16d2",
+   "kind": "floor: English as ciphertext",
+   "lag": 2,
+   "lm_nats_per_rune": -2.547
+  },
+  {
+   "head": "\u16cb\u16cf\u16a9\u16cf\u16a9\u16b7\u16aa\u16de\u16cf\u16a9\u16a6\u16d6\u16a9\u16be\u16d6\u16a3\u16b9\u16a9\u16b1\u16d7\u16e0\u16bb\u16a9\u16a2\u16cb\u16b7\u16a6\u16d6\u16c8\u16b1\u16d6\u16b7\u16a9\u16aa\u16b7\u16a2\u16d6\u16be\u16c8\u16e0",
+   "kind": "target (corpus)",
+   "lag": 2,
+   "lm_nats_per_rune": -2.596
+  }
+ ],
+ "uniform": -3.367,
+ "verdict": {
+  "1": {
+   "floor_mean": -2.615,
+   "reference": -2.064,
+   "target": -2.638,
+   "target_minus_floor": -0.023,
+   "target_minus_reference": -0.574
+  },
+  "2": {
+   "floor_mean": -2.569,
+   "reference": -2.061,
+   "target": -2.596,
+   "target_minus_floor": -0.027,
+   "target_minus_reference": -0.535
+  }
+ }
+}

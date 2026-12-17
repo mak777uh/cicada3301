@@ -14,22 +14,7 @@
   {
    "gate": "ledger",
    "ok": true,
-   "detail": "checked 1476 records (812 claims, 664 experiments)"
-  },
-  {
-   "gate": "scorer",
-   "ok": true,
-   "detail": "references: english -2.965  uniform -3.995  raw ciphertext -4.004"
-  },
-  {
-   "gate": "dossier",
-   "ok": true,
-   "detail": "monogram chi2 26.4 p 0.553; lag1 0.00664 z -17.4; lean theorems 84"
-  },
-  {
-   "gate": "control",
-   "ok": true,
-   "detail": "positive control: mirror -3.073 (>= -3.30), straight -3.973 (<= -3.80), corpus -4.004 (<= -3.90)"
+   "detail": "checked 1485 records (817 claims, 668 experiments)"
   }
  ]
 }

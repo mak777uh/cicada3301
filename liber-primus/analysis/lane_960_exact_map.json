@@ -1,0 +1,193 @@
+{
+ "author_weight": 32.0,
+ "english_calibration_nats": -2.088,
+ "lane": "960",
+ "plants": [
+  {
+   "agreement": 0.9875,
+   "exact": false,
+   "final_score": -2759.7,
+   "lag": 1,
+   "plant": "solved_pages",
+   "positions": 1200,
+   "seconds": 0.383,
+   "state_updates": 1080000,
+   "states": 900,
+   "updates_per_second": 2820771
+  },
+  {
+   "agreement": 0.98,
+   "exact": false,
+   "final_score": -1984.1,
+   "lag": 1,
+   "plant": "front_plain",
+   "positions": 800,
+   "seconds": 0.275,
+   "state_updates": 720000,
+   "states": 900,
+   "updates_per_second": 2617772
+  },
+  {
+   "agreement": 0.2325,
+   "exact": false,
+   "final_score": -4746.3,
+   "lag": 1,
+   "plant": "generated_markov",
+   "positions": 1200,
+   "seconds": 0.391,
+   "state_updates": 1080000,
+   "states": 900,
+   "updates_per_second": 2761286
+  },
+  {
+   "agreement": 0.9983,
+   "exact": false,
+   "final_score": -2724.3,
+   "lag": 2,
+   "plant": "solved_pages",
+   "positions": 1200,
+   "seconds": 0.476,
+   "state_updates": 1080000,
+   "states": 900,
+   "updates_per_second": 2270841
+  },
+  {
+   "agreement": 0.9938,
+   "exact": false,
+   "final_score": -1909.1,
+   "lag": 2,
+   "plant": "front_plain",
+   "positions": 800,
+   "seconds": 0.266,
+   "state_updates": 720000,
+   "states": 900,
+   "updates_per_second": 2706892
+  },
+  {
+   "agreement": 0.145,
+   "exact": false,
+   "final_score": -4753.1,
+   "lag": 2,
+   "plant": "generated_markov",
+   "positions": 1200,
+   "seconds": 0.434,
+   "state_updates": 1080000,
+   "states": 900,
+   "updates_per_second": 2485745
+  },
+  {
+   "agreement": 0.9975,
+   "exact": false,
+   "final_score": -2765.6,
+   "lag": 3,
+   "plant": "solved_pages",
+   "positions": 1200,
+   "seconds": 29.247,
+   "state_updates": 32400000,
+   "states": 27000,
+   "updates_per_second": 1107789
+  },
+  {
+   "agreement": 0.9962,
+   "exact": false,
+   "final_score": -1919.5,
+   "lag": 3,
+   "plant": "front_plain",
+   "positions": 800,
+   "seconds": 18.915,
+   "state_updates": 21600000,
+   "states": 27000,
+   "updates_per_second": 1141928
+  },
+  {
+   "agreement": 0.1167,
+   "exact": false,
+   "final_score": -4648.1,
+   "lag": 3,
+   "plant": "generated_markov",
+   "positions": 1200,
+   "seconds": 25.191,
+   "state_updates": 32400000,
+   "states": 27000,
+   "updates_per_second": 1286156
+  }
+ ],
+ "plants_exact": 0,
+ "repair_q": 0.1925,
+ "repair_rate": 0.02784,
+ "targets": [
+  {
+   "final_score": -53666.3,
+   "head": "\u16c8\u16aa\u16be\u16de\u16cf\u16a9\u16aa\u16b3\u16c1\u16cf\u16a3\u16aa\u16be\u16de\u16d2\u16d6\u16b9\u16bb\u16a9\u16a2\u16a6\u16b9\u16aa\u16c9\u16b1\u16a9\u16c9\u16c1\u16c8\u16be\u16a9\u16b9\u16c1\u16da\u16d6\u16b9\u16c1\u16a0\u16a6\u16a3\u16da\u16d6\u16cf\u16a3\u16da\u16d6\u16de\u16c1\u16dd\u16a9\u16be\u16d2\u16a3\u16da\u16a9\u16a2\u16d2\u16c1\u16d7\u16aa\u16d7\u16c1\u16b3\u16bb\u16c1\u16d7\u16de\u16aa\u16a3\u16a0",
+   "lag": 1,
+   "lm_nats_per_rune": -2.638,
+   "positions": 12956,
+   "seconds": 4.336,
+   "state_updates": 11660400,
+   "states": 900,
+   "target": "corpus",
+   "updates_per_second": 2688997
+  },
+  {
+   "final_score": -347.2,
+   "head": "\u16cf\u16aa\u16da\u16aa\u16be\u16c1\u16cf\u16b1\u16e0\u16be\u16de\u16a6\u16d6\u16c8\u16b1\u16a9\u16b1\u16cf\u16a9\u16c4\u16dd\u16a9\u16c1\u16be\u16cf\u16b9\u16a9\u16a9\u16b1\u16cf\u16b9\u16a6\u16aa\u16cf\u16d6\u16d6\u16be\u16cf\u16c1\u16a9\u16be\u16cb\u16cf\u16d6\u16b1\u16a2\u16de\u16b7\u16a9\u16aa\u16de\u16b7\u16a9\u16a6\u16a9\u16a2\u16be\u16cf\u16de\u16c1\u16c8\u16b3\u16c1\u16cf\u16aa\u16b1\u16a3\u16aa\u16cb\u16e0",
+   "lag": 1,
+   "lm_nats_per_rune": -2.721,
+   "positions": 85,
+   "seconds": 0.025,
+   "state_updates": 76500,
+   "states": 900,
+   "target": "suffix_85",
+   "updates_per_second": 3122249
+  },
+  {
+   "final_score": -51637.6,
+   "head": "\u16cb\u16cf\u16a9\u16cf\u16a9\u16b7\u16aa\u16de\u16cf\u16a9\u16a6\u16d6\u16a9\u16be\u16d6\u16a3\u16b9\u16a9\u16b1\u16d7\u16e0\u16bb\u16a9\u16a2\u16cb\u16b7\u16a6\u16d6\u16c8\u16b1\u16d6\u16b7\u16a9\u16aa\u16b7\u16a2\u16d6\u16be\u16c8\u16e0\u16b1\u16c1\u16de\u16a9\u16de\u16b7\u16d6\u16b3\u16a9\u16d7\u16d6\u16b9\u16bb\u16c1\u16cb\u16bb\u16a9\u16d7\u16a3\u16aa\u16be\u16de\u16b7\u16d7\u16aa\u16de\u16d6\u16b9\u16a9\u16d7",
+   "lag": 2,
+   "lm_nats_per_rune": -2.596,
+   "positions": 12956,
+   "seconds": 5.487,
+   "state_updates": 11660400,
+   "states": 900,
+   "target": "corpus",
+   "updates_per_second": 2125118
+  },
+  {
+   "final_score": -345.6,
+   "head": "\u16cf\u16cb\u16b7\u16a9\u16de\u16cf\u16a9\u16b1\u16a0\u16b1\u16a9\u16dd\u16a6\u16c1\u16b1\u16a3\u16a9\u16de\u16a0\u16da\u16a9\u16b1\u16c1\u16cb\u16c8\u16b1\u16d6\u16a6\u16d6\u16d6\u16da\u16da\u16b7\u16da\u16e0\u16be\u16e0\u16cf\u16d2\u16a3\u16aa\u16a3\u16b9\u16bb\u16d6\u16a3\u16b3\u16a9\u16be\u16aa\u16be\u16b3\u16d6\u16a0\u16a9\u16b1\u16a3\u16a2\u16c8\u16a9\u16c1\u16cb\u16a6\u16d6\u16be\u16c1\u16dd\u16c4\u16cb\u16a2",
+   "lag": 2,
+   "lm_nats_per_rune": -2.744,
+   "positions": 85,
+   "seconds": 0.054,
+   "state_updates": 76500,
+   "states": 900,
+   "target": "suffix_85",
+   "updates_per_second": 1417188
+  },
+  {
+   "final_score": -51042.1,
+   "head": "\u16c8\u16cf\u16aa\u16d7\u16d7\u16aa\u16bb\u16c1\u16da\u16d6\u16bb\u16a2\u16cf\u16de\u16c1\u16cf\u16a9\u16d7\u16aa\u16d7\u16c8\u16d6\u16c7\u16cb\u16a0\u16aa\u16a6\u16aa\u16da\u16da\u16cb\u16d7\u16a2\u16cb\u16d7\u16aa\u16da\u16da\u16b9\u16d2\u16a3\u16a6\u16c1\u16cf\u16cb\u16e0\u16cb\u16b3\u16a9\u16be\u16cf\u16a9\u16b3\u16a2\u16aa\u16bb\u16d2\u16a9\u16dd\u16a3\u16a9\u16a2\u16d6\u16c1\u16cb\u16c4\u16a9\u16cb\u16c1\u16de",
+   "lag": 3,
+   "lm_nats_per_rune": -2.536,
+   "positions": 12956,
+   "seconds": 635.816,
+   "state_updates": 349812000,
+   "states": 27000,
+   "target": "corpus",
+   "updates_per_second": 550177
+  },
+  {
+   "final_score": -329.8,
+   "head": "\u16aa\u16b9\u16d6\u16da\u16a3\u16a2\u16be\u16de\u16a6\u16aa\u16be\u16de\u16c1\u16de\u16c7\u16be\u16c8\u16bb\u16cf\u16a2\u16aa\u16bb\u16b9\u16aa\u16cb\u16cf\u16c1\u16da\u16da\u16c1\u16cf\u16d6\u16cf\u16aa\u16cf\u16c8\u16a9\u16be\u16a9\u16b3\u16a9\u16dd\u16a3\u16d6\u16b3\u16bb\u16b3\u16aa\u16a2\u16da\u16de\u16b1\u16d6\u16c4\u16d6\u16cb\u16d6\u16b9\u16aa\u16cb\u16cf\u16a9\u16a0\u16a3\u16bb\u16e0\u16b1\u16c8\u16bb\u16c1",
+   "lag": 3,
+   "lm_nats_per_rune": -2.357,
+   "positions": 85,
+   "seconds": 1.983,
+   "state_updates": 2295000,
+   "states": 27000,
+   "target": "suffix_85",
+   "updates_per_second": 1157134
+  }
+ ],
+ "uniform_nats": -3.367
+}
