@@ -1,0 +1,41 @@
+{
+ "corpus_chi2": 26.36,
+ "corpus_p": 0.553,
+ "families": [
+  {
+   "bits": 8,
+   "expected_chi2": 51.7,
+   "noncentrality": 23.72,
+   "power_at_1pct": 0.5846
+  },
+  {
+   "bits": 16,
+   "expected_chi2": 28.0,
+   "noncentrality": 0.0,
+   "power_at_1pct": 0.01
+  },
+  {
+   "bits": 24,
+   "expected_chi2": 28.0,
+   "noncentrality": 0.0,
+   "power_at_1pct": 0.01
+  },
+  {
+   "bits": 32,
+   "expected_chi2": 28.0,
+   "noncentrality": 0.0,
+   "power_at_1pct": 0.01
+  }
+ ],
+ "lane": "956",
+ "runes": 12956,
+ "sim_8bit": {
+  "mean": 28.2,
+  "sd": 7.6,
+  "sigma_below": 0.24
+ },
+ "sim_uniform": {
+  "mean": 27.7,
+  "sd": 7.2
+ }
+}
