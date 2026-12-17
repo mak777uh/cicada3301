@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **820** — bounded 178, established 499, open 55, superseded 82, unverified 6
+claims: **821** — bounded 178, established 500, open 55, superseded 82, unverified 6
 
-experiments: **671**
+experiments: **672**
 
 ## Frontier
 
@@ -2064,6 +2064,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-STAT-101** [established]: At lag 3 the repair-autokey decoder's floors are -2.553 (uniform random) and -2.546 (English as ciphertext) against a class reference of -2.056 at 0.9975 agreement, and the corpus reads -2.536 - 0.01 to 0.02 nats above the floors and 0.48 below the class - so the lag-3 number lane 960 printed was at the floor, not between the floor and the class
   * **Why the record.** A decoded score with no floor is not a measurement, and lag 3 has more freedom than lag 1: the decoder may declare any position repaired, so a wider state space buys a higher score on any input. The floor therefore had to be re-measured at lag 3 rather than borrowed from lags 1-2. **The numbers.** Uniform random runes of the corpus's length decode to -2.553 in 310 s, real English treated as ciphertext to -2.546 in 285 s, a planted page of the class to -2.056 at 0.9975 agreement, and the corpus to -2.536 in 469 s. The corpus is 0.48 nats from membership and 0.02 from noise.…
   * evidence: `analysis/lane_962_lag3_floor.py`*, `analysis/lane_962_lag3_floor.json`*
+* **K-STAT-102** [established]: The repair-autokey exclusion does not depend on the repair rate: swept over eleven rates at lag 1 with matched plants, every rate up to 0.2 keeps the corpus 0.19-0.87 nats below a class member recovered at 0.828-0.999 agreement, and above 0.4 the decoder loses its own plants (0.570 and 0.068) so no reading there is evidence either way - which matters because the rate at which a rewrite-anywhere channel reproduces the corpus's doublet deficit is 0.807, and at that rate the construction destroys 81 per cent of the plaintext by design rather than enciphering it
+  * **Why the sweep.** The excluded class had one parameter fixed by the corpus, and an exclusion that holds only at the fixed value is the kind of record an auditor is right to attack. The rate enters the score in one line, so the sweep costs one pass per rate. **The numbers.** Matched cells at lag 1: r 0.005 gap -0.874, 0.010 -0.750, 0.015 -0.687, 0.020 -0.635, 0.0278 -0.572, 0.040 -0.512, 0.060 -0.416, 0.100 -0.304, 0.200 -0.187, with plants recovered at 0.828-0.999 agreement throughout. At r 0.400 and 0.807 the plant recovery is 0.570 and 0.068, so the decoder is out of its depth and the corp…
+  * evidence: `analysis/lane_965_rate_grid.py`*, `analysis/lane_965_rate_grid.json`*
 
 ### 4. Classes excluded
 
@@ -5920,6 +5923,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: The same exact decoder, the same letter model and the same rate, at lag 3 (27 000 states, 636-469 s per full page): one plant from the book's own prose encoded and decoded back, two floors that are not in the class - uniform random runes and real English treated as ciphertext, both at the corpus's full length - and the corpus itself
   * result: The floor moves up with the lag, exactly as it should, and not enough to matter: the class reference reads -2.056 at 0.9975 rune agreement, the uniform-random floor -2.553 and the English-as-ciphertext floor -2.546, and the corpus -2.536. So at lag 3 the corpus sits 0.01-0.02 nats above the two floors and 0.48 below the class reference - the same verdict as lags 1 and 2, now with a paired number rather than an unpaired one.
   * artifacts: `analysis/lane_962_lag3_floor.py`, `analysis/lane_962_lag3_floor.json`
+* **EXP-890-RATE-GRID** [pass] K-STAT-99..101 fix the repair rate at the 2.78 per cent of positions the corpus's doublet deficit implies. Is the exclusion only valid at that one rate?
+  * method: A channel that rewrites a fraction r of positions with a fresh rune, swept over eleven rates at lag 1, each cell matched - the plant is encoded at r and decoded at r, so the decoder's power is measured at the same rate as its reading - then the corpus decoded at that same r. The first version of this lane had a scaling bug (r*29 positions rewritten instead of r) which destroyed its own plants and was discarded rather than reported
+  * result: For every rate up to 0.2 the plant is recovered at 0.828-0.999 rune agreement and the corpus sits 0.19-0.87 nats below it: 0.005 -0.874, 0.010 -0.750, 0.015 -0.687, 0.020 -0.635, 0.0278 -0.572, 0.040 -0.512, 0.060 -0.416, 0.100 -0.304, 0.200 -0.187. At 0.4 the plant itself is only 0.570 recovered and at 0.807 only 0.068, so above 0.4 the instrument has no power and its gap (-0.032, +0.039) says nothing. The single-rate exclusion therefore holds across a 40-fold range of rates, and what it does not cover is exactly the range where nothing can be read.
+  * artifacts: `analysis/lane_965_rate_grid.py`, `analysis/lane_965_rate_grid.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested
