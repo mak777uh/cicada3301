@@ -1,0 +1,730 @@
+{
+ "adjacent": {
+  "0.70": {
+   "false_positive_rate": 0.0348,
+   "fn": 0,
+   "fp": 135,
+   "n_neg": 3882,
+   "n_pos": 31,
+   "sensitivity": 1.0,
+   "tn": 3747,
+   "tp": 31
+  },
+  "0.80": {
+   "false_positive_rate": 0.0131,
+   "fn": 1,
+   "fp": 51,
+   "n_neg": 3882,
+   "n_pos": 31,
+   "sensitivity": 0.9677,
+   "tn": 3831,
+   "tp": 30
+  },
+  "0.86": {
+   "false_positive_rate": 0.0044,
+   "fn": 1,
+   "fp": 17,
+   "n_neg": 3882,
+   "n_pos": 31,
+   "sensitivity": 0.9677,
+   "tn": 3865,
+   "tp": 30
+  },
+  "0.90": {
+   "false_positive_rate": 0.0013,
+   "fn": 4,
+   "fp": 5,
+   "n_neg": 3882,
+   "n_pos": 31,
+   "sensitivity": 0.871,
+   "tn": 3877,
+   "tp": 27
+  },
+  "0.94": {
+   "false_positive_rate": 0.0013,
+   "fn": 16,
+   "fp": 5,
+   "n_neg": 3882,
+   "n_pos": 31,
+   "sensitivity": 0.4839,
+   "tn": 3877,
+   "tp": 15
+  }
+ },
+ "adjacent_whitespace": {
+  "0.70": {
+   "false_positive_rate": 0.0355,
+   "fn": 0,
+   "fp": 135,
+   "n_neg": 3807,
+   "n_pos": 30,
+   "sensitivity": 1.0,
+   "tn": 3672,
+   "tp": 30
+  },
+  "0.80": {
+   "false_positive_rate": 0.0134,
+   "fn": 0,
+   "fp": 51,
+   "n_neg": 3807,
+   "n_pos": 30,
+   "sensitivity": 1.0,
+   "tn": 3756,
+   "tp": 30
+  },
+  "0.86": {
+   "false_positive_rate": 0.0045,
+   "fn": 0,
+   "fp": 17,
+   "n_neg": 3807,
+   "n_pos": 30,
+   "sensitivity": 1.0,
+   "tn": 3790,
+   "tp": 30
+  },
+  "0.90": {
+   "false_positive_rate": 0.0013,
+   "fn": 3,
+   "fp": 5,
+   "n_neg": 3807,
+   "n_pos": 30,
+   "sensitivity": 0.9,
+   "tn": 3802,
+   "tp": 27
+  },
+  "0.94": {
+   "false_positive_rate": 0.0013,
+   "fn": 15,
+   "fp": 5,
+   "n_neg": 3807,
+   "n_pos": 30,
+   "sensitivity": 0.5,
+   "tn": 3802,
+   "tp": 15
+  }
+ },
+ "disagreements_at_086": [
+  {
+   "index": 3,
+   "iou": 0.88,
+   "page": 19,
+   "predicted": false,
+   "runes": [
+    24,
+    3
+   ],
+   "touching": false,
+   "word": 30
+  },
+  {
+   "index": 1,
+   "iou": 0.89,
+   "page": 19,
+   "predicted": false,
+   "runes": [
+    3,
+    24
+   ],
+   "touching": false,
+   "word": 70
+  },
+  {
+   "index": 0,
+   "iou": 0.898,
+   "page": 21,
+   "predicted": false,
+   "runes": [
+    24,
+    3
+   ],
+   "touching": false,
+   "word": 36
+  },
+  {
+   "index": 1,
+   "iou": 0.891,
+   "page": 22,
+   "predicted": false,
+   "runes": [
+    24,
+    3
+   ],
+   "touching": false,
+   "word": 11
+  },
+  {
+   "index": 1,
+   "iou": 0.891,
+   "page": 23,
+   "predicted": false,
+   "runes": [
+    24,
+    3
+   ],
+   "touching": false,
+   "word": 24
+  },
+  {
+   "index": 0,
+   "iou": 1.0,
+   "page": 26,
+   "predicted": false,
+   "runes": [
+    28,
+    19
+   ],
+   "touching": false,
+   "word": 17
+  },
+  {
+   "index": 3,
+   "iou": 0.89,
+   "page": 27,
+   "predicted": false,
+   "runes": [
+    3,
+    24
+   ],
+   "touching": false,
+   "word": 47
+  },
+  {
+   "index": 4,
+   "iou": 0.77,
+   "page": 27,
+   "predicted": true,
+   "runes": [
+    5,
+    5
+   ],
+   "touching": true,
+   "word": 55
+  },
+  {
+   "index": 2,
+   "iou": 0.895,
+   "page": 30,
+   "predicted": false,
+   "runes": [
+    24,
+    3
+   ],
+   "touching": false,
+   "word": 25
+  },
+  {
+   "index": 0,
+   "iou": 0.898,
+   "page": 30,
+   "predicted": false,
+   "runes": [
+    24,
+    3
+   ],
+   "touching": false,
+   "word": 60
+  },
+  {
+   "index": 5,
+   "iou": 0.891,
+   "page": 32,
+   "predicted": false,
+   "runes": [
+    24,
+    3
+   ],
+   "touching": false,
+   "word": 22
+  },
+  {
+   "index": 0,
+   "iou": 0.98,
+   "page": 33,
+   "predicted": false,
+   "runes": [
+    21,
+    2
+   ],
+   "touching": false,
+   "word": 26
+  },
+  {
+   "index": 1,
+   "iou": 0.969,
+   "page": 33,
+   "predicted": false,
+   "runes": [
+    2,
+    12
+   ],
+   "touching": false,
+   "word": 26
+  },
+  {
+   "index": 0,
+   "iou": 0.895,
+   "page": 35,
+   "predicted": false,
+   "runes": [
+    3,
+    24
+   ],
+   "touching": false,
+   "word": 9
+  },
+  {
+   "index": 2,
+   "iou": 0.883,
+   "page": 35,
+   "predicted": false,
+   "runes": [
+    24,
+    3
+   ],
+   "touching": false,
+   "word": 18
+  },
+  {
+   "index": 0,
+   "iou": 0.891,
+   "page": 38,
+   "predicted": false,
+   "runes": [
+    24,
+    3
+   ],
+   "touching": false,
+   "word": 51
+  },
+  {
+   "index": 0,
+   "iou": 1.0,
+   "page": 39,
+   "predicted": false,
+   "runes": [
+    27,
+    5
+   ],
+   "touching": false,
+   "word": 31
+  },
+  {
+   "index": 1,
+   "iou": 0.96,
+   "page": 39,
+   "predicted": false,
+   "runes": [
+    5,
+    15
+   ],
+   "touching": false,
+   "word": 31
+  }
+ ],
+ "lag2_control": {
+  "0.70": {
+   "false_positive_rate": 0.032,
+   "fn": 7,
+   "fp": 83,
+   "n_neg": 2590,
+   "n_pos": 102,
+   "sensitivity": 0.9314,
+   "tn": 2507,
+   "tp": 95
+  },
+  "0.80": {
+   "false_positive_rate": 0.01,
+   "fn": 7,
+   "fp": 26,
+   "n_neg": 2590,
+   "n_pos": 102,
+   "sensitivity": 0.9314,
+   "tn": 2564,
+   "tp": 95
+  },
+  "0.86": {
+   "false_positive_rate": 0.0023,
+   "fn": 8,
+   "fp": 6,
+   "n_neg": 2590,
+   "n_pos": 102,
+   "sensitivity": 0.9216,
+   "tn": 2584,
+   "tp": 94
+  },
+  "0.90": {
+   "false_positive_rate": 0.0012,
+   "fn": 21,
+   "fp": 3,
+   "n_neg": 2590,
+   "n_pos": 102,
+   "sensitivity": 0.7941,
+   "tn": 2587,
+   "tp": 81
+  },
+  "0.94": {
+   "false_positive_rate": 0.0008,
+   "fn": 55,
+   "fp": 2,
+   "n_neg": 2590,
+   "n_pos": 102,
+   "sensitivity": 0.4608,
+   "tn": 2588,
+   "tp": 47
+  }
+ },
+ "lane": "947",
+ "pages": [
+  {
+   "corpus_runes": 262,
+   "page": 0,
+   "runes": 15,
+   "words": 4
+  },
+  {
+   "corpus_runes": 266,
+   "page": 1,
+   "runes": 18,
+   "words": 5
+  },
+  {
+   "corpus_runes": 201,
+   "page": 2,
+   "runes": 23,
+   "words": 5
+  },
+  {
+   "corpus_runes": 217,
+   "page": 3,
+   "runes": 72,
+   "words": 3
+  },
+  {
+   "corpus_runes": 261,
+   "page": 4,
+   "runes": 74,
+   "words": 3
+  },
+  {
+   "corpus_runes": 263,
+   "page": 5,
+   "runes": 73,
+   "words": 3
+  },
+  {
+   "corpus_runes": 196,
+   "page": 6,
+   "runes": 93,
+   "words": 3
+  },
+  {
+   "corpus_runes": 208,
+   "page": 7,
+   "runes": 42,
+   "words": 2
+  },
+  {
+   "corpus_runes": 255,
+   "page": 8,
+   "runes": 27,
+   "words": 2
+  },
+  {
+   "corpus_runes": 268,
+   "page": 9,
+   "runes": 26,
+   "words": 3
+  },
+  {
+   "corpus_runes": 263,
+   "page": 10,
+   "runes": 23,
+   "words": 2
+  },
+  {
+   "corpus_runes": 273,
+   "page": 11,
+   "runes": 25,
+   "words": 3
+  },
+  {
+   "corpus_runes": 261,
+   "page": 12,
+   "runes": 25,
+   "words": 2
+  },
+  {
+   "corpus_runes": 272,
+   "page": 13,
+   "runes": 23,
+   "words": 3
+  },
+  {
+   "corpus_runes": 137,
+   "page": 14,
+   "runes": 40,
+   "words": 2
+  },
+  {
+   "corpus_runes": 159,
+   "page": 15,
+   "runes": 180,
+   "words": 33
+  },
+  {
+   "corpus_runes": 267,
+   "page": 16,
+   "runes": 267,
+   "words": 68
+  },
+  {
+   "corpus_runes": 273,
+   "page": 17,
+   "runes": 272,
+   "words": 78
+  },
+  {
+   "corpus_runes": 260,
+   "page": 18,
+   "runes": 260,
+   "words": 68
+  },
+  {
+   "corpus_runes": 271,
+   "page": 19,
+   "runes": 271,
+   "words": 74
+  },
+  {
+   "corpus_runes": 269,
+   "page": 20,
+   "runes": 269,
+   "words": 70
+  },
+  {
+   "corpus_runes": 273,
+   "page": 21,
+   "runes": 273,
+   "words": 61
+  },
+  {
+   "corpus_runes": 131,
+   "page": 22,
+   "runes": 134,
+   "words": 34
+  },
+  {
+   "corpus_runes": 213,
+   "page": 23,
+   "runes": 179,
+   "words": 43
+  },
+  {
+   "corpus_runes": 270,
+   "page": 24,
+   "runes": 195,
+   "words": 47
+  },
+  {
+   "corpus_runes": 273,
+   "page": 25,
+   "runes": 199,
+   "words": 46
+  },
+  {
+   "corpus_runes": 265,
+   "page": 26,
+   "runes": 192,
+   "words": 45
+  },
+  {
+   "corpus_runes": 234,
+   "page": 27,
+   "runes": 194,
+   "words": 44
+  },
+  {
+   "corpus_runes": 269,
+   "page": 28,
+   "runes": 269,
+   "words": 67
+  },
+  {
+   "corpus_runes": 277,
+   "page": 29,
+   "runes": 277,
+   "words": 77
+  },
+  {
+   "corpus_runes": 263,
+   "page": 30,
+   "runes": 263,
+   "words": 67
+  },
+  {
+   "corpus_runes": 269,
+   "page": 31,
+   "runes": 269,
+   "words": 72
+  },
+  {
+   "corpus_runes": 121,
+   "page": 32,
+   "runes": 125,
+   "words": 29
+  },
+  {
+   "corpus_runes": 214,
+   "page": 33,
+   "runes": 149,
+   "words": 35
+  },
+  {
+   "corpus_runes": 261,
+   "page": 34,
+   "runes": 267,
+   "words": 73
+  },
+  {
+   "corpus_runes": 271,
+   "page": 35,
+   "runes": 277,
+   "words": 73
+  },
+  {
+   "corpus_runes": 238,
+   "page": 36,
+   "runes": 245,
+   "words": 60
+  },
+  {
+   "corpus_runes": 228,
+   "page": 37,
+   "runes": 237,
+   "words": 62
+  },
+  {
+   "corpus_runes": 228,
+   "page": 38,
+   "runes": 235,
+   "words": 55
+  },
+  {
+   "corpus_runes": 240,
+   "page": 39,
+   "runes": 210,
+   "words": 54
+  },
+  {
+   "corpus_runes": 231,
+   "page": 40,
+   "runes": 25,
+   "words": 1
+  },
+  {
+   "corpus_runes": 273,
+   "page": 41,
+   "runes": 42,
+   "words": 7
+  },
+  {
+   "corpus_runes": 272,
+   "page": 42,
+   "runes": 43,
+   "words": 7
+  },
+  {
+   "corpus_runes": 274,
+   "page": 43,
+   "runes": 45,
+   "words": 6
+  },
+  {
+   "corpus_runes": 273,
+   "page": 44,
+   "runes": 45,
+   "words": 5
+  },
+  {
+   "corpus_runes": 270,
+   "page": 45,
+   "runes": 43,
+   "words": 8
+  },
+  {
+   "corpus_runes": 270,
+   "page": 46,
+   "runes": 44,
+   "words": 6
+  },
+  {
+   "corpus_runes": 274,
+   "page": 47,
+   "runes": 42,
+   "words": 5
+  },
+  {
+   "corpus_runes": 271,
+   "page": 48,
+   "runes": 42,
+   "words": 8
+  },
+  {
+   "corpus_runes": 66,
+   "page": 49,
+   "runes": 83,
+   "words": 11
+  },
+  {
+   "corpus_runes": 92,
+   "page": 50,
+   "runes": 57,
+   "words": 3
+  },
+  {
+   "corpus_runes": 263,
+   "page": 51,
+   "runes": 75,
+   "words": 7
+  },
+  {
+   "corpus_runes": 179,
+   "page": 52,
+   "runes": 45,
+   "words": 7
+  },
+  {
+   "corpus_runes": 232,
+   "page": 53,
+   "runes": 50,
+   "words": 7
+  },
+  {
+   "corpus_runes": 76,
+   "page": 54,
+   "runes": 22,
+   "words": 1
+  },
+  {
+   "corpus_runes": null,
+   "page": 55,
+   "runes": 96,
+   "words": 10
+  },
+  {
+   "corpus_runes": null,
+   "page": 56,
+   "runes": 192,
+   "words": 27
+  },
+  {
+   "corpus_runes": null,
+   "page": 57,
+   "runes": 110,
+   "words": 13
+  }
+ ],
+ "rune_height_px": 100,
+ "rune_width_px": 16,
+ "touching_pairs": 76
+}
