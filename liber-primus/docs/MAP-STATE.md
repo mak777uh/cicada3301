@@ -4,9 +4,9 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **801** — bounded 176, established 486, open 53, superseded 80, unverified 6
+claims: **802** — bounded 176, established 487, open 53, superseded 80, unverified 6
 
-experiments: **654**
+experiments: **655**
 
 ## Frontier
 
@@ -2340,6 +2340,9 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-EXT-56** [bounded]: The render set's 31 non-body pages carry no body text: they read at a mean best IoU of 0.114 (front matter) and 0.504 (chapter headings) where body pages read at 0.858, and none of their openings is found in the master at 30 per cent or better - so the master's 2 797-rune prefix is not in the drop, and the drop covers the middle of the book only
   * **Why it was open.** Every ledger record carries the master, and 2 977 of its 15 933 runes are outside the corpus: `K-COR-96` showed they are not the solved pages' text and left it there. The drop's 31 non-body pages were the natural place for them to hide, and no lane had read those pages. **How it was settled.** Read them, and score each page by the mean best IoU of its glyphs against the 29 body prototypes: body pages come out at 0.858 (tenth percentile 0.797), the front matter at 0.114, the chapter-heading pages at 0.504. A figure cannot pass for text under that gate, and nothing did. Sea…
   * evidence: `analysis/lane_950_front_matter.py`*, `analysis/lane_950_front_matter.json`*
+* **K-EXT-57** [established]: The master's 2 797-rune prefix is the book's front matter, and it was carried by 17 pages of the archive's 75-page complete set that no lane had read: page 05 is plain English written in runes ('SOME WISDOM THE PRIMES ARE SACRED...', 81 of 81 runes at master offset 699), page 16 is the same kind of matter at 2772, and page 14 is *not* English and is still found at 2446 - so the book contains a 2 797-rune stretch, part plaintext and part enciphered, that this project has never treated as text
+  * **What was wrong before.** `K-COR-96` established that the 2 977 runes flanking the corpus are not solved-page text, and every record since has carried them as an unexplained remainder. They were not unexplained: they were never read, because the project had only ever looked at the 58 pages of one drop, and the archive's 'complete' set has 75. **The identification.** `liber primus images full/17.jpg` is byte-identical in size to `2014onion7/0.jpg` and the sizes agree page for page, so the known 58 pages are pages 17-74 and 17 pages were never read. Read with the lane-948 reader, page 05 gives…
+  * evidence: `analysis/lane_951_complete_set.py`*, `analysis/lane_951_complete_set.json`*
 
 ### 5. Open
 
@@ -5777,6 +5780,10 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: The 30 non-body pages of the drop (under 100 runes each, 1 302 runes in all) read glyph by glyph with the lane-948 classifier, each page scored by its mean best IoU so that a figure cannot be mistaken for text; the body pages are read the same way as a control; and each page's 60-rune opening is then searched for in the master's 2 797-rune prefix, in the corpus and in the 180-rune tail
   * result: The contrast is decisive. Body pages read as runes at a mean best IoU of 0.858 with the tenth percentile at 0.797; the front matter (pages 3, 6, 14) at 0.114; the chapter-heading pages (41, 44, 47) at 0.504. So none of the 30 pages carries body text in the body font - they are figures, headings and blank pages - and not one of them is found in the master at any threshold above 30 per cent. The 2 797-rune prefix is therefore not in the drop at all, and the drop's coverage is the middle of the book, not the book.
   * artifacts: `analysis/lane_950_front_matter.py`, `analysis/lane_950_front_matter.json`
+* **EXP-873-COMPLETE-SET** [pass] Every lane so far read the 58 pages of 2014onion7, and K-EXT-52 parsed the JPEG headers of a 75-file 'complete' set without ever looking at what is printed on its other pages. Do those 17 unread pages carry anything, and what does that make the master's 2 797-rune prefix?
+  * method: The 17 pages 00-16 of 'liber primus images full' read with the lane-947/948 instrument (rune boxes by height and width, 29 prototypes bootstrapped from the pages whose rune count matches the transcription, per-glyph IoU against the best prototype); each page's text at IoU 0.75 or better searched against the full 15 933-rune master, whose corpus offset was located at 2 797 in the same run
+  * result: Four of the 17 pages carry text. Page 05 reads 'SOME WISDOM THE PRIMES ARE SACRED THE TOTIENT FUNCTION IS SACRED ALL THINGS SHOULD BE ENCRYPTED KNOW THIS' - English written in runes - and is found in the master at offset 699, 81 of 81 read runes. Page 14, mean confidence 0.802, reads as non-English and is found at 2446, 169 of 170 runes. Page 15, 0.831, at 2615. Page 16 reads 'A THING ... NO THING ON OTHERS KNOW THIS' and is found at 2772, 25 of 26. All four offsets are inside the 2 797-rune prefix that K-COR-96 reported as not solved-page text and left unidentified, and the identity full/17.…
+  * artifacts: `analysis/lane_951_complete_set.py`, `analysis/lane_951_complete_set.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

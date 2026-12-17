@@ -1,0 +1,184 @@
+{
+ "corpus_offset": 2797,
+ "lane": "951",
+ "master_runes": 15933,
+ "pages": [
+  {
+   "glyphs": 11,
+   "glyphs_readable": 0,
+   "image": "00.jpg",
+   "master": null,
+   "mean_confidence": 0.449,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 39,
+   "glyphs_readable": 0,
+   "image": "01.jpg",
+   "master": null,
+   "mean_confidence": 0.097,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 14,
+   "glyphs_readable": 1,
+   "image": "02.jpg",
+   "master": null,
+   "mean_confidence": 0.413,
+   "sample": "ᛁ",
+   "words": 2
+  },
+  {
+   "glyphs": 13,
+   "glyphs_readable": 0,
+   "image": "03.jpg",
+   "master": null,
+   "mean_confidence": 0.106,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 14,
+   "glyphs_readable": 0,
+   "image": "04.jpg",
+   "master": null,
+   "mean_confidence": 0.105,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 191,
+   "glyphs_readable": 81,
+   "image": "05.jpg",
+   "master": {
+    "fraction": 1.0,
+    "matched": 81,
+    "of": 81,
+    "offset": 699,
+    "region": "prefix"
+   },
+   "mean_confidence": 0.636,
+   "sample": "ᛋᚩᛗᛖᚹᛁᛋᛞᚩᛗᚦᛖᛈᚱᛁᛗᛖᛋᚪᚱᛖᛋᚪᚳᚱᛖᛞᚦᛖᛏᚩᛏᛁᛖᚾᛏᚠᚢᚾᚳᛏᛡᚾᛁᛋᛋᚪᚳᚱᛖᛞᚪᛚᛚᚦᛝᛋᛋᚻᚩᚢᛚᛞᛒᛖᛖᚾᚳᚱᚣᛈᛏᛖᛞᚳᚾᚩᚹᚦᛁ",
+   "words": 30
+  },
+  {
+   "glyphs": 3,
+   "glyphs_readable": 0,
+   "image": "06.jpg",
+   "master": null,
+   "mean_confidence": 0.247,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 3,
+   "glyphs_readable": 0,
+   "image": "07.jpg",
+   "master": null,
+   "mean_confidence": 0.242,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 3,
+   "glyphs_readable": 0,
+   "image": "08.jpg",
+   "master": null,
+   "mean_confidence": 0.244,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 4,
+   "glyphs_readable": 0,
+   "image": "09.jpg",
+   "master": null,
+   "mean_confidence": 0.194,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 38,
+   "glyphs_readable": 0,
+   "image": "10.jpg",
+   "master": null,
+   "mean_confidence": 0.093,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 40,
+   "glyphs_readable": 0,
+   "image": "11.jpg",
+   "master": null,
+   "mean_confidence": 0.093,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 38,
+   "glyphs_readable": 0,
+   "image": "12.jpg",
+   "master": null,
+   "mean_confidence": 0.088,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 37,
+   "glyphs_readable": 0,
+   "image": "13.jpg",
+   "master": null,
+   "mean_confidence": 0.092,
+   "sample": "",
+   "words": 1
+  },
+  {
+   "glyphs": 190,
+   "glyphs_readable": 170,
+   "image": "14.jpg",
+   "master": {
+    "fraction": 0.994,
+    "matched": 169,
+    "of": 170,
+    "offset": 2446,
+    "region": "prefix"
+   },
+   "mean_confidence": 0.802,
+   "sample": "ᚪᛚᚠᚻᚱᚹᛈᛞᛡᚻᚹᛋᚳᛉᛞᚻᛡᛖᛡᛠᚱᛉᛖᛇᛒᚹᛠᛋᛒᛚᛞᚹᛈᚳᚫᚩᚹᛉᛞᚪᚪᛄᛠᚹᚣᛠᚳᛄᚪᚳᛗᚾᛈᛏᚩᚻᛗᛈᛗᚳᛡᚱᚱᚪᛚᛡᛁᛒᚠᛋᛈᚳᛝᛗᚳᚹᛁᛗᛗᛁ",
+   "words": 54
+  },
+  {
+   "glyphs": 98,
+   "glyphs_readable": 92,
+   "image": "15.jpg",
+   "master": {
+    "fraction": 0.543,
+    "matched": 50,
+    "of": 92,
+    "offset": 2615,
+    "region": "prefix"
+   },
+   "mean_confidence": 0.831,
+   "sample": "ᛈᛗᛈᚦᚹᛗᚳᛁᛞᚹᚾᚣᛠᚾᚪᚳᚪᛠᛡᛚᛡᚢᛝᛁᛋᛟᚦᚫᚷᛄᛗᛗᚳᚪᚪᛠᛞᚹᚹᚢᚾᛉᚢᚹᛈᛝᛁᚩᛠᚳᛉᚾᛡᛟᚢᛟᛇᛒᚩᛁᚱᚦᛠᛉᚪᛁᛈᚦᚹᛗᚳᛁᛞᚹᚾᚣᛗᚹᛗᛞ",
+   "words": 29
+  },
+  {
+   "glyphs": 124,
+   "glyphs_readable": 26,
+   "image": "16.jpg",
+   "master": {
+    "fraction": 0.962,
+    "matched": 25,
+    "of": 26,
+    "offset": 2772,
+    "region": "prefix"
+   },
+   "mean_confidence": 0.47,
+   "sample": "ᚪᚦᛁᛗᛈᚩᛋᛖᚾᚩᚦᛝᚩᚾᚩᚦᛖᚱᛋᚳᚾᚩᚹᚦᛁᛋ",
+   "words": 15
+  }
+ ]
+}
