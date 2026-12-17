@@ -4,19 +4,27 @@ _Generated from `analysis/map-ledger.jsonl` by `analysis/map_ledger.py build`._
 _Do not edit by hand: append a record and rebuild. Narrative map: `docs/LP2-KNOWN-MAP.md`._
 _Schema follows `mak777uh/marfagenez` `kg/claims.jsonl`: epistemic + evidence pinned by sha256 + relations._
 
-claims: **761** — bounded 166, established 462, open 52, superseded 75, unverified 6
+claims: **765** — bounded 166, established 466, open 52, superseded 75, unverified 6
 
-experiments: **622**
+experiments: **626**
 
 ## Frontier
 
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 0 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
+
+Drifted:
+* K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin (missing)
+* K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin (missing)
+* K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin (missing)
+* K-EXT-45 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin (missing)
+* K-EXT-45 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin (missing)
+* K-EXT-45 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin (missing)
 
 ## Do not repeat: rejected or bounded
 
@@ -1054,6 +1062,18 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
 * **K-INST-427** [established]: The barrier between the corpus and its plaintext is search time, not information: the plaintext's redundancy measured out of sample is 0.596 nats per rune, so a key of b bits is pinned by 37.2 runes for b = 32 and 148.8 for b = 128, against 12 955 positions available - 348 times the text a 32-bit key needs - with 10^-3344 wrong keys expected at full length
   * **The formula.** Under the model the ciphertext is uniform and independent of the plaintext, so no statistic of c can reach p; the only question left is how much text is needed to pin a key of a given entropy, which is the unicity distance U = H(K)/D with D the plaintext's redundancy per rune. **The measurement of D.** On the solved pages a plug-in estimate collapses - H3 comes out at 1.391 nats because nearly every trigram context occurs once in 1 879 runes - so the estimate is made out of sample: fit on one half, score the other, both directions, backing off to the order-1 distribution wher…
   * evidence: `analysis/lane_921_gap_shape_and_unicity.py`*, `analysis/lane_921_gap_shape_and_unicity.json`*
+* **K-INST-428** [established]: The key is uniform: because the plaintext excites every Fourier frequency on Z_29 (smallest mode 0.0054, none zero) and the ciphertext is flat (chi2 26.4 on 28 df, largest of its modes 0.000 against sampling noise, zero modes above noise), the convolution theorem chat_j = phat_j khat_j forces every key mode to vanish, and the implied bound pins the strongest of them below 0.063 against the 0.349 that English would supply
+  * **The theorem.** With c = p + k on the cyclic group of order 29 and p, k independent, the Fourier coefficients multiply: chat_j = phat_j khat_j. So c is uniform exactly when the product vanishes at every non-zero frequency. The plaintext is English, and on the solved pages its spectrum has no zero - the smallest of its 28 non-trivial magnitudes is 0.0054 - so the only way for the ciphertext to be flat is for the key to have khat_j = 0 everywhere, which is to say the key is uniform. This is stronger than the informal statement that a uniform key hides a plaintext: it says a flat ciphertext *fo…
+  * evidence: `analysis/lane_922_key_marginal_and_selfkey.py`*, `analysis/lane_922_key_marginal_and_selfkey.json`*
+* **K-INST-429** [established]: Three further key families are excluded with single numbers: a running key from natural language (two convolved English marginals give chi2 714 +- 52 against the corpus's 26.4), a key that is the ciphertext at a fixed offset (2000 lags, largest chi2 above lag 1 is 59.7 against a null maximum of 57.2, where a real self-key would give 10060), and one pad restarted on every page (60 column offsets, sum chi2 1738 against 1680 +- 58, z +0.99)
+  * **Why three at once.** They are the three constructions that survive every earlier exclusion in the map and that are not killed by the drift theorem, which only reaches a *globally* periodic key. A self-key at a fixed offset is not periodic; a pad restarted per page is not globally periodic either. Each is killed by a statistic aimed at its own fingerprint. **The running key.** Convolving two marginals drawn from the solved pages' distribution gives chi2 714 +- 52 at the corpus's length; the corpus is at 26.4 on 28 degrees of freedom. The two are 13 standard deviations apart, and the probabil…
+  * evidence: `analysis/lane_922_key_marginal_and_selfkey.py`*, `analysis/lane_922_key_marginal_and_selfkey.json`*
+* **K-INST-430** [established]: The corpus verifies nothing: for every plaintext of 12956 symbols there is exactly one key that maps it to the ciphertext, that reconstruction is exact by construction, and the implied key passes every statistic the real key passes (unigram chi2 18.9, p 0.902) - so the solution space has 29^12956 points of which every one fits the data as well as the truth, and no proposed decryption can be confirmed or refuted from the corpus itself
+  * **The argument.** The plaintext-to-key map is a bijection: k = c - p mod 29. For any p whatsoever there is exactly one k, and with that k the ciphertext reproduces bit for bit. So the ciphertext imposes *no* constraint on the plaintext - not weak, none - and the count of admissible readings is 29^12956. **The demonstration.** This is not left as an assertion. A random plaintext is enciphered against the corpus, the implied key is recovered, the reconstruction is checked for exactness, and the implied key is put through the tests the corpus passes: its unigram chi-square is 18.9 on 28 degrees …
+  * evidence: `analysis/lane_922_key_marginal_and_selfkey.py`*, `analysis/lane_922_key_marginal_and_selfkey.json`*
+* **K-INST-431** [established]: The encoder did not balance its pages and the pages are not heterogeneous: the summed per-page chi-square is 1375 for symbols against the model's 1447 +- 54 (z -1.34) and 1894 for increments against 1837 +- 55 (z +1.04), with page-level variances at z -0.47 and -0.52 - so a balance constraint, a deck-shuffle construction and per-page encoder differences are all excluded on a statistic that mean tests cannot see
+  * **Why a variance test.** Every claim in the map about the corpus's flatness is a claim about a mean: the unigram chi-square, the pair table, the lag spectrum. A mean test is blind to an encoder that *balances*, because balancing leaves the mean exactly where it should be and moves only the variance. So the question here is not whether every page is uniform but whether the page-level departures from uniform are the size they should be. **The numbers.** A page of 240 draws gives a chi-square with mean 28; summed over 55 pages that is 1540 +- 55 under uniform draws, and 1447 +- 54 under the fitt…
+  * evidence: `analysis/lane_923_dispersion.py`*, `analysis/lane_923_dispersion.json`*
 * **K-STAT-34** [superseded]: The doublet-rate drift has no locatable regime boundaries at the resolution of 86 events: the best change point in the corpus scores LLR 4.77 against 200 constant-rate nulls of 4.86 +- 2.41 (z = -0.04), and segmentation at the null's own 95th percentile finds zero boundaries - while the same procedure recovers a planted 4x rate change at the middle of the book in 38 of 40 runs with mean LLR 50.4. The drift is real as a correlation (gap ac1 +0.384) and unresolved as a structure.
   * Why bounded rather than established. The negative is measured against a null and a plant, so it is a reading rather than an absence - but it is bounded by the power that was measured: a 4x step is visible, a 1.3x step is not, and the drift the correlation reports need not be a step at all. What it settles: no page-scale or half-book-scale regime change can be claimed from this corpus, which retires the 'segment the book by doublet density' plan and corrects the reading that the modulation was an exploitable structure. What it does not settle: a slow modulation, which needs a statistic that do…
   * evidence: `analysis/lane_800_doublet_changepoints.py`*, `analysis/lane_800_doublet_changepoints.json`*, `docs/ELEPHANT-MAP.md`*, `analysis/lane_806_page_breaks.py`*
@@ -5491,6 +5511,22 @@ Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-O
   * method: the unicity distance U = H(K)/D with the plaintext's redundancy per rune measured out of sample on the solved pages (fit on one half, score the other, back off where a context was seen fewer than twice), then evaluated for key entropies from 24 to 128 bits
   * result: Out of sample the plaintext carries H1 3.006, H2 2.716, H3 2.771 nats per rune against log 29 = 3.367, so its redundancy is 0.596 nats per rune (the plug-in estimate of 1.977 collapses because nearly every trigram context occurs once). The unicity distance is 37.2 runes for a 32-bit key, 74.4 for 64 and 148.8 for 128, against 12 955 positions available - 348 times what a 32-bit key needs - and the expected number of wrong keys at full length is 10^-3344.
   * artifacts: `analysis/lane_921_gap_shape_and_unicity.py`, `analysis/lane_921_gap_shape_and_unicity.json`
+* **EXP-840-KEY-MARGINAL** [pass] Does a flat ciphertext constrain the key's own distribution, and if so which families of key does it exclude?
+  * method: the convolution theorem on Z_29 (chat_j = phat_j khat_j), the plaintext's spectrum measured on the solved pages, a simulation of a ciphertext produced by convolving two English marginals, and a Fourier bound on the key's modes
+  * result: The plaintext excites every frequency (smallest magnitude 0.0054, so no zero), so a flat ciphertext forces the key's modes to vanish and the key to be uniform. Two convolved English marginals give chi2 714 +- 52 where the corpus gives 26.4 on 28 degrees of freedom (p 0.553), and the implied bound pins the key's strongest mode below 0.063 against English's 0.349. Every running-key-from-a-text hypothesis dies on that one number.
+  * artifacts: `analysis/lane_922_key_marginal_and_selfkey.py`, `analysis/lane_922_key_marginal_and_selfkey.json`
+* **EXP-841-SELFKEY-SWEEP** [pass] Is the key the ciphertext itself at some fixed offset - a self-generating construction that no period test reaches?
+  * method: a sweep over lags 1..2000 computing the difference sequence c_i - c_{i+L} and its chi-square against uniform, against a null whose maximum over the sweep is 28 + sqrt(56) sqrt(2 ln 2000)
+  * result: Above lag 1 the largest chi-square is 59.7 at lag 1153, against a null maximum of 57.2 - noise. Lag 1 alone carries 344.3, which is the filter's own signature. A genuine self-key at any of these lags would give about 10060.
+  * artifacts: `analysis/lane_922_key_marginal_and_selfkey.py`, `analysis/lane_922_key_marginal_and_selfkey.json`
+* **EXP-842-VERIFICATION-VOID** [pass] Does the corpus constrain a claimed plaintext at all?
+  * method: a random plaintext is enciphered against the corpus, its implied key recovered, the reconstruction checked for exactness and the implied key put through the same statistics the corpus passes
+  * result: The reconstruction is exact by construction, and the implied key gives a unigram chi-square of 18.9 (p 0.902) - indistinguishable from a real key. Every plaintext of length 12956 therefore has exactly one admissible key, so the solution space has 29^12956 points and every one of them fits the ciphertext as well as the truth.
+  * artifacts: `analysis/lane_922_key_marginal_and_selfkey.py`, `analysis/lane_922_key_marginal_and_selfkey.json`
+* **EXP-843-DISPERSION** [pass] Is the corpus too even - did the encoder balance its pages in a way a mean test cannot see?
+  * method: per-page chi-square against uniform for symbols and for increments, summed over pages and compared with two hundred simulations of the fitted model at the corpus's own page lengths
+  * result: Symbols: 1375 against 1447 +- 54 (z -1.34). Increments: 1894 against 1837 +- 55 (z +1.04). Page-level variances -0.47 and -0.52. Nothing is balanced and no page is heterogeneous beyond the model.
+  * artifacts: `analysis/lane_923_dispersion.py`, `analysis/lane_923_dispersion.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
   * result: 8 verified outright. Three needed action: the doublet count (89 quoted, 86 measured -- the Y-deletion artefact), the token census (2 945 tokens at mean 4.460 does not reproduce under any of the four segmentations; rule A gives 2 777 at 4.665), and the code table, where the discrepancy was in my own parser, not the claim (the second-symbol class is 0-9 A-Z a-x, so rows containing x were rejected). Miller-Rabin agreed with trial division on all 199 998 values tested

@@ -1,0 +1,71 @@
+{
+ "corpus_runes": 12956,
+ "plaintext_runes": 1769,
+ "C1": {
+  "theorem": "chat_j = phat_j * khat_j, so a flat ciphertext forces khat_j = 0 at every frequency the plaintext excites; English excites all of them, so the key is uniform",
+  "plaintext_spectrum_min": 0.005375272866429353,
+  "plaintext_spectrum_max": 0.3486787325700438,
+  "plaintext_spectrum_median": 0.11146861605305204,
+  "frequencies_with_zero": 0
+ },
+ "C2": {
+  "mean_chi2": 714.0377276937326,
+  "sd": 51.53872864817236,
+  "min": 593.5225378203149,
+  "corpus_chi2": 26.361685705464648,
+  "corpus_p": 0.5531710072407238,
+  "prob_a_running_key_is_this_flat": 1.0,
+  "p_value_against_running_key": 0.0,
+  "uniform_key_control": {
+   "mean_chi2": 28.407734640321088,
+   "sd": 7.723910966794854
+  }
+ },
+ "C3": {
+  "sampling_noise_on_a_mode": 0.02196365124287156,
+  "key_mode_bound_min": 0.06299108374342684,
+  "key_mode_bound_median": 0.197268872959451,
+  "key_mode_bound_at_strongest_plaintext_frequency": 0.06299108374342684,
+  "plaintext_strongest_mode": 0.3486787325700438,
+  "corpus_modes_above_noise": 0,
+  "reading": "at the frequencies where English is strongest the key's mode is pinned below 0.06, against 0.35 for English itself - the key is flatter than any natural text by an order of magnitude"
+ },
+ "C4": {
+  "lags": 2000,
+  "max_chi2": 344.2567348514087,
+  "at_lag": 1,
+  "max_chi2_above_lag_1": 59.670761670761664,
+  "at_lag_above_1": 1153,
+  "z_above_lag_1": 4.232183548220085,
+  "min_chi2": 8.811842686699071,
+  "mean_chi2": 28.280318955891737,
+  "sd_chi2": 10.22897824772455,
+  "null_mean": 28.0,
+  "null_sd": 7.483314773547883,
+  "null_expected_max": 57.177064202361294,
+  "z_of_max": 42.26158385977789,
+  "english_chi2_for_comparison": 10060.173294164528
+ },
+ "C6": {
+  "offsets": 60,
+  "sum_chi2": 1737.5636363636365,
+  "null_mean": 1680.0,
+  "null_sd": 57.96550698475775,
+  "z": 0.9930670731263181,
+  "english_effect_per_offset": 42.706817781649356,
+  "worst_offset": {
+   "offset": 33,
+   "n": 55,
+   "chi2": 48.87272727272727
+  },
+  "statement": "if every page restarted the same pad, the symbols at a fixed offset across pages would carry the plaintext's distribution shifted by one key symbol, and this column test would light up"
+ },
+ "C5": {
+  "implied_key_unigram_chi2": 18.872182772460633,
+  "implied_key_p": 0.9020330447732743,
+  "implied_key_increment_chi2": 32.36850636819761,
+  "reconstruction_exact": true,
+  "ciphertext_identical_for_any_plaintext": true,
+  "solutions": "29^12956"
+ }
+}

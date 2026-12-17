@@ -1,0 +1,48 @@
+{
+ "observed": {
+  "pages": 55,
+  "unigram_sum": 1374.8117984448625,
+  "unigram_var": 43.78715558140144,
+  "increment_sum": 1893.7385046954346,
+  "increment_var": 55.803311489152925,
+  "unigram_mean_per_page": 24.996578153542952,
+  "increment_mean_per_page": 34.43160917628063
+ },
+ "null_model": {
+  "unigram_sum": {
+   "mean": 1446.9809048241377,
+   "sd": 53.902824696835935,
+   "z_observed": -1.338874294346796,
+   "min": 1260.8273030837947,
+   "max": 1614.62387353165
+  },
+  "increment_sum": {
+   "mean": 1836.9094036207805,
+   "sd": 54.6941337480443,
+   "z_observed": 1.039034667528419,
+   "min": 1698.3709450643166,
+   "max": 2031.6566230785957
+  },
+  "unigram_var": {
+   "mean": 48.86092206117775,
+   "sd": 10.745179622144926,
+   "z_observed": -0.4721900106090081,
+   "min": 27.075528385069976,
+   "max": 89.85634581674138
+  },
+  "increment_var": {
+   "mean": 62.52172888192814,
+   "sd": 12.943356770039795,
+   "z_observed": -0.5190629843663468,
+   "min": 33.38148033014105,
+   "max": 130.39482435983268
+  }
+ },
+ "null_uniform_draws": {
+  "unigram_sum_mean": 1535.0459270067993,
+  "increment_sum_mean": 1540.3466461647213
+ },
+ "runs": 200,
+ "s": 0.81287,
+ "reading": "a sum far below the model's mean means the encoder kept pages even, which no mean test could see"
+}

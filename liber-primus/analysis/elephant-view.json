@@ -1,6 +1,6 @@
 {
  "generated_by": "analysis/elephant_view.py",
- "audit": "docs/ELEPHANT-AUDIT-2026-12-16.md",
+ "audit": "docs\\ELEPHANT-AUDIT-2026-12-16.md",
  "corpus": {
   "runes": 12956,
   "pages": 55,
@@ -41,10 +41,10 @@
   "consequence": "on this description the doublet deficit is placed in the encoder's filter rather than in the key"
  },
  "ledger": {
-  "records": 1383,
-  "claims": 761,
+  "records": 1391,
+  "claims": 765,
   "by_epistemic": {
-   "established": 462,
+   "established": 466,
    "superseded": 75,
    "bounded": 166,
    "unverified": 6,
@@ -266,7 +266,7 @@
   }
  },
  "rows": {
-  "count": 130,
+  "count": 131,
   "by_argument": {
    "statistic": 29,
    "theorem": 9,
@@ -281,7 +281,7 @@
    "exhaustion": 2,
    "theory": 2,
    "simulation": 1,
-   "algebra and simulation": 1,
+   "algebra and simulation": 2,
    "simulation and estimation": 1
   }
  },
