@@ -1,0 +1,22 @@
+"""record lane 949: the typographic spacing channel, measured and closed."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import map_ledger as L
+
+A = ["analysis/lane_949_spacing_channel.py", "analysis/lane_949_spacing_channel.json"]
+
+E = L.record_experiment(
+    "EXP-871-SPACING-CHANNEL",
+    "Two audits asked for the subpixel channel: the transcription throws away everything but the runes, so anything hidden in the setting - kerning, tracking, baseline - is in the page files and nowhere else. Now that glyph identities exist, is the spacing between two runes a function of the pair alone, or does it carry something?",
+    "On every within-word adjacent rune pair of the readable pages: the whitespace gap in columns between the ink boxes and the centre-to-centre advance, grouped by the ordered pair of identities read off the page by the lane-948 classifier; touching boxes and pairs with a gap above 25 px removed (there the reader has lost a word mark, not kearned a pair); the residual from each pair's modal gap counted, then the same test with the mode fitted on the other half of the pages so that a mode estimated from the same pairs cannot flatter itself; and the mutual information of the residual with position in word, word length, page, left rune and word edge, each against a 200-permutation null",
+    "3 965 pairs kept. The gap population is tight: median 4 px, 90th percentile 7, 99th 18. Grouped by the pair, 92 ordered pairs have at least 8 instances and cover 855 pairs; from each pair's modal gap the residual has mean -0.037 and standard deviation 1.560, with 591 exact, 106 at -1 and 124 at +1 - 96 per cent within one pixel, which is the binarisation grid. With the mode fitted on the other half of the pages the held-out figures are 0.969 within one pixel and 0.639 exact over 327 pairs. The residual's mutual information with every carrier sits at or near its permutation null (position in word 0.080 against 0.070 +- 0.007; word edge 0.040 against 0.034 +- 0.006), and the two that sit above it - left rune and page - are the pair class itself, which is what an in-sample mode leaves behind. There is no spacing channel: the setting is a kerning table and one pixel of rounding.",
+    "pass", A, lane="949")
+
+L.record_claim(
+    "K-COR-104",
+    "The setting carries no channel: the gap between two runes is fixed by the ordered pair of runes to within one pixel of the binarisation grid - 96 per cent of 855 pairs sit within one pixel of their pair's modal gap, 96.9 per cent when the mode is fitted on the other half of the pages, 63.9 per cent exactly - and the leftover correlates with no carrier above its permutation null, so a kerning, tracking or subpixel hiding place is closed on the 46.4 per cent of the corpus the drop covers",
+    detail="**Why it needed measuring.** The transcription keeps only the runes, so if the author hid anything in the setting, only the page files have it, and the search for the source document was justified partly by that hope. Until lane 948 there was no way to ask, because spacing is a function of the pair and conditioning on the pair needs identities. **The measurement.** The whitespace gap between adjacent ink boxes, grouped by the ordered pair of identities read off the page: median 4 px, 90th percentile 7, and within a pair class the gap is constant to one pixel. The held-out version - mode fitted on the even pages, applied to the odd, and the reverse - is the one that counts, and it gives 0.969 within one pixel over 327 pairs. **What is left and why it is not a channel.** The residual sits on the pixel grid at -1, 0, +1 with a symmetric shape (106, 591, 124), which is rounding, not encoding; its mutual information with position in word, word length, word edge, page and left rune is at the permutation null for all but two carriers, and those two are confounded with the pair class the mode was estimated from. **What it closes.** Kerning pairs, tracking and subpixel baseline shifts as a hiding place, on the pages the drop covers. It does not close a channel in a *vector* source, where the offset would be fractional and invisible in a 400 dpi raster - that remains the one place the argument does not reach, and it is the argument for still hunting the original file.",
+    epistemic="bounded", evidence=A, experiment="EXP-871-SPACING-CHANNEL",
+    section="5. Key provenance and exclusion", lane="949")
+
+print("recorded 1 experiment and 1 claim")

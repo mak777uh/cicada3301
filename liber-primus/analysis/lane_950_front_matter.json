@@ -1,0 +1,522 @@
+{
+ "corpus_offset": 2797,
+ "found_80": 0,
+ "found_partial": 0,
+ "lane": "950",
+ "master_runes": 15933,
+ "pages": [
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.0,
+    "position": null,
+    "region": null
+   },
+   "confidence": 0.127,
+   "first_words": [
+    "ᛈᚳᛄᚳᚳᚳ",
+    "ᛁᛁᚳ",
+    "ᛠᛏᛠᛠ",
+    "ᛠᛠ"
+   ],
+   "page": 0,
+   "runes": 15,
+   "words": 4
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.0,
+    "position": null,
+    "region": null
+   },
+   "confidence": 0.128,
+   "first_words": [
+    "ᚳᚳᛄᚳᚳ",
+    "ᚳ",
+    "ᚳᛁᛁᛁᛁᚾ",
+    "ᛠᛠᛏᛠᛠ",
+    "ᛠ"
+   ],
+   "page": 1,
+   "runes": 18,
+   "words": 5
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.13,
+    "position": 1248,
+    "region": "prefix"
+   },
+   "confidence": 0.136,
+   "first_words": [
+    "ᚳᚳᛄᚳᚳ",
+    "ᚳ",
+    "ᚳᛖᚻᚾᚻᛟᛁᛁᚫᚪᛄ",
+    "ᛠᛠᛏᛠᛠ",
+    "ᛠ"
+   ],
+   "page": 2,
+   "runes": 23,
+   "words": 5
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.05,
+    "position": 993,
+    "region": "prefix"
+   },
+   "confidence": 0.112,
+   "first_words": [
+    "ᛄᛒᚳᚳᛈᛞᛄᛋᚾᛄᛄᛚᛄᛁᛁᛁᛁᛁᛄᛄᛄᚾᛄᛞᚳᛈᛒᛒᛄ",
+    "ᛉᛉᛠᛉᛠᛉᛠᛄᚾᛟᛠᛋᛋᛄᚳᛁᚷᛋᛁᛁᛟᚳᚾᚳᚾᛄᛋᚾᛟᚢ",
+    "ᛄᛄᛠᛒᚾᛄᛠᛠᛠᛠᛠᛉᛉ"
+   ],
+   "page": 3,
+   "runes": 72,
+   "words": 3
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.067,
+    "position": 8476,
+    "region": "corpus"
+   },
+   "confidence": 0.121,
+   "first_words": [
+    "ᛄᛒᛒᛈᛇᛈᛞᛄᛋᚾᛄᛄᛚᛁᛇᛟᛁᛉᛡᛁᛄᛁᛟᚾᛄᛄᛄᛄᚾᛄᛞᚳᛈᛒᛒᛒᛄ",
+    "ᛉᛉᛠᛉᛠᛠᛠᛄᛄᛟᛠᛋᛋᛄᚻᛁᛝᚷᛁᛝᛁᛁᛁᛡ",
+    "ᛋᛋᛠᛒᚾᛄᛠᛠᛠᛠᛠᛉᛉ"
+   ],
+   "page": 4,
+   "runes": 74,
+   "words": 3
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.05,
+    "position": 47,
+    "region": "prefix"
+   },
+   "confidence": 0.115,
+   "first_words": [
+    "ᛄᛒᛒᛈᛇᛈᛞᛄᛋᚾᛄᛄᛁᛟᛁᚱᛁᛉᛁᛁᛄᛁᛇᛞᛁᛁᛁᚾᛄᛄᛄᚾᛄᛞᚳᛈᛒᛒᛒᛄ",
+    "ᛉᛉᛠᛉᛠᛠᛠᛄᛄᛟᛠᛋᛋᛄᛁᛁᚠᛝᛄᚳ",
+    "ᛋᛋᛠᛒᚾᛄᛠᛠᛠᛠᛠᛉᛉ"
+   ],
+   "page": 5,
+   "runes": 73,
+   "words": 3
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.067,
+    "position": 7952,
+    "region": "corpus"
+   },
+   "confidence": 0.126,
+   "first_words": [
+    "ᛄᛒᛒᛈᛇᛈᛞᛄᛋᚾᛄᛄᚩᚩᚩᛗᚪᚩᚪᛉᚩᚹᛄᚹᛏᚩᛉᚦᛉᚹᛄᛄᚠᛉᛏᚠᛄᛏᚦᛄᛄᛄᚾᛄᛞᚳᛈᛒᛒᛒᛄ",
+    "ᛉᛉᛠᛉᛠᛠᛠᛄᛄᛟᛠᛋᛋᛄᚪᛇᛇᛒᛋᛝᛝᛡᛏᛄᚷᛄᛁᛏᛄ",
+    "ᛋᛋᛠᛒᚾᛄᛠᛠᛠᛠᛠᛉᛉ"
+   ],
+   "page": 6,
+   "runes": 93,
+   "words": 3
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.095,
+    "position": 9008,
+    "region": "corpus"
+   },
+   "confidence": 0.095,
+   "first_words": [
+    "ᛄᛄᚩᚩᚩᚩᚩᛒᛈᛈᛠᛠᛈᛠᛠᛠᛠᛁᛁᛏᚪᚠᛠᛠᛠᛠᛇᛠᛠᛈᛈᛇᛏᚩᚩᚩᚩᛄᛄ",
+    "ᚩᛁᛄ"
+   ],
+   "page": 7,
+   "runes": 42,
+   "words": 2
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.111,
+    "position": 195,
+    "region": "prefix"
+   },
+   "confidence": 0.072,
+   "first_words": [
+    "ᚳᚳᚳ",
+    "ᚳᚳᚳᛡᛉᛠᛝᛈᛠᛠᚷᛠᛠᛠᛠᛠᛠᛠᛠᛠᛁᛁᛁᚦ"
+   ],
+   "page": 8,
+   "runes": 27,
+   "words": 2
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.115,
+    "position": 195,
+    "region": "prefix"
+   },
+   "confidence": 0.066,
+   "first_words": [
+    "ᛁᛁᛚᚾ",
+    "ᚳᚳ",
+    "ᚳᚳᚳᛡᛉᛠᛝᛈᛠᛠᚷᛠᛠᛠᛠᛠᛠᛠᛠᛠ"
+   ],
+   "page": 9,
+   "runes": 26,
+   "words": 3
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.13,
+    "position": 1087,
+    "region": "prefix"
+   },
+   "confidence": 0.061,
+   "first_words": [
+    "ᚳᚳ",
+    "ᚳᚳᚳᛡᛉᛠᛇᛈᛠᛠᚷᛠᛠᛠᛠᛠᛠᛠᛠᛠᛁ"
+   ],
+   "page": 10,
+   "runes": 23,
+   "words": 2
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.12,
+    "position": 195,
+    "region": "prefix"
+   },
+   "confidence": 0.067,
+   "first_words": [
+    "ᛁᛁᛉ",
+    "ᚳᚳ",
+    "ᚳᚳᚳᛡᛉᛠᛝᛈᛠᛠᚷᛠᛠᛠᛠᛠᛠᛠᛠᛠ"
+   ],
+   "page": 11,
+   "runes": 25,
+   "words": 3
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.12,
+    "position": 1087,
+    "region": "prefix"
+   },
+   "confidence": 0.062,
+   "first_words": [
+    "ᚳᚳ",
+    "ᚳᚳᚳᛡᛉᛠᛇᛈᛠᛠᚷᛠᛠᛠᛠᛠᛠᛠᛠᛠᛁᛄᛄ"
+   ],
+   "page": 12,
+   "runes": 25,
+   "words": 2
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.13,
+    "position": 195,
+    "region": "prefix"
+   },
+   "confidence": 0.062,
+   "first_words": [
+    "ᛁ",
+    "ᚳᚳ",
+    "ᚳᚳᚳᛡᛉᛠᛝᛈᛠᛠᚷᛠᛠᛠᛠᛠᛠᛠᛠᛠ"
+   ],
+   "page": 13,
+   "runes": 23,
+   "words": 3
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.075,
+    "position": 1087,
+    "region": "prefix"
+   },
+   "confidence": 0.091,
+   "first_words": [
+    "ᚳᚳ",
+    "ᚳᚳᚳᛡᛉᛠᛇᛈᛠᛠᚷᛠᛠᛠᛠᛠᛠᛠᛠᛠᚩᛄᚠᚩᛞᛠᛗᛠᛉᛠᚠᛗᚠᛁᚠᚠᛠᚳ"
+   ],
+   "page": 14,
+   "runes": 40,
+   "words": 2
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.16,
+    "position": 12693,
+    "region": "corpus"
+   },
+   "confidence": 0.12,
+   "first_words": [
+    "ᛄᚦᛄᛠᛠᛠᛠᛠᛠᛠᚠᛁᛁᚾᛁᛠᛠᛠᛠᛠᛠᛠᛄᚹᚦ"
+   ],
+   "page": 40,
+   "runes": 25,
+   "words": 1
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.524,
+    "position": 9871,
+    "region": "corpus"
+   },
+   "confidence": 0.492,
+   "first_words": [
+    "ᛠᛁᚪ",
+    "ᛋᚣᛗᛞᚣᛋ",
+    "ᛒᛞᛄᛞ",
+    "ᚩᚾᛏᛚ",
+    "ᚳᚪᛝ",
+    "ᚱᚷ"
+   ],
+   "page": 41,
+   "runes": 42,
+   "words": 7
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.558,
+    "position": 10144,
+    "region": "corpus"
+   },
+   "confidence": 0.528,
+   "first_words": [
+    "ᛞ",
+    "ᛉᚾᛗᚦ",
+    "ᛁᛄᚱ",
+    "ᛈᛉᚢᚫᚦᛒᚠᛄᚦ",
+    "ᚠᚪᛝᛖ",
+    "ᚹᚹᚣ"
+   ],
+   "page": 42,
+   "runes": 43,
+   "words": 7
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.511,
+    "position": 10416,
+    "region": "corpus"
+   },
+   "confidence": 0.503,
+   "first_words": [
+    "ᚻᛄ",
+    "ᛁᛖᛏᛡ",
+    "ᚷᛁᚩᚾ",
+    "ᚳᚢᚫᛗᛈᛋᚪᛡ",
+    "ᚷᛚᚣᚹᛟ",
+    "ᚾᚾᛠᛠᛠᛠᛠᛠᛉᚱᛁᛁᚫᛉᛉᛠᛠᛠᛠᛠᛄᚹ"
+   ],
+   "page": 43,
+   "runes": 45,
+   "words": 6
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.511,
+    "position": 10690,
+    "region": "corpus"
+   },
+   "confidence": 0.499,
+   "first_words": [
+    "ᛠᚢ",
+    "ᚷᚦᚣ",
+    "ᚦᚾᛟᚣᚩᛖᚻ",
+    "ᛁᛋᛖᚣᚦᚪᛡᛝᛟᛇᛚ",
+    "ᚾᚾᛠᛠᛠᛠᛠᛠᛉᛁᛁᛁᛒᛉᛉᛠᛠᛠᛠᛠᛄᚦ"
+   ],
+   "page": 44,
+   "runes": 45,
+   "words": 5
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.512,
+    "position": 10963,
+    "region": "corpus"
+   },
+   "confidence": 0.5,
+   "first_words": [
+    "ᚳ",
+    "ᚦᛚᛟ",
+    "ᛝᛇᚢ",
+    "ᚻᚩ",
+    "ᛏ",
+    "ᚢᛁᚦᛄᚾᚠᚱᚦ"
+   ],
+   "page": 45,
+   "runes": 43,
+   "words": 8
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.5,
+    "position": 11233,
+    "region": "corpus"
+   },
+   "confidence": 0.494,
+   "first_words": [
+    "ᚻᛏᛉᚫᛁᛄᚢ",
+    "ᛞᚠᛡᚫ",
+    "ᛋᛁᚹᛝᛈ",
+    "ᛗᛉᛄᛈ",
+    "ᛞᛗ",
+    "ᚾᚾᛠᛠᛠᛠᛠᛠᛉᛚᛁᛡᛁᛉᛉᛠᛠᛠᛠᛠᛄᚦ"
+   ],
+   "page": 46,
+   "runes": 44,
+   "words": 6
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.548,
+    "position": 11503,
+    "region": "corpus"
+   },
+   "confidence": 0.52,
+   "first_words": [
+    "ᛠᛁᚦ",
+    "ᛒᛠᛚᚦᚳᛞᛁᛇ",
+    "ᚠᚢᛉᛋᛉᛁᚦᚫᛋᛗ",
+    "ᚦᚹ",
+    "ᚾᚾᛠᛠᛠᛠᛠᛠᛉᛁᛉᛉᛠᛠᛠᛠᛠᛄᚦ"
+   ],
+   "page": 47,
+   "runes": 42,
+   "words": 5
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.524,
+    "position": 11777,
+    "region": "corpus"
+   },
+   "confidence": 0.51,
+   "first_words": [
+    "ᚻᚳᛁᚦ",
+    "ᛄᚷ",
+    "ᛝᛖᚢ",
+    "ᛡᛏᛁ",
+    "ᛚᚩᚱᛈ",
+    "ᚠᚪ"
+   ],
+   "page": 48,
+   "runes": 42,
+   "words": 8
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.4,
+    "position": 12048,
+    "region": "corpus"
+   },
+   "confidence": 0.363,
+   "first_words": [
+    "ᛡ",
+    "ᛖᛄ",
+    "ᚠᛚᛟ",
+    "ᛁᚳ",
+    "ᛁᛝᚷᚦ",
+    "ᛗᛋᚫᚷᚪᛠ"
+   ],
+   "page": 49,
+   "runes": 83,
+   "words": 11
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.053,
+    "position": 1953,
+    "region": "prefix"
+   },
+   "confidence": 0.146,
+   "first_words": [
+    "ᛁᛞᛋᛄᛁᛚᛁᛖᛁᛚᛋᛁᛁᛚᛁᛁ",
+    "ᚾᚾᛠᛠᛠᛠᛠᛠᛉ",
+    "ᛠᚾᛉᛟᚷᛉᛋᛁᚷᛁᚾᛉᛡᚳᚷᛖᛁᛠᛠᛁᚦᛠᛠᛉᛉᛠᛠᛠᛠᛠᛄᚦ"
+   ],
+   "page": 50,
+   "runes": 57,
+   "words": 3
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.15,
+    "position": 12182,
+    "region": "corpus"
+   },
+   "confidence": 0.395,
+   "first_words": [
+    "ᛁᛁᛁᛗᛖᛁᛚᛁᚦᛁᚳᛁᚢᛁᚷ",
+    "ᚾᚾᛠᛠᛠᛠᛠᛠᛉᚳᚳᚳᚳᛟᚳᛁᛁᛁᛡᛁᛟᚷᛡᚱᚳᚳᚳᛉᛉᛠᛠᛠᛠᛠᛄᚦ",
+    "ᛒᚷᚳᛖᛏᚹ",
+    "ᚪᛋᛒ",
+    "ᛗᛠᚣᛇᛗᚫᛚᚱ",
+    "ᚹᛇᛄᛒ"
+   ],
+   "page": 51,
+   "runes": 75,
+   "words": 7
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.511,
+    "position": 12206,
+    "region": "corpus"
+   },
+   "confidence": 0.491,
+   "first_words": [
+    "ᛈ",
+    "ᚠᛗ",
+    "ᛝᚪᛇᚾᛟᚹᛇᛉ",
+    "ᚣᚫᛉᛞᛟᚱᛒ",
+    "ᛡᚱᛟ",
+    "ᚹᛏ"
+   ],
+   "page": 52,
+   "runes": 45,
+   "words": 7
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.44,
+    "position": 12469,
+    "region": "corpus"
+   },
+   "confidence": 0.436,
+   "first_words": [
+    "ᛇᚫᛠᚫᚣ",
+    "ᚢᛗᛈ",
+    "ᛉᛁᚢᚾᚩᛟᚾ",
+    "ᚷᛞᚦ",
+    "ᛡᚫᚹ",
+    "ᛞ"
+   ],
+   "page": 53,
+   "runes": 50,
+   "words": 7
+  },
+  {
+   "best_match": {
+    "fraction_of_page_found": 0.136,
+    "position": 641,
+    "region": "prefix"
+   },
+   "confidence": 0.111,
+   "first_words": [
+    "ᚾᚾᛠᛠᛠᛠᛠᛠᛉᛚᛁᛁᚪᛉᛉᛠᛠᛠᛠᛠᛄᚹ"
+   ],
+   "page": 54,
+   "runes": 22,
+   "words": 1
+  }
+ ],
+ "pages_reading_as_runes": 0,
+ "prefix": 2797,
+ "suffix": 180
+}
