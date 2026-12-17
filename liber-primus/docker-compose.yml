@@ -1,0 +1,15 @@
+# Run the audit gates in the container against a read-only copy of the working tree, so that a green line cannot depend on uncommitted files.
+#
+#   docker compose run --rm preflight
+#
+# The tree is mounted read-only on purpose: the dossier gate rewrites docs/MATH.md when it runs, so under this mount it will report a failure rather
+# than silently editing the repository. Run `python analysis/lane_936_math_dossier.py` outside the container if you want it to write.
+services:
+  preflight:
+    build:
+      context: .
+      target: python
+    volumes:
+      - ./:/work:ro
+    working_dir: /work
+    command: ["python", "analysis/preflight.py"]

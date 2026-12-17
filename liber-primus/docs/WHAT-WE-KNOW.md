@@ -109,19 +109,26 @@ Kept visible on purpose, because an auditor should be able to check that the cor
 - In `lane_934`, the first encoder keyed on the plaintext instead of the ciphertext; its plants scored -4.10 against an English reference of -2.965
   and that mismatch is how the bug surfaced. The committed numbers are from the corrected sequential recurrence.
 - In `lane_935`, the first version parsed the JFIF density field two bytes off and reported a 36865 dpi page; caught by its own output.
-- 76 claims are `superseded` and stay in the ledger with that status. `map_ledger.py check` reports **6 problems, all Windows path artefacts**
-  (evidence stored as `/mnt/c/...` on a host whose WSL would not mount); on the WSL host they are not problems, and we do not pretend otherwise.
+- 77 claims are `superseded` and stay in the ledger with that status. `map_ledger.py check` now reports **zero problems** over 1 427 records:
+  three absolute `/mnt/c/...` evidence paths were rewritten to repository-relative form and sixteen pins that pointed at *generated* files
+  (`docs/ELEPHANT-MAP.md`, `docs/MAP-STATE.md`, `analysis/lane_791_closure_map.json`, ...) were re-pinned to the programs that produce them. The
+  earlier note here called those "6 problems, all Windows path artefacts", which was a workaround; `K-COR-95`, `analysis/lane_940_ledger_paths.py`.
 - **The Lean gates and preflight have not been re-run this cycle** (`docs/LEAN-LOOP.md` says why). No claim in this repository asserts
   `PREFLIGHT_GREEN`.
 
 ## 7. Check us in five minutes
 
 ```bash
+python analysis/preflight.py               # all five gates in one command, exit 0 only on PREFLIGHT_GREEN
 python analysis/corpus_canonical.py        # the corpus asserts itself: 12 956 runes, 86 doublets
-python analysis/lane_936_math_dossier.py   # every recomputed number in MATH.md, ~30 s
-python analysis/map_ledger.py check        # ledger consistency; the 6 known path artefacts are named
+python analysis/lane_936_math_dossier.py   # every recomputed number in MATH.md, ~40 s
+python analysis/map_ledger.py check        # the ledger: zero problems expected
 python analysis/lane_934_word_anchored_decode.py   # the certified scorer and its plants, ~5 s
+python analysis/preflight.py --lean        # adds lake build over lean/lp2; needs a Lean toolchain
 ```
+
+Status on the development host: `PREFLIGHT_GREEN`, five gates, 0 failed, 0 skipped. What that line does **not** cover is in
+[`PREFLIGHT.md`](PREFLIGHT.md): the Lean gate is opt-in and has not been re-run, and the container is written but never built.
 
 ## 8. If you are an auditor, attack these ten
 
@@ -152,6 +159,7 @@ python analysis/lane_934_word_anchored_decode.py   # the certified scorer and it
 | [`ELEPHANT-MAP.md`](ELEPHANT-MAP.md) | the map's 135 rows: statistic, null, argument, what it excludes, what it leaves |
 | [`LEAN-LOOP.md`](LEAN-LOOP.md) | the Lean theorems, their footprints, and the lemma each surviving class needs |
 | [`REPRODUCE.md`](REPRODUCE.md) | how to reproduce any number in the repository |
+| [`PREFLIGHT.md`](PREFLIGHT.md) | what the gates assert, the current green line, and the two things it does not cover |
 | [`NOT-CLAIMED.md`](../NOT-CLAIMED.md) | what we explicitly do **not** claim - the file that wins over every other |
 | [`HYPOTHESES-RU.md`](HYPOTHESES-RU.md) | the same picture in Russian |
 | [`EXTERNAL-AUDIT-BRIEF.md`](EXTERNAL-AUDIT-BRIEF.md) | the brief for an outside auditor |

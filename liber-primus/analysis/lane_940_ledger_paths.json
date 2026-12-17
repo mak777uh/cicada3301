@@ -1,0 +1,17 @@
+{
+ "rewritten_paths": [],
+ "repinned_to_generators": [
+  {
+   "id": "K-INST-353",
+   "from": "analysis/lane_791_closure_map.json",
+   "to": "analysis/lane_791_closure_map.py"
+  },
+  {
+   "id": "K-INST-354",
+   "from": "analysis/lane_791_closure_map.json",
+   "to": "analysis/lane_791_closure_map.py"
+  }
+ ],
+ "records": 1425,
+ "applied": true
+}

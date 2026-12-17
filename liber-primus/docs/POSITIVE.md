@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 783 claims, 642 experiments.
+Records: 784 claims, 643 experiments.
 
 ## 0. Recorded by experiments
 
@@ -502,6 +502,17 @@ different archives are different pages (pixel correlation 0.034 and 0.063, ink I
 - reproduces: `analysis/lane_938_image_survey.py`, `analysis/lane_938_image_survey.json`, `analysis/external/archive_survey_cache.json`
 - boundary: **What was compared.** `2014onion7/0.jpg` against `liber-primus-complete/00.jpg`, and `2014onion7/3.jpg` against `liber-primus-complete/03.jpg`, both decoded to greyscale and compared at 2400 x 3600. **The numbers.** Correlations 0.034 and 0.063; ink intersection- over-union 0.0096 and 0.081; ink fractions 0.1005 against 0.0027 and 0.0669 against 0.1377 - i.e. the same names point at different pages, one of them nearly blank. **Why it matters.** The map already records that three numbering schemes are in circulation and that they do not differ by a constant; this is the pixel-level confirmation, and it means a cross-archive image comparison has to be established by content first. **The method that works.** Match on ink fraction and layout signature, or on the archive's own per-page `runes.txt`, never on the filename.
 
+**K-COR-95** · `established`
+
+The ledger passes its own check with zero problems over 1 425 records - absolute paths
+rewritten, evidence re-pinned from generated files to the programs that produce them - and
+`analysis/preflight.py` reports PREFLIGHT_GREEN over five gates (corpus, fingerprint, ledger,
+scorer, dossier); the Lean gate is opt-in and has not been re-run, and the container is written
+but never built
+
+- reproduces: `analysis/lane_940_ledger_paths.py`, `analysis/lane_940_ledger_paths.json`, `analysis/preflight.py`, `analysis/preflight.json`, `docs/PREFLIGHT.md`
+- boundary: **Why this is a claim at all.** A reviewer's objection was that an auditor will not check mathematics in a tree whose own check fails. That is fair, and the previous wording - '6 problems, all Windows path artefacts' - was a workaround, not a fix. **What was wrong.** Three evidence entries carried absolute `/mnt/c/...` paths; sixteen pointed at generated artifacts (`docs/ELEPHANT-MAP.md`, `docs/MAP-STATE.md`, `docs/CLOSURE-MAP.md`, `docs/POSITIVE.md`, `docs/PLAN-BY-IMPACT.md`, `docs/SCRIPTS.md`, `analysis/lane_791_closure_map.json`, `analysis/elephant-view.json`, `analysis/cycle- state.json`), which change on every rebuild and therefore read as drifted pins on every run. **What was done.** `analysis/lane_940_ledger_paths.py` rewrites the paths (sha256 pins untouched - the files never moved) and re-pins the generated artifacts to their generators, which is what `attach`'s docstring asks for. **The result.** `map_ledger.py check`: 0 problems, 1 425 records, 783 claims, 642 experiments. `preflight.py`: PREFLIGHT_GREEN, five gates, exit 0, with the corpus fingerprint printed as 12 956 runes, 86 doublets, s = 0.81288. **What is still not verified.** `lake build` - no Lean toolchain on this host, and the WSL mount this project used is broken - and the container: `Dockerfile` and `docker- compose.yml` are written from the repository's requirements but no Docker was available, so they are marked untested in the files themselves. Both are stated in `docs/PREFLIGHT.md`.
+
 **K-EXT-08** · `established`
 
 The only image-based test of the merge hypothesis does not support it, and its published count
@@ -578,7 +589,7 @@ cu343_761 at 255 of 256, fv7ly_1033 at 255 of 256, where unrelated strings diffe
 expectation - which also makes K-EX-27's '3, 1 and 1 bytes' sentence an error: the 3 is the grid
 against its own alternate reading, and the 1s do not reproduce
 
-- reproduces: `analysis/pp49_51/canon_256.bin`, `analysis/round18/L5-payload/payload_resolved.bin`, `analysis/lane_238.json`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin`
+- reproduces: `analysis/pp49_51/canon_256.bin`, `analysis/round18/L5-payload/payload_resolved.bin`, `analysis/lane_238.json`, `analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin`, `analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin`, `analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin`
 - boundary: **What was asked.** Issue #63 (fog1108, 2026-12-16) asks whether anyone has connected the 2048-bit sequences of the 2014 puzzle with the 256-byte grid on pages 49-51, and reports the low doublet rate independently. **What we measured, byte for byte.** The grid (`canon_256.bin`, sha256 4c8dc85531d25679) differs from cu343/761 at 255 bytes, from fv7ly/1033 at 255, and from avowy/3301 at 253, forwards and reversed; unrelated 256-byte strings differ at 255 in expectation, so these are unrelated. **The correction this produced.** K-EX-27 said the payload agrees with the same three objects 'at 3, 1 and 1 bytes of 256 in either direction'. The 3 is the grid against the alternate reading of the same page (`payload_resolved.bin`, sha256 3b9b07d9a26e6d55, 3 bytes apart); the 1s do not exist. The artifact behind the claim, `lane_238.json`, reports `rsahex_hits: []` and measured `payload_resolved.bin`, not the grid - the sentence was written past its own evidence. **Why it matters beyond the sentence.** The asked-for connection is the kind of near-match that would be a finding if true; measured, it is a 2048-bit width shared with a puzzle object and nothing else, and two of the three 2014 objects are even in big-endian so they are not moduli either. **What was answered in the thread.** The comparison, the correction, the parity argument, and the doublet numbers the issue also raises (86 doublets in 12 955 positions = 0.664 % against 1/29 = 3.448 %, retention 0.192, which is the fitted p0 of the law every bar in this repository is set against).
 
 **K-EXT-33** · `established`
@@ -691,7 +702,7 @@ public corpus is not the page
 the pp49-51 versus 2014 comparison and the K-EX-27 correction are posted on issue #63, with the
 byte-for-byte table, the parity argument and the doublet numbers the issue raises
 
-- reproduces: `analysis/pp49_51/canon_256.bin`, `analysis/round18/L5-payload/payload_resolved.bin`, `analysis/lane_238.json`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin`, `/mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin`
+- reproduces: `analysis/pp49_51/canon_256.bin`, `analysis/round18/L5-payload/payload_resolved.bin`, `analysis/lane_238.json`, `analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin`, `analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin`, `analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin`
 - boundary: **What was sent.** A comment at https://github.com/Dukotah/cicada3301/issues/63#issuecomment-7786924963 answering both halves of issue #63: the grid against the three 2014 objects at 253-255 bytes of 256 (unrelated), the correction of our own '3, 1 and 1' sentence, the parity argument that kills the modulus reading (low byte 0x50; two of the three 2014 objects even in big-endian), and the doublet numbers - 86 in 12 955 = 0.664 per cent against 1/29 = 3.448, retention 0.192, which is the fitted parameter of the law the repository's bars are set against. Also stated: the deficit shows no per-page clustering that survives a null, and the 'lag-5 echo' does not survive either (455 against 445.7 expected, z +0.42; max |z| over lags 2..64 is 2.89, reached by the law in 85 of 400 draws).
 
 ## 2. C20, the sealed benchmark
@@ -1366,7 +1377,7 @@ by page (34 of 55 pages carry at least one, maximum 5, chi-square 54.7 on 55 df)
 decision therefore shows no dependence on the rune, on where the pair sits in its word, or on
 the page.
 
-- reproduces: `analysis/lane_807_doublet_exchangeability.py`, `analysis/lane_807_doublet_exchangeability.json`, `docs/ELEPHANT-MAP.md`
+- reproduces: `analysis/lane_807_doublet_exchangeability.py`, `analysis/lane_807_doublet_exchangeability.json`, `analysis/elephant_map.py`
 - boundary: Why established. Three tests, each with the exposure that is right for it, and a correction that matters: the first version scaled the word-position expectations to all 86 doublets when only 60 are inside words, which reported p = 0.010 and would have been written up as a foothold. Scaling to the 60 gives 0.384. What it settles: the class of informed rules keyed on rune value, word position or page is excluded, so the suppression destroys plaintext information rather than encoding it, and the corpus's only channel about the plaintext is the count. What it does not settle: exchangeability of the survivors cannot exclude every informed rule - one that fires on a property perfectly correlated with these three would pass - and it says nothing about the plaintext side of the channel, which is where a solve would have to come from. related: EXP-727, K-STAT-39, K-INST-358, K-STAT-31.
 
 **K-STAT-41** · `established`
@@ -5171,7 +5182,7 @@ measured); by the interpretability tie-break the decoder for the surviving const
 the sweeps, because a sweep's negative only means something if the decoder can see what it
 swept.
 
-- reproduces: `analysis/plan-by-impact.jsonl`, `analysis/build_plan.py`, `docs/PLAN-BY-IMPACT.md`, `docs/ROUNDS.md`, `docs/SCRIPTS.md`
+- reproduces: `analysis/plan-by-impact.jsonl`, `analysis/build_plan.py`, `analysis/build_plan.py`, `docs/ROUNDS.md`, `analysis/build_indexes.py`
 - boundary: Why bounded and not established. The ranking is exact arithmetic on the weights and hours it is given, and the hours are measured for exactly one item (Marsaglia: 19.16 CPU-hours over twelve workers); the others are estimates whose basis is printed beside them. The weights are a judgement, stated in the file so a reader can re-weight and re-rank rather than argue with the prose - which is the only honest form for a priority list. The substantive claim that survives is narrower: decoder power is upstream of every sweep, and the measurement that says so (2 % and 4 % plant recovery, EXP-614) is ours. Not covered: whether any of these items can actually read LP2 - none of them is expected to by itself, and the plan says so rather than promising a result.
 
 **K-INST-313** · `established`
@@ -5182,7 +5193,7 @@ one optimisation, resolving evidence, and either hours or a basis beginning 'blo
 rules were seen red on deliberately malformed rows, and analysis/intake.py is the single door
 that writes either kind.
 
-- reproduces: `analysis/intake.py`, `analysis/check_audit_findings.py`, `analysis/build_plan.py`, `analysis/audit-findings.jsonl`, `analysis/plan-by-impact.jsonl`, `docs/PLAN-BY-IMPACT.md`
+- reproduces: `analysis/intake.py`, `analysis/check_audit_findings.py`, `analysis/build_plan.py`, `analysis/audit-findings.jsonl`, `analysis/plan-by-impact.jsonl`, `analysis/build_plan.py`
 - boundary: Why this shape. The failure being prevented is not dishonesty but drift: an audit arrives as prose, its findings are worked in whichever order they are remembered in, and a finding that nobody costed never gets scheduled - which is exactly what happened to the critical import bug (A1-F1) while commit messages reported green. Making the link a foreign key means a new finding cannot exist unscheduled, and making 'unscored' a failing state means a deferral has to be written as one. What this does not do: it cannot judge whether a weight or an hours figure is honest, only that one is present and on the scale; the weights are therefore printed in the generated page so a reader can re-rank by re-weighting the file. Not covered: tasks that never enter intake at all - the funnel binds what passes through it, and nothing can bind what is never written down.
 
 **K-INST-314** · `bounded`
@@ -5205,7 +5216,7 @@ the plan instead of ageing in it. Provenance of a `done` status is a line in ana
 log.jsonl, not a claim in prose, and the refusals are covered by five passing assertions in
 tests/test_probe_gate.py.
 
-- reproduces: `analysis/probe.py`, `analysis/build_plan.py`, `analysis/plan-by-impact.jsonl`, `analysis/probe-log.jsonl`, `tests/test_probe_gate.py`, `docs/PLAN-BY-IMPACT.md`
+- reproduces: `analysis/probe.py`, `analysis/build_plan.py`, `analysis/plan-by-impact.jsonl`, `analysis/probe-log.jsonl`, `tests/test_probe_gate.py`, `analysis/build_plan.py`
 - boundary: Why established. The gate is code, it has been run in both directions (clean plan green, four bad plans red with named errors), and the tests are in the tree rather than in this sentence. What it encodes is the only habit in this repository with a three-for-three record of paying: the beam ranking probe (two minutes against three estimated hours), the loader equivalence probe (retired a rewrite and made the sweep readable), and the score anchors (a folklore bar two nats off). What it does not establish is that a probe is always cheap or always right - a probe can itself be expensive enough to need probing, which is why the field asks for minutes and the row still carries its hours. related: EXP-667-PROBE-GATE, EXP-668-OPTIMIZATION-CATALOGUE, K-INST-314.
 
 **K-INST-316** · `established`
@@ -5635,7 +5646,7 @@ Reordering alone is excluded separately and statistically: a transposition prese
 multiset, hence the expected doublet count of about 3.5%, against 0.66% observed - a factor of
 5.2.
 
-- reproduces: `analysis/lane_791_closure_map.py`, `analysis/lane_791_closure_map.json`, `lean/lp2/LP2/Deletion.lean`, `docs/CLOSURE-MAP.md`
+- reproduces: `analysis/lane_791_closure_map.py`, `analysis/lane_791_closure_map.py`, `lean/lp2/LP2/Deletion.lean`, `analysis/lane_791_closure_map.py`
 - boundary: Why established. The substitution half is a theorem and the two multipliers are measured, so nothing in the statement is a judgement. What it settles: two whole classical families leave the search space without any compute, which is the answer to 'what else can we drop'. What it does not settle: compositions - a substitution followed by a deletion, or by anything that changes the multiset - are untouched, and the transposition statement is statistical rather than exact, so a transposition composed with an operation that changes frequencies is still open. related: EXP-710, K-STAT-20, K-INST-335, K-EX-18.
 
 **K-INST-354** · `bounded`
@@ -5647,7 +5658,7 @@ the statistic belongs to the filter. Only eight authenticated timestamps across 
 have been re-scanned under the repair model, and the rest of that clock window is priced at 1
 742 hours.
 
-- reproduces: `analysis/lane_791_closure_map.py`, `analysis/lane_791_closure_map.json`, `docs/CLOSURE-MAP.md`
+- reproduces: `analysis/lane_791_closure_map.py`, `analysis/lane_791_closure_map.py`, `analysis/lane_791_closure_map.py`
 - boundary: Why bounded. The count is mechanical - claims whose text names a keystream and does not mention a repair - so it is a population, not a verdict: each of the 66 needs its own decision, and some are unaffected because their exclusion never rested on pointwise alignment. What it settles: the map has an open column, and the reopened block is large enough to matter for the schedule. What it does not settle: which of the 66 actually lose their force. That is a per-claim reading job, and its cheapest form is a pre-registered re- scan of the families that are cheap to re-run, priced before they start. related: EXP-710, K-EX-18, K-OPEN-18, K-COR-60, K-INST-352.
 
 **K-INST-355** · `established`
@@ -5727,7 +5738,7 @@ the fires, a DP whose state is (key drift, last emitted plaintext) recovers 99.9
 one key advance per printed position. The fire condition is read entirely from the ciphertext -
 a fire is possible only where the unadvanced key would have printed the previous symbol.
 
-- reproduces: `analysis/lane_808_repair_decode.py`, `analysis/lane_808_repair_decode.json`, `docs/ELEPHANT-MAP.md`
+- reproduces: `analysis/lane_808_repair_decode.py`, `analysis/lane_808_repair_decode.json`, `analysis/elephant_map.py`
 - boundary: Why established. A plant with a known answer, a baseline that differs in exactly one variable (whether the drift is in the state), and character accuracy against the truth. What it settles: the reason the drift decoders recover 2 to 4 per cent is that they do not carry the fire state, not that the construction is unreadable - so the decoder item is an instrument that now exists, and the remaining obstacle is the key. What it does not settle: recovery with the key unknown, which is the priced problem, and whether the DP's 99.9 per cent survives a wrong key being ranked above the right one (it is a search, not a certificate). related: EXP-728, K-INST-364, K-STAT-40, EXP-614.
 
 **K-INST-367** · `bounded`

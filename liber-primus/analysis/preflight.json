@@ -1,0 +1,30 @@
+{
+ "verdict": "PREFLIGHT_GREEN",
+ "gates": [
+  {
+   "gate": "corpus",
+   "ok": true,
+   "detail": "canonical: 12956 runes in 55 pages, 86 doublets"
+  },
+  {
+   "gate": "fingerprint",
+   "ok": true,
+   "detail": "12956 runes, 86 doublets, filter s = 0.81288"
+  },
+  {
+   "gate": "ledger",
+   "ok": true,
+   "detail": "checked 1427 records (784 claims, 643 experiments)"
+  },
+  {
+   "gate": "scorer",
+   "ok": true,
+   "detail": "references: english -2.965  uniform -3.995  raw ciphertext -4.004"
+  },
+  {
+   "gate": "dossier",
+   "ok": true,
+   "detail": "monogram chi2 26.4 p 0.553; lag1 0.00664 z -17.4; lean theorems 84"
+  }
+ ]
+}
