@@ -5,7 +5,7 @@ A claim is here only at level `established` or `bounded`. Each entry carries the
 evidence paths that reproduce it, and - inside the claim text - the boundary where it stops being true.
 `NOT-CLAIMED.md` wins over anything below it.
 
-Records: 768 claims, 628 experiments.
+Records: 770 claims, 630 experiments.
 
 ## 0. Recorded by experiments
 
@@ -1241,6 +1241,27 @@ statistic that mean tests cannot see
 
 - reproduces: `analysis/lane_923_dispersion.py`, `analysis/lane_923_dispersion.json`
 - boundary: **Why a variance test.** Every claim in the map about the corpus's flatness is a claim about a mean: the unigram chi-square, the pair table, the lag spectrum. A mean test is blind to an encoder that *balances*, because balancing leaves the mean exactly where it should be and moves only the variance. So the question here is not whether every page is uniform but whether the page-level departures from uniform are the size they should be. **The numbers.** A page of 240 draws gives a chi-square with mean 28; summed over 55 pages that is 1540 +- 55 under uniform draws, and 1447 +- 54 under the fitted model (the filter moves it down a little by spreading counts). The corpus gives 1375: z -1.34, nothing. The increment statistic behaves the same way in the other direction - the filter pushes the model's null to 1837 +- 55 and the corpus sits at 1894, z +1.04. The page-level variances match too (-0.47 and -0.52), so no page is doing something different from the rest. **What it excludes.** A balanced-alphabet encoder, a deck shuffle over pages, any mechanism that avoids repeats by construction rather than by rejection, and per-page encoder variation - the last of which is the natural fallback explanation for the one anomaly the map still carries (`K-INST-426`), now excluded on dispersion as well as on the shape of the gap correlation.
+
+**K-INST-432** · `established`
+
+The price of a seed sweep is set by the plaintext model's separation and not by the search
+order: this tree's decoder separates a true key from a random one by about 0.12 nats per rune at
+the length its drift cap can follow, which puts a 1e-4 kill boundary out of reach early, so
+sequential screening gives no speedup (642 seeds/s against 761) and a 2^32 space costs about two
+months on this machine per family, measured rather than estimated
+
+- reproduces: `analysis/lane_926_seed_sweep.py`, `lane_926_mt-float_0_100000.json`, `analysis/lane_927_sprt_screen.py`, `analysis/lane_927_sprt_screen.json`, `analysis/lane_929_separation_rate.py`, `analysis/lane_929_separation_rate.json`
+- boundary: **What was measured.** The repaired decoder scores every candidate over 400 runes with a drift dynamic program; sustained throughput on this machine is 680-760 seeds per second across two index maps of numpy's MT19937, with 100000 seeds actually tested and both plants certified at rank 1 of 401. Nothing in any swept range clears the read bar. **What the acceleration attempt found.** Wald's test needs the per-rune separation to be large enough that a wrong candidate falls below a boundary within a few runes; measured on a built plant, the tree's model gives 40 nats over 400 runes, which is a tenth of a nat per rune. At 1e-4 that boundary is unreachable early - 19 999 of 20 000 candidates survive the first stage - and the staged run is therefore *slower* than the fixed-length screen it replaced (642 against 761 seeds per second), because it pays the same cost plus bookkeeping. **Why the stronger models did not save it.** A rune trigram model trained on 400 000 runes of English separates well in principle but cannot be combined with a constant-drift window: the first fire inside the window shifts the key index, and the plant falls to rank 77 of 401. Restoring the fires restores the dynamic program and its cost. **The specification this leaves.** A plaintext model that separates at about one nat per rune over forty runes - roughly fifty times this one - would make the staged screen worthwhile, and that is a concrete target rather than a wish. **What it corrects.** `K-INST-427` priced the work in rune-operations, 2^b x 40, which reads as if a 32-bit space were a coffee break. On this hardware it is about sixty-five days per family per index map, so the entropy question is not academic: a 40-bit generator is already out of reach of a single machine, and the difference between 32 and 40 bits is a factor of two hundred and fifty-six.
+
+**K-INST-433** · `bounded`
+
+The seed sweep is a real instrument with a certified control and no result: 100000 seeds of
+numpy's MT19937 across two index maps and the families already exhausted in the map, no
+survivor, best score -4.39 per rune against a read bar of -3.2 and a true-key score of -2.89,
+with the range covered being 0.0 per cent of the 32-bit space
+
+- reproduces: `analysis/lane_926_seed_sweep.py`, `lane_926_mt-float_0_100000.json`
+- boundary: **What is covered and what is not.** The swept range is the low seeds of one generator family with two index maps - the cheapest place to look and the one where a small integer seed would have to be. It is 1/4096 of the 32-bit space, so the negative is a negative about small seeds, not about MT19937. **Why it is worth recording anyway.** It converts the map's entropy argument into a measurement with a control: the instrument reads a plant at rank 1 of 401, and it costs 1.3 ms per candidate, which is what makes the two-month projection a fact rather than an estimate. **What would change the answer.** A plaintext model an order of magnitude stronger than this tree's, or a generator family narrow enough that its seed space is under about 10^7 candidates. Neither exists here today, and saying so is more useful than another screen of a family that has already been screened without a control.
 
 **K-STAT-40** · `established`
 

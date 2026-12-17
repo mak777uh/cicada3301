@@ -1,0 +1,45 @@
+{
+ "windows": {
+  "40": {
+   "drift": 9,
+   "plant_per_rune": -3.3231,
+   "best_rival_per_rune": -4.0769,
+   "separation_D": 0.7538,
+   "rank_of_plant": 1
+  },
+  "80": {
+   "drift": 10,
+   "plant_per_rune": -3.2645,
+   "best_rival_per_rune": -4.1824,
+   "separation_D": 0.9178,
+   "rank_of_plant": 1
+  },
+  "160": {
+   "drift": 12,
+   "plant_per_rune": -2.9556,
+   "best_rival_per_rune": -4.3594,
+   "separation_D": 1.4038,
+   "rank_of_plant": 1
+  },
+  "320": {
+   "drift": 15,
+   "plant_per_rune": -2.9298,
+   "best_rival_per_rune": -4.5442,
+   "separation_D": 1.6144,
+   "rank_of_plant": 1
+  },
+  "640": {
+   "drift": 18,
+   "plant_per_rune": -2.7473,
+   "best_rival_per_rune": -4.5769,
+   "separation_D": 1.8296,
+   "rank_of_plant": 1
+  }
+ },
+ "D_nats_per_rune": 1.8296,
+ "alpha": 0.0001,
+ "kill_length_runes": 5.0,
+ "speedup_available": 2573.66,
+ "needed_D_for_a_fivefold_screen": 0.004,
+ "reading": "D = 1.830 nats per rune crosses the boundary at 5 runes, so a staged screen could run 2573.7 times faster than a full-length one"
+}

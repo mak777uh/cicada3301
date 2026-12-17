@@ -1,0 +1,72 @@
+{
+ "family": "mt-randint",
+ "seeds_tested": 20000,
+ "start": 0,
+ "elapsed_s": 31.13,
+ "seeds_per_second": 642.4,
+ "stages": [
+  [
+   40,
+   9
+  ],
+  [
+   120,
+   15
+  ],
+  [
+   400,
+   24
+  ]
+ ],
+ "thresholds": {
+  "40": {
+   "mean": -37.10040914856478,
+   "sd": 10.48833478961975,
+   "kill_below": -76.11701456595026
+  },
+  "120": {
+   "mean": -104.4731460946221,
+   "sd": 16.89060341816078,
+   "kill_below": -167.3061908101802
+  },
+  "400": {
+   "mean": -331.238240727267,
+   "sd": 25.210318792506783,
+   "kill_below": -425.0206266353922
+  }
+ },
+ "plant": {
+  "seed": 123456,
+  "path": [
+   {
+    "n": 40,
+    "llr": -4.23,
+    "kill_below": -76.12,
+    "alive": true
+   },
+   {
+    "n": 120,
+    "llr": -10.56,
+    "kill_below": -167.31,
+    "alive": true
+   },
+   {
+    "n": 400,
+    "llr": 40.44,
+    "kill_below": -425.02,
+    "alive": true
+   }
+  ],
+  "survives_all_stages": true
+ },
+ "stage_survivor_counts": [
+  19999,
+  19992,
+  19987
+ ],
+ "candidates_reaching_full_read": 19987,
+ "best_stage_llr": 6.529646692544855,
+ "projection_days_2_pow_32": 77.38,
+ "projection_days_2_pow_40": 19809.1,
+ "note": "thresholds are the 1e-4 one-sided null quantile measured on random streams of the same length and drift cap, not tuned; a plant that dies in the screen would invalidate the whole run and is reported first"
+}

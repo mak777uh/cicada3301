@@ -1,0 +1,26 @@
+{
+ "family": "mt-randint",
+ "seeds_tested": 20000,
+ "start": 0,
+ "window": 40,
+ "drifts_tested": 4,
+ "train_runes": 400000,
+ "elapsed_s": 3.16,
+ "seeds_per_second": 6326.1,
+ "null": {
+  "mean": -21.60700806427002,
+  "sd": 13.516324735400481,
+  "kill_below": -71.88773607995981
+ },
+ "plant": {
+  "seed": 123456,
+  "score": -11.143112182617188,
+  "rank_among_401": 77,
+  "certified": false
+ },
+ "survivors_above_kill": 20000,
+ "best_score_in_range": 41.52845764160156,
+ "projection_days_2_pow_32": 7.86,
+ "projection_days_2_pow_40": 2011.6,
+ "note": "the threshold is the 1e-4 one-sided null quantile on random streams of the same family shape, and the drift is a constant over the window because over 40 runes the fire count is 1.2 +- 1.1"
+}
