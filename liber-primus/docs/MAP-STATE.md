@@ -13,12 +13,20 @@ experiments: **630**
 | signal | count | meaning |
 |---|---|---|
 | claims without evidence | 23 | not admissible as established |
-| evidence artifacts drifted | 6 | the file changed after the claim was pinned |
+| evidence artifacts drifted | 14 | the file changed after the claim was pinned |
 | refuted claims still cited | 0 | a live claim leans on a superseded one |
 
 Without evidence: K-COR-04, K-EX-03, K-EX-05, K-EX-06, K-OPEN-01, K-OPEN-02, K-OPEN-03, K-OPEN-04, K-OPEN-05, K-OPEN-08, K-OPEN-09, K-OPEN-10, K-GEN-02, K-GEN-08, K-GEN-09, K-EXT-01, K-EXT-05, K-EXT-06, K-INST-03, K-UNK-01, K-UNK-02, K-UNK-03, K-UNK-04
 
 Drifted:
+* K-STAT-34 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-35 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-36 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-37 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-38 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-39 — docs/ELEPHANT-MAP.md (changed)
+* K-STAT-40 — docs/ELEPHANT-MAP.md (changed)
+* K-INST-366 — docs/ELEPHANT-MAP.md (changed)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_avowy_3301.bin (missing)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_cu343_761.bin (missing)
 * K-EX-50 — /mnt/c/Users/Admin/.vibe/scratch/be5a1e5c-82de-4162-b54e-4323cdf2c74a/repo/liber-primus/analysis/armada_osint/onions_ibotpeaches/rsahex_fv7ly_1033.bin (missing)
@@ -5563,7 +5571,7 @@ Drifted:
   * artifacts: `analysis/lane_926_seed_sweep.py`, `lane_926_mt-float_0_100000.json`
 * **EXP-847-SEQUENTIAL-FAIL** [pass] Can the sweep be made fast enough to matter by a sequential test that kills wrong candidates early?
   * method: Wald's boundaries derived from the null's own measured spread, five stages whose length-matched drift caps follow 3 sigma of the fire count, then a trigram model and a constant-drift window as the two stronger alternatives, each with the same built plant
-  * result: No. The tree's model separates a true key from a random one by only 0.18 nats per rune at the length where the drift cap is adequate, so at 1e-4 the boundary is unreachable early: 19999 of 20000 candidates survive stage one, the staged run costs 642 seeds/s against the fixed screen's 761, and the sequential screen is slower than what it was meant to accelerate. The trigram variant loses the plant to rank 77 of 401 because a fire inside a forty-rune window breaks the constant-drift assumption.
+  * result: No. The tree's model separates a true key from a random one by about 0.10 nats per rune at the length its drift cap can follow (40 nats over 400 runes, plant rank 1 of 201), so at 1e-4 the boundary is unreachable early: 19999 of 20000 candidates survive stage one, the staged run costs 642 seeds/s against the fixed screen's 761, and the sequential screen is slower than what it was meant to accelerate. The trigram variant loses the plant to rank 77 of 401 because a fire inside a forty-rune window breaks the constant-drift assumption; a separation of 1.83 nats per rune measured at 640 runes is r…
   * artifacts: `analysis/lane_927_sprt_screen.py`, `analysis/lane_927_sprt_screen.json`, `analysis/lane_929_separation_rate.py`, `analysis/lane_929_separation_rate.json`, `analysis/lane_928_trigram_screen.py`, `analysis/lane_928_trigram_screen.json`
 * **EXP-AUDIT-1** [pass] Do the claims the ledger still carries as unverified survive being recomputed from the files we actually hold?
   * method: recompute 11 corpus-level claims from the transcription, both transcriptions and the code-table source; four segmentation variants for the token census; Miller-Rabin against trial division on the instrument
